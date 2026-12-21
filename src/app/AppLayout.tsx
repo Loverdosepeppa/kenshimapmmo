@@ -1,4 +1,10 @@
-import { useCallback, useState, type CSSProperties } from 'react';
+import {
+  useCallback,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type MouseEvent,
+} from 'react';
 import { useGameLocationsStore } from '@/features/game-locations/state/gameLocationsStore';
 import { LocationSheet } from '@/features/game-locations/ui/LocationSheet';
 import { useCloseOnMapClick } from '@/features/game-locations/ui/useCloseOnMapClick';
@@ -25,10 +31,37 @@ import { MapViewport } from '@/map/viewport/MapViewport';
 import { useGlobalShortcuts } from './useGlobalShortcuts';
 import { useSheetCoordination } from './useSheetCoordination';
 
+const MAP_MAIN_ID = 'map-main';
+const NARROW_QUERY = '(max-width: 767.98px)';
+
+function subscribeNarrow(onChange: () => void): () => void {
+  const query = window.matchMedia(NARROW_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+// Sous 768 px, le registre devient un tiroir superposé à la carte au lieu de la réduire.
+function useNarrowViewport(): boolean {
+  return useSyncExternalStore(
+    subscribeNarrow,
+    () => window.matchMedia(NARROW_QUERY).matches,
+    () => false,
+  );
+}
+
+function skipToMap(event: MouseEvent<HTMLAnchorElement>) {
+  const main = document.getElementById(MAP_MAIN_ID);
+  if (!main) return;
+  event.preventDefault();
+  const map = main.querySelector<HTMLElement>('[role="application"]');
+  (map ?? main).focus();
+}
+
 export function AppLayout() {
   const [registryOpen, setRegistryOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true,
   );
+  const narrow = useNarrowViewport();
   const toggleRegistry = useCallback(() => setRegistryOpen((open) => !open), []);
 
   useGlobalShortcuts(toggleRegistry);
@@ -49,21 +82,67 @@ export function AppLayout() {
   const { t } = useI18n();
   const sheetOpen = markerSheetOpen || locationSheetOpen || playerSheetOpen || factionSheetOpen;
 
+  // Sur petit écran, une fiche qui s'ouvre referme le tiroir du registre qui la masquerait.
+  const [previousSheetOpen, setPreviousSheetOpen] = useState(sheetOpen);
+  if (sheetOpen !== previousSheetOpen) {
+    setPreviousSheetOpen(sheetOpen);
+    if (sheetOpen && narrow) setRegistryOpen(false);
+  }
+
+  const sideBySide = registryOpen && !narrow;
+  const drawerOpen = registryOpen && narrow;
+
   return (
     <div
       className="grid h-screen grid-rows-[minmax(0,1fr)_28px] overflow-hidden"
       style={{
-        gridTemplateColumns: registryOpen
+        gridTemplateColumns: sideBySide
           ? 'var(--panel-width, 288px) minmax(0, 1fr)'
           : 'minmax(0, 1fr)',
       }}
     >
-      {registryOpen && <RegistryPanel />}
+      <a
+        href={`#${MAP_MAIN_ID}`}
+        onClick={skipToMap}
+        className="fixed top-2 left-2 z-[60] -translate-y-[calc(100%+1rem)] rounded-lg border border-rust bg-ink-raised px-3 py-2 text-sm text-sand outline-none focus:translate-y-0 focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {t('app.skipToMap')}
+      </a>
+      {sideBySide && <RegistryPanel />}
       <div className="grid min-h-0 min-w-0 grid-rows-[44px_minmax(0,1fr)]">
-        <Toolbar registryOpen={registryOpen} onToggleRegistry={toggleRegistry} />
-        <div
+        <header className="relative min-w-0">
+          {!registryOpen && <h1 className="sr-only">{t('app.title')}</h1>}
+          <Toolbar registryOpen={registryOpen} onToggleRegistry={toggleRegistry} />
+        </header>
+        {drawerOpen && (
+          <>
+            <div
+              aria-hidden="true"
+              data-slot="registry-backdrop"
+              className="fixed inset-x-0 top-11 bottom-7 z-30 bg-ink/60"
+              onClick={() => setRegistryOpen(false)}
+            />
+            <div
+              data-slot="registry-drawer"
+              className="fixed top-11 bottom-7 left-0 z-40 flex w-[min(var(--panel-width,288px),calc(100vw-48px))]"
+              onKeyDown={(event) => {
+                if (event.key !== 'Escape' || event.defaultPrevented) return;
+                event.preventDefault();
+                setRegistryOpen(false);
+                document
+                  .querySelector<HTMLElement>('[role="toolbar"] button[aria-expanded]')
+                  ?.focus();
+              }}
+            >
+              <RegistryPanel className="min-w-0 flex-1" />
+            </div>
+          </>
+        )}
+        <main
+          id={MAP_MAIN_ID}
+          tabIndex={-1}
           data-map-mode={adding ? 'add' : 'pan'}
-          className="relative min-h-0 min-w-0"
+          className="relative min-h-0 min-w-0 outline-none"
           style={
             {
               '--sheet-width': `${SHEET_WIDTH_PX}px`,
@@ -99,7 +178,7 @@ export function AppLayout() {
           <LocationSheet />
           <PlayerSheet />
           <FactionSheet />
-        </div>
+        </main>
       </div>
       <StatusBar />
       <SyncConflictDialog />

@@ -14,6 +14,7 @@ import {
   writeRegistryTab,
   type RegistryTab,
 } from '@/lib/registryTab';
+import { cn } from '@/lib/utils';
 
 const PANEL_CLASS = 'flex min-h-0 flex-1 flex-col px-4 py-3 text-sm text-sand';
 const TRIGGER_CLASS =
@@ -50,7 +51,7 @@ function TabPanel({
   );
 }
 
-export function RegistryPanel() {
+export function RegistryPanel({ className }: { className?: string }) {
   const markerCount = useMarkersStore((s) => Object.keys(s.markers).length);
   const playerCount = useMultiplayerStore((s) => Object.keys(s.players).length);
   const factionCount = useMultiplayerStore((s) => Object.keys(s.factions).length);
@@ -76,7 +77,10 @@ export function RegistryPanel() {
   return (
     <aside
       aria-label={t('app.registry.aria')}
-      className="themed-panel flex min-h-0 flex-col overflow-hidden border-r border-rule"
+      className={cn(
+        'themed-panel flex min-h-0 flex-col overflow-hidden border-r border-rule',
+        className,
+      )}
     >
       <div className="themed-panel-band shrink-0" aria-hidden="true" />
       <header className="shrink-0 border-b border-rule px-4 py-3">
