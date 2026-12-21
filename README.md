@@ -47,7 +47,7 @@ Carte interactive autonome côté client pour l’univers de **Kenshi** (solo et
   "customStatuses": ["Active"],
   "locationAnnotations": [
     {
-      "locationId": "loc-the-hub-0_0",
+      "locationId": "loc-18919-newwworld-mod--510_29",
       "status": "visited",
       "tags": ["Escouade Nord"],
       "dimmed": false,
