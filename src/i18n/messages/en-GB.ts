@@ -20,6 +20,11 @@ export const enGB: MessageCatalog = {
   'app.deleteEllipsis': 'Delete…',
   'app.confirm': 'Confirm',
   'app.add': 'Add',
+  'errorBoundary.title': 'The display ran into an error',
+  'errorBoundary.body':
+    'Your markers and tracking remain saved in this browser. Reload the page; if the error comes back, reset the display preferences (theme, fonts, shortcuts) without touching your data.',
+  'errorBoundary.reload': 'Reload the page',
+  'errorBoundary.resetPreferences': 'Reset display preferences',
 
   'toolbar.aria': 'Tools',
   'toolbar.pan': 'Pan',

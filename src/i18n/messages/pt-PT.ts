@@ -20,6 +20,11 @@ export const ptPT: MessageCatalog = {
   'app.deleteEllipsis': 'Eliminar…',
   'app.confirm': 'Confirmar',
   'app.add': 'Adicionar',
+  'errorBoundary.title': 'A apresentação encontrou um erro',
+  'errorBoundary.body':
+    'Os seus marcadores e o seu acompanhamento continuam guardados neste navegador. Recarregue a página; se o erro voltar, reponha as preferências de apresentação (tema, tipos de letra, atalhos) sem mexer nos seus dados.',
+  'errorBoundary.reload': 'Recarregar a página',
+  'errorBoundary.resetPreferences': 'Repor as preferências de apresentação',
 
   'toolbar.aria': 'Ferramentas',
   'toolbar.pan': 'Deslocar',

@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import '@/styles/index.css';
 import App from '@/app/App';
 import { createLocalBackupAdapter } from '@/app/localBackupAdapter';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 import {
   registerLocalBackupAdapter,
   startMultiplayerPersistence,
@@ -58,7 +59,9 @@ startLocationFiltersPersistence();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 );
 

@@ -20,6 +20,11 @@ export const ptBR: MessageCatalog = {
   'app.deleteEllipsis': 'Excluir…',
   'app.confirm': 'Confirmar',
   'app.add': 'Adicionar',
+  'errorBoundary.title': 'A exibição encontrou um erro',
+  'errorBoundary.body':
+    'Seus marcadores e seu acompanhamento continuam salvos neste navegador. Recarregue a página; se o erro voltar, redefina as preferências de exibição (tema, fontes, atalhos) sem mexer nos seus dados.',
+  'errorBoundary.reload': 'Recarregar a página',
+  'errorBoundary.resetPreferences': 'Redefinir as preferências de exibição',
 
   'toolbar.aria': 'Ferramentas',
   'toolbar.pan': 'Mover',

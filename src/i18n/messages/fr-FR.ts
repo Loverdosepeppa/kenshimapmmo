@@ -20,6 +20,11 @@ export const frFR = {
   'app.deleteEllipsis': 'Supprimer…',
   'app.confirm': 'Confirmer',
   'app.add': 'Ajouter',
+  'errorBoundary.title': "L'affichage a rencontré une erreur",
+  'errorBoundary.body':
+    "Vos marqueurs et votre suivi restent enregistrés dans ce navigateur. Rechargez la page ; si l'erreur revient, réinitialisez les préférences d'affichage (thème, polices, raccourcis), sans toucher à vos données.",
+  'errorBoundary.reload': 'Recharger la page',
+  'errorBoundary.resetPreferences': "Réinitialiser les préférences d'affichage",
 
   'toolbar.aria': 'Outils',
   'toolbar.pan': 'Déplacer',

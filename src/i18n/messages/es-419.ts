@@ -20,6 +20,11 @@ export const es419: MessageCatalog = {
   'app.deleteEllipsis': 'Eliminar…',
   'app.confirm': 'Confirmar',
   'app.add': 'Agregar',
+  'errorBoundary.title': 'La visualización encontró un error',
+  'errorBoundary.body':
+    'Tus marcadores y tu seguimiento siguen guardados en este navegador. Recarga la página; si el error vuelve, restablece las preferencias de visualización (tema, fuentes, atajos) sin tocar tus datos.',
+  'errorBoundary.reload': 'Recargar la página',
+  'errorBoundary.resetPreferences': 'Restablecer las preferencias de visualización',
 
   'toolbar.aria': 'Herramientas',
   'toolbar.pan': 'Mover',

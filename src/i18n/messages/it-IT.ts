@@ -20,6 +20,11 @@ export const itIT: MessageCatalog = {
   'app.deleteEllipsis': 'Elimina…',
   'app.confirm': 'Conferma',
   'app.add': 'Aggiungi',
+  'errorBoundary.title': 'La visualizzazione ha riscontrato un errore',
+  'errorBoundary.body':
+    "I tuoi segnaposto e il tuo monitoraggio restano salvati in questo browser. Ricarica la pagina; se l'errore si ripete, reimposta le preferenze di visualizzazione (tema, caratteri, scorciatoie) senza toccare i tuoi dati.",
+  'errorBoundary.reload': 'Ricarica la pagina',
+  'errorBoundary.resetPreferences': 'Reimposta le preferenze di visualizzazione',
 
   'toolbar.aria': 'Strumenti',
   'toolbar.pan': 'Sposta',
