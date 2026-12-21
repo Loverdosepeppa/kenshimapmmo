@@ -8,31 +8,109 @@
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kenshi Map</title>
+    <title>Kenshi Map MMO — Interactive Kenshi World Map &amp; Custom Markers</title>
     <meta
       name="description"
-      content="Interactive local map for Kenshi: 304 official locations, custom markers, player & faction tracking, offline IndexedDB storage and JSON sharing."
+      content="Interactive Kenshi world map for solo and multiplayer (MMO): 304 official locations, custom base markers, player &amp; faction tracking, route lines, 5 map skins and JSON sharing."
     />
+    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="Kenshi Map MMO" />
     <meta name="theme-color" content="#1b1814" />
+    <link rel="canonical" href="https://loverdosepeppa.github.io/kenshimapmmo/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preload" as="image" href="/assets/maps/map-0/map.webp" fetchpriority="high" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Kenshi Map" />
+    <meta property="og:site_name" content="Kenshi Map MMO" />
+    <meta property="og:url" content="https://loverdosepeppa.github.io/kenshimapmmo/" />
+    <meta
+      property="og:title"
+      content="Kenshi Map MMO — Interactive Kenshi World Map &amp; Custom Markers"
+    />
     <meta
       property="og:description"
-      content="Interactive local map for Kenshi: 304 official locations, custom markers, player & faction tracking, offline IndexedDB storage and JSON sharing."
+      content="Interactive Kenshi world map for solo and multiplayer (MMO): 304 official locations, custom base markers, player &amp; faction tracking, route lines, 5 map skins and JSON sharing."
     />
-    <meta property="og:image" content="./assets/maps/map-0/preview.webp" />
+    <meta
+      property="og:image"
+      content="https://loverdosepeppa.github.io/kenshimapmmo/assets/maps/map-0/preview.webp"
+    />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="256" />
+    <meta property="og:image:height" content="256" />
+    <meta property="og:image:alt" content="Kenshi Map MMO interactive world map preview" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="uk_UA" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="tr_TR" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Kenshi Map" />
+    <meta
+      name="twitter:title"
+      content="Kenshi Map MMO — Interactive Kenshi World Map &amp; Custom Markers"
+    />
+    <meta
+      name="twitter:description"
+      content="Interactive Kenshi world map for solo and multiplayer (MMO): 304 official locations, custom base markers, player &amp; faction tracking, route lines, 5 map skins and JSON sharing."
+    />
+    <meta
+      name="twitter:image"
+      content="https://loverdosepeppa.github.io/kenshimapmmo/assets/maps/map-0/preview.webp"
+    />
+    <meta name="twitter:image:alt" content="Kenshi Map MMO interactive world map preview" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Kenshi Map MMO",
+        "alternateName": ["Kenshi Map", "Kenshi Interactive Map", "Carte interactive Kenshi"],
+        "url": "https://loverdosepeppa.github.io/kenshimapmmo/",
+        "image": "https://loverdosepeppa.github.io/kenshimapmmo/assets/maps/map-0/preview.webp",
+        "description": "Interactive Kenshi world map for solo and multiplayer (MMO): 304 official locations, custom base markers, player and faction tracking, route lines, 5 map skins and JSON sharing.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "inLanguage": [
+          "fr-FR",
+          "en-GB",
+          "en-US",
+          "es-ES",
+          "es-419",
+          "ru-RU",
+          "uk-UA",
+          "it-IT",
+          "pt-PT",
+          "pt-BR",
+          "tr-TR"
+        ],
+        "keywords": "Kenshi, Kenshi map, Kenshi interactive map, Kenshi Map MMO, Kenshi multiplayer map, Kenshi locations, Kenshi custom markers, carte interactive Kenshi"
+      }
+    </script>
   </head>
   <body>
     <noscript>
-      <p class="noscript-message">
-        Kenshi Map needs JavaScript to display the interactive map. Please enable JavaScript and
-        reload the page.
-      </p>
+      <main class="noscript-message">
+        <h1>Kenshi Map MMO — Interactive Kenshi World Map</h1>
+        <p>
+          Explore 304 official Kenshi locations, place custom base and resource markers, track
+          players and factions, draw connection routes, switch between 5 map styles, and share your
+          map via JSON export in 11 languages.
+        </p>
+        <p>
+          Kenshi Map MMO needs JavaScript to display the interactive map. Please enable JavaScript
+          and reload the page.
+        </p>
+      </main>
     </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

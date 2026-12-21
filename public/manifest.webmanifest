@@ -1,7 +1,7 @@
 {
-  "name": "Kenshi Map",
+  "name": "Kenshi Map MMO",
   "short_name": "Kenshi Map",
-  "description": "Interactive local map for Kenshi: 304 official locations, custom markers, player & faction tracking, offline IndexedDB storage and JSON sharing.",
+  "description": "Interactive Kenshi world map for solo and multiplayer (MMO): 304 official locations, custom base markers, player & faction tracking, route lines, 5 map skins and JSON sharing.",
   "lang": "en-GB",
   "start_url": "./",
   "scope": "./",

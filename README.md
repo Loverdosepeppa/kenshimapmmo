@@ -1,6 +1,8 @@
-# Kenshi Map
+# Kenshi Map MMO
 
-Carte interactive autonome côté client pour l’univers de **Kenshi** (solo et partage de bases en multijoueur). L’application tourne entièrement dans le navigateur, sans compte, sans serveur et sans requête externe.
+**Site en ligne :** https://loverdosepeppa.github.io/kenshimapmmo/
+
+Carte interactive autonome côté client pour l’univers de **Kenshi** (solo et partage de bases en multijoueur / MMO). L’application tourne entièrement dans le navigateur, sans compte, sans serveur et sans requête externe.
 
 ## Fonctionnalités
 

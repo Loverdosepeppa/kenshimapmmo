@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://loverdosepeppa.github.io/kenshimapmmo/sitemap.xml
