@@ -11,13 +11,12 @@ import {
   Upload,
   Waypoints,
 } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState, type Ref } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type Ref } from 'react';
 import { Button } from '@/components/ui/button';
 import { Toggle } from '@/components/ui/toggle';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { exportCurrentMarkers } from '@/features/markers/data/exportMarkers';
 import { useMarkersStore } from '@/features/markers/state/markersStore';
-import { ImportDialog } from '@/features/markers/ui/ImportDialog';
 import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
@@ -26,6 +25,11 @@ import { requestMarkersTab } from '@/lib/registryTab';
 import { useRouteSelectionStore } from '@/lib/routeSelectionStore';
 import { focusNeighbour, indexInGroup, syncTabStops } from '@/lib/keyboardGroup';
 import { formatShortcutLabel } from '@/lib/shortcuts/whitelist';
+import { useOpenedOnce } from '@/lib/useOpenedOnce';
+
+const ImportDialog = lazy(() =>
+  import('@/features/markers/ui/ImportDialog').then((m) => ({ default: m.ImportDialog })),
+);
 
 // Barre d'outils WAI-ARIA : un seul arrêt de tabulation, les flèches gauche et droite parcourent
 // les boutons. Début/Fin restent au raccourci global « Recentrer la carte ».
@@ -142,6 +146,7 @@ export function Toolbar({
   }, [mode, setRouteModeActive]);
 
   const [importOpen, setImportOpen] = useState(false);
+  const importMounted = useOpenedOnce(importOpen);
   const [announcement, setAnnouncement] = useState('');
   const importRef = useRef<HTMLButtonElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
@@ -149,7 +154,7 @@ export function Toolbar({
 
   const hintWithShortcut = (base: string, binding: string | null) => {
     if (!shortcuts.enabled || !binding) return base;
-    return `${base} (${formatShortcutLabel(binding)})`;
+    return `${base} (${formatShortcutLabel(binding, t)})`;
   };
 
   useLayoutEffect(() => {
@@ -265,15 +270,19 @@ export function Toolbar({
           onClick={() => setHelpOpen(true)}
         />
       </div>
-      <ImportDialog
-        open={importOpen}
-        onOpenChange={setImportOpen}
-        onImported={(message) => {
-          setAnnouncement(message);
-          requestMarkersTab();
-        }}
-        returnFocusRef={importRef}
-      />
+      {importMounted && (
+        <Suspense fallback={null}>
+          <ImportDialog
+            open={importOpen}
+            onOpenChange={setImportOpen}
+            onImported={(message) => {
+              setAnnouncement(message);
+              requestMarkersTab();
+            }}
+            returnFocusRef={importRef}
+          />
+        </Suspense>
+      )}
       <div role="status" aria-live="polite" className="sr-only">
         {announcement}
       </div>

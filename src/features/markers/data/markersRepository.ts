@@ -1,9 +1,10 @@
+import type { LocalizedText } from '@/i18n/text';
 import { parseStoredMarker, sameMarker, type UserMarker } from '../model/marker';
 import { onDatabaseDeleted, type UserMarkersDb } from './db';
 
 export type LoadResult = {
   markers: UserMarker[];
-  rejected: { id: unknown; reason: string }[];
+  rejected: { id: unknown; reason: LocalizedText }[];
 };
 
 export type ExpectedRows = Readonly<Record<string, UserMarker | null>>;

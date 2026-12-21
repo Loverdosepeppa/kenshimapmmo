@@ -75,7 +75,6 @@ export function startAnnotationsPersistence(
     db,
     {
       store: 'annotations',
-      label: 'le suivi des lieux',
       tables: ['customStatuses', 'locationAnnotations'],
 
       async load() {

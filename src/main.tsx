@@ -27,13 +27,19 @@ import { useMarkersStore } from '@/features/markers/state/markersStore';
 import { startDraftUnloadGuard } from '@/features/markers/ui/draftUnloadGuard';
 import { startMarkerFiltersPersistence } from '@/features/markers/state/sessionFilters';
 import { setPreferenceWriteFailureHandler } from '@/features/settings/model/settings';
-import { startPreferencesSync } from '@/features/settings/state/settingsStore';
-import { tCurrent } from '@/i18n';
+import {
+  setResourceLoadFailureHandler,
+  startPreferencesSync,
+  useSettingsStore,
+} from '@/features/settings/state/settingsStore';
+import { ensureOfficialNomenclatureLoaded } from '@/data/game/nomenclature';
+import { ensureLocaleLoaded, tCurrent } from '@/i18n';
 import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
 import { logDevError } from '@/lib/devLog';
 import { showNotice } from '@/lib/transientNotice';
 
 setPreferenceWriteFailureHandler(() => showNotice(tCurrent('settings.storageFailed')));
+setResourceLoadFailureHandler(() => showNotice(tCurrent('settings.loadFailed')));
 startPreferencesSync();
 startMarkerFiltersPersistence();
 useSharedCustomFilters.getState().setFilters(useMarkersStore.getState().customFilters);
@@ -57,6 +63,24 @@ registerExportExtras(() => {
 });
 registerLocalBackupAdapter(createLocalBackupAdapter());
 startLocationFiltersPersistence();
+
+// Langue et noms traduits chargés avant le premier rendu : aucun texte ne change de langue à l'écran.
+// En cas d'échec, le rendu se fait quand même (catalogue français embarqué, noms anglais).
+async function loadInitialResources(): Promise<void> {
+  const { locale, nomenclature } = useSettingsStore.getState();
+  await Promise.all([
+    ensureLocaleLoaded(locale).catch((error: unknown) => {
+      logDevError('chargement de la langue initiale', error);
+    }),
+    nomenclature === 'official'
+      ? ensureOfficialNomenclatureLoaded().catch((error: unknown) => {
+          logDevError('chargement des noms traduits', error);
+        })
+      : null,
+  ]);
+}
+
+await loadInitialResources();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

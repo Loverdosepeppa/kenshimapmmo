@@ -4,6 +4,7 @@ import { startMultiplayerPersistence } from '@/features/multiplayer/data/multipl
 import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { startAnnotationsPersistence } from '@/features/user-annotations/data/annotationsPersistence';
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
+import { translateText } from '@/i18n';
 import { useMarkersStore } from '../state/markersStore';
 import { createCustomFiltersRepository, startCustomFiltersSync } from './customFiltersRepository';
 import { onDatabaseDeleted, openUserMarkersDb, type UserMarkersDb } from './db';
@@ -45,6 +46,10 @@ function deleteDatabase(name: string): Promise<void> {
 }
 
 const secondaryErrors = () => useSaveStatusStore.getState().status.secondaryErrors;
+const shownError = (store: 'annotations' | 'multiplayer' | 'customFilters') => {
+  const error = secondaryErrors()?.[store];
+  return error ? translateText('fr-FR', error) : '';
+};
 
 let db: UserMarkersDb;
 let name: string;
@@ -107,7 +112,7 @@ describe('persistance du suivi des lieux', () => {
 
     useAnnotationsStore.getState().setLocationStatus('loc-a', 'visited');
     await flushAll();
-    expect(secondaryErrors()?.annotations).toContain('QuotaExceededError');
+    expect(shownError('annotations')).toContain('QuotaExceededError');
     expect(effectiveSaveStatus(useSaveStatusStore.getState().status).state).toBe('error');
     expect(await db.locationAnnotations.count()).toBe(0);
 
@@ -124,7 +129,7 @@ describe('persistance du suivi des lieux', () => {
     );
     track(startAnnotationsPersistence(db));
     await flushAll();
-    expect(secondaryErrors()?.annotations).toContain('base verrouillée');
+    expect(shownError('annotations')).toContain('base verrouillée');
     expect(useAnnotationsStore.getState().annotations).toEqual({});
 
     useAnnotationsStore.getState().setLocationStatus('loc-b', 'visited');

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { isBuiltinStatusId } from '@/lib/builtinStatuses';
 import { isForbiddenKey } from '@/lib/forbiddenKeys';
+import { ISSUE_CODES } from '@/lib/validationIssues';
 import { MAX_REF_IDS, dedupeIds, foldLegacyRefs } from '@/lib/legacyRefs';
 import { normalizeText } from '@/lib/normalizeText';
 
@@ -17,7 +18,7 @@ const referenceIdSchema = z
   .string()
   .min(1)
   .max(MAX_LOCATION_ID_LENGTH)
-  .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' });
+  .refine((id) => !isForbiddenKey(id), { message: ISSUE_CODES.forbiddenValue });
 
 const referenceIdsSchema = z
   .array(referenceIdSchema)
@@ -38,13 +39,13 @@ export const locationAnnotationSchema = z.preprocess(
       .string()
       .min(1)
       .max(MAX_LOCATION_ID_LENGTH)
-      .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' }),
+      .refine((id) => !isForbiddenKey(id), { message: ISSUE_CODES.forbiddenValue }),
     status: z
       .string()
       .trim()
       .min(1)
       .max(MAX_STATUS_NAME_LENGTH)
-      .refine((status) => !isForbiddenKey(status), { message: 'statut interdit' })
+      .refine((status) => !isForbiddenKey(status), { message: ISSUE_CODES.forbiddenValue })
       .default('none'),
     tags: z
       .array(z.string().trim().min(1).max(MAX_ANNOTATION_TAG_LENGTH))

@@ -120,7 +120,11 @@ export function LocalBackupsDialog() {
                         {formatDateTime(backup.createdAt)}
                       </div>
                       <div className="text-xs text-ochre">
-                        {t('backups.summary', backup.summary)}
+                        {[
+                          t('markers.countUnit', { count: backup.summary.markers }),
+                          t('players.countUnit', { count: backup.summary.players }),
+                          t('factions.countUnit', { count: backup.summary.factions }),
+                        ].join(' · ')}
                       </div>
                     </div>
                     <div className="flex items-center gap-1.5">

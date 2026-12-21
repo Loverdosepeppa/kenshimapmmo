@@ -154,7 +154,6 @@ export function startMultiplayerPersistence(
     db,
     {
       store: 'multiplayer',
-      label: 'les joueurs, factions et sauvegardes',
       tables: ['players', 'factions', 'backups'],
 
       async load() {

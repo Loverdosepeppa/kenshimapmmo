@@ -1,4 +1,6 @@
 import {
+  lazy,
+  Suspense,
   useCallback,
   useState,
   useSyncExternalStore,
@@ -14,22 +16,60 @@ import { MarkerSheet } from '@/features/markers/ui/MarkerSheet';
 import { SyncConflictDialog } from '@/features/markers/ui/SyncConflictDialog';
 import { useMapClickActions } from '@/features/markers/ui/useMapClickActions';
 import { useRevealOnOpen } from '@/features/markers/ui/useRevealOnOpen';
-import { HelpDialog } from '@/features/help/HelpDialog';
 import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { FactionSheet } from '@/features/multiplayer/ui/FactionSheet';
-import { LocalBackupsDialog } from '@/features/multiplayer/ui/LocalBackupsDialog';
 import { PlayerSheet } from '@/features/multiplayer/ui/PlayerSheet';
 import { RegistryPanel } from '@/features/registry-panel/RegistryPanel';
-import { SettingsDialog } from '@/features/settings/ui/SettingsDialog';
+import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { StatusBar } from '@/features/status-bar/StatusBar';
 import { Toolbar } from '@/features/toolbar/Toolbar';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n';
 import { useRouteSelectionStore } from '@/lib/routeSelectionStore';
 import { SHEET_WIDTH_PX } from '@/lib/sheetLayout';
+import { useOpenedOnce } from '@/lib/useOpenedOnce';
 import { MapViewport } from '@/map/viewport/MapViewport';
 import { useGlobalShortcuts } from './useGlobalShortcuts';
 import { useSheetCoordination } from './useSheetCoordination';
+
+// Dialogues secondaires chargés à la première ouverture (modules à part, `import()`).
+const SettingsDialog = lazy(() =>
+  import('@/features/settings/ui/SettingsDialog').then((m) => ({ default: m.SettingsDialog })),
+);
+const HelpDialog = lazy(() =>
+  import('@/features/help/HelpDialog').then((m) => ({ default: m.HelpDialog })),
+);
+const LocalBackupsDialog = lazy(() =>
+  import('@/features/multiplayer/ui/LocalBackupsDialog').then((m) => ({
+    default: m.LocalBackupsDialog,
+  })),
+);
+
+function SecondaryDialogs() {
+  const settings = useOpenedOnce(useSettingsStore((s) => s.settingsOpen));
+  const help = useOpenedOnce(useSettingsStore((s) => s.helpOpen));
+  const backups = useOpenedOnce(useMultiplayerStore((s) => s.backupsOpen));
+  // Une frontière par dialogue : le chargement de l'un ne masque jamais un autre déjà affiché.
+  return (
+    <>
+      {settings && (
+        <Suspense fallback={null}>
+          <SettingsDialog />
+        </Suspense>
+      )}
+      {help && (
+        <Suspense fallback={null}>
+          <HelpDialog />
+        </Suspense>
+      )}
+      {backups && (
+        <Suspense fallback={null}>
+          <LocalBackupsDialog />
+        </Suspense>
+      )}
+    </>
+  );
+}
 
 const MAP_MAIN_ID = 'map-main';
 const NARROW_QUERY = '(max-width: 767.98px)';
@@ -182,9 +222,7 @@ export function AppLayout() {
       </div>
       <StatusBar />
       <SyncConflictDialog />
-      <SettingsDialog />
-      <HelpDialog />
-      <LocalBackupsDialog />
+      <SecondaryDialogs />
     </div>
   );
 }

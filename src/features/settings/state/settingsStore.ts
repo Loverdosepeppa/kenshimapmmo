@@ -1,5 +1,11 @@
 import { create } from 'zustand';
+import {
+  ensureOfficialNomenclatureLoaded,
+  isOfficialNomenclatureLoaded,
+} from '@/data/game/nomenclature';
+import { ensureLocaleLoaded, isLocaleLoaded } from '@/i18n/catalogs';
 import type { LocaleId } from '@/i18n/types';
+import { logDevError } from '@/lib/devLog';
 import { isForbiddenKey } from '@/lib/forbiddenKeys';
 import {
   defaultShortcutsConfig,
@@ -95,8 +101,10 @@ export interface SettingsState {
   dimmedLocationOpacity: number;
   settingsOpen: boolean;
   helpOpen: boolean;
-  setLocale(locale: LocaleId): void;
-  setNomenclature(mode: NomenclatureMode): void;
+  /** Charge le catalogue de la langue si besoin, puis l'applique. */
+  setLocale(locale: LocaleId): Promise<void>;
+  /** Charge les traductions officielles si besoin, puis applique le mode. */
+  setNomenclature(mode: NomenclatureMode): Promise<void>;
   setThemeId(themeId: string): void;
   setMapId(mapId: string): void;
   setIconPackId(iconPackId: string): void;
@@ -154,6 +162,43 @@ function validColorKey(key: string): boolean {
   return key.length > 0 && key.length <= MAX_COLOR_KEY_LENGTH && !isForbiddenKey(key);
 }
 
+let resourceLoadFailureHandler: (() => void) | null = null;
+
+/** Prévient l'utilisateur quand une langue ou les noms traduits n'ont pas pu être chargés. */
+export function setResourceLoadFailureHandler(handler: (() => void) | null): void {
+  resourceLoadFailureHandler = handler;
+}
+
+const needsOfficialNames = (mode: NomenclatureMode) =>
+  mode === 'official' && !isOfficialNomenclatureLoaded();
+
+/**
+ * Applique un choix une fois sa ressource chargée ; seul le dernier choix demandé s'applique, même si
+ * un chargement plus ancien se termine après lui.
+ */
+function latestLoad() {
+  let request = 0;
+  return (ready: boolean, load: () => Promise<void>, apply: () => void): Promise<void> => {
+    const current = (request += 1);
+    if (ready) {
+      apply();
+      return Promise.resolve();
+    }
+    return load().then(
+      () => {
+        if (current === request) apply();
+      },
+      (error: unknown) => {
+        logDevError('chargement à la demande', error);
+        if (current === request) resourceLoadFailureHandler?.();
+      },
+    );
+  };
+}
+
+const loadThenApplyLocale = latestLoad();
+const loadThenApplyNomenclature = latestLoad();
+
 export const useSettingsStore = create<SettingsState>((set, get) => {
   const initialLocale = loadStoredLocale();
   const initialCustomThemes = loadStoredCustomThemes();
@@ -185,14 +230,26 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
     helpOpen: false,
 
     setLocale(locale) {
-      applyLocaleToDocument(locale);
-      saveStoredLocale(locale);
-      set({ locale });
+      return loadThenApplyLocale(
+        isLocaleLoaded(locale),
+        () => ensureLocaleLoaded(locale),
+        () => {
+          applyLocaleToDocument(locale);
+          saveStoredLocale(locale);
+          set({ locale });
+        },
+      );
     },
 
     setNomenclature(nomenclature) {
-      saveStoredNomenclature(nomenclature);
-      set({ nomenclature });
+      return loadThenApplyNomenclature(
+        !needsOfficialNames(nomenclature),
+        ensureOfficialNomenclatureLoaded,
+        () => {
+          saveStoredNomenclature(nomenclature);
+          set({ nomenclature });
+        },
+      );
     },
 
     setThemeId(themeId) {
@@ -426,10 +483,24 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
         key === null || key === SETTINGS_STORAGE_KEYS[name];
       const patch: Partial<SettingsState> = {};
       if (changed('locale')) {
-        patch.locale = loadStoredLocale();
-        applyLocaleToDocument(patch.locale);
+        const locale = loadStoredLocale();
+        void loadThenApplyLocale(
+          isLocaleLoaded(locale),
+          () => ensureLocaleLoaded(locale),
+          () => {
+            applyLocaleToDocument(locale);
+            set({ locale });
+          },
+        );
       }
-      if (changed('nomenclature')) patch.nomenclature = loadStoredNomenclature();
+      if (changed('nomenclature')) {
+        const nomenclature = loadStoredNomenclature();
+        void loadThenApplyNomenclature(
+          !needsOfficialNames(nomenclature),
+          ensureOfficialNomenclatureLoaded,
+          () => set({ nomenclature }),
+        );
+      }
       if (changed('map')) patch.mapId = loadStoredMapId();
       if (changed('customIconPacks') || changed('icons')) {
         patch.customIconPacks = loadStoredCustomIconPacks();

@@ -15,8 +15,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { GAME_LOCATIONS } from '@/data/game/loadLocations';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
-import { useI18n, type MessageKey } from '@/i18n';
+import { useI18n, type MessageKey, type MessageParams } from '@/i18n';
+import { formatShortcutLabel } from '@/lib/shortcuts/whitelist';
+
+// La carte recentre toujours sur « 0 » (map/viewport/keyboard.ts) : l'aide le cite déjà.
+const MAP_RECENTER_KEY = '0';
 
 const SECTIONS: readonly {
   id: string;
@@ -37,11 +42,45 @@ const SECTIONS: readonly {
   { id: 'customize', Icon: Palette, title: 'help.customize.title', body: 'help.customize.body' },
 ];
 
+/** Rappel « (ou la touche M) » : vide si le raccourci est désactivé ou déjà cité par le texte. */
+function shortcutHint(
+  t: (key: MessageKey, params?: MessageParams) => string,
+  key: MessageKey,
+  enabled: boolean,
+  binding: string | null,
+  alreadyCited?: string,
+): string {
+  if (!enabled || !binding || binding === alreadyCited) return '';
+  return t(key, { key: formatShortcutLabel(binding, t) });
+}
+
 export function HelpDialog() {
   const open = useSettingsStore((s) => s.helpOpen);
   const setOpen = useSettingsStore((s) => s.setHelpOpen);
+  const shortcuts = useSettingsStore((s) => s.shortcuts);
   const { t } = useI18n();
   const titleId = useId();
+
+  const params: Partial<Record<MessageKey, MessageParams>> = {
+    'help.nav.body': {
+      recenterHint: shortcutHint(
+        t,
+        'help.nav.recenterHint',
+        shortcuts.enabled,
+        shortcuts.bindings.recenterMap,
+        MAP_RECENTER_KEY,
+      ),
+    },
+    'help.locations.body': { count: GAME_LOCATIONS.length },
+    'help.markers.body': {
+      addHint: shortcutHint(
+        t,
+        'help.markers.addHint',
+        shortcuts.enabled,
+        shortcuts.bindings.toggleAddMode,
+      ),
+    },
+  };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -63,7 +102,9 @@ export function HelpDialog() {
                 <Icon aria-hidden="true" className="mt-0.5 size-5 text-rust" />
                 <div>
                   <h3 className="text-sm font-semibold text-sand">{t(title)}</h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-ochre">{t(body)}</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-ochre">
+                    {t(body, params[body])}
+                  </p>
                 </div>
               </section>
             ))}

@@ -1,7 +1,9 @@
 import { z } from 'zod';
+import { text, type LocalizedText } from '@/i18n/text';
 import { BUILTIN_STATUS_IDS, type BuiltinStatusId } from '@/lib/builtinStatuses';
 import { isForbiddenKey } from '@/lib/forbiddenKeys';
 import { MAX_REF_IDS, dedupeIds, foldLegacyRefs, sameIds } from '@/lib/legacyRefs';
+import { ISSUE_CODES } from '@/lib/validationIssues';
 import { isNormalizedPoint, type NormalizedPoint } from '@/map/coords';
 import { FONT_CATALOG, type FontId } from '@/themes/fontCatalog';
 import { describeIssue } from './describeIssue';
@@ -25,32 +27,13 @@ export type MarkerCategory = (typeof CATEGORY_IDS)[number];
 export { BUILTIN_STATUS_IDS, type BuiltinStatusId };
 export type MarkerStatus = string;
 
-const CATEGORY_LABELS: Record<MarkerCategory, string> = {
-  base: 'Base',
-  allied_base: 'Base alliée',
-  resource: 'Ressource',
-  trade: 'Commerce',
-  danger: 'Danger',
-  recruit: 'Recrutement',
-  loot: 'Butin',
-  poi: "Point d'intérêt",
-  other: 'Autre',
-};
+export const MARKER_CATEGORIES: readonly { id: MarkerCategory }[] = CATEGORY_IDS.map((id) => ({
+  id,
+}));
 
-const STATUS_LABELS: Record<BuiltinStatusId, string> = {
-  none: 'Aucun',
-  to_explore: 'À explorer',
-  in_progress: 'En cours',
-  visited: 'Visité',
-  abandoned: 'Abandonné',
-};
-
-export const MARKER_CATEGORIES: readonly { id: MarkerCategory; label: string }[] = CATEGORY_IDS.map(
-  (id) => ({ id, label: CATEGORY_LABELS[id] }),
-);
-
-export const MARKER_STATUSES: readonly { id: MarkerStatus; label: string }[] =
-  BUILTIN_STATUS_IDS.map((id) => ({ id, label: STATUS_LABELS[id] }));
+export const MARKER_STATUSES: readonly { id: MarkerStatus }[] = BUILTIN_STATUS_IDS.map((id) => ({
+  id,
+}));
 
 export const MARKER_ICONS = [
   'none',
@@ -117,19 +100,19 @@ export const MIN_LABEL_SIZE = 10;
 export const MAX_LABEL_SIZE = 24;
 
 const positionSchema = z.custom<NormalizedPoint>(isNormalizedPoint, {
-  message: 'Position invalide : X et Y doivent être compris entre 0 et 1.',
+  message: ISSUE_CODES.invalidPosition,
 });
 
 export const RESERVED_ID_PREFIX = 'loc-';
 
 export const markerColorSchema = z
   .string()
-  .regex(/^(?:#[0-9a-f]{6}|transparent)$/i, 'Couleur invalide : format #rrggbb attendu.')
+  .regex(/^(?:#[0-9a-f]{6}|transparent)$/i, ISSUE_CODES.invalidColor)
   .transform((c) => c.toLowerCase());
 
 const markerLabelColorSchema = z
   .string()
-  .regex(/^#[0-9a-f]{6}$/i, 'Couleur invalide : format #rrggbb attendu.')
+  .regex(/^#[0-9a-f]{6}$/i, ISSUE_CODES.invalidColor)
   .transform((c) => c.toLowerCase());
 
 const tagsSchema = z
@@ -143,7 +126,7 @@ export const markerStatusSchema = z
   .trim()
   .min(1)
   .max(MAX_STATUS_LENGTH)
-  .refine((status) => !isForbiddenKey(status), { message: 'statut interdit' });
+  .refine((status) => !isForbiddenKey(status), { message: ISSUE_CODES.forbiddenValue });
 
 const FONT_IDS = FONT_CATALOG.map((font) => font.id) as [FontId, ...FontId[]];
 
@@ -151,7 +134,7 @@ export const markerReferenceIdSchema = z
   .string()
   .min(1)
   .max(MAX_ID_LENGTH)
-  .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' });
+  .refine((id) => !isForbiddenKey(id), { message: ISSUE_CODES.forbiddenValue });
 
 const referenceIdsSchema = z
   .array(markerReferenceIdSchema)
@@ -174,9 +157,9 @@ export const userMarkerSchema = z.preprocess(
         .min(1)
         .max(MAX_ID_LENGTH)
         .refine((id) => !id.startsWith(RESERVED_ID_PREFIX), {
-          message: 'identifiant réservé aux lieux du jeu',
+          message: ISSUE_CODES.reservedId,
         })
-        .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' }),
+        .refine((id) => !isForbiddenKey(id), { message: ISSUE_CODES.forbiddenValue }),
       name: z.string().trim().min(1).max(MAX_NAME_LENGTH),
       description: z.string().max(MAX_DESCRIPTION_LENGTH),
       position: positionSchema.transform((p) => ({ u: p.u, v: p.v })),
@@ -199,7 +182,7 @@ export const userMarkerSchema = z.preprocess(
     })
     .refine((m) => Date.parse(m.updatedAt) >= Date.parse(m.createdAt), {
       path: ['updatedAt'],
-      message: 'dates incohérentes',
+      message: ISSUE_CODES.inconsistentDates,
     }),
 );
 
@@ -292,12 +275,12 @@ export function sameMarker(a: UserMarker | undefined, b: UserMarker | undefined)
   );
 }
 
-export type ParsedMarker = { ok: true; marker: UserMarker } | { ok: false; reason: string };
+export type ParsedMarker = { ok: true; marker: UserMarker } | { ok: false; reason: LocalizedText };
 
 export function parseStoredMarker(raw: unknown): ParsedMarker {
   const result = userMarkerSchema.safeParse(raw);
   if (result.success) return { ok: true, marker: result.data };
   const issue = result.error.issues[0];
-  if (!issue) return { ok: false, reason: 'Marqueur invalide.' };
+  if (!issue) return { ok: false, reason: text('issue.invalidMarker') };
   return { ok: false, reason: describeIssue(issue, raw) };
 }

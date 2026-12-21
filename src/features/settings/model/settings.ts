@@ -18,6 +18,7 @@ import {
 } from '@/icons/iconCatalog';
 import { DEFAULT_MAP_ID, isKnownMapId } from '@/map/mapCatalog';
 import { isForbiddenKey } from '@/lib/forbiddenKeys';
+import { ISSUE_CODES } from '@/lib/validationIssues';
 import {
   DEFAULT_FONT_ID,
   emptyFontOverrides,
@@ -114,7 +115,7 @@ export const customThemeSchema = z.object({
     .string()
     .min(1)
     .max(64)
-    .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' }),
+    .refine((id) => !isForbiddenKey(id), { message: ISSUE_CODES.forbiddenValue }),
   name: z.string().trim().min(1).max(40),
   ink: hexColorSchema,
   inkRaised: hexColorSchema,
@@ -159,7 +160,7 @@ export const customIconPackSchema = z.object({
     .min(1)
     .max(64)
     .refine((id) => !isForbiddenKey(id) && !isBuiltinIconPackId(id) && id !== ACTIVE_PACK_ID, {
-      message: 'identifiant interdit',
+      message: ISSUE_CODES.forbiddenValue,
     }),
   name: z.string().trim().min(1).max(40),
   basePackId: z.string().refine(isBuiltinIconPackId),

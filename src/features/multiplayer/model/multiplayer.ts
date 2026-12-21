@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { isForbiddenKey } from '@/lib/forbiddenKeys';
+import { ISSUE_CODES } from '@/lib/validationIssues';
 
 export const MAX_PLAYERS = 500;
 export const MAX_FACTIONS = 200;
@@ -16,11 +17,11 @@ const idSchema = z
   .string()
   .min(1)
   .max(MAX_MULTIPLAYER_ID_LENGTH)
-  .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' });
+  .refine((id) => !isForbiddenKey(id), { message: ISSUE_CODES.forbiddenValue });
 
 const colorSchema = z
   .string()
-  .regex(/^#[0-9a-f]{6}$/i, 'Couleur invalide : format #rrggbb attendu.')
+  .regex(/^#[0-9a-f]{6}$/i, ISSUE_CODES.invalidColor)
   .transform((c) => c.toLowerCase());
 
 const datesAreConsistent = (v: { createdAt: string; updatedAt: string }) =>
@@ -35,7 +36,7 @@ export const serverFactionSchema = z
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),
   })
-  .refine(datesAreConsistent, { path: ['updatedAt'], message: 'dates incohérentes' });
+  .refine(datesAreConsistent, { path: ['updatedAt'], message: ISSUE_CODES.inconsistentDates });
 
 export type ServerFaction = z.output<typeof serverFactionSchema>;
 
@@ -87,7 +88,7 @@ export const serverPlayerSchema = z.preprocess(
       createdAt: z.iso.datetime(),
       updatedAt: z.iso.datetime(),
     })
-    .refine(datesAreConsistent, { path: ['updatedAt'], message: 'dates incohérentes' }),
+    .refine(datesAreConsistent, { path: ['updatedAt'], message: ISSUE_CODES.inconsistentDates }),
 );
 
 export type ServerPlayer = z.output<typeof serverPlayerSchema>;

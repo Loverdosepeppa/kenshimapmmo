@@ -1,3 +1,5 @@
+import type { MessageKey } from '@/i18n/messages/fr-FR';
+import type { MessageParams } from '@/i18n/types';
 import type {
   ShortcutActionId,
   ShortcutActionMeta,
@@ -22,14 +24,14 @@ export const SHORTCUT_WHITELIST: readonly WhitelistedShortcut[] = [
   { id: 'r', key: 'r', label: 'R', noteKey: 'settings.shortcuts.noteAzerty' },
   { id: 's', key: 's', label: 'S', noteKey: 'settings.shortcuts.noteAzerty' },
   { id: 'x', key: 'x', label: 'X', noteKey: 'settings.shortcuts.noteAzerty' },
-  { id: 'Shift+M', key: 'm', shift: true, label: 'Shift + M' },
-  { id: 'Shift+S', key: 's', shift: true, label: 'Shift + S' },
-  { id: 'Shift+E', key: 'e', shift: true, label: 'Shift + E' },
-  { id: 'Shift+R', key: 'r', shift: true, label: 'Shift + R' },
-  { id: 'Shift+L', key: 'l', shift: true, label: 'Shift + L' },
-  { id: 'Shift+P', key: 'p', shift: true, label: 'Shift + P' },
-  { id: 'Delete', key: 'Delete', label: 'Delete / Suppr' },
-  { id: 'Home', key: 'Home', label: 'Home / Début' },
+  { id: 'Shift+M', key: 'm', shift: true, label: 'M' },
+  { id: 'Shift+S', key: 's', shift: true, label: 'S' },
+  { id: 'Shift+E', key: 'e', shift: true, label: 'E' },
+  { id: 'Shift+R', key: 'r', shift: true, label: 'R' },
+  { id: 'Shift+L', key: 'l', shift: true, label: 'L' },
+  { id: 'Shift+P', key: 'p', shift: true, label: 'P' },
+  { id: 'Delete', key: 'Delete', label: 'Delete', labelKey: 'shortcuts.key.delete' },
+  { id: 'Home', key: 'Home', label: 'Home', labelKey: 'shortcuts.key.home' },
   { id: '0', key: '0', label: '0', noteKey: 'settings.shortcuts.noteAzerty' },
   { id: 'F2', key: 'F2', label: 'F2' },
   { id: 'F4', key: 'F4', label: 'F4' },
@@ -131,7 +133,13 @@ export function findShortcutConflict(
   return null;
 }
 
-export function formatShortcutLabel(shortcutId: string | null): string {
+type Translate = (key: MessageKey, params?: MessageParams) => string;
+
+/** Libellé de la touche dans la langue de l'interface (« Maj + M », « Suppr »…). */
+export function formatShortcutLabel(shortcutId: string | null, t: Translate): string {
   if (!shortcutId) return '';
-  return WHITELIST_BY_ID.get(shortcutId)?.label ?? shortcutId;
+  const spec = WHITELIST_BY_ID.get(shortcutId);
+  if (!spec) return shortcutId;
+  const key = spec.labelKey ? t(spec.labelKey) : spec.label;
+  return spec.shift ? t('shortcuts.withShift', { key }) : key;
 }

@@ -8,7 +8,7 @@ import { AnchorsDebugLayer } from '@/map/debug/AnchorsDebugLayer';
 const definitions: LayerDefinition[] = [
   {
     id: 'base-map',
-    label: 'Fond de carte',
+    labelKey: 'map.layer.baseMap',
     kind: 'raster',
     origin: 'game',
     defaultVisible: true,
@@ -18,7 +18,7 @@ const definitions: LayerDefinition[] = [
   },
   {
     id: 'game-locations',
-    label: 'Lieux du jeu',
+    labelKey: 'map.layer.gameLocations',
     kind: 'points',
     origin: 'game',
     defaultVisible: true,
@@ -27,7 +27,7 @@ const definitions: LayerDefinition[] = [
   },
   {
     id: 'connection-lines',
-    label: 'Liaisons en pointillés',
+    labelKey: 'map.layer.connectionLines',
     kind: 'polylines',
     origin: 'user',
     defaultVisible: true,
@@ -36,7 +36,7 @@ const definitions: LayerDefinition[] = [
   },
   {
     id: 'user-markers',
-    label: 'Mes marqueurs',
+    labelKey: 'map.layer.userMarkers',
     kind: 'points',
     origin: 'user',
     defaultVisible: true,
@@ -50,7 +50,7 @@ const debugDefinitions: LayerDefinition[] = import.meta.env.DEV
   ? [
       {
         id: 'anchors-debug',
-        label: 'Repères de contrôle',
+        labelKey: 'map.layer.debugAnchors',
         kind: 'points',
         origin: 'user',
         defaultVisible: false,

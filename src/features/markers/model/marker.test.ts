@@ -6,7 +6,7 @@ describe('police de libellé disparue du catalogue', () => {
 
   it('garde le marqueur et revient à la police globale', () => {
     const parsed = parseStoredMarker({ ...marker, labelFont: 'police-disparue' });
-    if (!parsed.ok) throw new Error(parsed.reason);
+    if (!parsed.ok) throw new Error(parsed.reason.key);
     expect(parsed.marker.labelFont).toBeUndefined();
     expect(parsed.marker.name).toBe('Camp');
   });

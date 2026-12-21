@@ -10,7 +10,9 @@ export type ShortcutActionId =
 export interface WhitelistedShortcut {
   id: string;
   key: string;
+  /** Touche affichée telle quelle quand elle ne se traduit pas (lettres, chiffres, F2…). */
   label: string;
+  labelKey?: 'shortcuts.key.delete' | 'shortcuts.key.home';
   shift?: boolean;
   alt?: boolean;
   noteKey?: 'settings.shortcuts.noteFirefox' | 'settings.shortcuts.noteAzerty';

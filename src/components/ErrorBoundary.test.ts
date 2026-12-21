@@ -27,7 +27,7 @@ describe('ErrorBoundary', () => {
     const html = renderToStaticMarkup(screen);
     expect(html).toContain('role="alert"');
     expect(html).toContain('Recharger la page');
-    expect(html).toContain('Réinitialiser les préférences d&#x27;affichage');
+    expect(html).toContain('Réinitialiser les préférences d’affichage');
     expect(html.match(/<button/g)).toHaveLength(2);
   });
 });

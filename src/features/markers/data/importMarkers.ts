@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { text, type LocalizedText } from '@/i18n/text';
 import { foldLegacyRefs } from '@/lib/legacyRefs';
 import { normalizeText } from '@/lib/normalizeText';
 import {
@@ -24,20 +25,14 @@ import { EXPORT_FORMAT, EXPORT_SCHEMA_VERSION } from './exportMarkers';
 export const IMPORT_MAX_BYTES = 10 * 1024 * 1024;
 export const MAX_IMPORT_MARKERS = 5000;
 export const NEAR_DUPLICATE_DISTANCE = 0.005;
-export const IMPORT_TOO_LARGE = 'Fichier trop volumineux (10 Mo maximum).';
-export const IMPORT_TOO_MANY = `Trop de marqueurs dans le fichier (${MAX_IMPORT_MARKERS} maximum).`;
+const DUPLICATE_ID = text('import.duplicateId');
 export const MAX_LISTED_INVALID = 20;
-
-export const IMPORT_UNREADABLE = 'Fichier JSON illisible.';
-const NOT_AN_EXPORT = "Ce fichier n'est pas un export de marqueurs Kenshi Map.";
-const unsupportedVersion = (version: number) => `Version ${version} du format non prise en charge.`;
 
 export type ImportErrorCode =
   'fileTooLarge' | 'invalidJson' | 'invalidFormat' | 'unsupportedVersion' | 'tooManyMarkers';
 
 export type ImportFailure = {
   ok: false;
-  error: string;
   code: ImportErrorCode;
   version?: number;
 };
@@ -109,15 +104,10 @@ const MIGRATION_STEPS: MigrationSteps = {
 
 const exportedAtSchema = z.iso.datetime({ offset: true }).optional();
 
-const invalidFormat = (): ImportFailure => ({
-  ok: false,
-  error: NOT_AN_EXPORT,
-  code: 'invalidFormat',
-});
+const invalidFormat = (): ImportFailure => ({ ok: false, code: 'invalidFormat' });
 
 const unsupported = (version: number): ImportFailure => ({
   ok: false,
-  error: unsupportedVersion(version),
   code: 'unsupportedVersion',
   version,
 });
@@ -145,7 +135,7 @@ export function migrateExport(
   return { ok: true, data: data as RawMarkersExport };
 }
 
-export type InvalidEntry = { index: number; reason: string };
+export type InvalidEntry = { index: number; reason: LocalizedText };
 
 export type ImportAnalysis =
   | ImportFailure
@@ -268,23 +258,23 @@ function parseServerFaction(entry: unknown): ServerFaction | null {
 }
 
 export function analyzeImport(
-  text: string,
+  source: string,
   existing: Readonly<Record<string, UserMarker>>,
 ): ImportAnalysis {
-  if (new Blob([text]).size > IMPORT_MAX_BYTES) {
-    return { ok: false, error: IMPORT_TOO_LARGE, code: 'fileTooLarge' };
+  if (new Blob([source]).size > IMPORT_MAX_BYTES) {
+    return { ok: false, code: 'fileTooLarge' };
   }
   let parsed: unknown;
   try {
-    parsed = JSON.parse(text);
+    parsed = JSON.parse(source);
   } catch {
     // JSON invalide : erreur du fichier, signalée à l'utilisateur, pas une anomalie à tracer.
-    return { ok: false, error: IMPORT_UNREADABLE, code: 'invalidJson' };
+    return { ok: false, code: 'invalidJson' };
   }
   const migrated = migrateExport(parsed);
   if (!migrated.ok) return migrated;
   if (migrated.data.markers.length > MAX_IMPORT_MARKERS) {
-    return { ok: false, error: IMPORT_TOO_MANY, code: 'tooManyMarkers' };
+    return { ok: false, code: 'tooManyMarkers' };
   }
 
   const invalid: InvalidEntry[] = [];
@@ -301,10 +291,10 @@ export function analyzeImport(
     if (!previous) {
       kept.set(marker.id, { index, marker });
     } else if (isNewer(marker, previous.marker)) {
-      invalid.push({ index: previous.index, reason: 'identifiant en double' });
+      invalid.push({ index: previous.index, reason: DUPLICATE_ID });
       kept.set(marker.id, { index, marker });
     } else {
-      invalid.push({ index, reason: 'identifiant en double' });
+      invalid.push({ index, reason: DUPLICATE_ID });
     }
   });
 
@@ -376,13 +366,13 @@ export function mergeMarkers(
 }
 
 export function describeInvalid(invalid: readonly InvalidEntry[]): {
-  lines: string[];
+  lines: LocalizedText[];
   more: number;
 } {
   return {
     lines: invalid
       .slice(0, MAX_LISTED_INVALID)
-      .map(({ index, reason }) => `#${index + 1} : ${reason}`),
+      .map(({ index, reason }) => text('import.invalidEntry', { index: index + 1, reason })),
     more: Math.max(0, invalid.length - MAX_LISTED_INVALID),
   };
 }

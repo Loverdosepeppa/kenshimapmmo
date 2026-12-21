@@ -1,6 +1,8 @@
 import { ChevronDown, FilterX, RotateCcw, X } from 'lucide-react';
 import {
+  lazy,
   memo,
+  Suspense,
   useCallback,
   useEffect,
   useId,
@@ -23,6 +25,7 @@ import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
 import { focusProgrammatically } from '@/lib/programmaticFocus';
 import { indexOfTarget, useRouteSelectionStore } from '@/lib/routeSelectionStore';
 import { isImeComposing } from '@/lib/shortcuts/guards';
+import { useOpenedOnce } from '@/lib/useOpenedOnce';
 import { cn } from '@/lib/utils';
 import { useRenderCount } from '@/map/debug/renderCounts';
 import {
@@ -37,8 +40,13 @@ import { personalTint } from '../model/personalTint';
 import { useGameLocationsStore } from '../state/gameLocationsStore';
 import { LocationIcon } from './LocationIcon';
 import { openAndCenterLocation } from './openAndCenterLocation';
-import { ResetLocationsTrackingDialog } from './ResetLocationsTrackingDialog';
 import { NAMED_BUILTIN_STATUSES, statusLabel } from './statusLabel';
+
+const ResetLocationsTrackingDialog = lazy(() =>
+  import('./ResetLocationsTrackingDialog').then((m) => ({
+    default: m.ResetLocationsTrackingDialog,
+  })),
+);
 
 const TOTAL = GAME_LOCATIONS.length;
 const CATEGORY_COUNTS = countByCategory(GAME_LOCATIONS);
@@ -292,6 +300,7 @@ export function LocationsPanel({ active = true }: { active?: boolean }) {
 
   const [open, setOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
+  const resetMounted = useOpenedOnce(resetOpen);
   const trackedCount = Object.keys(annotations).length;
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -437,7 +446,11 @@ export function LocationsPanel({ active = true }: { active?: boolean }) {
           <RotateCcw />
         </Button>
       </div>
-      <ResetLocationsTrackingDialog open={resetOpen} onOpenChange={setResetOpen} />
+      {resetMounted && (
+        <Suspense fallback={null}>
+          <ResetLocationsTrackingDialog open={resetOpen} onOpenChange={setResetOpen} />
+        </Suspense>
+      )}
       {results.length === 0 ? (
         <p>{t('locations.empty')}</p>
       ) : (

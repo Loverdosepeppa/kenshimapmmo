@@ -34,7 +34,6 @@ export function startCustomFiltersSync(
     repo.db,
     {
       store: 'customFilters',
-      label: 'les filtres personnalisés',
       tables: ['customFilters'],
 
       async load() {

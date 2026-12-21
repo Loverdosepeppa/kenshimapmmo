@@ -12,18 +12,18 @@ import {
 } from 'lucide-react';
 import type { GameCategoryId } from './categoryIds';
 
-export type GameCategory = { id: GameCategoryId; label: string; Icon: LucideIcon };
+export type GameCategory = { id: GameCategoryId; Icon: LucideIcon };
 
 export const GAME_CATEGORIES: readonly GameCategory[] = [
-  { id: 'town', label: 'Villes', Icon: Castle },
-  { id: 'village', label: 'Villages', Icon: House },
-  { id: 'outpost', label: 'Avant-postes', Icon: Flag },
-  { id: 'ruins', label: 'Ruines', Icon: Landmark },
-  { id: 'ancient', label: 'Sites antiques', Icon: FlaskConical },
-  { id: 'camp', label: 'Camps', Icon: Tent },
-  { id: 'military', label: 'Bases militaires', Icon: Shield },
-  { id: 'trade', label: 'Commerces et vendeurs', Icon: Store },
-  { id: 'other', label: "Autres points d'intérêt", Icon: MapPin },
+  { id: 'town', Icon: Castle },
+  { id: 'village', Icon: House },
+  { id: 'outpost', Icon: Flag },
+  { id: 'ruins', Icon: Landmark },
+  { id: 'ancient', Icon: FlaskConical },
+  { id: 'camp', Icon: Tent },
+  { id: 'military', Icon: Shield },
+  { id: 'trade', Icon: Store },
+  { id: 'other', Icon: MapPin },
 ];
 
 const CATEGORY_BY_ID: ReadonlyMap<GameCategoryId, GameCategory> = new Map(

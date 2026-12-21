@@ -1,32 +1,34 @@
 import type { LocaleId } from '@/i18n/types';
-import rawNomenclature from './nomenclature.json';
+import base from './nomenclature.json?base';
+import type { NomenclatureOfficial, OfficialLocaleKey } from './nomenclatureParts';
 
 export type NomenclatureMode = 'original' | 'official';
-
-interface LocationNomEntry {
-  sourceName: string;
-  readableEn?: string;
-  official: Partial<Record<'fr-FR' | 'es-ES' | 'pt-BR' | 'ru-RU', string>>;
-}
-
-interface FactionNomEntry {
-  sourceName: string;
-  official: Partial<Record<'fr-FR' | 'es-ES' | 'pt-BR' | 'ru-RU', string>>;
-}
-
-const DATA = rawNomenclature as {
-  gameVersion: string;
-  officialLocales: string[];
-  locations: Record<string, LocationNomEntry>;
-  factions: Record<string, FactionNomEntry>;
-};
-
-export type OfficialLocaleKey = 'fr-FR' | 'es-ES' | 'pt-BR' | 'ru-RU';
+export type { OfficialLocaleKey } from './nomenclatureParts';
 
 export interface NomenclatureStatus {
   kind: 'available' | 'regional-fallback' | 'unavailable';
   sourceLocale: OfficialLocaleKey | 'en-GB';
   translatedLocations: number;
+}
+
+let official: NomenclatureOfficial | null = null;
+let pending: Promise<void> | null = null;
+
+export function isOfficialNomenclatureLoaded(): boolean {
+  return official !== null;
+}
+
+/** Charge les traductions officielles (module à part, par `import()`) ; sans effet si déjà chargées. */
+export function ensureOfficialNomenclatureLoaded(): Promise<void> {
+  if (official) return Promise.resolve();
+  pending ??= import('./nomenclature.json?official')
+    .then((module) => {
+      official = module.default;
+    })
+    .finally(() => {
+      pending = null;
+    });
+  return pending;
 }
 
 function mapLocaleToOfficial(locale: LocaleId): {
@@ -47,21 +49,17 @@ export function getNomenclatureStatus(locale: LocaleId): NomenclatureStatus {
     return {
       kind: 'available',
       sourceLocale: 'en-GB',
-      translatedLocations: Object.keys(DATA.locations).length,
+      translatedLocations: Object.keys(base.locations).length,
     };
   }
   const { key, fallback } = mapLocaleToOfficial(locale);
   if (!key) {
     return { kind: 'unavailable', sourceLocale: 'en-GB', translatedLocations: 0 };
   }
-  let count = 0;
-  for (const entry of Object.values(DATA.locations)) {
-    if (entry.official[key]) count += 1;
-  }
   return {
     kind: fallback ? 'regional-fallback' : 'available',
     sourceLocale: key,
-    translatedLocations: count,
+    translatedLocations: base.translatedLocations[key] ?? 0,
   };
 }
 
@@ -71,19 +69,23 @@ function isTechnicalName(translated: string, sourceName: string): boolean {
   return translated === sourceName || TECHNICAL_MARKER_PATTERN.test(translated);
 }
 
+function ownEntry<T>(record: Readonly<Record<string, T>> | undefined, id: string): T | undefined {
+  return record && Object.hasOwn(record, id) ? record[id] : undefined;
+}
+
 export function resolveLocationName(
   stringId: string,
   sourceName: string,
   mode: NomenclatureMode,
   locale: LocaleId,
 ): string {
-  const entry = DATA.locations[stringId];
+  const entry = ownEntry(base.locations, stringId);
   const readable = entry?.readableEn ?? sourceName;
   if (mode === 'original') return readable;
 
   const { key } = mapLocaleToOfficial(locale);
   if (!key) return readable;
-  const translated = entry?.official[key];
+  const translated = ownEntry(official?.locations, stringId)?.[key];
   if (!translated) return readable;
   if (entry?.readableEn && isTechnicalName(translated, sourceName)) return entry.readableEn;
   return translated;
@@ -100,5 +102,5 @@ export function resolveFactionName(
 
   const { key } = mapLocaleToOfficial(locale);
   if (!key) return sourceName;
-  return DATA.factions[stringId]?.official[key] ?? sourceName;
+  return ownEntry(official?.factions, stringId)?.[key] ?? sourceName;
 }

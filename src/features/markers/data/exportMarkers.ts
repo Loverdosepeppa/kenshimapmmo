@@ -1,3 +1,4 @@
+import { tCurrent, type MessageKey, type MessageParams } from '@/i18n';
 import { collectExportExtras, type ExportExtras } from '@/lib/exportExtras';
 import type { UserMarker } from '../model/marker';
 import { useMarkersStore } from '../state/markersStore';
@@ -104,11 +105,14 @@ export function hasExportableData(): boolean {
   });
 }
 
-export function exportFileName(now: Date): string {
+export function exportFileName(
+  now: Date,
+  translate: (key: MessageKey, params?: MessageParams) => string = tCurrent,
+): string {
   const year = String(now.getFullYear()).padStart(4, '0');
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
-  return `kenshi-map-marqueurs-${year}-${month}-${day}.json`;
+  return translate('export.fileName', { date: `${year}-${month}-${day}` });
 }
 
 export function downloadExport(file: MarkersExport, name: string): void {

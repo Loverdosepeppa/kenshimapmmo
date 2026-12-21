@@ -51,6 +51,7 @@ import {
 import {
   findShortcutConflict,
   SHORTCUT_ACTIONS,
+  formatShortcutLabel,
   SHORTCUT_WHITELIST,
 } from '@/lib/shortcuts/whitelist';
 import { onRadioGroupKeyDown, radioTabIndex } from '@/lib/keyboardGroup';
@@ -720,7 +721,7 @@ export function SettingsDialog() {
                                   value={item.id}
                                   disabled={conflictAction !== null}
                                 >
-                                  {item.label}
+                                  {formatShortcutLabel(item.id, t)}
                                   {conflictAction !== null
                                     ? ` (${t('settings.shortcuts.conflict', {
                                         action: t(
@@ -752,7 +753,7 @@ export function SettingsDialog() {
                 <div className="flex items-center justify-between gap-2 rounded-md border border-rule bg-ink px-3 py-2 text-xs text-ochre">
                   <span>{t('settings.shortcuts.action.escape')}</span>
                   <span className="font-medium text-sand">
-                    Escape — {t('settings.shortcuts.fixedNote')}
+                    {t('shortcuts.key.escape')} — {t('settings.shortcuts.fixedNote')}
                   </span>
                 </div>
               </div>

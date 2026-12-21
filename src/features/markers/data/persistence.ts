@@ -1,3 +1,4 @@
+import { text } from '@/i18n/text';
 import { logDevError } from '@/lib/devLog';
 import { markerById, type UserMarker } from '../model/marker';
 import { useMarkersStore } from '../state/markersStore';
@@ -9,37 +10,41 @@ import {
   errorDetail,
   patchStatus,
   resetStatus,
+  TransactionFailure,
   useSaveStatusStore,
   type SaveStatus,
 } from './saveStatus';
 import { rebaseOnRemote, toRecord, type ConflictChoice, type SyncConflict } from './syncMarkers';
 import type { TabChannel } from './tabSync';
 
-export { useSaveStatus, useSaveStatusStore, type SaveStatus } from './saveStatus';
+export {
+  useSaveStatus,
+  useSaveStatusStore,
+  type DisplayedSaveStatus,
+  type SaveStatus,
+} from './saveStatus';
 
 const DEFAULT_DEBOUNCE_MS = 400;
-const UNAVAILABLE_MESSAGE = 'Sauvegarde locale indisponible';
-const UNAVAILABLE_SUMMARY = 'base locale indisponible';
-const UNSAVED_SUMMARY = 'modifications non enregistrées';
+const UNAVAILABLE_MESSAGE = text('status.unavailable');
+const UNAVAILABLE_SUMMARY = text('status.unavailableSummary');
+const UNSAVED_SUMMARY = text('status.unsavedSummary');
 
-function writeErrorMessage(error: unknown): string {
-  return `Écriture locale impossible (${errorDetail(error)}). Vos marqueurs restent en mémoire ; nouvel essai à la prochaine modification.`;
-}
+const writeErrorMessage = (error: unknown) =>
+  text('status.writeFailed', { detail: errorDetail(error) });
 
-function internalErrorMessage(error: unknown): string {
-  return `Traitement interne impossible (${errorDetail(error)}). Vos marqueurs restent en mémoire ; nouvel essai à la prochaine modification.`;
-}
+const internalErrorMessage = (error: unknown) =>
+  text('status.internalFailed', { detail: errorDetail(error) });
 
-function conflictMessage(count: number): string {
-  return `${count} ${count > 1 ? 'marqueurs en conflit' : 'marqueur en conflit'} avec un autre onglet : à résoudre.`;
-}
+const conflictMessage = (count: number) => text('status.conflictDetail', { count });
 
-function rewriteNotice(count: number): string {
-  return `Base locale recréée : ${count} ${count > 1 ? 'marqueurs réécrits' : 'marqueur réécrit'}.`;
-}
+const rewriteNotice = (count: number) => text('status.dbRecreated', { count });
 
 export function reportPersistenceUnavailable(): void {
   patchStatus({ state: 'error', message: UNAVAILABLE_MESSAGE, summary: UNAVAILABLE_SUMMARY });
+}
+
+function rejectedId(id: unknown) {
+  return id === undefined || id === null ? text('status.noId') : String(id);
 }
 
 function reportRejected(rejected: LoadResult['rejected']): void {
@@ -49,7 +54,9 @@ function reportRejected(rejected: LoadResult['rejected']): void {
   }
   patchStatus({
     rejectedCount: rejected.length,
-    rejectedReasons: rejected.map((r) => `${String(r.id ?? '(sans id)')} : ${r.reason}`),
+    rejectedReasons: rejected.map((r) =>
+      text('status.rejectedReason', { id: rejectedId(r.id), reason: r.reason }),
+    ),
   });
 }
 
@@ -88,8 +95,8 @@ export function createIdbSyncWriter(db: UserMarkersDb): SyncWriter {
     }
     return new Promise<void>((resolve, reject) => {
       tx.oncomplete = () => resolve();
-      tx.onabort = () => reject(tx.error ?? new Error('Transaction annulée'));
-      tx.onerror = () => reject(tx.error ?? new Error('Transaction en erreur'));
+      tx.onabort = () => reject(tx.error ?? new TransactionFailure('aborted'));
+      tx.onerror = () => reject(tx.error ?? new TransactionFailure('failed'));
     });
   };
 }

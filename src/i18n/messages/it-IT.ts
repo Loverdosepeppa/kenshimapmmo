@@ -31,7 +31,7 @@ export const itIT: MessageCatalog = {
   'toolbar.pan': 'Sposta',
   'toolbar.panHint': 'Sposta la mappa (tieni premuto il pulsante sinistro del mouse)',
   'toolbar.addMarker': 'Aggiungi un segnaposto',
-  'toolbar.addMarkerHint': 'Aggiungi un segnaposto',
+  'toolbar.addMarkerHint': 'Fai clic sulla mappa per posizionare un segnaposto',
   'toolbar.import': 'Importa',
   'toolbar.importHint': 'Importa segnaposto (JSON)',
   'toolbar.importDisabledHint': 'Termina prima la modifica in corso',
@@ -79,7 +79,34 @@ export const itIT: MessageCatalog = {
     other: '{count} segnaposto illeggibili ignorati',
   },
   'status.draftBlocked': 'Termina o annulla la modifica in corso.',
-  'status.dbRecreated': 'Database locale ricreato; segnaposto salvati nuovamente.',
+  'status.dbRecreated': {
+    one: 'Database locale ricreato: {count} segnaposto salvato di nuovo.',
+    other: 'Database locale ricreato: {count} segnaposto salvati di nuovo.',
+  },
+  'status.unavailable': 'Salvataggio locale non disponibile',
+  'status.unavailableSummary': 'database locale non disponibile',
+  'status.unsavedSummary': 'modifiche non salvate',
+  'status.secondarySummary': 'progressi non salvati',
+  'status.writeFailed':
+    'Impossibile salvare in locale ({detail}). I tuoi segnaposto restano in memoria; nuovo tentativo alla prossima modifica.',
+  'status.internalFailed':
+    'Elaborazione interna non riuscita ({detail}). I tuoi segnaposto restano in memoria; nuovo tentativo alla prossima modifica.',
+  'status.conflictDetail': {
+    one: '{count} segnaposto in conflitto con un’altra scheda: da risolvere.',
+    other: '{count} segnaposto in conflitto con un’altra scheda: da risolvere.',
+  },
+  'status.secondaryWriteFailed':
+    'Impossibile salvare in locale {label} ({detail}). I dati restano in memoria; nuovo tentativo alla prossima modifica.',
+  'status.secondaryLoadFailed':
+    'Impossibile leggere in locale {label} ({detail}). Nuovo tentativo alla prossima modifica.',
+  'status.secondary.annotations': 'i progressi dei luoghi',
+  'status.secondary.multiplayer': 'i giocatori, le fazioni e i backup',
+  'status.secondary.customFilters': 'i filtri personalizzati',
+  'status.rejectedReason': '{id}: {reason}',
+  'status.noId': '(senza ID)',
+  'status.unknownError': 'errore sconosciuto',
+  'status.transactionAborted': 'transazione annullata',
+  'status.transactionFailed': 'transazione non riuscita',
 
   'locations.searchPlaceholder': 'Cerca un luogo',
   'locations.searchAria': 'Cerca un luogo',
@@ -244,8 +271,10 @@ export const itIT: MessageCatalog = {
   'locations.bulkResetAll': 'Tutti i progressi personali ({count})',
   'locations.bulkResetNone': 'Nessun progresso registrato al momento.',
   'locations.bulkResetConfirmTitle': 'Confermare la reimpostazione?',
-  'locations.bulkResetConfirmBody':
-    'Questa azione reimposterà «{target}» per {count} luogo/luoghi.',
+  'locations.bulkResetConfirmBody': {
+    one: 'Questa azione reimposterà «{target}» per {count} luogo.',
+    other: 'Questa azione reimposterà «{target}» per {count} luoghi.',
+  },
   'locations.ownerPlayer': 'Giocatore proprietario',
   'locations.ownerFaction': 'Fazione (server)',
   'locations.playersHere': 'Giocatori presenti',
@@ -278,8 +307,8 @@ export const itIT: MessageCatalog = {
     other: '{count} posizioni',
   },
   'route.selectedCount': {
-    one: '{count} punto selezionato (fai clic su un altro luogo per collegarli)',
-    other: '{count} punti collegati da linee tratteggiate',
+    one: '{count} punto selezionato (fai clic su un altro luogo per collegarlo)',
+    other: '{count} punti selezionati, collegati da linee tratteggiate',
   },
   'route.clear': 'Cancella il tracciato',
   'route.modeActive':
@@ -326,7 +355,7 @@ export const itIT: MessageCatalog = {
   'backups.desc':
     'I tuoi dati vengono già salvati automaticamente nel browser, senza bisogno di file JSON. Qui puoi creare punti di ripristino locali in qualsiasi momento.',
   'backups.securityNote':
-    'Sicurezza dei file JSON: un file JSON contiene solo testo verificato, mai codice eseguibile, e il sito non usa account né server esterni. Le tue credenziali non possono quindi essere rubate.',
+    'Sicurezza dei file JSON: questi file non contengono né codice eseguibile né credenziali. Il loro contenuto viene verificato durante l’importazione e il sito non usa account né server esterni.',
   'backups.namePlaceholder': 'Nome del backup (es. Prima del raid)…',
   'backups.createBtn': 'Crea un backup',
   'backups.empty': 'Nessun backup locale salvato.',
@@ -341,7 +370,6 @@ export const itIT: MessageCatalog = {
     'Il backup «{name}» verrà eliminato definitivamente da questo browser.',
   'backups.evictedNotice': 'Limite di {max} backup raggiunto: «{name}» è stato eliminato.',
   'backups.autoBeforeReplace': 'Backup automatico prima della sostituzione',
-  'backups.summary': '{markers} segnaposto · {players} giocatori · {factions} fazioni',
 
   'markers.shape.circle': 'Cerchio',
   'markers.shape.square': 'Quadrato',
@@ -362,7 +390,7 @@ export const itIT: MessageCatalog = {
   'markers.error.nameRequired': 'Il nome è obbligatorio.',
   'markers.error.nameTooLong': 'Il nome non può superare {max} caratteri.',
   'markers.error.descriptionTooLong': 'La descrizione non può superare {max} caratteri.',
-  'markers.error.colorInvalid': 'Inserisci un colore nel formato #rrggbb oppure transparent.',
+  'markers.error.colorInvalid': 'Inserisci un colore nel formato #rrggbb oppure «transparent».',
   'markers.error.invalid': 'Alcuni valori non sono validi.',
 
   'dialog.delete.title': 'Eliminare questo segnaposto?',
@@ -411,6 +439,8 @@ export const itIT: MessageCatalog = {
     one: '{count} voce non valida ignorata',
     other: '{count} voci non valide ignorate',
   },
+  'import.duplicateId': 'ID duplicato',
+  'import.invalidEntry': '#{index}: {reason}',
   'import.summary.moreInvalid': '… e altre {count} voci non valide.',
   'import.summary.empty': 'Questo file non contiene dati da importare.',
   'import.mode.merge': 'Unisci',
@@ -453,6 +483,8 @@ export const itIT: MessageCatalog = {
   'settings.language.desc':
     'Traduce menu, pulsanti e messaggi dell’applicazione senza modificare i tuoi segnaposto personali né l’impostazione dei nomi di Kenshi.',
   'settings.language.autoDetected': 'Lingua del browser rilevata: {locale}',
+  'settings.loadFailed':
+    'Impossibile caricare questo contenuto: controlla la connessione, poi riprova o ricarica la pagina.',
 
   'settings.nomenclature.heading': 'Nomi delle entità di Kenshi',
   'settings.nomenclature.desc':
@@ -526,13 +558,15 @@ export const itIT: MessageCatalog = {
     'Ti diamo il benvenuto su Kenshi Map. Tutto funziona direttamente nel browser: le tue basi, i tuoi appunti e le tue preferenze restano salvati sul tuo dispositivo, senza bisogno di un account o di un server.',
   'help.nav.title': 'Muoversi sulla mappa',
   'help.nav.body':
-    'Tieni premuto il pulsante sinistro del mouse per spostare la mappa e usa la rotellina (o i pulsanti + / −) per lo zoom. Fai clic su una città o un segnaposto nel pannello a sinistra per centrare la vista su quel punto ed evidenziarlo. Da tastiera, usa le frecce per spostarti, + / − per lo zoom e 0 (o Home) per ricentrare.',
+    'Tieni premuto il pulsante sinistro del mouse per spostare la mappa e usa la rotellina (o i pulsanti + / −) per lo zoom. Fai clic su una città o un segnaposto nel pannello a sinistra per centrare la vista su quel punto ed evidenziarlo. Da tastiera, usa le frecce per spostarti, + / − per lo zoom e 0{recenterHint} per ricentrare.',
+  'help.nav.recenterHint': ' (o {key})',
   'help.locations.title': 'Luoghi ufficiali di Kenshi',
   'help.locations.body':
-    'I 304 luoghi ufficiali del gioco sono suddivisi per categoria e puoi cercarli per nome o fazione. Fai clic su un luogo, come The Hub, per assegnargli uno stato (per esempio Visitato, che lo colora di verde), associargli i tuoi filtri personalizzati o renderlo meno visibile sulla mappa riducendone l’opacità.',
+    'I luoghi ufficiali del gioco ({count} in totale) sono suddivisi per categoria e puoi cercarli per nome o fazione. Fai clic su un luogo, come The Hub, per assegnargli uno stato (per esempio Visitato, che lo colora di verde), associargli i tuoi filtri personalizzati o renderlo meno visibile sulla mappa riducendone l’opacità.',
   'help.markers.title': 'Basi e segnaposto personali',
   'help.markers.body':
-    'Seleziona «Aggiungi un segnaposto» (o premi M), poi fai clic sulla mappa. Prima di salvare puoi trascinare l’anteprima per sistemarne la posizione oppure usare le frecce direzionali nel modulo. Scegli la forma, l’icona (Kenshi o Lucide), i colori (anche trasparente), gli stati e i filtri personalizzati, oltre allo stile del nome che compare accanto al segnaposto.',
+    'Seleziona «Aggiungi un segnaposto»{addHint}, poi fai clic sulla mappa. Prima di salvare puoi trascinare l’anteprima per sistemarne la posizione oppure usare le frecce direzionali nel modulo. Scegli la forma, l’icona (Kenshi o Lucide), i colori (anche trasparente), gli stati e i filtri personalizzati, oltre allo stile del nome che compare accanto al segnaposto.',
+  'help.markers.addHint': ' (o premi {key})',
   'help.share.title': 'Salvataggi locali e condivisione con altri giocatori',
   'help.share.body':
     'Tutto viene salvato automaticamente nel browser. Il pulsante «Backup» permette di creare punti di ripristino locali senza dover gestire alcun file. Per condividere i dati con gli alleati, usa «Esporta» e «Importa» (file di testo JSON sottoposti a controlli rigorosi, senza codice eseguibile).',
@@ -593,4 +627,51 @@ export const itIT: MessageCatalog = {
   'settings.shortcuts.action.deleteMarker': 'Elimina il segnaposto aperto',
   'settings.shortcuts.action.exportMarkers': 'Esporta i miei segnaposto (JSON)',
   'settings.shortcuts.action.escape': 'Chiudi un pannello / annulla',
+  'shortcuts.key.delete': 'Canc',
+  'shortcuts.key.home': 'Home',
+  'shortcuts.key.escape': 'Esc',
+  'shortcuts.withShift': 'Maiusc + {key}',
+
+  'export.fileName': 'kenshi-map-segnaposti-{date}.json',
+
+  'issue.notAMarker': 'non è un segnaposto',
+  'issue.invalidMarker': 'segnaposto non valido',
+  'issue.missing': '{field}: valore mancante',
+  'issue.expectedInteger': '{field}: numero intero atteso',
+  'issue.expectedNumber': '{field}: numero atteso',
+  'issue.expectedText': '{field}: testo atteso',
+  'issue.invalidType': '{field}: tipo di valore non valido',
+  'issue.unknownValue': '{field}: valore non riconosciuto',
+  'issue.tooLong': '{field}: troppo lungo (massimo {max} caratteri)',
+  'issue.tooMany': '{field}: troppi elementi (massimo {max})',
+  'issue.tooBig': '{field}: valore troppo grande (massimo {max})',
+  'issue.empty': '{field}: non può essere vuoto',
+  'issue.tooSmall': '{field}: valore troppo piccolo (minimo {min})',
+  'issue.invalidDate': '{field}: data non valida (formato ISO 8601 atteso)',
+  'issue.invalidValue': '{field}: valore non valido',
+  'issue.invalidColor': '{field}: colore non valido (formato #rrggbb atteso)',
+  'issue.invalidPosition': '{field}: X e Y devono essere compresi tra 0 e 1',
+  'issue.reservedId': '{field}: ID riservato ai luoghi del gioco',
+  'issue.forbiddenValue': '{field}: valore non consentito',
+  'issue.inconsistentDates': '{field}: precedente alla data di creazione',
+  'issue.field.id': 'ID',
+  'issue.field.name': 'nome',
+  'issue.field.description': 'descrizione',
+  'issue.field.position': 'posizione',
+  'issue.field.shape': 'forma',
+  'issue.field.color': 'colore',
+  'issue.field.size': 'dimensione',
+  'issue.field.category': 'categoria',
+  'issue.field.status': 'stato',
+  'issue.field.icon': 'icona',
+  'issue.field.iconColor': 'colore dell’icona',
+  'issue.field.labelPosition': 'posizione dell’etichetta',
+  'issue.field.labelSize': 'dimensione dell’etichetta',
+  'issue.field.labelColor': 'colore dell’etichetta',
+  'issue.field.labelFont': 'carattere dell’etichetta',
+  'issue.field.ownerPlayerIds': 'giocatori proprietari',
+  'issue.field.factionIds': 'fazioni',
+  'issue.field.tags': 'filtri personalizzati',
+  'issue.field.createdAt': 'data di creazione',
+  'issue.field.updatedAt': 'data di modifica',
 };

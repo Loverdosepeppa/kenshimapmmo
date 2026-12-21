@@ -6,6 +6,8 @@ import {
   setPreferenceWriteFailureHandler,
   SETTINGS_STORAGE_KEYS,
 } from '../model/settings';
+import { isOfficialNomenclatureLoaded } from '@/data/game/nomenclature';
+import { isLocaleLoaded, tCurrent } from '@/i18n';
 import { startPreferencesSync, useSettingsStore } from './settingsStore';
 
 function memoryStorage(initial: Record<string, string> = {}): Storage {
@@ -73,11 +75,13 @@ describe('synchronisation des préférences entre onglets', () => {
 
   afterEach(() => stop());
 
-  it('reprend une préférence modifiée dans un autre onglet', () => {
+  it('reprend une préférence modifiée dans un autre onglet', async () => {
     storage.setItem(SETTINGS_STORAGE_KEYS.nomenclature, 'official');
     storage.setItem(SETTINGS_STORAGE_KEYS.dimmedOpacity, '0.5');
     target.dispatchEvent(storageEvent(SETTINGS_STORAGE_KEYS.nomenclature, storage));
-    expect(useSettingsStore.getState().nomenclature).toBe('official');
+    // Les noms traduits sont un module chargé à la demande : le mode s'applique une fois chargé.
+    await vi.waitFor(() => expect(useSettingsStore.getState().nomenclature).toBe('official'));
+    expect(isOfficialNomenclatureLoaded()).toBe(true);
     expect(useSettingsStore.getState().dimmedLocationOpacity).toBe(0.28);
 
     target.dispatchEvent(storageEvent(SETTINGS_STORAGE_KEYS.dimmedOpacity, storage));
@@ -94,6 +98,45 @@ describe('synchronisation des préférences entre onglets', () => {
   it('recharge tout après un effacement complet du stockage', () => {
     useSettingsStore.setState({ nomenclature: 'official' });
     target.dispatchEvent(storageEvent(null, storage));
+    expect(useSettingsStore.getState().nomenclature).toBe('original');
+  });
+
+  it('charge la langue choisie dans un autre onglet avant de l’appliquer', async () => {
+    useSettingsStore.setState({ locale: 'fr-FR' });
+    storage.setItem(SETTINGS_STORAGE_KEYS.locale, 'uk-UA');
+    target.dispatchEvent(storageEvent(SETTINGS_STORAGE_KEYS.locale, storage));
+    await vi.waitFor(() => expect(useSettingsStore.getState().locale).toBe('uk-UA'));
+    expect(isLocaleLoaded('uk-UA')).toBe(true);
+  });
+});
+
+describe('changement de langue et de noms Kenshi', () => {
+  beforeEach(() => {
+    vi.stubGlobal('window', { localStorage: memoryStorage() });
+  });
+
+  it('n’applique la langue qu’une fois son catalogue chargé', async () => {
+    useSettingsStore.setState({ locale: 'fr-FR' });
+    const pending = useSettingsStore.getState().setLocale('it-IT');
+    await pending;
+    expect(isLocaleLoaded('it-IT')).toBe(true);
+    expect(useSettingsStore.getState().locale).toBe('it-IT');
+    expect(tCurrent('app.cancel')).toBe('Annulla');
+  });
+
+  it('garde le dernier choix quand deux chargements se croisent', async () => {
+    useSettingsStore.setState({ locale: 'fr-FR' });
+    const { setLocale } = useSettingsStore.getState();
+    await Promise.all([setLocale('es-419'), setLocale('pt-BR')]);
+    expect(useSettingsStore.getState().locale).toBe('pt-BR');
+  });
+
+  it('charge les traductions officielles avant d’activer le mode « noms traduits »', async () => {
+    useSettingsStore.setState({ nomenclature: 'original' });
+    await useSettingsStore.getState().setNomenclature('official');
+    expect(isOfficialNomenclatureLoaded()).toBe(true);
+    expect(useSettingsStore.getState().nomenclature).toBe('official');
+    await useSettingsStore.getState().setNomenclature('original');
     expect(useSettingsStore.getState().nomenclature).toBe('original');
   });
 });

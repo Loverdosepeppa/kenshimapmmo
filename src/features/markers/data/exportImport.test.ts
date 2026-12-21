@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { translate, translateText } from '@/i18n';
+import { text } from '@/i18n/text';
 import { registerExportExtras } from '@/lib/exportExtras';
 import { createMarker, draftAt, type UserMarker } from '../model/marker';
 import { useMarkersStore } from '../state/markersStore';
@@ -14,8 +16,6 @@ import {
   analyzeImport,
   describeInvalid,
   IMPORT_MAX_BYTES,
-  IMPORT_TOO_LARGE,
-  IMPORT_UNREADABLE,
   MAX_IMPORT_MARKERS,
   MAX_LISTED_INVALID,
   mergeMarkers,
@@ -73,7 +73,7 @@ function storedMarker(id: string, overrides: Partial<UserMarker> = {}, at = T0):
 }
 
 function accepted(result: ImportAnalysis) {
-  if (!result.ok) throw new Error(`import refusé : ${result.error}`);
+  if (!result.ok) throw new Error(`import refusé : ${result.code}`);
   return result;
 }
 
@@ -114,8 +114,10 @@ describe("format d'export", () => {
   });
 
   it('nomme le fichier avec la date locale sur deux chiffres', () => {
-    expect(exportFileName(new Date(2026, 0, 5))).toBe('kenshi-map-marqueurs-2026-01-05.json');
-    expect(exportFileName(new Date(2026, 11, 21))).toBe('kenshi-map-marqueurs-2026-12-21.json');
+    const fr: Parameters<typeof exportFileName>[1] = (key, params) =>
+      translate('fr-FR', key, params);
+    expect(exportFileName(new Date(2026, 0, 5), fr)).toBe('kenshi-map-marqueurs-2026-01-05.json');
+    expect(exportFileName(new Date(2026, 11, 21), fr)).toBe('kenshi-map-marqueurs-2026-12-21.json');
   });
 
   it("produit un en-tête complet et n'inclut customFilters que s'il est non vide", () => {
@@ -395,18 +397,14 @@ describe('migrations vers la version 5', () => {
 
 describe('refus des fichiers invalides', () => {
   it('refuse un JSON illisible', () => {
-    expect(rejected(analyzeImport('{pas du json', {}))).toEqual({
-      ok: false,
-      error: IMPORT_UNREADABLE,
-      code: 'invalidJson',
-    });
+    expect(rejected(analyzeImport('{pas du json', {}))).toEqual({ ok: false, code: 'invalidJson' });
     expect(rejected(analyzeImport('', {})).code).toBe('invalidJson');
   });
 
   it('refuse un fichier de plus de 10 Mo avant de le lire', () => {
     expect(IMPORT_MAX_BYTES).toBe(10 * 1024 * 1024);
     const result = rejected(analyzeImport('x'.repeat(IMPORT_MAX_BYTES + 1), {}));
-    expect(result).toEqual({ ok: false, error: IMPORT_TOO_LARGE, code: 'fileTooLarge' });
+    expect(result).toEqual({ ok: false, code: 'fileTooLarge' });
   });
 
   it('accepte un fichier à la limite de taille quand il est lisible', () => {
@@ -493,7 +491,8 @@ describe('refus des fichiers invalides', () => {
     expect(result.markers.map((m) => m.id)).toEqual(['good']);
     expect(result.invalid).toHaveLength(1);
     expect(result.invalid[0]?.index).toBe(0);
-    expect(result.invalid[0]?.reason.length).toBeGreaterThan(0);
+    const reason = result.invalid[0]?.reason;
+    expect(reason && translateText('fr-FR', reason).length).toBeGreaterThan(0);
   });
 });
 
@@ -567,7 +566,7 @@ describe('dédoublonnage et fusion par updatedAt', () => {
       ),
     );
     expect(result.markers.map((m) => m.name)).toEqual(['Récente']);
-    expect(result.invalid).toEqual([{ index: 0, reason: 'identifiant en double' }]);
+    expect(result.invalid).toEqual([{ index: 0, reason: text('import.duplicateId') }]);
   });
 
   it('garde la première entrée si elle est la plus récente, ou à égalité', () => {
@@ -581,7 +580,7 @@ describe('dédoublonnage et fusion par updatedAt', () => {
       ),
     );
     expect(newerFirst.markers.map((m) => m.name)).toEqual(['Récente']);
-    expect(newerFirst.invalid).toEqual([{ index: 1, reason: 'identifiant en double' }]);
+    expect(newerFirst.invalid).toEqual([{ index: 1, reason: text('import.duplicateId') }]);
 
     const tie = accepted(
       analyzeImport(
@@ -698,11 +697,12 @@ describe('dédoublonnage et fusion par updatedAt', () => {
 describe('describeInvalid', () => {
   it('numérote à partir de 1 et limite la liste à 20 lignes', () => {
     expect(MAX_LISTED_INVALID).toBe(20);
-    const invalid = Array.from({ length: 25 }, (_, index) => ({ index, reason: 'raison' }));
+    const reason = text('import.duplicateId');
+    const invalid = Array.from({ length: 25 }, (_, index) => ({ index, reason }));
     const { lines, more } = describeInvalid(invalid);
     expect(lines).toHaveLength(20);
-    expect(lines[0]).toBe('#1 : raison');
-    expect(lines[19]).toBe('#20 : raison');
+    expect(translateText('fr-FR', lines[0]!)).toBe('#1 : identifiant en double');
+    expect(translateText('fr-FR', lines[19]!)).toBe('#20 : identifiant en double');
     expect(more).toBe(5);
   });
 

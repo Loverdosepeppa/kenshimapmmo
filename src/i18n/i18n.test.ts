@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { isLocaleLoaded, loadCatalog } from './catalogs';
 import { interpolate, resolveMessage } from './format';
+import { translate, translateText } from './index';
+import { text } from './text';
 import { enGB } from './messages/en-GB';
 import { enUS } from './messages/en-US';
 import { es419 } from './messages/es-419';
@@ -206,5 +209,34 @@ describe('resolveMessage', () => {
     expect(one(3)).toBe('3 штуки');
     expect(one(5)).toBe('5 штук');
     expect(one(21)).toBe('21 штука');
+  });
+});
+
+describe('chargement des catalogues à la demande', () => {
+  it('n’embarque que le français, puis charge chaque langue une seule fois', async () => {
+    expect(isLocaleLoaded('fr-FR')).toBe(true);
+    expect(translate('uk-UA', 'app.cancel')).toBe(
+      isLocaleLoaded('uk-UA') ? ukUA['app.cancel'] : frFR['app.cancel'],
+    );
+    const [first, second] = await Promise.all([loadCatalog('uk-UA'), loadCatalog('uk-UA')]);
+    expect(first).toBe(ukUA);
+    expect(second).toBe(first);
+    expect(isLocaleLoaded('uk-UA')).toBe(true);
+    expect(translate('uk-UA', 'app.cancel')).toBe(ukUA['app.cancel']);
+  });
+
+  it('charge chaque langue prise en charge', async () => {
+    for (const id of LOCALE_IDS) expect(await loadCatalog(id)).toBe(CATALOGS[id]);
+  });
+
+  it('refuse une langue inconnue', async () => {
+    await expect(loadCatalog('xx-XX' as LocaleId)).rejects.toThrow(RangeError);
+  });
+
+  it('rend un texte localisé imbriqué dans la langue demandée', async () => {
+    await loadCatalog('en-GB');
+    const value = text('status.rejectedReason', { id: text('status.noId'), reason: 'x' });
+    expect(translateText('en-GB', value)).toBe('(no ID): x');
+    expect(translateText('fr-FR', value)).toBe('(sans identifiant) : x');
   });
 });

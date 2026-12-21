@@ -1,8 +1,11 @@
+import type { MessageKey } from '@/i18n/messages/fr-FR';
+import { text } from '@/i18n/text';
 import { onDatabaseDeleted, type UserMarkersDb } from './db';
 import {
   clearSecondaryError,
   errorDetail,
   reportSecondaryError,
+  TransactionFailure,
   type SecondaryStore,
 } from './saveStatus';
 import type { TabChannel } from './tabSync';
@@ -22,7 +25,6 @@ export type WritePlan = { writes: readonly TableWrite[]; commit(): void };
 
 export type SecondarySpec = {
   store: SecondaryStore;
-  label: string;
   tables: readonly SecondaryTable[];
   /** Lit la base, hydrate le store et retient l'état enregistré. */
   load(): Promise<void>;
@@ -39,13 +41,23 @@ export type SecondaryHandle = {
   stop(): void;
 };
 
-function writeMessage(label: string, error: unknown): string {
-  return `Écriture locale impossible pour ${label} (${errorDetail(error)}). Les données restent en mémoire ; nouvel essai à la prochaine modification.`;
-}
+const STORE_LABELS: Readonly<Record<SecondaryStore, MessageKey>> = {
+  annotations: 'status.secondary.annotations',
+  multiplayer: 'status.secondary.multiplayer',
+  customFilters: 'status.secondary.customFilters',
+};
 
-function loadMessage(label: string, error: unknown): string {
-  return `Lecture locale impossible pour ${label} (${errorDetail(error)}). Nouvel essai à la prochaine modification.`;
-}
+const writeMessage = (store: SecondaryStore, error: unknown) =>
+  text('status.secondaryWriteFailed', {
+    label: text(STORE_LABELS[store]),
+    detail: errorDetail(error),
+  });
+
+const loadMessage = (store: SecondaryStore, error: unknown) =>
+  text('status.secondaryLoadFailed', {
+    label: text(STORE_LABELS[store]),
+    detail: errorDetail(error),
+  });
 
 export function startSecondaryPersistence(
   db: UserMarkersDb,
@@ -60,7 +72,7 @@ export function startSecondaryPersistence(
   let queue: Promise<void> = Promise.resolve();
 
   const reportWriteFailure = (error: unknown) => {
-    reportSecondaryError(spec.store, writeMessage(spec.label, error));
+    reportSecondaryError(spec.store, writeMessage(spec.store, error));
   };
 
   async function ensureReady(): Promise<boolean> {
@@ -68,7 +80,7 @@ export function startSecondaryPersistence(
     try {
       await spec.load();
     } catch (error) {
-      reportSecondaryError(spec.store, loadMessage(spec.label, error));
+      reportSecondaryError(spec.store, loadMessage(spec.store, error));
       // Dexie rejette toutes les opérations après un échec d'ouverture : refermer permet un nouvel essai.
       if (db.hasFailed()) db.close({ disableAutoOpen: false });
       return false;
@@ -127,7 +139,7 @@ export function startSecondaryPersistence(
         try {
           await spec.reload();
         } catch (error) {
-          reportSecondaryError(spec.store, loadMessage(spec.label, error));
+          reportSecondaryError(spec.store, loadMessage(spec.store, error));
         }
       })
       .catch(reportWriteFailure);
@@ -159,7 +171,7 @@ export function startSecondaryPersistence(
       clearSecondaryError(spec.store);
       channel?.notify(spec.store);
     };
-    tx.onabort = () => reportWriteFailure(tx.error ?? new Error('Transaction annulée'));
+    tx.onabort = () => reportWriteFailure(tx.error ?? new TransactionFailure('aborted'));
   }
 
   const offReset = onDatabaseDeleted(db, () => {

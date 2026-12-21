@@ -28,8 +28,6 @@ import { applyImportMerge, applyImportReplace, type ValidImport } from '../data/
 import { exportCurrentMarkers, hasPersonalData } from '../data/exportMarkers';
 import {
   IMPORT_MAX_BYTES,
-  IMPORT_TOO_LARGE,
-  IMPORT_UNREADABLE,
   MAX_IMPORT_MARKERS,
   analyzeImport,
   describeInvalid,
@@ -69,7 +67,7 @@ function failureKey(failure: ImportFailure): MessageKey {
 }
 
 function Preview({ analysis }: { analysis: ImportAnalysis }) {
-  const { t } = useI18n();
+  const { t, tx } = useI18n();
   if (!analysis.ok) {
     return (
       <p role="alert" className="flex items-start gap-2 text-sm text-sand">
@@ -106,8 +104,8 @@ function Preview({ analysis }: { analysis: ImportAnalysis }) {
           aria-label={t('import.summary.invalid', { count: invalidTotal })}
           className="m-0 grid max-h-40 list-none gap-1 overflow-y-auto rounded-sm border border-rule bg-ink p-2 text-[13px] break-words text-ochre"
         >
-          {lines.map((line) => (
-            <li key={line}>{line}</li>
+          {lines.map((line, index) => (
+            <li key={index}>{tx(line)}</li>
           ))}
           {more > 0 && <li>{t('import.summary.moreInvalid', { count: more })}</li>}
         </ul>
@@ -145,13 +143,13 @@ function ImportDialogBody({
     setAnalysis(null);
     let result: ImportAnalysis;
     if (file.size > IMPORT_MAX_BYTES) {
-      result = { ok: false, code: 'fileTooLarge', error: IMPORT_TOO_LARGE };
+      result = { ok: false, code: 'fileTooLarge' };
     } else {
       try {
         result = analyzeImport(await file.text(), useMarkersStore.getState().markers);
       } catch (error) {
         logDevError('lecture du fichier importé', error);
-        result = { ok: false, code: 'invalidJson', error: IMPORT_UNREADABLE };
+        result = { ok: false, code: 'invalidJson' };
       }
     }
     if (current === request.current) setAnalysis(result);

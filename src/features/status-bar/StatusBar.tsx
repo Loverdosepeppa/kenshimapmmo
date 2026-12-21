@@ -51,9 +51,10 @@ function DetailedStatus({
 }
 
 function SaveStatusIndicator() {
-  const { state, message, summary, notice, rejectedCount, rejectedReasons } = useSaveStatus();
+  const { state, messages, summary, notice, rejectedCount, rejectedReasons } = useSaveStatus();
   const openConflictPrompt = useConflictStore((s) => s.openPrompt);
-  const { t } = useI18n();
+  const { t, tx } = useI18n();
+  const message = messages.map(tx).join(' ');
 
   const saveLabel =
     state === 'saving'
@@ -75,7 +76,7 @@ function SaveStatusIndicator() {
         className="flex items-center gap-4"
       >
         {rejectedCount > 0 && (
-          <DetailedStatus lines={rejectedReasons ?? []} className="text-sand">
+          <DetailedStatus lines={(rejectedReasons ?? []).map(tx)} className="text-sand">
             {t('status.rejectedCount', { count: rejectedCount })}
           </DetailedStatus>
         )}
@@ -91,12 +92,12 @@ function SaveStatusIndicator() {
             {summary && (
               <>
                 <span aria-hidden>—</span>
-                <span className="text-ochre">{summary}</span>
+                <span className="text-ochre">{tx(summary)}</span>
               </>
             )}
           </DetailedStatus>
         )}
-        {notice && <span className="text-ochre">{notice}</span>}
+        {notice && <span className="text-ochre">{tx(notice)}</span>}
       </span>
       {state === 'conflict' && (
         <Button variant="outline" size="xs" onClick={openConflictPrompt}>
