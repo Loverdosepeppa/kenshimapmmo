@@ -32,6 +32,8 @@ export const frFR = {
   'toolbar.exportEmptyHint': 'Aucun marqueur à exporter',
   'toolbar.settings': 'Paramètres',
   'toolbar.settingsHint': 'Ouvrir les paramètres',
+  'toolbar.help': 'Aide',
+  'toolbar.helpHint': "Ouvrir le guide d'utilisation",
 
   'map.aria': 'Carte de Kenshi',
   'map.keysHelp':
@@ -188,10 +190,34 @@ export const frFR = {
   'markers.category.loot': 'Butin',
   'markers.category.poi': "Point d'intérêt",
   'markers.category.other': 'Autre',
+  'markers.status.none': 'Aucun statut',
   'markers.status.to_explore': 'À explorer',
   'markers.status.in_progress': 'En cours',
   'markers.status.visited': 'Visité',
   'markers.status.abandoned': 'Abandonné',
+  'markers.customStatuses': 'Statuts personnalisés',
+  'markers.customStatusPlaceholder': 'Nouveau statut…',
+  'markers.customStatusAdd': 'Créer le statut',
+  'markers.customStatusRemove': 'Supprimer le statut {name}',
+  'markers.labelStyle.section': 'Libellé sur la carte',
+  'markers.labelStyle.useGlobal': 'Paramètre global',
+  'markers.labelStyle.position': 'Position du nom',
+  'markers.labelStyle.top': 'Au-dessus',
+  'markers.labelStyle.bottom': 'En dessous',
+  'markers.labelStyle.hidden': 'Masqué',
+  'markers.labelStyle.size': 'Taille du texte',
+  'markers.labelStyle.color': 'Couleur du texte',
+  'markers.labelStyle.font': 'Police du texte',
+
+  'locations.personalSection': 'Suivi personnel',
+  'locations.personalStatus': 'Statut',
+  'locations.personalTags': 'Filtres personnalisés',
+  'locations.dimToggle': 'Atténuer sur la carte',
+  'locations.dimmedFilter': 'Inclure les lieux atténués',
+  'locations.onlyDimmed': 'Atténués uniquement',
+  'locations.statusFilter': 'Statut personnel',
+  'locations.customFilters': 'Filtres personnalisés',
+  'locations.resetPersonal': 'Effacer le suivi',
   'markers.shape.circle': 'Cercle',
   'markers.shape.square': 'Carré',
   'markers.shape.triangle': 'Triangle',
@@ -288,6 +314,8 @@ export const frFR = {
   'settings.tab.theme': 'Thème',
   'settings.tab.map': 'Carte',
   'settings.tab.icons': 'Icônes',
+  'settings.tab.labels': 'Libellés & Couleurs',
+  'settings.tab.fonts': 'Polices',
   'settings.tab.shortcuts': 'Raccourcis',
 
   'settings.language.heading': "Langue de l'interface",
@@ -318,6 +346,63 @@ export const frFR = {
     one: '{count} thème disponible',
     other: '{count} thèmes disponibles',
   },
+  'settings.theme.createBtn': 'Créer mon thème',
+  'settings.theme.creatorTitle': 'Thème personnalisé',
+  'settings.theme.creatorName': 'Nom du thème',
+  'settings.theme.creatorNamePlaceholder': 'Mon interface',
+  'settings.theme.colorBg': 'Fond principal',
+  'settings.theme.colorPanel': 'Panneaux',
+  'settings.theme.colorControl': 'Champs & boutons',
+  'settings.theme.colorText': 'Texte principal',
+  'settings.theme.colorMuted': 'Texte secondaire',
+  'settings.theme.colorAccent': 'Couleur accent',
+  'settings.theme.colorBorder': 'Bordures',
+  'settings.theme.opacity': 'Opacité des panneaux',
+  'settings.theme.radius': 'Arrondi des coins',
+  'settings.theme.defaultFont': 'Police par défaut',
+  'settings.theme.contrastInfo': 'Contraste texte / panneau : {ratio}:1',
+  'settings.theme.deleteCustom': 'Supprimer ce thème',
+
+  'settings.fonts.heading': "Polices de l'interface",
+  'settings.fonts.desc':
+    'Chaque thème propose sa propre police, mais vous pouvez personnaliser indépendamment chaque zone.',
+  'settings.fonts.themeDefault': 'Police du thème',
+  'settings.fonts.resetAll': 'Rétablir celles du thème',
+  'settings.fonts.zone.headings': 'Titres',
+  'settings.fonts.zone.controls': 'Menus et boutons',
+  'settings.fonts.zone.lists': 'Listes et fiches',
+  'settings.fonts.zone.status': "Barre d'état",
+  'settings.fonts.zone.cityLabels': 'Libellés des villes',
+  'settings.fonts.zone.markerLabels': 'Libellés des marqueurs',
+
+  'settings.labels.heading': 'Libellés des marqueurs',
+  'settings.labels.desc':
+    'Réglage général du nom affiché près de vos marqueurs sur la carte (surchargeable marqueur par marqueur).',
+  'settings.colors.heading': 'Couleurs des statuts et filtres',
+  'settings.colors.desc':
+    "Définissez la couleur qui teinte les lieux et badges selon leur statut ou leur filtre personnalisé.",
+  'settings.dimmed.heading': 'Lieux atténués',
+  'settings.dimmed.desc':
+    'Opacité des lieux officiels que vous choisissez de mettre en retrait sur la carte (0 % = masqués).',
+
+  'help.title': "Guide d'utilisation",
+  'help.intro':
+    'Bienvenue sur Kenshi Map. Tout fonctionne directement dans votre navigateur : vos bases, vos notes et vos préférences restent enregistrées sur votre appareil sans compte ni serveur.',
+  'help.nav.title': 'Se déplacer sur la carte',
+  'help.nav.body':
+    'Maintenez le clic gauche pour déplacer la carte et utilisez la molette (ou les boutons + / −) pour zoomer. Cliquez sur une ville ou un marqueur dans le panneau de gauche pour recentrer la vue dessus et le mettre en évidence. Au clavier, utilisez les flèches, + / − et 0 (ou Début) pour recentrer.',
+  'help.locations.title': 'Lieux officiels de Kenshi',
+  'help.locations.body':
+    'Les 304 lieux officiels du jeu sont classés par catégorie et recherchables par nom ou par faction. En cliquant sur un lieu (comme The Hub), vous pouvez lui attribuer un statut (par exemple Visité pour le teinter en vert), y associer vos filtres personnalisés ou l’atténuer en transparence sur la carte.',
+  'help.markers.title': 'Bases et marqueurs personnels',
+  'help.markers.body':
+    'Activez « Ajouter un marqueur » (ou la touche M) puis cliquez sur la carte : vous pouvez glisser l’aperçu pour ajuster sa position avant même d’enregistrer, ou utiliser les flèches directionnelles dans le formulaire. Choisissez la forme, l’icône (Kenshi ou Lucide), les couleurs (y compris transparent), les statuts et filtres personnalisés, ainsi que le style du nom affiché près du marqueur.',
+  'help.share.title': 'Sauvegarde locale et partage multijoueur',
+  'help.share.body':
+    'Vos marqueurs, vos filtres et votre suivi des lieux sont sauvegardés automatiquement en local. Utilisez « Exporter » pour enregistrer un fichier JSON à partager avec vos alliés, puis « Importer » pour fusionner les bases de votre groupe sans écraser votre travail existant.',
+  'help.customize.title': 'Personnalisation complète',
+  'help.customize.body':
+    'Ouvrez les Paramètres pour régler indépendamment la langue de l’interface, les noms anglais ou traduits officiellement de Kenshi, le thème graphique (ou créer le vôtre), la police de chaque zone, le fond de carte, le lot d’icônes, les couleurs de statuts et vos raccourcis clavier.',
 
   'settings.map.heading': 'Apparence de la carte',
   'settings.map.desc':

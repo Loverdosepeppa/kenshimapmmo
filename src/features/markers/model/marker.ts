@@ -1,5 +1,8 @@
 import { z } from 'zod';
+import { BUILTIN_STATUS_IDS, type BuiltinStatusId } from '@/lib/builtinStatuses';
+import { isForbiddenKey } from '@/lib/forbiddenKeys';
 import { isNormalizedPoint, type NormalizedPoint } from '@/map/coords';
+import { FONT_CATALOG, type FontId } from '@/themes/fontCatalog';
 import { describeIssue } from './describeIssue';
 
 export const MARKER_SHAPES = ['circle', 'square', 'triangle'] as const;
@@ -24,8 +27,8 @@ const CATEGORY_IDS = [
 ] as const;
 export type MarkerCategory = (typeof CATEGORY_IDS)[number];
 
-const STATUS_IDS = ['to_explore', 'in_progress', 'visited', 'abandoned'] as const;
-export type MarkerStatus = (typeof STATUS_IDS)[number];
+export { BUILTIN_STATUS_IDS, type BuiltinStatusId };
+export type MarkerStatus = string;
 
 const CATEGORY_LABELS: Record<MarkerCategory, string> = {
   base: 'Base',
@@ -39,7 +42,8 @@ const CATEGORY_LABELS: Record<MarkerCategory, string> = {
   other: 'Autre',
 };
 
-const STATUS_LABELS: Record<MarkerStatus, string> = {
+const STATUS_LABELS: Record<BuiltinStatusId, string> = {
+  none: 'Aucun',
   to_explore: 'À explorer',
   in_progress: 'En cours',
   visited: 'Visité',
@@ -50,7 +54,7 @@ export const MARKER_CATEGORIES: readonly { id: MarkerCategory; label: string }[]
   (id) => ({ id, label: CATEGORY_LABELS[id] }),
 );
 
-export const MARKER_STATUSES: readonly { id: MarkerStatus; label: string }[] = STATUS_IDS.map(
+export const MARKER_STATUSES: readonly { id: MarkerStatus; label: string }[] = BUILTIN_STATUS_IDS.map(
   (id) => ({ id, label: STATUS_LABELS[id] }),
 );
 
@@ -112,7 +116,7 @@ export const MARKER_DEFAULTS = {
   color: '#b4532a',
   size: 16,
   category: 'other',
-  status: 'to_explore',
+  status: 'none',
   icon: 'none',
   iconColor: '#f5f5f5',
 } as const;
@@ -124,6 +128,9 @@ export const MAX_DESCRIPTION_LENGTH = 4000;
 export const MAX_ID_LENGTH = 128;
 export const MAX_TAGS = 20;
 export const MAX_TAG_LENGTH = 40;
+export const MAX_STATUS_LENGTH = 40;
+export const MIN_LABEL_SIZE = 10;
+export const MAX_LABEL_SIZE = 24;
 
 const positionSchema = z.custom<NormalizedPoint>(isNormalizedPoint, {
   message: 'Position invalide : X et Y doivent être compris entre 0 et 1.',
@@ -131,18 +138,14 @@ const positionSchema = z.custom<NormalizedPoint>(isNormalizedPoint, {
 
 export const RESERVED_ID_PREFIX = 'loc-';
 
-const FORBIDDEN_IDS: ReadonlySet<string> = new Set([
-  '__proto__',
-  'constructor',
-  'prototype',
-  'toString',
-  'valueOf',
-  'hasOwnProperty',
-]);
-
 export const markerColorSchema = z
   .string()
   .regex(/^(?:#[0-9a-f]{6}|transparent)$/i, 'Couleur invalide : format #rrggbb attendu.')
+  .transform((c) => c.toLowerCase());
+
+const markerLabelColorSchema = z
+  .string()
+  .regex(/^#[0-9a-f]{6}$/i, 'Couleur invalide : format #rrggbb attendu.')
   .transform((c) => c.toLowerCase());
 
 const tagsSchema = z
@@ -150,6 +153,15 @@ const tagsSchema = z
   .max(MAX_TAGS)
   .transform((tags) => [...new Set(tags)])
   .default([]);
+
+export const markerStatusSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(MAX_STATUS_LENGTH)
+  .refine((status) => !isForbiddenKey(status), { message: 'statut interdit' });
+
+const FONT_IDS = FONT_CATALOG.map((font) => font.id) as [FontId, ...FontId[]];
 
 export const userMarkerSchema = z
   .object({
@@ -160,7 +172,7 @@ export const userMarkerSchema = z
       .refine((id) => !id.startsWith(RESERVED_ID_PREFIX), {
         message: 'identifiant réservé aux lieux du jeu',
       })
-      .refine((id) => !FORBIDDEN_IDS.has(id), { message: 'identifiant interdit' }),
+      .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' }),
     name: z.string().trim().min(1).max(MAX_NAME_LENGTH),
     description: z.string().max(MAX_DESCRIPTION_LENGTH),
     position: positionSchema.transform((p) => ({ u: p.u, v: p.v })),
@@ -168,10 +180,14 @@ export const userMarkerSchema = z
     color: markerColorSchema,
     size: z.number().int().min(MIN_MARKER_SIZE).max(MAX_MARKER_SIZE),
     category: z.enum(CATEGORY_IDS),
-    status: z.enum(STATUS_IDS),
+    status: markerStatusSchema,
     icon: z.enum(MARKER_ICONS).default(MARKER_DEFAULTS.icon),
     iconColor: markerColorSchema.default(MARKER_DEFAULTS.iconColor),
     tags: tagsSchema,
+    labelPosition: z.enum(['top', 'bottom', 'hidden']).optional(),
+    labelSize: z.number().int().min(MIN_LABEL_SIZE).max(MAX_LABEL_SIZE).optional(),
+    labelColor: markerLabelColorSchema.optional(),
+    labelFont: z.enum(FONT_IDS).optional(),
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),
   })
@@ -257,6 +273,10 @@ export function sameMarker(a: UserMarker | undefined, b: UserMarker | undefined)
     a.status === b.status &&
     a.icon === b.icon &&
     a.iconColor === b.iconColor &&
+    a.labelPosition === b.labelPosition &&
+    a.labelSize === b.labelSize &&
+    a.labelColor === b.labelColor &&
+    a.labelFont === b.labelFont &&
     sameTags(a.tags, b.tags) &&
     a.createdAt === b.createdAt &&
     a.updatedAt === b.updatedAt

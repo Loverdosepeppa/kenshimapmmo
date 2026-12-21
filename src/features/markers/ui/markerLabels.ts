@@ -1,4 +1,5 @@
 import type { MessageKey } from '@/i18n';
+import { isBuiltinStatusId } from '@/lib/builtinStatuses';
 import {
   TRANSPARENT,
   type MarkerCategory,
@@ -19,6 +20,9 @@ const COLOR_KEYS: Readonly<Record<string, MessageKey>> = {
 
 export const categoryKey = (id: MarkerCategory) => `markers.category.${id}` as MessageKey;
 export const statusKey = (id: MarkerStatus) => `markers.status.${id}` as MessageKey;
+export function statusLabel(status: MarkerStatus, t: (key: MessageKey) => string): string {
+  return isBuiltinStatusId(status) ? t(statusKey(status)) : status;
+}
 export const shapeKey = (id: MarkerShape) => `markers.shape.${id}` as MessageKey;
 export const iconKey = (id: Exclude<MarkerIconId, 'none'>) => `markers.icon.${id}` as MessageKey;
 

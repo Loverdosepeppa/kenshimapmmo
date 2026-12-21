@@ -11,6 +11,10 @@ export function isCreateDraftDirty(draft: MarkerDraft): boolean {
     draft.status !== MARKER_DEFAULTS.status ||
     draft.icon !== MARKER_DEFAULTS.icon ||
     draft.iconColor !== MARKER_DEFAULTS.iconColor ||
+    draft.labelPosition !== undefined ||
+    draft.labelSize !== undefined ||
+    draft.labelColor !== undefined ||
+    draft.labelFont !== undefined ||
     draft.tags.length > 0
   );
 }
@@ -28,6 +32,10 @@ export function isEditDraftDirty(draft: MarkerDraft, original: UserMarker): bool
     draft.status !== original.status ||
     draft.icon !== original.icon ||
     draft.iconColor !== original.iconColor ||
+    draft.labelPosition !== original.labelPosition ||
+    draft.labelSize !== original.labelSize ||
+    draft.labelColor !== original.labelColor ||
+    draft.labelFont !== original.labelFont ||
     !sameTags(draft.tags, original.tags)
   );
 }

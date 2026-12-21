@@ -1,5 +1,12 @@
 import { z } from 'zod';
 import { normalizeText } from '@/lib/normalizeText';
+import {
+  isAnnotationEmpty,
+  MAX_LOCATION_ANNOTATIONS,
+  mergeStatusNames,
+  parseLocationAnnotation,
+  type LocationAnnotation,
+} from '@/features/user-annotations/model/annotations';
 import { mergeFilterNames } from '../model/customFilters';
 import { MARKER_DEFAULTS, markerById, parseStoredMarker, type UserMarker } from '../model/marker';
 import { EXPORT_FORMAT, EXPORT_SCHEMA_VERSION } from './exportMarkers';
@@ -32,6 +39,8 @@ export type RawMarkersExport = {
   schemaVersion: number;
   exportedAt?: string;
   customFilters?: unknown;
+  customStatuses?: unknown;
+  locationAnnotations?: unknown;
   markers: unknown[];
 };
 
@@ -56,6 +65,11 @@ const MIGRATION_STEPS: MigrationSteps = {
             : entry,
         )
       : data.markers,
+  }),
+  2: (data) => ({
+    ...data,
+    customStatuses: Array.isArray(data.customStatuses) ? data.customStatuses : [],
+    locationAnnotations: Array.isArray(data.locationAnnotations) ? data.locationAnnotations : [],
   }),
 };
 
@@ -105,6 +119,9 @@ export type ImportAnalysis =
       ok: true;
       markers: UserMarker[];
       customFilters: string[];
+      customStatuses: string[];
+      locationAnnotations: LocationAnnotation[];
+      invalidAnnotationCount: number;
       newCount: number;
       conflictCount: number;
       newerCount: number;
@@ -112,7 +129,7 @@ export type ImportAnalysis =
       invalid: InvalidEntry[];
     };
 
-const isNewer = (incoming: UserMarker, current: UserMarker) =>
+const isNewer = (incoming: { updatedAt: string }, current: { updatedAt: string }) =>
   Date.parse(incoming.updatedAt) > Date.parse(current.updatedAt);
 
 const isStored = (existing: Readonly<Record<string, UserMarker>>, id: string) =>
@@ -153,6 +170,28 @@ function countNearDuplicates(
     if (near) count += 1;
   }
   return count;
+}
+
+function parseAnnotations(raw: unknown): { kept: LocationAnnotation[]; invalidCount: number } {
+  if (!Array.isArray(raw)) return { kept: [], invalidCount: 0 };
+  const byId = new Map<string, LocationAnnotation>();
+  let invalidCount = 0;
+  for (const entry of raw) {
+    const annotation = parseLocationAnnotation(entry);
+    if (!annotation) {
+      invalidCount += 1;
+      continue;
+    }
+    if (isAnnotationEmpty(annotation)) continue;
+    const previous = byId.get(annotation.locationId);
+    if (previous && !isNewer(annotation, previous)) continue;
+    if (!previous && byId.size >= MAX_LOCATION_ANNOTATIONS) {
+      invalidCount += 1;
+      continue;
+    }
+    byId.set(annotation.locationId, annotation);
+  }
+  return { kept: [...byId.values()], invalidCount };
 }
 
 export function analyzeImport(
@@ -215,10 +254,21 @@ export function analyzeImport(
     declaredFilters,
     markers.flatMap((m) => m.tags),
   );
+  const { kept: locationAnnotations, invalidCount: invalidAnnotationCount } = parseAnnotations(
+    migrated.data.locationAnnotations,
+  );
+  const customStatuses = mergeStatusNames(
+    Array.isArray(migrated.data.customStatuses) ? (migrated.data.customStatuses as unknown[]) : [],
+    markers.map((m) => m.status),
+    locationAnnotations.map((a) => a.status),
+  );
   return {
     ok: true,
     markers,
     customFilters,
+    customStatuses,
+    locationAnnotations,
+    invalidAnnotationCount,
     newCount,
     conflictCount,
     newerCount,

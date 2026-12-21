@@ -10,3 +10,13 @@ export function ColorSwatch({ color, className }: { color: string; className?: s
     />
   );
 }
+
+export function ColorDot({ color, className }: { color: string; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn('inline-block size-2.5 shrink-0 rounded-full border border-ink', className)}
+      style={{ backgroundColor: color }}
+    />
+  );
+}

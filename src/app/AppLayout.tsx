@@ -8,6 +8,7 @@ import { MarkerSheet } from '@/features/markers/ui/MarkerSheet';
 import { SyncConflictDialog } from '@/features/markers/ui/SyncConflictDialog';
 import { useMapClickActions } from '@/features/markers/ui/useMapClickActions';
 import { useRevealOnOpen } from '@/features/markers/ui/useRevealOnOpen';
+import { HelpDialog } from '@/features/help/HelpDialog';
 import { RegistryPanel } from '@/features/registry-panel/RegistryPanel';
 import { SettingsDialog } from '@/features/settings/ui/SettingsDialog';
 import { StatusBar } from '@/features/status-bar/StatusBar';
@@ -65,6 +66,7 @@ export function AppLayout() {
       <StatusBar />
       <SyncConflictDialog />
       <SettingsDialog />
+      <HelpDialog />
     </div>
   );
 }

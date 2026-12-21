@@ -11,6 +11,9 @@ import { MarkerIcon } from './MarkerIcon';
 const INK_STROKE = 1.5;
 const SELECTION_STROKE = 2;
 const SELECTION_GAP = INK_STROKE / 2 + SELECTION_STROKE / 2;
+const OUTER_RING_STROKE = 3;
+const OUTER_RING_OFFSET = 3;
+const PULSE_OFFSET = 4;
 const PREVIEW_DASH = '4 3';
 const PREVIEW_CASING_STROKE = 3.5;
 const PREVIEW_FILL_OPACITY = 0.6;
@@ -105,15 +108,35 @@ export function MarkerShape({
       }}
     >
       {selected && (
-        <Outline
-          shape={shape}
-          size={size}
-          grow={SELECTION_GAP}
-          data-selection=""
-          fill="none"
-          stroke="var(--rust)"
-          strokeWidth={SELECTION_STROKE}
-        />
+        <>
+          <Outline
+            shape={shape}
+            size={size}
+            grow={SELECTION_GAP}
+            data-selection-inner=""
+            fill="none"
+            stroke="var(--sand)"
+            strokeWidth={SELECTION_STROKE}
+          />
+          <Outline
+            shape={shape}
+            size={size}
+            grow={SELECTION_GAP + OUTER_RING_OFFSET}
+            data-selection=""
+            fill="none"
+            stroke="var(--rust)"
+            strokeWidth={OUTER_RING_STROKE}
+          />
+          <Outline
+            shape={shape}
+            size={size}
+            grow={SELECTION_GAP + OUTER_RING_OFFSET + PULSE_OFFSET}
+            data-marker-pulse=""
+            fill="none"
+            stroke="var(--rust)"
+            strokeWidth={SELECTION_STROKE}
+          />
+        </>
       )}
       {preview ? (
         <>

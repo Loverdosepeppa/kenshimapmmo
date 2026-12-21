@@ -32,6 +32,8 @@ export const enUS: MessageCatalog = {
   'toolbar.exportEmptyHint': 'No markers to export',
   'toolbar.settings': 'Settings',
   'toolbar.settingsHint': 'Open settings',
+  'toolbar.help': 'Help',
+  'toolbar.helpHint': 'Open the user guide',
 
   'map.aria': 'Map of Kenshi',
   'map.keysHelp':
@@ -187,10 +189,34 @@ export const enUS: MessageCatalog = {
   'markers.category.loot': 'Loot',
   'markers.category.poi': 'Point of interest',
   'markers.category.other': 'Other',
+  'markers.status.none': 'No status',
   'markers.status.to_explore': 'To explore',
   'markers.status.in_progress': 'In progress',
   'markers.status.visited': 'Visited',
   'markers.status.abandoned': 'Abandoned',
+  'markers.customStatuses': 'Custom statuses',
+  'markers.customStatusPlaceholder': 'New status…',
+  'markers.customStatusAdd': 'Create status',
+  'markers.customStatusRemove': 'Delete status {name}',
+  'markers.labelStyle.section': 'Map label',
+  'markers.labelStyle.useGlobal': 'Global setting',
+  'markers.labelStyle.position': 'Name position',
+  'markers.labelStyle.top': 'Above',
+  'markers.labelStyle.bottom': 'Below',
+  'markers.labelStyle.hidden': 'Hidden',
+  'markers.labelStyle.size': 'Text size',
+  'markers.labelStyle.color': 'Text color',
+  'markers.labelStyle.font': 'Text font',
+
+  'locations.personalSection': 'Personal tracking',
+  'locations.personalStatus': 'Status',
+  'locations.personalTags': 'Custom filters',
+  'locations.dimToggle': 'Dim on the map',
+  'locations.dimmedFilter': 'Include dimmed locations',
+  'locations.onlyDimmed': 'Dimmed only',
+  'locations.statusFilter': 'Personal status',
+  'locations.customFilters': 'Custom filters',
+  'locations.resetPersonal': 'Clear tracking',
   'markers.shape.circle': 'Circle',
   'markers.shape.square': 'Square',
   'markers.shape.triangle': 'Triangle',
@@ -287,6 +313,8 @@ export const enUS: MessageCatalog = {
   'settings.tab.theme': 'Theme',
   'settings.tab.map': 'Map',
   'settings.tab.icons': 'Icons',
+  'settings.tab.labels': 'Labels & Colors',
+  'settings.tab.fonts': 'Fonts',
   'settings.tab.shortcuts': 'Shortcuts',
 
   'settings.language.heading': 'Interface language',
@@ -317,6 +345,63 @@ export const enUS: MessageCatalog = {
     one: '{count} theme available',
     other: '{count} themes available',
   },
+  'settings.theme.createBtn': 'Create my theme',
+  'settings.theme.creatorTitle': 'Custom theme',
+  'settings.theme.creatorName': 'Theme name',
+  'settings.theme.creatorNamePlaceholder': 'My interface',
+  'settings.theme.colorBg': 'Main background',
+  'settings.theme.colorPanel': 'Panels',
+  'settings.theme.colorControl': 'Fields & buttons',
+  'settings.theme.colorText': 'Main text',
+  'settings.theme.colorMuted': 'Secondary text',
+  'settings.theme.colorAccent': 'Accent color',
+  'settings.theme.colorBorder': 'Borders',
+  'settings.theme.opacity': 'Panel opacity',
+  'settings.theme.radius': 'Corner rounding',
+  'settings.theme.defaultFont': 'Default font',
+  'settings.theme.contrastInfo': 'Text / panel contrast: {ratio}:1',
+  'settings.theme.deleteCustom': 'Delete this theme',
+
+  'settings.fonts.heading': 'Interface fonts',
+  'settings.fonts.desc':
+    'Each theme comes with its own font, but you can customize the font for each area separately.',
+  'settings.fonts.themeDefault': 'Theme font',
+  'settings.fonts.resetAll': 'Restore theme fonts',
+  'settings.fonts.zone.headings': 'Headings',
+  'settings.fonts.zone.controls': 'Menus and buttons',
+  'settings.fonts.zone.lists': 'Lists and details',
+  'settings.fonts.zone.status': 'Status bar',
+  'settings.fonts.zone.cityLabels': 'Town labels',
+  'settings.fonts.zone.markerLabels': 'Marker labels',
+
+  'settings.labels.heading': 'Marker labels',
+  'settings.labels.desc':
+    'Set the default style for names shown beside your markers on the map. You can override it for individual markers.',
+  'settings.colors.heading': 'Status and filter colors',
+  'settings.colors.desc':
+    'Choose the colors used to tint locations and badges according to their status or custom filter.',
+  'settings.dimmed.heading': 'Dimmed locations',
+  'settings.dimmed.desc':
+    'Set the opacity of official locations you choose to make less prominent on the map (0% hides them).',
+
+  'help.title': 'User guide',
+  'help.intro':
+    'Welcome to Kenshi Map. Everything runs right in your browser: your bases, notes, and preferences stay saved on your device, with no account or server needed.',
+  'help.nav.title': 'Finding your way around the map',
+  'help.nav.body':
+    'Hold the left mouse button to move around the map, and use the scroll wheel (or the + / − buttons) to zoom. Click a town or marker in the left panel to center the view on it and highlight it. On your keyboard, use the arrow keys to move, + / − to zoom, and 0 (or Home) to recenter.',
+  'help.locations.title': 'Official Kenshi locations',
+  'help.locations.body':
+    'The 304 official game locations are grouped by category, and you can search by name or faction. Click a location, such as The Hub, to give it a status (Visited, for example, tints it green), add your custom filters, or make it less prominent on the map by reducing its opacity.',
+  'help.markers.title': 'Bases and personal markers',
+  'help.markers.body':
+    'Select “Add a marker” (or press M), then click the map. Before saving, you can drag the preview to fine-tune its position or use the direction arrows in the form. Choose its shape, icon (Kenshi or Lucide), colors (including transparent), custom statuses and filters, and the style of the name shown beside it.',
+  'help.share.title': 'Local saves and sharing with other players',
+  'help.share.body':
+    'Your markers, filters, and location tracking are saved automatically on your device. Use “Export” to save a JSON file you can share with your allies, then “Import” to merge your group’s bases without overwriting your existing work.',
+  'help.customize.title': 'Make it your own',
+  'help.customize.body':
+    'Open Settings to customize the interface language, original English or officially translated Kenshi names, visual theme (or create your own), fonts for each area, base map, icon pack, status colors, and keyboard shortcuts. Each setting can be adjusted independently.',
 
   'settings.map.heading': 'Map appearance',
   'settings.map.desc':

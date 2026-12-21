@@ -4,6 +4,7 @@ import {
   useMemo,
   useRef,
   type ComponentType,
+  type CSSProperties,
   type KeyboardEvent,
   type SyntheticEvent,
 } from 'react';
@@ -14,6 +15,7 @@ import {
   hasActiveLocationFilters,
   matchesLocationFilters,
 } from '@/features/game-locations/model/filterLocations';
+import { personalTint } from '@/features/game-locations/model/personalTint';
 import {
   hiddenSelectionId,
   probeLocationSelection,
@@ -22,6 +24,7 @@ import {
 import { rememberLocationOrigin } from '@/features/game-locations/ui/focusLocation';
 import { LocationIcon } from '@/features/game-locations/ui/LocationIcon';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
+import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
 import type { LayerRenderProps } from '@/layers/types';
 import { normalizeText } from '@/lib/normalizeText';
@@ -79,6 +82,11 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
   const selected = useGameLocationsStore((s) => s.selectedId === id);
   const select = useGameLocationsStore((s) => s.select);
   const nomenclature = useSettingsStore((s) => s.nomenclature);
+  const annotation = useAnnotationsStore((s) =>
+    Object.hasOwn(s.annotations, id) ? s.annotations[id] : undefined,
+  );
+  const statusColors = useSettingsStore((s) => s.statusColors);
+  const tagColors = useSettingsStore((s) => s.tagColors);
   const { locale, t } = useI18n();
   const tabIndex = useRovingTabIndex(rovingStore, id);
   const spaceDown = useRef(false);
@@ -115,11 +123,21 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
     activate(event);
   };
 
+  const dimmed = Boolean(annotation?.dimmed);
+  const tintColor = personalTint(annotation, statusColors, tagColors);
+  const hitStyle = {
+    width: PIN_SIZE,
+    height: PIN_SIZE,
+    ...(tintColor ? { '--pin-tint': tintColor } : null),
+  } as CSSProperties;
+
   return (
     <MapAnchor
       position={location.position}
       panThrough
       data-location-id={id}
+      data-dimmed={dimmed ? 'true' : undefined}
+      data-tinted={tintColor ? 'true' : undefined}
       className={selected ? 'z-10' : undefined}
     >
       <span
@@ -130,7 +148,7 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
         title={name}
         aria-label={`${categoryLabel} : ${name}`}
         aria-pressed={selected}
-        style={{ width: PIN_SIZE, height: PIN_SIZE }}
+        style={hitStyle}
         onPointerDown={pointer.onPointerDown}
         onClick={pointer.onClick}
         onKeyDown={onKeyDown}
@@ -169,7 +187,11 @@ export const GameLocationsLayer: ComponentType<LayerRenderProps> = () => {
   useRenderCount('GameLocationsLayer');
   const query = useGameLocationsStore((s) => s.query);
   const hiddenCategories = useGameLocationsStore((s) => s.hiddenCategories);
+  const statuses = useGameLocationsStore((s) => s.statuses);
+  const tags = useGameLocationsStore((s) => s.tags);
+  const dimmedMode = useGameLocationsStore((s) => s.dimmedMode);
   const keptId = useGameLocationsStore(hiddenSelectionId);
+  const annotations = useAnnotationsStore((s) => s.annotations);
   const nomenclature = useSettingsStore((s) => s.nomenclature);
   const { locale, t } = useI18n();
 
@@ -178,7 +200,7 @@ export const GameLocationsLayer: ComponentType<LayerRenderProps> = () => {
   }, [nomenclature, locale]);
 
   const { ids, order } = useMemo(() => {
-    const filters = { query, hiddenCategories };
+    const filters = { query, hiddenCategories, statuses, tags, dimmedMode };
     if (!hasActiveLocationFilters(filters)) {
       return { ids: DRAWN_LOCATION_IDS, order: READING_LOCATION_IDS };
     }
@@ -189,7 +211,14 @@ export const GameLocationsLayer: ComponentType<LayerRenderProps> = () => {
       const location = getGameLocation(id);
       if (
         location !== undefined &&
-        (id === keptId || matchesLocationFilters(location, filters, normalizedQuery, naming))
+        (id === keptId ||
+          matchesLocationFilters(
+            location,
+            filters,
+            normalizedQuery,
+            naming,
+            Object.hasOwn(annotations, id) ? annotations[id] : undefined,
+          ))
       ) {
         shown.add(id);
       }
@@ -198,7 +227,17 @@ export const GameLocationsLayer: ComponentType<LayerRenderProps> = () => {
       ids: DRAWN_LOCATION_IDS.filter((id) => shown.has(id)),
       order: READING_LOCATION_IDS.filter((id) => shown.has(id)),
     };
-  }, [query, hiddenCategories, keptId, nomenclature, locale]);
+  }, [
+    query,
+    hiddenCategories,
+    statuses,
+    tags,
+    dimmedMode,
+    annotations,
+    keptId,
+    nomenclature,
+    locale,
+  ]);
 
   const source = useMemo<RovingSource>(
     () => ({

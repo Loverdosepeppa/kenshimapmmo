@@ -8,10 +8,42 @@ import {
 import type { LocaleId } from '@/i18n/types';
 import { normalizeText } from '@/lib/normalizeText';
 
+export type DimmedMode = 'all' | 'hide' | 'only';
+
 export type LocationFilters = {
   query: string;
   hiddenCategories: ReadonlySet<GameCategoryId>;
+  statuses?: ReadonlySet<string>;
+  tags?: ReadonlySet<string>;
+  dimmedMode?: DimmedMode;
 };
+
+export type LocationPersonalState = {
+  status: string;
+  tags: readonly string[];
+  dimmed: boolean;
+};
+
+const NO_PERSONAL: LocationPersonalState = { status: 'none', tags: [], dimmed: false };
+
+function matchesPersonalFilters(
+  filters: LocationFilters,
+  annotation: LocationPersonalState = NO_PERSONAL,
+): boolean {
+  if (filters.statuses && filters.statuses.size > 0 && !filters.statuses.has(annotation.status)) {
+    return false;
+  }
+  if (
+    filters.tags &&
+    filters.tags.size > 0 &&
+    !annotation.tags.some((tag) => filters.tags!.has(tag))
+  ) {
+    return false;
+  }
+  if (filters.dimmedMode === 'hide' && annotation.dimmed) return false;
+  if (filters.dimmedMode === 'only' && !annotation.dimmed) return false;
+  return true;
+}
 
 export type LocationNaming = {
   mode: NomenclatureMode;
@@ -44,8 +76,10 @@ export function matchesLocationFilters(
   filters: LocationFilters,
   normalizedQuery: string = normalizeText(filters.query),
   naming: LocationNaming = DEFAULT_NAMING,
+  annotation?: LocationPersonalState,
 ): boolean {
   if (filters.hiddenCategories.has(location.category)) return false;
+  if (!matchesPersonalFilters(filters, annotation)) return false;
   if (normalizedQuery === '') return true;
   const shownName = normalizeText(displayLocationName(location, naming));
   const rawName = normalizeText(location.sourceName);
@@ -59,13 +93,18 @@ export function matchesLocationFilters(
   );
 }
 
+export type AnnotationLookup = (locationId: string) => LocationPersonalState | undefined;
+
 export function filterLocations(
   locations: readonly LoadedGameLocation[],
   filters: LocationFilters,
   naming: LocationNaming = DEFAULT_NAMING,
+  annotationOf?: AnnotationLookup,
 ): LoadedGameLocation[] {
   const query = normalizeText(filters.query);
-  return locations.filter((location) => matchesLocationFilters(location, filters, query, naming));
+  return locations.filter((location) =>
+    matchesLocationFilters(location, filters, query, naming, annotationOf?.(location.id)),
+  );
 }
 
 export function sortLocations(
@@ -97,14 +136,22 @@ export function isHiddenByFilters(
   location: LoadedGameLocation,
   filters: LocationFilters,
   naming: LocationNaming = DEFAULT_NAMING,
+  annotation?: LocationPersonalState,
 ): boolean {
-  return !matchesLocationFilters(location, filters, normalizeText(filters.query), naming);
+  return !matchesLocationFilters(
+    location,
+    filters,
+    normalizeText(filters.query),
+    naming,
+    annotation,
+  );
 }
 
 export function clearFiltersHiding(
   location: LoadedGameLocation,
   filters: LocationFilters,
   naming: LocationNaming = DEFAULT_NAMING,
+  annotation?: LocationPersonalState,
 ): LocationFilters {
   const queryExcludes = !matchesLocationFilters(
     location,
@@ -112,15 +159,28 @@ export function clearFiltersHiding(
     normalizeText(filters.query),
     naming,
   );
+  const personalExcludes = !matchesPersonalFilters(filters, annotation);
   let hiddenCategories = filters.hiddenCategories;
   if (hiddenCategories.has(location.category)) {
     const next = new Set(hiddenCategories);
     next.delete(location.category);
     hiddenCategories = next;
   }
-  return { query: queryExcludes ? '' : filters.query, hiddenCategories };
+  return {
+    query: queryExcludes ? '' : filters.query,
+    hiddenCategories,
+    statuses: personalExcludes ? new Set() : filters.statuses,
+    tags: personalExcludes ? new Set() : filters.tags,
+    dimmedMode: personalExcludes ? 'all' : filters.dimmedMode,
+  };
 }
 
 export function hasActiveLocationFilters(filters: LocationFilters): boolean {
-  return filters.query !== '' || filters.hiddenCategories.size > 0;
+  return (
+    filters.query !== '' ||
+    filters.hiddenCategories.size > 0 ||
+    (filters.statuses?.size ?? 0) > 0 ||
+    (filters.tags?.size ?? 0) > 0 ||
+    (filters.dimmedMode ?? 'all') !== 'all'
+  );
 }

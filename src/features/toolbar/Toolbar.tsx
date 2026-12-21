@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   Download,
+  CircleHelp,
   Hand,
   MapPinPlus,
   PanelLeftClose,
@@ -106,6 +107,7 @@ export function Toolbar({
   const hasMarkers = useMarkersStore((s) => Object.keys(s.markers).length > 0);
   const typing = useMarkersStore((s) => s.sheet.kind === 'create' || s.sheet.kind === 'edit');
   const setSettingsOpen = useSettingsStore((s) => s.setSettingsOpen);
+  const setHelpOpen = useSettingsStore((s) => s.setHelpOpen);
   const shortcuts = useSettingsStore((s) => s.shortcuts);
   const { t } = useI18n();
 
@@ -190,6 +192,13 @@ export function Toolbar({
           Icon={Settings}
           compactLabel
           onClick={() => setSettingsOpen(true)}
+        />
+        <ActionButton
+          label={t('toolbar.help')}
+          hint={t('toolbar.helpHint')}
+          Icon={CircleHelp}
+          compactLabel
+          onClick={() => setHelpOpen(true)}
         />
       </div>
       <ImportDialog

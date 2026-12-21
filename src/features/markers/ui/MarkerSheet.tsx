@@ -2,6 +2,7 @@ import { Pencil, Trash2, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { SHEET_FRAME_CLASS } from '@/components/sheetFrame';
 import { Button } from '@/components/ui/button';
+import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useI18n } from '@/i18n';
 import type { UserMarker } from '../model/marker';
 import { useMarkersStore } from '../state/markersStore';
@@ -14,9 +15,9 @@ import {
   requestFocusReturn,
   runPendingFocusReturn,
 } from './focusReturn';
-import { ColorSwatch } from './ColorSwatch';
+import { ColorDot, ColorSwatch } from './ColorSwatch';
 import { MarkerForm } from './MarkerForm';
-import { categoryKey, colorKey, iconKey, shapeKey, statusKey } from './markerLabels';
+import { categoryKey, colorKey, iconKey, shapeKey, statusLabel } from './markerLabels';
 import { ShapeGlyph } from './ShapeGlyph';
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -35,7 +36,12 @@ function MarkerView({ marker, confirmDelete }: { marker: UserMarker; confirmDele
   const cancelDelete = useMarkersStore((s) => s.cancelDelete);
   const deleteMarker = useMarkersStore((s) => s.deleteMarker);
   const deleteButtonRef = useRef<HTMLButtonElement>(null);
+  const statusColors = useSettingsStore((s) => s.statusColors);
+  const tagColors = useSettingsStore((s) => s.tagColors);
   const { t, formatDateTime } = useI18n();
+  const statusColor = Object.hasOwn(statusColors, marker.status)
+    ? statusColors[marker.status]
+    : undefined;
 
   const colorText = (color: string) => {
     const key = colorKey(color);
@@ -73,7 +79,16 @@ function MarkerView({ marker, confirmDelete }: { marker: UserMarker; confirmDele
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
         <dl className="m-0 grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-3 gap-y-2.5">
           <Row label={t('markers.field.category')}>{t(categoryKey(marker.category))}</Row>
-          <Row label={t('markers.field.status')}>{t(statusKey(marker.status))}</Row>
+          <Row label={t('markers.field.status')}>
+            {marker.status === 'none' ? (
+              <span className="text-ochre">{statusLabel(marker.status, t)}</span>
+            ) : (
+              <span className="inline-flex items-center gap-2">
+                {statusColor !== undefined && <ColorDot color={statusColor} />}
+                {statusLabel(marker.status, t)}
+              </span>
+            )}
+          </Row>
           <Row label={t('markers.field.shape')}>
             <span className="inline-flex items-center gap-2">
               <ShapeGlyph
@@ -105,7 +120,16 @@ function MarkerView({ marker, confirmDelete }: { marker: UserMarker; confirmDele
           )}
           <Row label={t('markers.field.size')}>{marker.size} px</Row>
           {marker.tags.length > 0 && (
-            <Row label={t('markers.field.tags')}>{marker.tags.join(', ')}</Row>
+            <Row label={t('markers.field.tags')}>
+              <ul className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1 p-0">
+                {marker.tags.map((tag) => (
+                  <li key={tag} className="inline-flex items-center gap-1.5">
+                    {Object.hasOwn(tagColors, tag) && <ColorDot color={tagColors[tag]!} />}
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </Row>
           )}
         </dl>
 

@@ -1,0 +1,198 @@
+import { create } from 'zustand';
+import { normalizeText } from '@/lib/normalizeText';
+import {
+  cleanStatusName,
+  isAnnotationEmpty,
+  MAX_ANNOTATION_TAG_LENGTH,
+  MAX_ANNOTATION_TAGS,
+  MAX_CUSTOM_STATUSES,
+  MAX_LOCATION_ANNOTATIONS,
+  mergeStatusNames,
+  parseLocationAnnotation,
+  type LocationAnnotation,
+} from '../model/annotations';
+
+export type AnnotationsRecord = Record<string, LocationAnnotation>;
+
+type AnnotationsState = {
+  customStatuses: string[];
+  annotations: AnnotationsRecord;
+  hydrated: boolean;
+};
+
+type AnnotationsActions = {
+  addCustomStatus(name: string): boolean;
+  removeCustomStatus(name: string): void;
+  setLocationStatus(locationId: string, status: string, now?: Date): void;
+  toggleLocationTag(locationId: string, tag: string, now?: Date): void;
+  setLocationDimmed(locationId: string, dimmed: boolean, now?: Date): void;
+  clearLocationAnnotation(locationId: string): void;
+  hydrateFromDb(customStatuses: readonly unknown[], annotations: readonly unknown[]): void;
+  mergeFromImport(customStatuses: readonly unknown[], annotations: readonly unknown[]): void;
+  replaceFromImport(customStatuses: readonly unknown[], annotations: readonly unknown[]): void;
+};
+
+export type AnnotationsStore = AnnotationsState & AnnotationsActions;
+
+function toRecord(list: readonly unknown[]): AnnotationsRecord {
+  const record: AnnotationsRecord = {};
+  for (const raw of list) {
+    const annotation = parseLocationAnnotation(raw);
+    if (!annotation || isAnnotationEmpty(annotation)) continue;
+    const previous = Object.hasOwn(record, annotation.locationId)
+      ? record[annotation.locationId]
+      : undefined;
+    if (previous && Date.parse(previous.updatedAt) >= Date.parse(annotation.updatedAt)) continue;
+    if (!previous && Object.keys(record).length >= MAX_LOCATION_ANNOTATIONS) continue;
+    record[annotation.locationId] = annotation;
+  }
+  return record;
+}
+
+function blank(locationId: string, now: Date): LocationAnnotation {
+  return { locationId, status: 'none', tags: [], dimmed: false, updatedAt: now.toISOString() };
+}
+
+function currentOf(annotations: AnnotationsRecord, locationId: string, now: Date): LocationAnnotation {
+  return Object.hasOwn(annotations, locationId)
+    ? annotations[locationId]!
+    : blank(locationId, now);
+}
+
+function withAnnotation(
+  annotations: AnnotationsRecord,
+  next: LocationAnnotation,
+): AnnotationsRecord | null {
+  const parsed = parseLocationAnnotation(next);
+  if (!parsed) return null;
+  const result = { ...annotations };
+  if (isAnnotationEmpty(parsed)) delete result[parsed.locationId];
+  else if (
+    !Object.hasOwn(result, parsed.locationId) &&
+    Object.keys(result).length >= MAX_LOCATION_ANNOTATIONS
+  ) {
+    return null;
+  } else result[parsed.locationId] = parsed;
+  return result;
+}
+
+function sameList(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && a.every((value, index) => value === b[index]);
+}
+
+export const useAnnotationsStore = create<AnnotationsStore>()((set, get) => ({
+  customStatuses: [],
+  annotations: {},
+  hydrated: false,
+
+  addCustomStatus: (raw) => {
+    const name = cleanStatusName(raw);
+    const { customStatuses } = get();
+    if (name === null || customStatuses.length >= MAX_CUSTOM_STATUSES) return false;
+    const key = normalizeText(name);
+    if (customStatuses.some((known) => normalizeText(known) === key)) return false;
+    set({ customStatuses: mergeStatusNames(customStatuses, [name]) });
+    return true;
+  },
+
+  removeCustomStatus: (name) =>
+    set((s) => {
+      if (!s.customStatuses.includes(name)) return s;
+      const annotations: AnnotationsRecord = {};
+      for (const annotation of Object.values(s.annotations)) {
+        if (annotation.status !== name) {
+          annotations[annotation.locationId] = annotation;
+        } else if (!isAnnotationEmpty({ ...annotation, status: 'none' })) {
+          annotations[annotation.locationId] = { ...annotation, status: 'none' };
+        }
+      }
+      return { customStatuses: s.customStatuses.filter((known) => known !== name), annotations };
+    }),
+
+  setLocationStatus: (locationId, status, now = new Date()) =>
+    set((s) => {
+      const current = currentOf(s.annotations, locationId, now);
+      if (current.status === status) return s;
+      const next = withAnnotation(s.annotations, {
+        ...current,
+        status,
+        updatedAt: now.toISOString(),
+      });
+      return next ? { annotations: next } : s;
+    }),
+
+  toggleLocationTag: (locationId, tag, now = new Date()) =>
+    set((s) => {
+      const clean = tag.trim();
+      if (clean === '' || clean.length > MAX_ANNOTATION_TAG_LENGTH) return s;
+      const current = currentOf(s.annotations, locationId, now);
+      const has = current.tags.includes(clean);
+      if (!has && current.tags.length >= MAX_ANNOTATION_TAGS) return s;
+      const tags = has ? current.tags.filter((t) => t !== clean) : [...current.tags, clean];
+      const next = withAnnotation(s.annotations, { ...current, tags, updatedAt: now.toISOString() });
+      return next ? { annotations: next } : s;
+    }),
+
+  setLocationDimmed: (locationId, dimmed, now = new Date()) =>
+    set((s) => {
+      const current = currentOf(s.annotations, locationId, now);
+      if (current.dimmed === dimmed) return s;
+      const next = withAnnotation(s.annotations, {
+        ...current,
+        dimmed,
+        updatedAt: now.toISOString(),
+      });
+      return next ? { annotations: next } : s;
+    }),
+
+  clearLocationAnnotation: (locationId) =>
+    set((s) => {
+      if (!Object.hasOwn(s.annotations, locationId)) return s;
+      const annotations = { ...s.annotations };
+      delete annotations[locationId];
+      return { annotations };
+    }),
+
+  hydrateFromDb: (customStatuses, annotations) =>
+    set((s) => {
+      const merged = mergeStatusNames(s.customStatuses, customStatuses);
+      return {
+        customStatuses: sameList(merged, s.customStatuses) ? s.customStatuses : merged,
+        annotations: { ...toRecord(annotations), ...s.annotations },
+        hydrated: true,
+      };
+    }),
+
+  mergeFromImport: (customStatuses, annotations) =>
+    set((s) => {
+      const incoming = toRecord(annotations);
+      const merged: AnnotationsRecord = { ...s.annotations };
+      for (const annotation of Object.values(incoming)) {
+        const current = Object.hasOwn(merged, annotation.locationId)
+          ? merged[annotation.locationId]
+          : undefined;
+        if (current && Date.parse(annotation.updatedAt) <= Date.parse(current.updatedAt)) continue;
+        if (!current && Object.keys(merged).length >= MAX_LOCATION_ANNOTATIONS) continue;
+        merged[annotation.locationId] = annotation;
+      }
+      return {
+        customStatuses: mergeStatusNames(
+          s.customStatuses,
+          customStatuses,
+          Object.values(merged).map((a) => a.status),
+        ),
+        annotations: merged,
+      };
+    }),
+
+  replaceFromImport: (customStatuses, annotations) => {
+    const record = toRecord(annotations);
+    set({
+      customStatuses: mergeStatusNames(
+        customStatuses,
+        Object.values(record).map((a) => a.status),
+      ),
+      annotations: record,
+    });
+  },
+}));

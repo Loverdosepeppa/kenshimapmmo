@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type ReactNode,
 } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -21,6 +22,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useSettingsStore } from '@/features/settings/state/settingsStore';
+import {
+  cleanStatusName,
+  MAX_STATUS_NAME_LENGTH,
+} from '@/features/user-annotations/model/annotations';
+import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
 import { focusProgrammatically } from '@/lib/programmaticFocus';
 import { isImeComposing } from '@/lib/shortcuts/guards';
@@ -47,7 +54,8 @@ import {
 } from '../model/marker';
 import { useMarkersStore } from '../state/markersStore';
 import { shownSheetId } from '../state/visibleMarkers';
-import { categoryKey, statusKey } from './markerLabels';
+import { ColorDot } from './ColorSwatch';
+import { categoryKey, statusLabel } from './markerLabels';
 import { openAndCenterMarker } from './openAndCenterMarker';
 import { ShapeGlyph } from './ShapeGlyph';
 
@@ -72,24 +80,40 @@ function facetCounts(
   return key === 'tag' ? countByTag(visible) : countBy(visible, key);
 }
 
+type FilterOption<T extends string> = {
+  id: T;
+  label: string;
+  color?: string;
+  removeLabel?: string;
+};
+
+function colorOf(map: Readonly<Record<string, string>>, key: string): string | undefined {
+  return Object.hasOwn(map, key) ? map[key] : undefined;
+}
+
 function FilterGroup<T extends string>({
   legend,
   options,
   selected,
   counts,
   onToggle,
+  onRemove,
+  header,
 }: {
   legend: string;
-  options: readonly { id: T; label: string }[];
+  options: readonly FilterOption<T>[];
   selected: ReadonlySet<T>;
   counts: Record<string, number>;
   onToggle(id: T): void;
+  onRemove?(id: T): void;
+  header?: ReactNode;
 }) {
   const uid = useId();
   const { t } = useI18n();
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0">
       <legend className="mb-0.5 p-0 text-[13px] font-medium text-ochre">{legend}</legend>
+      {header}
       {options.map((option) => {
         const id = `${uid}-${option.id}`;
         const count = counts[option.id] ?? 0;
@@ -101,9 +125,10 @@ function FilterGroup<T extends string>({
               aria-describedby={`${id}-count`}
               onCheckedChange={() => onToggle(option.id)}
             />
+            {option.color !== undefined && <ColorDot color={option.color} />}
             <Label
               htmlFor={id}
-              className="flex-1 cursor-pointer py-1 text-sm font-normal text-sand"
+              className="flex-1 cursor-pointer py-1 text-sm font-normal break-words text-sand"
             >
               {option.label}
             </Label>
@@ -113,6 +138,19 @@ function FilterGroup<T extends string>({
             <span id={`${id}-count`} className="sr-only">
               {t('markers.countUnit', { count })}
             </span>
+            {onRemove && option.removeLabel !== undefined && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-xs"
+                aria-label={option.removeLabel}
+                title={option.removeLabel}
+                className="text-ochre"
+                onClick={() => onRemove(option.id)}
+              >
+                <X />
+              </Button>
+            )}
           </div>
         );
       })}
@@ -120,8 +158,48 @@ function FilterGroup<T extends string>({
   );
 }
 
+function StatusAdder({ onAdd }: { onAdd(name: string): boolean }) {
+  const { t } = useI18n();
+  const [draft, setDraft] = useState('');
+
+  const submit = () => {
+    if (cleanStatusName(draft) === null) return;
+    if (onAdd(draft)) setDraft('');
+  };
+
+  return (
+    <div className="mb-1 flex items-center gap-1">
+      <Input
+        autoComplete="off"
+        maxLength={MAX_STATUS_NAME_LENGTH}
+        placeholder={t('markers.customStatusPlaceholder')}
+        aria-label={t('markers.customStatusPlaceholder')}
+        value={draft}
+        onChange={(event) => setDraft(event.target.value)}
+        onKeyDown={(event) => {
+          if (isImeComposing(event) || event.key !== 'Enter') return;
+          event.preventDefault();
+          submit();
+        }}
+      />
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        aria-label={t('markers.customStatusAdd')}
+        title={t('markers.customStatusAdd')}
+        disabled={cleanStatusName(draft) === null}
+        onClick={submit}
+      >
+        <Plus />
+      </Button>
+    </div>
+  );
+}
+
 function CustomFilterGroup({
   names,
+  colors,
   selected,
   counts,
   onToggle,
@@ -129,6 +207,7 @@ function CustomFilterGroup({
   onRemove,
 }: {
   names: readonly string[];
+  colors: Readonly<Record<string, string>>;
   selected: ReadonlySet<string>;
   counts: Record<string, number>;
   onToggle(name: string): void;
@@ -183,6 +262,7 @@ function CustomFilterGroup({
       {names.map((name) => {
         const id = `${uid}-${name}`;
         const count = counts[name] ?? 0;
+        const color = colorOf(colors, name);
         return (
           <div key={name} className="flex min-h-7 items-center gap-2">
             <Checkbox
@@ -191,6 +271,7 @@ function CustomFilterGroup({
               aria-describedby={`${id}-count`}
               onCheckedChange={() => onToggle(name)}
             />
+            {color !== undefined && <ColorDot color={color} />}
             <Label
               htmlFor={id}
               className="flex-1 cursor-pointer py-1 text-sm font-normal break-words text-sand"
@@ -225,16 +306,25 @@ const ResultRow = memo(function ResultRow({
   marker,
   selected,
   tabbable,
+  statusColors,
+  tagColors,
   onFocusRow,
 }: {
   marker: UserMarker;
   selected: boolean;
   tabbable: boolean;
+  statusColors: Readonly<Record<string, string>>;
+  tagColors: Readonly<Record<string, string>>;
   onFocusRow(id: string): void;
 }) {
   useRenderCount('MarkerRow');
   const metaId = useId();
   const { t } = useI18n();
+  const statusColor = colorOf(statusColors, marker.status);
+  const tagDots = marker.tags.flatMap((tag) => {
+    const color = colorOf(tagColors, tag);
+    return color === undefined ? [] : [{ tag, color }];
+  });
   return (
     <li>
       <button
@@ -258,8 +348,18 @@ const ResultRow = memo(function ResultRow({
         />
         <span className="grid min-w-0 flex-1">
           <span className="truncate text-sm leading-tight text-sand">{marker.name}</span>
-          <span id={metaId} className="text-[13px] leading-tight break-words text-ochre">
-            {t(categoryKey(marker.category))} · {t(statusKey(marker.status))}
+          <span
+            id={metaId}
+            className="flex flex-wrap items-center gap-x-1 text-[13px] leading-tight break-words text-ochre"
+          >
+            <span>{t(categoryKey(marker.category))} ·</span>
+            {statusColor !== undefined && marker.status !== 'none' && (
+              <ColorDot color={statusColor} />
+            )}
+            <span>{statusLabel(marker.status, t)}</span>
+            {tagDots.map(({ tag, color }) => (
+              <ColorDot key={tag} color={color} />
+            ))}
           </span>
         </span>
       </button>
@@ -280,6 +380,11 @@ export function MarkersPanel({ active = true }: { active?: boolean }) {
   const addCustomFilter = useMarkersStore((s) => s.addCustomFilter);
   const removeCustomFilter = useMarkersStore((s) => s.removeCustomFilter);
   const resetFilters = useMarkersStore((s) => s.resetFilters);
+  const customStatuses = useAnnotationsStore((s) => s.customStatuses);
+  const addCustomStatus = useAnnotationsStore((s) => s.addCustomStatus);
+  const removeCustomStatus = useAnnotationsStore((s) => s.removeCustomStatus);
+  const statusColors = useSettingsStore((s) => s.statusColors);
+  const tagColors = useSettingsStore((s) => s.tagColors);
   const { t } = useI18n();
 
   const [open, setOpen] = useState(false);
@@ -299,9 +404,26 @@ export function MarkersPanel({ active = true }: { active?: boolean }) {
     [t],
   );
   const statusOptions = useMemo(
-    () => MARKER_STATUSES.map(({ id }) => ({ id, label: t(statusKey(id)) })),
-    [t],
+    () => [
+      ...MARKER_STATUSES.map(({ id }) => ({
+        id,
+        label: statusLabel(id, t),
+        color: id === 'none' ? undefined : colorOf(statusColors, id),
+      })),
+      ...customStatuses.map((name) => ({
+        id: name,
+        label: name,
+        color: colorOf(statusColors, name),
+        removeLabel: t('markers.customStatusRemove', { name }),
+      })),
+    ],
+    [t, customStatuses, statusColors],
   );
+
+  const removeStatus = (name: string) => {
+    if (filters.statuses.has(name)) toggleStatus(name);
+    removeCustomStatus(name);
+  };
 
   const filterCount = activeFilterCount(filters);
   const total = all.length;
@@ -439,9 +561,12 @@ export function MarkersPanel({ active = true }: { active?: boolean }) {
             selected={filters.statuses}
             counts={statusCounts}
             onToggle={toggleStatus}
+            onRemove={removeStatus}
+            header={<StatusAdder onAdd={addCustomStatus} />}
           />
           <CustomFilterGroup
             names={customFilters}
+            colors={tagColors}
             selected={filters.tags}
             counts={tagCounts}
             onToggle={toggleTagFilter}
@@ -477,6 +602,8 @@ export function MarkersPanel({ active = true }: { active?: boolean }) {
                     marker={marker}
                     selected={marker.id === selectedId}
                     tabbable={tabbableId === undefined ? index === 0 : marker.id === tabbableId}
+                    statusColors={statusColors}
+                    tagColors={tagColors}
                     onFocusRow={onFocusRow}
                   />
                 ))}

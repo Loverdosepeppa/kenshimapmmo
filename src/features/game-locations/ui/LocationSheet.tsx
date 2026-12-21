@@ -1,15 +1,36 @@
-import { EyeOff, X } from 'lucide-react';
-import { useEffect, useId, type ReactNode } from 'react';
+import { EyeOff, Plus, RotateCcw, X } from 'lucide-react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { SHEET_FRAME_CLASS } from '@/components/sheetFrame';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { getGameLocation, type LoadedGameLocation } from '@/data/game/loadLocations';
 import { gameSourceLabel } from '@/data/game/sources';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
+import {
+  cleanStatusName,
+  MAX_ANNOTATION_TAG_LENGTH,
+  MAX_STATUS_NAME_LENGTH,
+} from '@/features/user-annotations/model/annotations';
+import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
+import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
+import { normalizeText } from '@/lib/normalizeText';
+import { isImeComposing } from '@/lib/shortcuts/guards';
+import { cn } from '@/lib/utils';
 import { displayFactionName, displayLocationName } from '../model/filterLocations';
 import { hiddenSelectionId, useGameLocationsStore } from '../state/gameLocationsStore';
 import { closeLocationAndRestoreFocus, focusLocationSheetTitle } from './focusLocation';
 import { LocationIcon } from './LocationIcon';
+import { NAMED_BUILTIN_STATUSES, statusLabel } from './statusLabel';
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -46,6 +67,204 @@ function Verification({ location }: { location: LoadedGameLocation }) {
   );
 }
 
+function ColorDot({ color }: { color: string | undefined }) {
+  if (!color) return null;
+  return (
+    <span
+      aria-hidden="true"
+      className="border-rule-strong size-2.5 shrink-0 rounded-full border"
+      style={{ backgroundColor: color }}
+    />
+  );
+}
+
+function InlineAdd({
+  value,
+  placeholder,
+  addLabel,
+  onChange,
+  onSubmit,
+}: {
+  value: string;
+  placeholder: string;
+  addLabel: string;
+  onChange(value: string): void;
+  onSubmit(): void;
+}) {
+  return (
+    <div className="flex items-center gap-1.5">
+      <Input
+        value={value}
+        placeholder={placeholder}
+        aria-label={placeholder}
+        autoComplete="off"
+        maxLength={MAX_STATUS_NAME_LENGTH}
+        className="h-8 flex-1 text-sm"
+        onChange={(event) => onChange(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' || isImeComposing(event)) return;
+          event.preventDefault();
+          onSubmit();
+        }}
+      />
+      <Button
+        type="button"
+        variant="outline"
+        size="icon-sm"
+        aria-label={addLabel}
+        disabled={value.trim() === ''}
+        onClick={onSubmit}
+      >
+        <Plus />
+      </Button>
+    </div>
+  );
+}
+
+function PersonalTracking({ locationId }: { locationId: string }) {
+  const annotation = useAnnotationsStore((s) =>
+    Object.hasOwn(s.annotations, locationId) ? s.annotations[locationId] : undefined,
+  );
+  const customStatuses = useAnnotationsStore((s) => s.customStatuses);
+  const addCustomStatus = useAnnotationsStore((s) => s.addCustomStatus);
+  const setLocationStatus = useAnnotationsStore((s) => s.setLocationStatus);
+  const toggleLocationTag = useAnnotationsStore((s) => s.toggleLocationTag);
+  const setLocationDimmed = useAnnotationsStore((s) => s.setLocationDimmed);
+  const clearLocationAnnotation = useAnnotationsStore((s) => s.clearLocationAnnotation);
+  const sharedFilters = useSharedCustomFilters((s) => s.filters);
+  const addFilter = useSharedCustomFilters((s) => s.addFilter);
+  const statusColors = useSettingsStore((s) => s.statusColors);
+  const tagColors = useSettingsStore((s) => s.tagColors);
+  const { t } = useI18n();
+  const uid = useId();
+  const [newStatus, setNewStatus] = useState('');
+  const [newFilter, setNewFilter] = useState('');
+
+  const status = annotation?.status ?? 'none';
+  const activeTags = annotation?.tags ?? [];
+  const statusOptions = [...NAMED_BUILTIN_STATUSES, ...customStatuses];
+  if (status !== 'none' && !statusOptions.includes(status)) statusOptions.push(status);
+  const tagOptions = [...new Set([...sharedFilters, ...activeTags])];
+
+  const submitStatus = () => {
+    const clean = cleanStatusName(newStatus);
+    if (clean === null) return;
+    const existing = customStatuses.find((known) => normalizeText(known) === normalizeText(clean));
+    if (existing !== undefined) setLocationStatus(locationId, existing);
+    else if (addCustomStatus(clean)) setLocationStatus(locationId, clean);
+    else return;
+    setNewStatus('');
+  };
+
+  const submitFilter = () => {
+    const clean = newFilter.trim();
+    if (clean === '' || clean.length > MAX_ANNOTATION_TAG_LENGTH) return;
+    if (!sharedFilters.includes(clean)) addFilter(clean);
+    if (!activeTags.includes(clean)) toggleLocationTag(locationId, clean);
+    setNewFilter('');
+  };
+
+  return (
+    <section aria-labelledby={`${uid}-title`} className="mt-4 border-t border-rule pt-3">
+      <h3 id={`${uid}-title`} className="text-[13px] font-medium text-ochre">
+        {t('locations.personalSection')}
+      </h3>
+
+      <div className="mt-2 grid gap-1.5">
+        <Label htmlFor={`${uid}-status`} className="text-[13px] font-normal text-ochre">
+          {t('locations.personalStatus')}
+        </Label>
+        <Select value={status} onValueChange={(value) => setLocationStatus(locationId, value)}>
+          <SelectTrigger id={`${uid}-status`} className="h-8 w-full text-sm">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="none">{t('markers.status.none')}</SelectItem>
+            {statusOptions.map((option) => (
+              <SelectItem key={option} value={option}>
+                <span className="inline-flex items-center gap-2">
+                  <ColorDot
+                    color={Object.hasOwn(statusColors, option) ? statusColors[option] : undefined}
+                  />
+                  {statusLabel(option, t)}
+                </span>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <InlineAdd
+          value={newStatus}
+          placeholder={t('markers.customStatusPlaceholder')}
+          addLabel={t('markers.customStatusAdd')}
+          onChange={setNewStatus}
+          onSubmit={submitStatus}
+        />
+      </div>
+
+      <div className="mt-3 grid gap-1.5">
+        <span className="text-[13px] text-ochre">{t('locations.personalTags')}</span>
+        {tagOptions.length === 0 ? (
+          <p className="m-0 text-[13px] text-ochre">{t('markers.customFilterEmpty')}</p>
+        ) : (
+          <div className="flex flex-wrap gap-1.5">
+            {tagOptions.map((tag) => {
+              const pressed = activeTags.includes(tag);
+              return (
+                <button
+                  key={tag}
+                  type="button"
+                  aria-pressed={pressed}
+                  onClick={() => toggleLocationTag(locationId, tag)}
+                  className={cn(
+                    'inline-flex min-h-6 items-center gap-1.5 rounded-[2px] border px-2 text-[13px] text-sand outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    pressed
+                      ? 'border-rust bg-ink'
+                      : 'border-rule-strong bg-ink-surface hover:bg-ink',
+                  )}
+                >
+                  <ColorDot color={Object.hasOwn(tagColors, tag) ? tagColors[tag] : undefined} />
+                  {tag}
+                </button>
+              );
+            })}
+          </div>
+        )}
+        <InlineAdd
+          value={newFilter}
+          placeholder={t('markers.customFilterPlaceholder')}
+          addLabel={t('markers.customFilterAdd')}
+          onChange={setNewFilter}
+          onSubmit={submitFilter}
+        />
+      </div>
+
+      <div className="mt-3 flex items-center gap-2">
+        <Checkbox
+          id={`${uid}-dim`}
+          checked={annotation?.dimmed ?? false}
+          onCheckedChange={(checked) => setLocationDimmed(locationId, checked === true)}
+        />
+        <Label htmlFor={`${uid}-dim`} className="cursor-pointer text-sm font-normal text-sand">
+          {t('locations.dimToggle')}
+        </Label>
+      </div>
+
+      {annotation && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="mt-2 px-2 text-ochre"
+          onClick={() => clearLocationAnnotation(locationId)}
+        >
+          <RotateCcw />
+          {t('locations.resetPersonal')}
+        </Button>
+      )}
+    </section>
+  );
+}
+
 function HiddenByFiltersNote() {
   const showSelection = useGameLocationsStore((s) => s.showSelection);
   const { t } = useI18n();
@@ -71,6 +290,7 @@ function HiddenByFiltersNote() {
 }
 
 function LocationView({ location }: { location: LoadedGameLocation }) {
+  useAnnotationsStore((s) => s.annotations[location.id]);
   const hidden = useGameLocationsStore((s) => hiddenSelectionId(s) === location.id);
   const nomenclature = useSettingsStore((s) => s.nomenclature);
   const { locale, t } = useI18n();
@@ -133,6 +353,8 @@ function LocationView({ location }: { location: LoadedGameLocation }) {
         <Group title={t('locations.origin')}>
           <Row label={t('locations.source')}>{gameSourceLabel(location.source)}</Row>
         </Group>
+
+        <PersonalTracking locationId={location.id} />
 
         <Verification location={location} />
       </div>

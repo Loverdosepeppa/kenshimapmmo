@@ -32,6 +32,8 @@ export const ruRU: MessageCatalog = {
   'toolbar.exportEmptyHint': 'Нет меток для экспорта',
   'toolbar.settings': 'Настройки',
   'toolbar.settingsHint': 'Открыть настройки',
+  'toolbar.help': 'Справка',
+  'toolbar.helpHint': 'Открыть руководство',
 
   'map.aria': 'Карта Kenshi',
   'map.keysHelp':
@@ -199,10 +201,34 @@ export const ruRU: MessageCatalog = {
   'markers.category.loot': 'Добыча',
   'markers.category.poi': 'Интересное место',
   'markers.category.other': 'Другое',
+  'markers.status.none': 'Без статуса',
   'markers.status.to_explore': 'Нужно исследовать',
   'markers.status.in_progress': 'В процессе',
   'markers.status.visited': 'Посещено',
   'markers.status.abandoned': 'Заброшено',
+  'markers.customStatuses': 'Пользовательские статусы',
+  'markers.customStatusPlaceholder': 'Новый статус…',
+  'markers.customStatusAdd': 'Создать статус',
+  'markers.customStatusRemove': 'Удалить статус {name}',
+  'markers.labelStyle.section': 'Подпись на карте',
+  'markers.labelStyle.useGlobal': 'Общая настройка',
+  'markers.labelStyle.position': 'Расположение названия',
+  'markers.labelStyle.top': 'Сверху',
+  'markers.labelStyle.bottom': 'Снизу',
+  'markers.labelStyle.hidden': 'Не показывать',
+  'markers.labelStyle.size': 'Размер текста',
+  'markers.labelStyle.color': 'Цвет текста',
+  'markers.labelStyle.font': 'Шрифт текста',
+
+  'locations.personalSection': 'Личные отметки',
+  'locations.personalStatus': 'Статус',
+  'locations.personalTags': 'Пользовательские фильтры',
+  'locations.dimToggle': 'Приглушить на карте',
+  'locations.dimmedFilter': 'Включать приглушённые места',
+  'locations.onlyDimmed': 'Только приглушённые',
+  'locations.statusFilter': 'Личный статус',
+  'locations.customFilters': 'Пользовательские фильтры',
+  'locations.resetPersonal': 'Очистить личные отметки',
   'markers.shape.circle': 'Круг',
   'markers.shape.square': 'Квадрат',
   'markers.shape.triangle': 'Треугольник',
@@ -312,6 +338,8 @@ export const ruRU: MessageCatalog = {
   'settings.tab.theme': 'Тема',
   'settings.tab.map': 'Карта',
   'settings.tab.icons': 'Значки',
+  'settings.tab.labels': 'Подписи и цвета',
+  'settings.tab.fonts': 'Шрифты',
   'settings.tab.shortcuts': 'Сочетания клавиш',
   'settings.language.heading': 'Язык интерфейса',
   'settings.language.desc':
@@ -341,6 +369,64 @@ export const ruRU: MessageCatalog = {
     many: 'Доступно {count} тем',
     other: 'Доступно {count} темы',
   },
+  'settings.theme.createBtn': 'Создать свою тему',
+  'settings.theme.creatorTitle': 'Своя тема',
+  'settings.theme.creatorName': 'Название темы',
+  'settings.theme.creatorNamePlaceholder': 'Мой интерфейс',
+  'settings.theme.colorBg': 'Основной фон',
+  'settings.theme.colorPanel': 'Панели',
+  'settings.theme.colorControl': 'Поля и кнопки',
+  'settings.theme.colorText': 'Основной текст',
+  'settings.theme.colorMuted': 'Второстепенный текст',
+  'settings.theme.colorAccent': 'Акцентный цвет',
+  'settings.theme.colorBorder': 'Границы',
+  'settings.theme.opacity': 'Непрозрачность панелей',
+  'settings.theme.radius': 'Скругление углов',
+  'settings.theme.defaultFont': 'Шрифт по умолчанию',
+  'settings.theme.contrastInfo': 'Контраст текста и панели: {ratio}:1',
+  'settings.theme.deleteCustom': 'Удалить эту тему',
+
+  'settings.fonts.heading': 'Шрифты интерфейса',
+  'settings.fonts.desc':
+    'У каждой темы свой шрифт, но для каждой области интерфейса можно выбрать отдельный.',
+  'settings.fonts.themeDefault': 'Шрифт темы',
+  'settings.fonts.resetAll': 'Вернуть шрифты темы',
+  'settings.fonts.zone.headings': 'Заголовки',
+  'settings.fonts.zone.controls': 'Меню и кнопки',
+  'settings.fonts.zone.lists': 'Списки и карточки',
+  'settings.fonts.zone.status': 'Строка состояния',
+  'settings.fonts.zone.cityLabels': 'Подписи городов',
+  'settings.fonts.zone.markerLabels': 'Подписи меток',
+
+  'settings.labels.heading': 'Подписи меток',
+  'settings.labels.desc':
+    'Общие настройки названий рядом с вашими метками на карте. Для каждой метки их можно изменить отдельно.',
+  'settings.colors.heading': 'Цвета статусов и фильтров',
+  'settings.colors.desc':
+    'Выберите цвета мест и значков статуса в зависимости от назначенного статуса или пользовательского фильтра.',
+  'settings.dimmed.heading': 'Приглушённые места',
+  'settings.dimmed.desc':
+    'Непрозрачность мест из игры, которые вы решили сделать менее заметными на карте (0 % — полностью скрыты).',
+
+  'help.title': 'Руководство',
+  'help.intro':
+    'Добро пожаловать в Kenshi Map. Всё работает прямо в браузере: ваши базы, заметки и настройки хранятся на вашем устройстве, без учётной записи и сервера.',
+  'help.nav.title': 'Перемещение по карте',
+  'help.nav.body':
+    'Удерживайте левую кнопку мыши, чтобы перемещать карту, и прокручивайте колёсико или нажимайте кнопки + / −, чтобы менять масштаб. Нажмите на город или метку в левой панели, чтобы выделить их и переместить в центр экрана. Для управления с клавиатуры используйте стрелки и + / −, а для центрирования — 0 или Home.',
+  'help.locations.title': 'Места из мира Kenshi',
+  'help.locations.body':
+    'Все 304 места из игры распределены по категориям. Их можно искать по названию или фракции. Нажмите на место, например The Hub, чтобы назначить ему статус («Посещено» окрасит его в зелёный), добавить пользовательские фильтры или сделать его полупрозрачным на карте.',
+  'help.markers.title': 'Базы и личные метки',
+  'help.markers.body':
+    'Включите режим «Добавить метку» или нажмите M, затем нажмите на карту. Ещё до сохранения можно уточнить положение метки, перетащив её предварительный образец или нажав стрелки в форме. Выберите форму, значок Kenshi или Lucide, цвета (в том числе прозрачный), пользовательские статусы и фильтры, а также оформление подписи рядом с меткой.',
+  'help.share.title': 'Локальное сохранение и обмен с другими игроками',
+  'help.share.body':
+    'Ваши метки, фильтры и личные отметки для мест автоматически сохраняются на устройстве. Нажмите «Экспорт», чтобы сохранить файл JSON и поделиться им с союзниками. Затем с помощью импорта можно объединить базы вашей группы, не потеряв уже сделанную работу.',
+  'help.customize.title': 'Настройка под себя',
+  'help.customize.body':
+    'Откройте настройки, чтобы независимо выбрать язык интерфейса, английские или официально переведённые названия Kenshi, тему оформления (или создать свою), шрифт каждой области, картографическую основу, набор значков, цвета статусов и сочетания клавиш.',
+
   'settings.map.heading': 'Вид карты',
   'settings.map.desc':
     'Меняет картографическую основу, сохраняя масштаб, фильтры и точное положение всех меток.',

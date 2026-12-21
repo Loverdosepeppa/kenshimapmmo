@@ -32,6 +32,8 @@ export const ukUA: MessageCatalog = {
   'toolbar.exportEmptyHint': 'Немає позначок для експорту',
   'toolbar.settings': 'Налаштування',
   'toolbar.settingsHint': 'Відкрити налаштування',
+  'toolbar.help': 'Довідка',
+  'toolbar.helpHint': 'Відкрити посібник',
 
   'map.aria': 'Карта Kenshi',
   'map.keysHelp':
@@ -199,10 +201,34 @@ export const ukUA: MessageCatalog = {
   'markers.category.loot': 'Здобич',
   'markers.category.poi': 'Цікаве місце',
   'markers.category.other': 'Інше',
+  'markers.status.none': 'Без статусу',
   'markers.status.to_explore': 'Слід дослідити',
   'markers.status.in_progress': 'У процесі',
   'markers.status.visited': 'Відвідано',
   'markers.status.abandoned': 'Покинуто',
+  'markers.customStatuses': 'Власні статуси',
+  'markers.customStatusPlaceholder': 'Новий статус…',
+  'markers.customStatusAdd': 'Створити статус',
+  'markers.customStatusRemove': 'Видалити статус {name}',
+  'markers.labelStyle.section': 'Підпис на карті',
+  'markers.labelStyle.useGlobal': 'Загальне налаштування',
+  'markers.labelStyle.position': 'Розташування назви',
+  'markers.labelStyle.top': 'Угорі',
+  'markers.labelStyle.bottom': 'Унизу',
+  'markers.labelStyle.hidden': 'Не показувати',
+  'markers.labelStyle.size': 'Розмір тексту',
+  'markers.labelStyle.color': 'Колір тексту',
+  'markers.labelStyle.font': 'Шрифт тексту',
+
+  'locations.personalSection': 'Особисті відмітки',
+  'locations.personalStatus': 'Статус',
+  'locations.personalTags': 'Власні фільтри',
+  'locations.dimToggle': 'Приглушити на карті',
+  'locations.dimmedFilter': 'Включати приглушені місця',
+  'locations.onlyDimmed': 'Лише приглушені',
+  'locations.statusFilter': 'Особистий статус',
+  'locations.customFilters': 'Власні фільтри',
+  'locations.resetPersonal': 'Очистити особисті відмітки',
   'markers.shape.circle': 'Коло',
   'markers.shape.square': 'Квадрат',
   'markers.shape.triangle': 'Трикутник',
@@ -312,6 +338,8 @@ export const ukUA: MessageCatalog = {
   'settings.tab.theme': 'Тема',
   'settings.tab.map': 'Карта',
   'settings.tab.icons': 'Піктограми',
+  'settings.tab.labels': 'Підписи й кольори',
+  'settings.tab.fonts': 'Шрифти',
   'settings.tab.shortcuts': 'Клавіатурні скорочення',
   'settings.language.heading': 'Мова інтерфейсу',
   'settings.language.desc':
@@ -341,6 +369,64 @@ export const ukUA: MessageCatalog = {
     many: 'Доступно {count} тем',
     other: 'Доступно {count} теми',
   },
+  'settings.theme.createBtn': 'Створити власну тему',
+  'settings.theme.creatorTitle': 'Власна тема',
+  'settings.theme.creatorName': 'Назва теми',
+  'settings.theme.creatorNamePlaceholder': 'Мій інтерфейс',
+  'settings.theme.colorBg': 'Основне тло',
+  'settings.theme.colorPanel': 'Панелі',
+  'settings.theme.colorControl': 'Поля й кнопки',
+  'settings.theme.colorText': 'Основний текст',
+  'settings.theme.colorMuted': 'Другорядний текст',
+  'settings.theme.colorAccent': 'Акцентний колір',
+  'settings.theme.colorBorder': 'Межі',
+  'settings.theme.opacity': 'Непрозорість панелей',
+  'settings.theme.radius': 'Заокруглення кутів',
+  'settings.theme.defaultFont': 'Типовий шрифт',
+  'settings.theme.contrastInfo': 'Контраст тексту й панелі: {ratio}:1',
+  'settings.theme.deleteCustom': 'Видалити цю тему',
+
+  'settings.fonts.heading': 'Шрифти інтерфейсу',
+  'settings.fonts.desc':
+    'Кожна тема має свій шрифт, проте для кожної ділянки інтерфейсу можна вибрати окремий.',
+  'settings.fonts.themeDefault': 'Шрифт теми',
+  'settings.fonts.resetAll': 'Відновити шрифти теми',
+  'settings.fonts.zone.headings': 'Заголовки',
+  'settings.fonts.zone.controls': 'Меню й кнопки',
+  'settings.fonts.zone.lists': 'Списки й картки',
+  'settings.fonts.zone.status': 'Рядок стану',
+  'settings.fonts.zone.cityLabels': 'Підписи міст',
+  'settings.fonts.zone.markerLabels': 'Підписи позначок',
+
+  'settings.labels.heading': 'Підписи позначок',
+  'settings.labels.desc':
+    'Загальні налаштування назв поруч із вашими позначками на карті. Для кожної позначки їх можна змінити окремо.',
+  'settings.colors.heading': 'Кольори статусів і фільтрів',
+  'settings.colors.desc':
+    'Виберіть кольори місць і значків статусу відповідно до призначеного статусу або власного фільтра.',
+  'settings.dimmed.heading': 'Приглушені місця',
+  'settings.dimmed.desc':
+    'Непрозорість місць із гри, які ви вирішили зробити менш помітними на карті (0 % — повністю приховані).',
+
+  'help.title': 'Посібник користувача',
+  'help.intro':
+    'Вітаємо в Kenshi Map. Усе працює просто у вашому браузері: бази, нотатки й налаштування зберігаються на вашому пристрої без облікового запису та сервера.',
+  'help.nav.title': 'Як пересуватися картою',
+  'help.nav.body':
+    'Утримуйте ліву кнопку миші, щоб пересувати карту, і прокручуйте коліщатко або натискайте кнопки + / −, щоб змінювати масштаб. Натисніть на місто чи позначку в лівій панелі, щоб виділити їх і перемістити в центр екрана. Для керування з клавіатури користуйтеся стрілками та + / −, а для центрування — 0 або Home.',
+  'help.locations.title': 'Місця зі світу Kenshi',
+  'help.locations.body':
+    'Усі 304 місця з гри впорядковано за категоріями. Їх можна шукати за назвою або фракцією. Натисніть на місце, наприклад The Hub, щоб призначити йому статус («Відвідано» забарвить його в зелений), додати власні фільтри чи зробити його напівпрозорим на карті.',
+  'help.markers.title': 'Бази й особисті позначки',
+  'help.markers.body':
+    'Увімкніть режим «Додати позначку» або натисніть M, а потім натисніть на карту. Ще до збереження можна уточнити розташування позначки: перетягніть її попередній зразок або скористайтеся стрілками у формі. Виберіть фігуру, піктограму Kenshi чи Lucide, кольори (зокрема прозорий), власні статуси й фільтри, а також оформлення підпису поруч із позначкою.',
+  'help.share.title': 'Локальне збереження й обмін з іншими гравцями',
+  'help.share.body':
+    'Ваші позначки, фільтри й особисті відмітки для місць автоматично зберігаються на пристрої. Натисніть «Експорт», щоб зберегти файл JSON і поділитися ним із союзниками. Потім за допомогою імпорту можна об’єднати бази вашої групи, не втративши вже зробленого.',
+  'help.customize.title': 'Налаштування на свій смак',
+  'help.customize.body':
+    'Відкрийте налаштування, щоб незалежно вибрати мову інтерфейсу, англійські чи офіційно перекладені назви Kenshi, тему оформлення (або створити власну), шрифт кожної ділянки, картографічну основу, набір піктограм, кольори статусів і клавіатурні скорочення.',
+
   'settings.map.heading': 'Вигляд карти',
   'settings.map.desc':
     'Змінює картографічну основу, зберігаючи масштаб, фільтри й точне розташування всіх позначок.',

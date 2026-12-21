@@ -13,7 +13,7 @@ export const SUPPORTED_LOCALES = [
 
 export type LocaleId = (typeof SUPPORTED_LOCALES)[number]['id'];
 
-export const DEFAULT_LOCALE: LocaleId = 'fr-FR';
+export const DEFAULT_LOCALE: LocaleId = 'en-GB';
 
 export type PluralForms = {
   zero?: string;

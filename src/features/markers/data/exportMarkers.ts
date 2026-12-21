@@ -1,15 +1,18 @@
+import { collectExportExtras, type ExportExtras } from '@/lib/exportExtras';
 import type { UserMarker } from '../model/marker';
 import { useMarkersStore } from '../state/markersStore';
 import { flushPending } from './persistence';
 
 export const EXPORT_FORMAT = 'kenshi-map-markers';
-export const EXPORT_SCHEMA_VERSION = 2;
+export const EXPORT_SCHEMA_VERSION = 3;
 
 export type MarkersExport = {
   format: typeof EXPORT_FORMAT;
   schemaVersion: typeof EXPORT_SCHEMA_VERSION;
   exportedAt: string;
   customFilters?: string[];
+  customStatuses: string[];
+  locationAnnotations: unknown[];
   markers: UserMarker[];
 };
 
@@ -29,6 +32,10 @@ function exportedMarker(m: UserMarker): UserMarker {
     icon: m.icon,
     iconColor: m.iconColor,
     tags: [...m.tags],
+    ...(m.labelPosition !== undefined ? { labelPosition: m.labelPosition } : {}),
+    ...(m.labelSize !== undefined ? { labelSize: m.labelSize } : {}),
+    ...(m.labelColor !== undefined ? { labelColor: m.labelColor } : {}),
+    ...(m.labelFont !== undefined ? { labelFont: m.labelFont } : {}),
     createdAt: m.createdAt,
     updatedAt: m.updatedAt,
   };
@@ -44,12 +51,15 @@ export function buildExport(
   ms: readonly UserMarker[],
   now: Date = new Date(),
   customFilters: readonly string[] = [],
+  extras: ExportExtras = { customStatuses: [], locationAnnotations: [] },
 ): MarkersExport {
   return {
     format: EXPORT_FORMAT,
     schemaVersion: EXPORT_SCHEMA_VERSION,
     exportedAt: now.toISOString(),
     ...(customFilters.length > 0 ? { customFilters: [...customFilters] } : {}),
+    customStatuses: [...extras.customStatuses],
+    locationAnnotations: [...extras.locationAnnotations],
     markers: [...ms].sort(byCreation).map(exportedMarker),
   };
 }
@@ -80,7 +90,7 @@ export function downloadExport(file: MarkersExport, name: string): void {
 export async function exportCurrentMarkers(now: Date = new Date()): Promise<MarkersExport> {
   await flushPending();
   const { markers, customFilters } = useMarkersStore.getState();
-  const file = buildExport(Object.values(markers), now, customFilters);
+  const file = buildExport(Object.values(markers), now, customFilters, collectExportExtras());
   downloadExport(file, exportFileName(now));
   return file;
 }

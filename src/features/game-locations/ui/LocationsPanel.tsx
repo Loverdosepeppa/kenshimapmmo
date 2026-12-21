@@ -17,7 +17,9 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { GAME_CATEGORIES } from '@/data/game/categories';
 import { GAME_LOCATIONS, type LoadedGameLocation } from '@/data/game/loadLocations';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
+import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
+import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
 import { focusProgrammatically } from '@/lib/programmaticFocus';
 import { isImeComposing } from '@/lib/shortcuts/guards';
 import { cn } from '@/lib/utils';
@@ -30,9 +32,11 @@ import {
   hasActiveLocationFilters,
   sortLocations,
 } from '../model/filterLocations';
+import { personalTint } from '../model/personalTint';
 import { useGameLocationsStore } from '../state/gameLocationsStore';
 import { LocationIcon } from './LocationIcon';
 import { openAndCenterLocation } from './openAndCenterLocation';
+import { NAMED_BUILTIN_STATUSES, statusLabel } from './statusLabel';
 
 const TOTAL = GAME_LOCATIONS.length;
 const CATEGORY_COUNTS = countByCategory(GAME_LOCATIONS);
@@ -94,6 +98,105 @@ function CategoryFilters() {
   );
 }
 
+function FilterCheck({
+  id,
+  label,
+  checked,
+  color,
+  disabled,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  checked: boolean;
+  color?: string;
+  disabled?: boolean;
+  onChange(): void;
+}) {
+  return (
+    <div className="flex min-h-6 items-center gap-2">
+      <Checkbox id={id} checked={checked} disabled={disabled} onCheckedChange={onChange} />
+      {color && (
+        <span
+          aria-hidden="true"
+          className="size-2.5 shrink-0 rounded-full border border-rule-strong"
+          style={{ backgroundColor: color }}
+        />
+      )}
+      <Label htmlFor={id} className="min-h-6 py-0 text-sm font-normal text-sand cursor-pointer">
+        {label}
+      </Label>
+    </div>
+  );
+}
+
+function PersonalFilters() {
+  const statuses = useGameLocationsStore((s) => s.statuses);
+  const tags = useGameLocationsStore((s) => s.tags);
+  const dimmedMode = useGameLocationsStore((s) => s.dimmedMode);
+  const toggleStatusFilter = useGameLocationsStore((s) => s.toggleStatusFilter);
+  const toggleTagFilter = useGameLocationsStore((s) => s.toggleTagFilter);
+  const setDimmedMode = useGameLocationsStore((s) => s.setDimmedMode);
+  const customStatuses = useAnnotationsStore((s) => s.customStatuses);
+  const customFilters = useSharedCustomFilters((s) => s.filters);
+  const statusColors = useSettingsStore((s) => s.statusColors);
+  const tagColors = useSettingsStore((s) => s.tagColors);
+  const { t } = useI18n();
+  const uid = useId();
+  const allStatuses = [...NAMED_BUILTIN_STATUSES, ...customStatuses];
+  return (
+    <div className="grid gap-2 pt-1">
+      <fieldset className="m-0 min-w-0 border-0 p-0">
+        <legend className="mb-0.5 text-[13px] font-medium text-ochre">
+          {t('locations.statusFilter')}
+        </legend>
+        {allStatuses.map((status) => (
+          <FilterCheck
+            key={status}
+            id={`${uid}-status-${status}`}
+            label={statusLabel(status, t)}
+            checked={statuses.has(status)}
+            color={Object.hasOwn(statusColors, status) ? statusColors[status] : undefined}
+            onChange={() => toggleStatusFilter(status)}
+          />
+        ))}
+      </fieldset>
+      {customFilters.length > 0 && (
+        <fieldset className="m-0 min-w-0 border-0 p-0">
+          <legend className="mb-0.5 text-[13px] font-medium text-ochre">
+            {t('locations.customFilters')}
+          </legend>
+          {customFilters.map((filter) => (
+            <FilterCheck
+              key={filter}
+              id={`${uid}-tag-${filter}`}
+              label={filter}
+              checked={tags.has(filter)}
+              color={Object.hasOwn(tagColors, filter) ? tagColors[filter] : undefined}
+              onChange={() => toggleTagFilter(filter)}
+            />
+          ))}
+        </fieldset>
+      )}
+      <div className="grid">
+        <FilterCheck
+          id={`${uid}-dimmed-include`}
+          label={t('locations.dimmedFilter')}
+          checked={dimmedMode !== 'hide'}
+          disabled={dimmedMode === 'only'}
+          onChange={() => setDimmedMode(dimmedMode === 'hide' ? 'all' : 'hide')}
+        />
+        <FilterCheck
+          id={`${uid}-dimmed-only`}
+          label={t('locations.onlyDimmed')}
+          checked={dimmedMode === 'only'}
+          onChange={() => setDimmedMode(dimmedMode === 'only' ? 'all' : 'only')}
+        />
+      </div>
+    </div>
+  );
+}
+
 const LocationRow = memo(function LocationRow({
   location,
   name,
@@ -112,9 +215,15 @@ const LocationRow = memo(function LocationRow({
   useRenderCount('LocationRow');
   const metaId = useId();
   const { t } = useI18n();
+  const annotation = useAnnotationsStore((s) =>
+    Object.hasOwn(s.annotations, location.id) ? s.annotations[location.id] : undefined,
+  );
+  const statusColors = useSettingsStore((s) => s.statusColors);
+  const tagColors = useSettingsStore((s) => s.tagColors);
+  const tint = personalTint(annotation, statusColors, tagColors);
   const categoryLabel = t(`locations.category.${location.category}` as MessageKey);
   return (
-    <li>
+    <li className={cn(annotation?.dimmed && 'opacity-60')}>
       <button
         type="button"
         data-location-row={location.id}
@@ -139,6 +248,13 @@ const LocationRow = memo(function LocationRow({
             {categoryLabel} · {faction ?? t('locations.noFaction')}
           </span>
         </span>
+        {tint && (
+          <span
+            aria-hidden="true"
+            className="size-2.5 shrink-0 rounded-full border border-rule-strong"
+            style={{ backgroundColor: tint }}
+          />
+        )}
       </button>
     </li>
   );
@@ -147,6 +263,10 @@ const LocationRow = memo(function LocationRow({
 export function LocationsPanel({ active = true }: { active?: boolean }) {
   const query = useGameLocationsStore((s) => s.query);
   const hiddenCategories = useGameLocationsStore((s) => s.hiddenCategories);
+  const statuses = useGameLocationsStore((s) => s.statuses);
+  const tags = useGameLocationsStore((s) => s.tags);
+  const dimmedMode = useGameLocationsStore((s) => s.dimmedMode);
+  const annotations = useAnnotationsStore((s) => s.annotations);
   const selectedId = useGameLocationsStore((s) => s.selectedId);
   const setQuery = useGameLocationsStore((s) => s.setQuery);
   const resetFilters = useGameLocationsStore((s) => s.resetFilters);
@@ -161,10 +281,16 @@ export function LocationsPanel({ active = true }: { active?: boolean }) {
 
   const naming = useMemo(() => ({ mode: nomenclature, locale }), [nomenclature, locale]);
   const sortedLocations = useMemo(() => sortLocations(GAME_LOCATIONS, naming), [naming]);
-  const filters = useMemo(() => ({ query, hiddenCategories }), [query, hiddenCategories]);
+  const filters = useMemo(
+    () => ({ query, hiddenCategories, statuses, tags, dimmedMode }),
+    [query, hiddenCategories, statuses, tags, dimmedMode],
+  );
   const results = useMemo(
-    () => filterLocations(sortedLocations, filters, naming),
-    [sortedLocations, filters, naming],
+    () =>
+      filterLocations(sortedLocations, filters, naming, (id) =>
+        Object.hasOwn(annotations, id) ? annotations[id] : undefined,
+      ),
+    [sortedLocations, filters, naming, annotations],
   );
 
   const hiddenCount = hiddenCategories.size;
@@ -266,7 +392,14 @@ export function LocationsPanel({ active = true }: { active?: boolean }) {
         data-slot="locations-categories-body"
         className="scrollbar-themed max-h-[clamp(8rem,35vh,18rem)] shrink-0 overflow-y-auto overscroll-contain pr-1"
       >
-        <div className="px-2 pb-1">{open && <CategoryFilters />}</div>
+        <div className="px-2 pb-1">
+          {open && (
+            <>
+              <CategoryFilters />
+              <PersonalFilters />
+            </>
+          )}
+        </div>
       </div>
 
       <p role="status" className="shrink-0 text-[13px] text-ochre">

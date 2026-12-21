@@ -32,6 +32,8 @@ export const ptBR: MessageCatalog = {
   'toolbar.exportEmptyHint': 'Não há marcadores para exportar',
   'toolbar.settings': 'Configurações',
   'toolbar.settingsHint': 'Abrir as configurações',
+  'toolbar.help': 'Ajuda',
+  'toolbar.helpHint': 'Abrir o guia de uso',
 
   'map.aria': 'Mapa de Kenshi',
   'map.keysHelp':
@@ -178,10 +180,34 @@ export const ptBR: MessageCatalog = {
   'markers.category.loot': 'Saque',
   'markers.category.poi': 'Ponto de interesse',
   'markers.category.other': 'Outro',
+  'markers.status.none': 'Sem status',
   'markers.status.to_explore': 'A explorar',
   'markers.status.in_progress': 'Em andamento',
   'markers.status.visited': 'Visitado',
   'markers.status.abandoned': 'Abandonado',
+  'markers.customStatuses': 'Status personalizados',
+  'markers.customStatusPlaceholder': 'Novo status…',
+  'markers.customStatusAdd': 'Criar status',
+  'markers.customStatusRemove': 'Excluir o status {name}',
+  'markers.labelStyle.section': 'Rótulo no mapa',
+  'markers.labelStyle.useGlobal': 'Configuração geral',
+  'markers.labelStyle.position': 'Posição do nome',
+  'markers.labelStyle.top': 'Acima',
+  'markers.labelStyle.bottom': 'Abaixo',
+  'markers.labelStyle.hidden': 'Oculto',
+  'markers.labelStyle.size': 'Tamanho do texto',
+  'markers.labelStyle.color': 'Cor do texto',
+  'markers.labelStyle.font': 'Fonte do texto',
+
+  'locations.personalSection': 'Acompanhamento pessoal',
+  'locations.personalStatus': 'Status',
+  'locations.personalTags': 'Filtros personalizados',
+  'locations.dimToggle': 'Atenuar no mapa',
+  'locations.dimmedFilter': 'Incluir locais atenuados',
+  'locations.onlyDimmed': 'Apenas os atenuados',
+  'locations.statusFilter': 'Status pessoal',
+  'locations.customFilters': 'Filtros personalizados',
+  'locations.resetPersonal': 'Limpar acompanhamento',
   'markers.shape.circle': 'Círculo',
   'markers.shape.square': 'Quadrado',
   'markers.shape.triangle': 'Triângulo',
@@ -275,6 +301,8 @@ export const ptBR: MessageCatalog = {
   'settings.tab.theme': 'Tema',
   'settings.tab.map': 'Mapa',
   'settings.tab.icons': 'Ícones',
+  'settings.tab.labels': 'Rótulos e cores',
+  'settings.tab.fonts': 'Fontes',
   'settings.tab.shortcuts': 'Atalhos',
   'settings.language.heading': 'Idioma da interface',
   'settings.language.desc':
@@ -299,6 +327,64 @@ export const ptBR: MessageCatalog = {
   'settings.theme.desc':
     'Muda a aparência geral (cores, bordas, densidade e transparência) sem afetar o mapa nem seus dados.',
   'settings.theme.count': { one: '{count} tema disponível', other: '{count} temas disponíveis' },
+  'settings.theme.createBtn': 'Criar meu tema',
+  'settings.theme.creatorTitle': 'Tema personalizado',
+  'settings.theme.creatorName': 'Nome do tema',
+  'settings.theme.creatorNamePlaceholder': 'Minha interface',
+  'settings.theme.colorBg': 'Fundo principal',
+  'settings.theme.colorPanel': 'Painéis',
+  'settings.theme.colorControl': 'Campos e botões',
+  'settings.theme.colorText': 'Texto principal',
+  'settings.theme.colorMuted': 'Texto secundário',
+  'settings.theme.colorAccent': 'Cor de destaque',
+  'settings.theme.colorBorder': 'Bordas',
+  'settings.theme.opacity': 'Opacidade dos painéis',
+  'settings.theme.radius': 'Arredondamento dos cantos',
+  'settings.theme.defaultFont': 'Fonte padrão',
+  'settings.theme.contrastInfo': 'Contraste entre texto e painel: {ratio}:1',
+  'settings.theme.deleteCustom': 'Excluir este tema',
+
+  'settings.fonts.heading': 'Fontes da interface',
+  'settings.fonts.desc':
+    'Cada tema tem sua própria fonte, mas você pode escolher uma diferente para cada área.',
+  'settings.fonts.themeDefault': 'Fonte do tema',
+  'settings.fonts.resetAll': 'Restaurar as fontes do tema',
+  'settings.fonts.zone.headings': 'Títulos',
+  'settings.fonts.zone.controls': 'Menus e botões',
+  'settings.fonts.zone.lists': 'Listas e detalhes',
+  'settings.fonts.zone.status': 'Barra de status',
+  'settings.fonts.zone.cityLabels': 'Rótulos das cidades',
+  'settings.fonts.zone.markerLabels': 'Rótulos dos marcadores',
+
+  'settings.labels.heading': 'Rótulos dos marcadores',
+  'settings.labels.desc':
+    'Configuração geral do nome exibido ao lado dos seus marcadores no mapa. Você pode alterá-la para cada marcador individualmente.',
+  'settings.colors.heading': 'Cores dos status e filtros',
+  'settings.colors.desc':
+    'Escolha a cor dos locais e de seus indicadores de acordo com o status ou o filtro personalizado atribuído a eles.',
+  'settings.dimmed.heading': 'Locais atenuados',
+  'settings.dimmed.desc':
+    'Opacidade dos locais oficiais que você escolhe deixar em segundo plano no mapa (0 % = ocultos).',
+
+  'help.title': 'Guia de uso',
+  'help.intro':
+    'Boas-vindas ao Kenshi Map. Tudo funciona diretamente no seu navegador: suas bases, notas e preferências ficam salvas no seu dispositivo, sem precisar de conta nem de servidor.',
+  'help.nav.title': 'Navegar pelo mapa',
+  'help.nav.body':
+    'Mantenha o botão esquerdo do mouse pressionado para mover o mapa e use a roda (ou os botões + / −) para aproximar e afastar. Clique em uma cidade ou em um marcador no painel esquerdo para centralizar a visualização nesse ponto e destacá-lo. No teclado, use as setas para se mover, + / − para ajustar o zoom e 0 (ou Home) para centralizar o mapa.',
+  'help.locations.title': 'Locais oficiais de Kenshi',
+  'help.locations.body':
+    'Os 304 locais oficiais do jogo estão organizados por categoria e podem ser buscados por nome ou facção. Ao clicar em um local (como The Hub), você pode atribuir um status a ele (por exemplo, Visitado para deixá-lo verde), associar seus filtros personalizados ou atenuá-lo no mapa, aumentando a transparência.',
+  'help.markers.title': 'Bases e marcadores pessoais',
+  'help.markers.body':
+    'Ative “Adicionar um marcador” (ou pressione M) e clique no mapa. Antes mesmo de salvar, você pode arrastar a prévia para ajustar a posição ou usar as setas do formulário. Escolha a forma, o ícone (Kenshi ou Lucide), as cores (incluindo transparente), os status e filtros personalizados e o estilo do nome exibido ao lado do marcador.',
+  'help.share.title': 'Salvamento local e compartilhamento multijogador',
+  'help.share.body':
+    'Seus marcadores, filtros e o acompanhamento dos locais são salvos automaticamente no seu dispositivo. Use “Exportar” para salvar um arquivo JSON e compartilhá-lo com seus aliados. Depois, use “Importar” para mesclar as bases do seu grupo sem sobrescrever seu trabalho.',
+  'help.customize.title': 'Personalização completa',
+  'help.customize.body':
+    'Abra as Configurações para escolher separadamente o idioma da interface, os nomes de Kenshi em inglês ou com tradução oficial, o tema visual (ou criar o seu), a fonte de cada área, o mapa de fundo, o pacote de ícones, as cores dos status e os atalhos do teclado.',
+
   'settings.map.heading': 'Aparência do mapa',
   'settings.map.desc':
     'Troca o mapa de fundo sem perder o zoom, os filtros e o alinhamento exato de todos os marcadores.',

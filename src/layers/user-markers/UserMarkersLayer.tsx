@@ -1,5 +1,6 @@
 import { memo, type ComponentType, type KeyboardEvent } from 'react';
 import { useShallow } from 'zustand/react/shallow';
+import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useI18n } from '@/i18n';
 import { refuseWhileDrafting } from '@/features/markers/ui/draftGuard';
 import { rememberMarkerOrigin } from '@/features/markers/ui/focusReturn';
@@ -22,7 +23,8 @@ import type { LayerRenderProps } from '@/layers/types';
 import { useRenderCount } from '@/map/debug/renderCounts';
 import { MapAnchor } from '@/map/viewport/MapAnchor';
 import { revealOnKeyboardFocus } from '@/map/viewport/revealOnFocus';
-import { markerById } from '@/features/markers/model/marker';
+import { markerById, type MarkerDraft } from '@/features/markers/model/marker';
+import { fontStackFor } from '@/themes/fontCatalog';
 import { useMarkerDrag } from '@/features/markers/ui/useMarkerDrag';
 import { usePreviewDrag } from '@/features/markers/ui/usePreviewDrag';
 
@@ -43,6 +45,42 @@ function locateMarker(layer: Element, id: string): HTMLElement | null {
     (element) => element.getAttribute('data-marker-id') === id,
   );
   return anchor?.querySelector<HTMLElement>('[data-marker-hit]') ?? null;
+}
+
+type LabelSource = Pick<
+  MarkerDraft,
+  'name' | 'size' | 'labelPosition' | 'labelSize' | 'labelColor' | 'labelFont'
+>;
+
+function MarkerLabel({ source }: { source: LabelSource }) {
+  const defaults = useSettingsStore((s) => s.markerLabelDefaults);
+  const position = source.labelPosition ?? defaults.position;
+  if (position === 'hidden' || source.name.trim() === '') return null;
+  const font = source.labelFont ?? defaults.font;
+  const offset = source.size / 2 + 6;
+  return (
+    <span
+      data-marker-label=""
+      data-label-pos={position}
+      aria-hidden="true"
+      style={{
+        position: 'absolute',
+        left: 0,
+        transform: 'translateX(-50%)',
+        ...(position === 'top' ? { bottom: offset } : { top: offset }),
+        fontSize: source.labelSize ?? defaults.size,
+        color: source.labelColor ?? defaults.color,
+        fontFamily: font ? fontStackFor(font) : undefined,
+        background: 'color-mix(in srgb, var(--ink) 82%, transparent)',
+        padding: '1px 5px',
+        borderRadius: '3px',
+        whiteSpace: 'nowrap',
+        pointerEvents: 'none',
+      }}
+    >
+      {source.name}
+    </span>
+  );
 }
 
 function hitStyle(size: number) {
@@ -76,6 +114,7 @@ const MarkerItem = memo(function MarkerItem({ id }: { id: string }) {
     openStore(id);
     rememberMarkerOrigin(id, 'map');
   };
+  const defaultLabelPosition = useSettingsStore((s) => s.markerLabelDefaults.position);
   const tabIndex = useRovingTabIndex(rovingStore, id);
   const { onPointerDown, onClickCapture, livePosition, dragging } = useMarkerDrag(id);
   if (!marker) return null;
@@ -132,13 +171,16 @@ const MarkerItem = memo(function MarkerItem({ id }: { id: string }) {
         iconColor={shown.iconColor}
         selected={selected}
       />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 max-w-48 -translate-x-1/2 truncate rounded-sm border border-rule-strong bg-ink px-1.5 py-0.5 text-xs whitespace-nowrap text-sand opacity-0 peer-hover:opacity-100 peer-focus-visible:opacity-100"
-        style={{ top: Math.max(shown.size, MIN_HIT_SIZE) / 2 + LABEL_GAP }}
-      >
-        {shown.name}
-      </span>
+      <MarkerLabel source={shown} />
+      {(shown.labelPosition ?? defaultLabelPosition) === 'hidden' && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 max-w-48 -translate-x-1/2 truncate rounded-sm border border-rule-strong bg-ink px-1.5 py-0.5 text-xs whitespace-nowrap text-sand opacity-0 peer-hover:opacity-100 peer-focus-visible:opacity-100"
+          style={{ top: Math.max(shown.size, MIN_HIT_SIZE) / 2 + LABEL_GAP }}
+        >
+          {shown.name}
+        </span>
+      )}
     </MapAnchor>
   );
 });
@@ -168,6 +210,7 @@ function PreviewMarker() {
         iconColor={draft.iconColor}
         preview
       />
+      <MarkerLabel source={draft} />
     </MapAnchor>
   );
 }

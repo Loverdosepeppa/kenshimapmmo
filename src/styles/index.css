@@ -81,12 +81,47 @@
   }
   body {
     @apply bg-background font-sans text-foreground tabular-nums;
+    font-family: var(--font-lists);
   }
   h1,
   h2,
   h3 {
+    font-family: var(--font-headings);
     font-weight: var(--font-display-weight);
     letter-spacing: var(--letter-spacing-heading);
+  }
+  button,
+  [role='tab'],
+  [role='toolbar'],
+  select {
+    font-family: var(--font-controls);
+  }
+  footer[data-slot='status-bar'] {
+    font-family: var(--font-status);
+  }
+}
+
+[data-marker-label] {
+  font-family: var(--font-marker-labels);
+}
+
+@keyframes marker-select-pulse {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+[data-marker-pulse] {
+  animation: marker-select-pulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-marker-pulse] {
+    animation: none !important;
   }
 }
 

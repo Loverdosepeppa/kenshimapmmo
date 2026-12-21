@@ -3,7 +3,6 @@ import {
   MARKER_CATEGORIES,
   MARKER_STATUSES,
   type MarkerCategory,
-  type MarkerStatus,
   type UserMarker,
 } from './marker';
 
@@ -13,7 +12,7 @@ export type MarkerSort = (typeof SORT_KEYS)[number];
 export type MarkerFilters = {
   query: string;
   categories: ReadonlySet<MarkerCategory>;
-  statuses: ReadonlySet<MarkerStatus>;
+  statuses: ReadonlySet<string>;
   tags: ReadonlySet<string>;
   sortBy: MarkerSort;
 };

@@ -42,6 +42,15 @@
   outline-offset: 2px;
 }
 
+[data-layer='game-locations'] [data-location-id][data-dimmed='true'] {
+  opacity: var(--dimmed-location-opacity, 0.28);
+}
+
+[data-layer='game-locations'] [data-location-id][data-tinted='true'] [data-pin-visual] {
+  border: 2px solid var(--pin-tint);
+  background: color-mix(in srgb, var(--pin-tint) 30%, var(--ink-raised));
+}
+
 [data-layer='game-locations'] [data-location-label] {
   position: absolute;
   left: 15px;
@@ -51,6 +60,7 @@
   border-radius: 2px;
   background: color-mix(in srgb, var(--ink) 80%, transparent);
   color: var(--sand);
+  font-family: var(--font-city-labels);
   font-size: 12px;
   line-height: 16px;
   white-space: nowrap;

@@ -3,8 +3,10 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
+  ChevronDown,
   CircleAlert,
   Plus,
+  RotateCcw,
   type LucideIcon,
 } from 'lucide-react';
 import {
@@ -32,11 +34,18 @@ import {
 import { Slider } from '@/components/ui/slider';
 import { Textarea } from '@/components/ui/textarea';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { useSettingsStore } from '@/features/settings/state/settingsStore';
+import {
+  cleanStatusName,
+  MAX_STATUS_NAME_LENGTH,
+} from '@/features/user-annotations/model/annotations';
+import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
 import { normalizeText } from '@/lib/normalizeText';
 import { focusProgrammatically } from '@/lib/programmaticFocus';
 import { isImeComposing } from '@/lib/shortcuts/guards';
 import { cn } from '@/lib/utils';
+import { FONT_CATALOG } from '@/themes/fontCatalog';
 import { cleanFilterName, hasFilterName } from '../model/customFilters';
 import {
   MARKER_CATEGORIES,
@@ -46,10 +55,12 @@ import {
   MARKER_SHAPES,
   MARKER_STATUSES,
   MAX_DESCRIPTION_LENGTH,
+  MAX_LABEL_SIZE,
   MAX_MARKER_SIZE,
   MAX_NAME_LENGTH,
   MAX_TAGS,
   MAX_TAG_LENGTH,
+  MIN_LABEL_SIZE,
   MIN_MARKER_SIZE,
   type DraftErrorCode,
   type MarkerCategory,
@@ -64,7 +75,7 @@ import { DraftConflictDialog } from './DraftConflictDialog';
 import { rememberFormField } from './formFocus';
 import { HiddenByFiltersNote } from './HiddenByFiltersNote';
 import { MarkerIcon } from './MarkerIcon';
-import { categoryKey, colorKey, iconKey, shapeKey, statusKey } from './markerLabels';
+import { categoryKey, colorKey, iconKey, shapeKey, statusLabel } from './markerLabels';
 import { ShapeGlyph } from './ShapeGlyph';
 import { swatchStyle } from './swatchStyle';
 
@@ -81,6 +92,13 @@ const NUDGE_STEP = 0.004;
 const NUDGE_STEP_FAST = 0.015;
 
 const NAME_ERRORS: readonly DraftErrorCode[] = ['nameRequired', 'nameTooLong'];
+
+const GLOBAL_VALUE = '__global__';
+const LABEL_POSITIONS = ['top', 'bottom', 'hidden'] as const;
+const LABEL_SIZES = Array.from(
+  { length: MAX_LABEL_SIZE - MIN_LABEL_SIZE + 1 },
+  (_, index) => MIN_LABEL_SIZE + index,
+);
 
 const NUDGES: readonly {
   id: 'north' | 'west' | 'south' | 'east';
@@ -184,10 +202,15 @@ export function MarkerForm() {
   const updateDraft = useMarkersStore((s) => s.updateDraft);
   const nudgeDraftPosition = useMarkersStore((s) => s.nudgeDraftPosition);
   const addCustomFilter = useMarkersStore((s) => s.addCustomFilter);
+  const customStatuses = useAnnotationsStore((s) => s.customStatuses);
+  const addCustomStatus = useAnnotationsStore((s) => s.addCustomStatus);
+  const labelDefaults = useSettingsStore((s) => s.markerLabelDefaults);
   const { t } = useI18n();
   const [texts, setTexts] = useState<FieldTexts>(NO_TEXTS);
   const [shown, setShown] = useState<FieldShown>(NO_ERRORS);
   const [newFilter, setNewFilter] = useState('');
+  const [newStatus, setNewStatus] = useState('');
+  const [labelOpen, setLabelOpen] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const uid = useId();
 
@@ -218,6 +241,11 @@ export function MarkerForm() {
     tags: `${uid}-tags`,
     position: `${uid}-position`,
     positionHint: `${uid}-position-hint`,
+    labelPanel: `${uid}-label-panel`,
+    labelPosition: `${uid}-label-position`,
+    labelSize: `${uid}-label-size`,
+    labelColor: `${uid}-label-color`,
+    labelFont: `${uid}-label-font`,
   };
   const fieldIds: Record<ColorField, string> = { color: ids.hex, iconColor: ids.iconHex };
 
@@ -326,6 +354,29 @@ export function MarkerForm() {
     submitNewFilter();
   };
 
+  const statusIds = [
+    ...MARKER_STATUSES.map(({ id }) => id),
+    ...customStatuses.filter((name) => !MARKER_STATUSES.some(({ id }) => id === name)),
+  ];
+  if (!statusIds.includes(draft.status)) statusIds.push(draft.status);
+
+  const submitNewStatus = () => {
+    const name = cleanStatusName(newStatus);
+    if (name === null) return;
+    const known = useAnnotationsStore
+      .getState()
+      .customStatuses.find((existing) => normalizeText(existing) === normalizeText(name));
+    if (known === undefined && !addCustomStatus(name)) return;
+    updateDraft({ status: known ?? name });
+    setNewStatus('');
+  };
+
+  const onNewStatusKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (isImeComposing(event) || event.key !== 'Enter') return;
+    event.preventDefault();
+    submitNewStatus();
+  };
+
   const nudge = (event: MouseEvent<HTMLButtonElement>, du: number, dv: number) => {
     const step = event.shiftKey ? NUDGE_STEP_FAST : NUDGE_STEP;
     nudgeDraftPosition(du * step, dv * step);
@@ -431,22 +482,41 @@ export function MarkerForm() {
               <Label htmlFor={ids.status}>{t('markers.field.status')}</Label>
               <Select
                 value={draft.status}
-                onValueChange={(id) => {
-                  const status = findById(MARKER_STATUSES, id);
-                  if (status) updateDraft({ status: status.id as MarkerStatus });
-                }}
+                onValueChange={(id) => updateDraft({ status: id as MarkerStatus })}
               >
                 <SelectTrigger id={ids.status}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {MARKER_STATUSES.map(({ id }) => (
+                  {statusIds.map((id) => (
                     <SelectItem key={id} value={id}>
-                      {t(statusKey(id))}
+                      {statusLabel(id, t)}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
+              <div className="flex items-center gap-1">
+                <Input
+                  autoComplete="off"
+                  maxLength={MAX_STATUS_NAME_LENGTH}
+                  placeholder={t('markers.customStatusPlaceholder')}
+                  aria-label={t('markers.customStatusPlaceholder')}
+                  value={newStatus}
+                  onChange={(event) => setNewStatus(event.target.value)}
+                  onKeyDown={onNewStatusKeyDown}
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  aria-label={t('markers.customStatusAdd')}
+                  title={t('markers.customStatusAdd')}
+                  disabled={cleanStatusName(newStatus) === null}
+                  onClick={submitNewStatus}
+                >
+                  <Plus />
+                </Button>
+              </div>
             </Field>
           </div>
 
@@ -615,6 +685,114 @@ export function MarkerForm() {
                   <Plus />
                 </Button>
               </div>
+            </div>
+          </Field>
+
+          <Field>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              aria-expanded={labelOpen}
+              aria-controls={ids.labelPanel}
+              className="justify-between px-2"
+              onClick={() => setLabelOpen((value) => !value)}
+            >
+              {t('markers.labelStyle.section')}
+              <ChevronDown aria-hidden="true" className={cn(!labelOpen && '-rotate-90')} />
+            </Button>
+            <div id={ids.labelPanel} hidden={!labelOpen} className="grid gap-3 px-2">
+              <Field>
+                <Label htmlFor={ids.labelPosition}>{t('markers.labelStyle.position')}</Label>
+                <Select
+                  value={draft.labelPosition ?? GLOBAL_VALUE}
+                  onValueChange={(value) =>
+                    updateDraft({
+                      labelPosition: LABEL_POSITIONS.find((position) => position === value),
+                    })
+                  }
+                >
+                  <SelectTrigger id={ids.labelPosition}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={GLOBAL_VALUE}>{t('markers.labelStyle.useGlobal')}</SelectItem>
+                    {LABEL_POSITIONS.map((position) => (
+                      <SelectItem key={position} value={position}>
+                        {t(`markers.labelStyle.${position}` as MessageKey)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field>
+                <Label htmlFor={ids.labelSize}>{t('markers.labelStyle.size')}</Label>
+                <Select
+                  value={draft.labelSize === undefined ? GLOBAL_VALUE : String(draft.labelSize)}
+                  onValueChange={(value) =>
+                    updateDraft({ labelSize: value === GLOBAL_VALUE ? undefined : Number(value) })
+                  }
+                >
+                  <SelectTrigger id={ids.labelSize}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={GLOBAL_VALUE}>{t('markers.labelStyle.useGlobal')}</SelectItem>
+                    {LABEL_SIZES.map((size) => (
+                      <SelectItem key={size} value={String(size)}>
+                        {size} px
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field>
+                <Label htmlFor={ids.labelColor}>{t('markers.labelStyle.color')}</Label>
+                <div className="flex items-center gap-2">
+                  <input
+                    id={ids.labelColor}
+                    type="color"
+                    value={draft.labelColor ?? labelDefaults.color}
+                    onChange={(event) => updateDraft({ labelColor: event.target.value.toLowerCase() })}
+                    className="h-9 w-14 cursor-pointer rounded-[2px] border border-rule bg-ink p-0.5 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    aria-label={t('markers.labelStyle.useGlobal')}
+                    title={t('markers.labelStyle.useGlobal')}
+                    disabled={draft.labelColor === undefined}
+                    onClick={() => updateDraft({ labelColor: undefined })}
+                  >
+                    <RotateCcw />
+                  </Button>
+                  {draft.labelColor === undefined && (
+                    <span className="text-[13px] text-ochre">{t('markers.labelStyle.useGlobal')}</span>
+                  )}
+                </div>
+              </Field>
+              <Field>
+                <Label htmlFor={ids.labelFont}>{t('markers.labelStyle.font')}</Label>
+                <Select
+                  value={draft.labelFont ?? GLOBAL_VALUE}
+                  onValueChange={(value) =>
+                    updateDraft({ labelFont: FONT_CATALOG.find((font) => font.id === value)?.id })
+                  }
+                >
+                  <SelectTrigger id={ids.labelFont}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={GLOBAL_VALUE}>{t('markers.labelStyle.useGlobal')}</SelectItem>
+                    {FONT_CATALOG.map((font) => (
+                      <SelectItem key={font.id} value={font.id}>
+                        {font.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
             </div>
           </Field>
 

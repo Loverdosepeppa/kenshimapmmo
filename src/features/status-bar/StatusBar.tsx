@@ -130,6 +130,7 @@ export function StatusBar() {
 
   return (
     <footer
+      data-slot="status-bar"
       aria-label={t('status.aria')}
       className="col-span-full flex h-7 items-center gap-4 border-t border-rule bg-ink-raised px-3 text-xs text-ochre"
     >

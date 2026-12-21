@@ -16,7 +16,8 @@ export const ICON_PACK_CATALOG: readonly IconPackEntry[] = [
   ...(rawCatalog as IconPackEntry[]),
 ].sort((a, b) => a.order - b.order);
 
-export const DEFAULT_ICON_PACK_ID = ICON_PACK_CATALOG[0]?.id ?? 'icons-0';
+export const DEFAULT_ICON_PACK_ID =
+  ICON_PACK_CATALOG.find((p) => p.id === 'icons-1')?.id ?? ICON_PACK_CATALOG[0]?.id ?? 'icons-0';
 
 const PACK_BY_ID = new Map<string, IconPackEntry>(ICON_PACK_CATALOG.map((p) => [p.id, p]));
 

@@ -4,6 +4,9 @@ import { createRoot } from 'react-dom/client';
 import '@/styles/index.css';
 import App from '@/app/App';
 import { USER_DB_NAME, openUserMarkersDb } from '@/features/markers/data/db';
+import { startAnnotationsPersistence } from '@/features/user-annotations/data/annotationsPersistence';
+import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
+import { registerExportExtras } from '@/lib/exportExtras';
 import { createCustomFiltersRepository } from '@/features/markers/data/customFiltersRepository';
 import { createMarkersRepository } from '@/features/markers/data/markersRepository';
 import {
@@ -13,9 +16,22 @@ import {
 } from '@/features/markers/data/persistence';
 import { openTabChannel } from '@/features/markers/data/tabSync';
 import { startLocationFiltersPersistence } from '@/features/game-locations/state/sessionFilters';
+import { useMarkersStore } from '@/features/markers/state/markersStore';
 import { startMarkerFiltersPersistence } from '@/features/markers/state/sessionFilters';
+import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
 
 startMarkerFiltersPersistence();
+useSharedCustomFilters.getState().setFilters(useMarkersStore.getState().customFilters);
+useSharedCustomFilters.getState().registerAdd((name) => useMarkersStore.getState().addCustomFilter(name));
+useMarkersStore.subscribe((state, prev) => {
+  if (state.customFilters !== prev.customFilters) {
+    useSharedCustomFilters.getState().setFilters(state.customFilters);
+  }
+});
+registerExportExtras(() => {
+  const { customStatuses, annotations } = useAnnotationsStore.getState();
+  return { customStatuses: [...customStatuses], locationAnnotations: Object.values(annotations) };
+});
 startLocationFiltersPersistence();
 
 createRoot(document.getElementById('root')!).render(
@@ -26,6 +42,7 @@ createRoot(document.getElementById('root')!).render(
 
 try {
   const db = openUserMarkersDb();
+  startAnnotationsPersistence(db);
   void startPersistence(createMarkersRepository(db), {
     syncWriter: createIdbSyncWriter(db),
     channel: openTabChannel(`${USER_DB_NAME}:sync`),

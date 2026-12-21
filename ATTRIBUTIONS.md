@@ -3,7 +3,11 @@
 ## Polices auto-hébergées
 
 - **Figtree** — SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
-- **Noto Sans** (ensembles `cyrillic`, `cyrillic-ext`, `latin-ext`) — SIL Open Font License 1.1 (`public/fonts/OFL-NotoSans.txt`).
+- **Noto Sans** — SIL Open Font License 1.1 (`public/fonts/OFL-NotoSans.txt`).
+- **Exo 2** — SIL Open Font License 1.1 (`public/fonts/OFL-Exo2.txt`).
+- **Noto Serif** — SIL Open Font License 1.1 (`public/fonts/OFL-NotoSerif.txt`).
+- **PT Sans Narrow** — SIL Open Font License 1.1 (`public/fonts/OFL-PTSansNarrow.txt`).
+- **JetBrains Mono** — SIL Open Font License 1.1 (`public/fonts/OFL-JetBrainsMono.txt`).
 
 ## Données géographiques et nomenclature Kenshi
 

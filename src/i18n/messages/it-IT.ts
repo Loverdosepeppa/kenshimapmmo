@@ -32,6 +32,8 @@ export const itIT: MessageCatalog = {
   'toolbar.exportEmptyHint': 'Nessun segnaposto da esportare',
   'toolbar.settings': 'Impostazioni',
   'toolbar.settingsHint': 'Apri le impostazioni',
+  'toolbar.help': 'Aiuto',
+  'toolbar.helpHint': 'Apri la guida all’uso',
 
   'map.aria': 'Mappa di Kenshi',
   'map.keysHelp':
@@ -187,10 +189,34 @@ export const itIT: MessageCatalog = {
   'markers.category.loot': 'Bottino',
   'markers.category.poi': 'Punto di interesse',
   'markers.category.other': 'Altro',
+  'markers.status.none': 'Nessuno stato',
   'markers.status.to_explore': 'Da esplorare',
   'markers.status.in_progress': 'In corso',
   'markers.status.visited': 'Visitato',
   'markers.status.abandoned': 'Abbandonato',
+  'markers.customStatuses': 'Stati personalizzati',
+  'markers.customStatusPlaceholder': 'Nuovo stato…',
+  'markers.customStatusAdd': 'Crea lo stato',
+  'markers.customStatusRemove': 'Elimina lo stato {name}',
+  'markers.labelStyle.section': 'Etichetta sulla mappa',
+  'markers.labelStyle.useGlobal': 'Impostazione generale',
+  'markers.labelStyle.position': 'Posizione del nome',
+  'markers.labelStyle.top': 'Sopra',
+  'markers.labelStyle.bottom': 'Sotto',
+  'markers.labelStyle.hidden': 'Nascosto',
+  'markers.labelStyle.size': 'Dimensione del testo',
+  'markers.labelStyle.color': 'Colore del testo',
+  'markers.labelStyle.font': 'Carattere del testo',
+
+  'locations.personalSection': 'I miei progressi',
+  'locations.personalStatus': 'Stato',
+  'locations.personalTags': 'Filtri personalizzati',
+  'locations.dimToggle': 'Attenua sulla mappa',
+  'locations.dimmedFilter': 'Includi i luoghi attenuati',
+  'locations.onlyDimmed': 'Solo luoghi attenuati',
+  'locations.statusFilter': 'Stato personale',
+  'locations.customFilters': 'Filtri personalizzati',
+  'locations.resetPersonal': 'Cancella i progressi',
   'markers.shape.circle': 'Cerchio',
   'markers.shape.square': 'Quadrato',
   'markers.shape.triangle': 'Triangolo',
@@ -287,6 +313,8 @@ export const itIT: MessageCatalog = {
   'settings.tab.theme': 'Tema',
   'settings.tab.map': 'Mappa',
   'settings.tab.icons': 'Icone',
+  'settings.tab.labels': 'Etichette e colori',
+  'settings.tab.fonts': 'Caratteri',
   'settings.tab.shortcuts': 'Scorciatoie',
 
   'settings.language.heading': 'Lingua dell’interfaccia',
@@ -317,6 +345,63 @@ export const itIT: MessageCatalog = {
     one: '{count} tema disponibile',
     other: '{count} temi disponibili',
   },
+  'settings.theme.createBtn': 'Crea il mio tema',
+  'settings.theme.creatorTitle': 'Tema personalizzato',
+  'settings.theme.creatorName': 'Nome del tema',
+  'settings.theme.creatorNamePlaceholder': 'La mia interfaccia',
+  'settings.theme.colorBg': 'Sfondo principale',
+  'settings.theme.colorPanel': 'Pannelli',
+  'settings.theme.colorControl': 'Campi e pulsanti',
+  'settings.theme.colorText': 'Testo principale',
+  'settings.theme.colorMuted': 'Testo secondario',
+  'settings.theme.colorAccent': 'Colore di risalto',
+  'settings.theme.colorBorder': 'Bordi',
+  'settings.theme.opacity': 'Opacità dei pannelli',
+  'settings.theme.radius': 'Arrotondamento degli angoli',
+  'settings.theme.defaultFont': 'Carattere predefinito',
+  'settings.theme.contrastInfo': 'Contrasto testo / pannello: {ratio}:1',
+  'settings.theme.deleteCustom': 'Elimina questo tema',
+
+  'settings.fonts.heading': 'Caratteri dell’interfaccia',
+  'settings.fonts.desc':
+    'Ogni tema ha il proprio carattere, ma puoi sceglierne uno diverso per ciascuna area, in modo indipendente.',
+  'settings.fonts.themeDefault': 'Carattere del tema',
+  'settings.fonts.resetAll': 'Ripristina i caratteri del tema',
+  'settings.fonts.zone.headings': 'Titoli',
+  'settings.fonts.zone.controls': 'Menu e pulsanti',
+  'settings.fonts.zone.lists': 'Elenchi e schede',
+  'settings.fonts.zone.status': 'Barra di stato',
+  'settings.fonts.zone.cityLabels': 'Etichette delle città',
+  'settings.fonts.zone.markerLabels': 'Etichette dei segnaposto',
+
+  'settings.labels.heading': 'Etichette dei segnaposto',
+  'settings.labels.desc':
+    'Imposta lo stile generale dei nomi che compaiono accanto ai tuoi segnaposto sulla mappa. Puoi modificarlo anche per ogni singolo segnaposto.',
+  'settings.colors.heading': 'Colori di stati e filtri',
+  'settings.colors.desc':
+    'Scegli i colori con cui evidenziare luoghi e indicatori in base allo stato o al filtro personalizzato.',
+  'settings.dimmed.heading': 'Luoghi attenuati',
+  'settings.dimmed.desc':
+    'Regola l’opacità dei luoghi ufficiali che vuoi mettere in secondo piano sulla mappa (0% li nasconde).',
+
+  'help.title': 'Guida all’uso',
+  'help.intro':
+    'Ti diamo il benvenuto su Kenshi Map. Tutto funziona direttamente nel browser: le tue basi, i tuoi appunti e le tue preferenze restano salvati sul tuo dispositivo, senza bisogno di un account o di un server.',
+  'help.nav.title': 'Muoversi sulla mappa',
+  'help.nav.body':
+    'Tieni premuto il pulsante sinistro del mouse per spostare la mappa e usa la rotellina (o i pulsanti + / −) per lo zoom. Fai clic su una città o un segnaposto nel pannello a sinistra per centrare la vista su quel punto ed evidenziarlo. Da tastiera, usa le frecce per spostarti, + / − per lo zoom e 0 (o Home) per ricentrare.',
+  'help.locations.title': 'Luoghi ufficiali di Kenshi',
+  'help.locations.body':
+    'I 304 luoghi ufficiali del gioco sono suddivisi per categoria e puoi cercarli per nome o fazione. Fai clic su un luogo, come The Hub, per assegnargli uno stato (per esempio Visitato, che lo colora di verde), associargli i tuoi filtri personalizzati o renderlo meno visibile sulla mappa riducendone l’opacità.',
+  'help.markers.title': 'Basi e segnaposto personali',
+  'help.markers.body':
+    'Seleziona «Aggiungi un segnaposto» (o premi M), poi fai clic sulla mappa. Prima di salvare puoi trascinare l’anteprima per sistemarne la posizione oppure usare le frecce direzionali nel modulo. Scegli la forma, l’icona (Kenshi o Lucide), i colori (anche trasparente), gli stati e i filtri personalizzati, oltre allo stile del nome che compare accanto al segnaposto.',
+  'help.share.title': 'Salvataggi locali e condivisione con altri giocatori',
+  'help.share.body':
+    'I tuoi segnaposto, i filtri e i progressi nei luoghi vengono salvati automaticamente sul dispositivo. Usa «Esporta» per creare un file JSON da condividere con i tuoi alleati, poi «Importa» per unire le basi del gruppo senza sovrascrivere il lavoro già fatto.',
+  'help.customize.title': 'Personalizza ogni dettaglio',
+  'help.customize.body':
+    'Apri le Impostazioni per scegliere la lingua dell’interfaccia, i nomi di Kenshi in inglese o nelle traduzioni ufficiali, il tema grafico (o crearne uno tuo), il carattere di ogni area, la mappa di base, il pacchetto di icone, i colori degli stati e le scorciatoie da tastiera. Ogni impostazione è indipendente dalle altre.',
 
   'settings.map.heading': 'Aspetto della mappa',
   'settings.map.desc':

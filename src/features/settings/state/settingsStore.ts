@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { LocaleId } from '@/i18n/types';
+import { isForbiddenKey } from '@/lib/forbiddenKeys';
 import {
   defaultShortcutsConfig,
   findShortcutConflict,
@@ -8,21 +9,50 @@ import {
 import type { ShortcutActionId, ShortcutsConfig } from '@/lib/shortcuts/types';
 import { DEFAULT_ICON_PACK_ID, isKnownIconPackId } from '@/icons/iconCatalog';
 import { DEFAULT_MAP_ID, isKnownMapId } from '@/map/mapCatalog';
-import { applyThemeToDocument, DEFAULT_THEME_ID, isKnownThemeId } from '@/themes/themeCatalog';
+import { refreshLabelMetrics } from '@/map/viewport/labelFlip';
+import { emptyFontOverrides, type FontZoneId, type FontZoneOverrides } from '@/themes/fontCatalog';
 import {
+  applyThemeToDocument,
+  DEFAULT_THEME_ID,
+  isKnownThemeId,
+  type CustomThemeInput,
+} from '@/themes/themeCatalog';
+import {
+  clampDimmedOpacity,
+  DEFAULT_MARKER_LABELS,
+  DEFAULT_STATUS_COLORS,
+  loadStoredCustomThemes,
+  loadStoredDimmedOpacity,
+  loadStoredFontOverrides,
   loadStoredIconPackId,
   loadStoredLocale,
   loadStoredMapId,
+  loadStoredMarkerLabelDefaults,
   loadStoredNomenclature,
   loadStoredShortcuts,
+  loadStoredStatusColors,
+  loadStoredTagColors,
   loadStoredThemeId,
+  MAX_COLOR_ENTRIES,
+  MAX_COLOR_KEY_LENGTH,
+  MAX_CUSTOM_THEMES,
+  markerLabelDefaultsSchema,
+  normalizeHexColor,
+  parseCustomTheme,
   resetOneShortcut,
+  saveStoredCustomThemes,
+  saveStoredDimmedOpacity,
+  saveStoredFontOverrides,
   saveStoredIconPackId,
   saveStoredLocale,
   saveStoredMapId,
+  saveStoredMarkerLabelDefaults,
   saveStoredNomenclature,
   saveStoredShortcuts,
+  saveStoredStatusColors,
+  saveStoredTagColors,
   saveStoredThemeId,
+  type MarkerLabelDefaults,
   type NomenclatureMode,
 } from '../model/settings';
 
@@ -33,7 +63,14 @@ export interface SettingsState {
   mapId: string;
   iconPackId: string;
   shortcuts: ShortcutsConfig;
+  fontOverrides: FontZoneOverrides;
+  customThemes: CustomThemeInput[];
+  markerLabelDefaults: MarkerLabelDefaults;
+  statusColors: Record<string, string>;
+  tagColors: Record<string, string>;
+  dimmedLocationOpacity: number;
   settingsOpen: boolean;
+  helpOpen: boolean;
   setLocale(locale: LocaleId): void;
   setNomenclature(mode: NomenclatureMode): void;
   setThemeId(themeId: string): void;
@@ -43,7 +80,19 @@ export interface SettingsState {
   setShortcutBinding(actionId: ShortcutActionId, shortcutId: string | null): boolean;
   resetShortcutBinding(actionId: ShortcutActionId): void;
   resetAllShortcuts(): void;
+  setFontOverride(zone: FontZoneId, fontId: FontZoneOverrides[FontZoneId]): void;
+  resetFontOverrides(): void;
+  saveCustomTheme(input: CustomThemeInput): boolean;
+  deleteCustomTheme(id: string): void;
+  setMarkerLabelDefaults(patch: Partial<MarkerLabelDefaults>): void;
+  resetMarkerLabelDefaults(): void;
+  setStatusColor(statusId: string, color: string): boolean;
+  resetStatusColor(statusId: string): void;
+  setTagColor(tag: string, color: string): boolean;
+  removeTagColor(tag: string): void;
+  setDimmedLocationOpacity(value: number): void;
   setSettingsOpen(open: boolean): void;
+  setHelpOpen(open: boolean): void;
 }
 
 function applyLocaleToDocument(locale: LocaleId): void {
@@ -52,11 +101,37 @@ function applyLocaleToDocument(locale: LocaleId): void {
   }
 }
 
+function applyDimmedOpacity(value: number): void {
+  if (typeof document !== 'undefined') {
+    document.documentElement.style.setProperty('--dimmed-location-opacity', String(value));
+  }
+}
+
+function applyTheming(
+  themeId: string,
+  customThemes: readonly CustomThemeInput[],
+  fontOverrides: FontZoneOverrides,
+): void {
+  applyThemeToDocument(themeId, customThemes, fontOverrides);
+  refreshLabelMetrics();
+  if (typeof document !== 'undefined') {
+    void document.fonts?.ready.then(refreshLabelMetrics, () => undefined);
+  }
+}
+
+function validColorKey(key: string): boolean {
+  return key.length > 0 && key.length <= MAX_COLOR_KEY_LENGTH && !isForbiddenKey(key);
+}
+
 export const useSettingsStore = create<SettingsState>((set, get) => {
   const initialLocale = loadStoredLocale();
-  const initialTheme = loadStoredThemeId();
+  const initialCustomThemes = loadStoredCustomThemes();
+  const initialTheme = loadStoredThemeId(initialCustomThemes);
+  const initialFonts = loadStoredFontOverrides();
+  const initialDimmed = loadStoredDimmedOpacity();
   applyLocaleToDocument(initialLocale);
-  applyThemeToDocument(initialTheme);
+  applyTheming(initialTheme, initialCustomThemes, initialFonts);
+  applyDimmedOpacity(initialDimmed);
 
   return {
     locale: initialLocale,
@@ -65,7 +140,14 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
     mapId: loadStoredMapId(),
     iconPackId: loadStoredIconPackId(),
     shortcuts: loadStoredShortcuts(),
+    fontOverrides: initialFonts,
+    customThemes: initialCustomThemes,
+    markerLabelDefaults: loadStoredMarkerLabelDefaults(),
+    statusColors: loadStoredStatusColors(),
+    tagColors: loadStoredTagColors(),
+    dimmedLocationOpacity: initialDimmed,
     settingsOpen: false,
+    helpOpen: false,
 
     setLocale(locale) {
       applyLocaleToDocument(locale);
@@ -79,8 +161,9 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
     },
 
     setThemeId(themeId) {
-      const safeId = isKnownThemeId(themeId) ? themeId : DEFAULT_THEME_ID;
-      applyThemeToDocument(safeId);
+      const { customThemes, fontOverrides } = get();
+      const safeId = isKnownThemeId(themeId, customThemes) ? themeId : DEFAULT_THEME_ID;
+      applyTheming(safeId, customThemes, fontOverrides);
       saveStoredThemeId(safeId);
       set({ themeId: safeId });
     },
@@ -130,8 +213,116 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
       set({ shortcuts: next });
     },
 
+    setFontOverride(zone, fontId) {
+      const { themeId, customThemes, fontOverrides } = get();
+      const next = { ...fontOverrides, [zone]: fontId };
+      applyTheming(themeId, customThemes, next);
+      saveStoredFontOverrides(next);
+      set({ fontOverrides: next });
+    },
+
+    resetFontOverrides() {
+      const { themeId, customThemes } = get();
+      const next = emptyFontOverrides();
+      applyTheming(themeId, customThemes, next);
+      saveStoredFontOverrides(next);
+      set({ fontOverrides: next });
+    },
+
+    saveCustomTheme(input) {
+      const theme = parseCustomTheme(input);
+      if (!theme) return false;
+      const { themeId, customThemes, fontOverrides } = get();
+      const index = customThemes.findIndex((t) => t.id === theme.id);
+      if (index < 0 && customThemes.length >= MAX_CUSTOM_THEMES) return false;
+      const next =
+        index < 0 ? [...customThemes, theme] : customThemes.map((t, i) => (i === index ? theme : t));
+      applyTheming(themeId, next, fontOverrides);
+      saveStoredCustomThemes(next);
+      set({ customThemes: next });
+      return true;
+    },
+
+    deleteCustomTheme(id) {
+      const { themeId, customThemes, fontOverrides } = get();
+      if (!customThemes.some((t) => t.id === id)) return;
+      const next = customThemes.filter((t) => t.id !== id);
+      const nextThemeId = themeId === id ? DEFAULT_THEME_ID : themeId;
+      applyTheming(nextThemeId, next, fontOverrides);
+      saveStoredCustomThemes(next);
+      if (nextThemeId !== themeId) saveStoredThemeId(nextThemeId);
+      set({ customThemes: next, themeId: nextThemeId });
+    },
+
+    setMarkerLabelDefaults(patch) {
+      const result = markerLabelDefaultsSchema.safeParse({ ...get().markerLabelDefaults, ...patch });
+      if (!result.success) return;
+      saveStoredMarkerLabelDefaults(result.data);
+      set({ markerLabelDefaults: result.data });
+    },
+
+    resetMarkerLabelDefaults() {
+      const next = { ...DEFAULT_MARKER_LABELS };
+      saveStoredMarkerLabelDefaults(next);
+      set({ markerLabelDefaults: next });
+    },
+
+    setStatusColor(statusId, color) {
+      const normalized = normalizeHexColor(color);
+      if (normalized === null || !validColorKey(statusId)) return false;
+      const current = get().statusColors;
+      if (!Object.hasOwn(current, statusId) && Object.keys(current).length >= MAX_COLOR_ENTRIES) {
+        return false;
+      }
+      const next = { ...current, [statusId]: normalized };
+      saveStoredStatusColors(next);
+      set({ statusColors: next });
+      return true;
+    },
+
+    resetStatusColor(statusId) {
+      const next = { ...get().statusColors };
+      if (Object.hasOwn(DEFAULT_STATUS_COLORS, statusId)) next[statusId] = DEFAULT_STATUS_COLORS[statusId]!;
+      else delete next[statusId];
+      saveStoredStatusColors(next);
+      set({ statusColors: next });
+    },
+
+    setTagColor(tag, color) {
+      const normalized = normalizeHexColor(color);
+      if (normalized === null || !validColorKey(tag)) return false;
+      const current = get().tagColors;
+      if (!Object.hasOwn(current, tag) && Object.keys(current).length >= MAX_COLOR_ENTRIES) {
+        return false;
+      }
+      const next = { ...current, [tag]: normalized };
+      saveStoredTagColors(next);
+      set({ tagColors: next });
+      return true;
+    },
+
+    removeTagColor(tag) {
+      const current = get().tagColors;
+      if (!Object.hasOwn(current, tag)) return;
+      const next = { ...current };
+      delete next[tag];
+      saveStoredTagColors(next);
+      set({ tagColors: next });
+    },
+
+    setDimmedLocationOpacity(value) {
+      const safe = clampDimmedOpacity(value);
+      applyDimmedOpacity(safe);
+      saveStoredDimmedOpacity(safe);
+      set({ dimmedLocationOpacity: safe });
+    },
+
     setSettingsOpen(settingsOpen) {
       set({ settingsOpen });
+    },
+
+    setHelpOpen(helpOpen) {
+      set({ helpOpen });
     },
   };
 });

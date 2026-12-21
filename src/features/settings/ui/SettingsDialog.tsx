@@ -5,8 +5,12 @@ import {
   Languages,
   Map as MapIcon,
   Palette,
+  Plus,
   RotateCcw,
   Shapes,
+  Tags,
+  Trash2,
+  Type,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -39,8 +43,11 @@ import {
 } from '@/lib/shortcuts/whitelist';
 import { cn } from '@/lib/utils';
 import { MAP_CATALOG, resolvePublicAssetUrl } from '@/map/mapCatalog';
-import { THEME_CATALOG } from '@/themes/themeCatalog';
+import { allThemes } from '@/themes/themeCatalog';
 import { useSettingsStore } from '../state/settingsStore';
+import { FontsPanel } from './FontsPanel';
+import { LabelsPanel } from './LabelsPanel';
+import { ThemeCreator } from './ThemeCreator';
 
 const NONE_VALUE = '__none__';
 const PREVIEW_CATEGORIES: readonly GameCategoryId[] = [
@@ -52,7 +59,15 @@ const PREVIEW_CATEGORIES: readonly GameCategoryId[] = [
   'military',
 ];
 
-type SettingsTab = 'language' | 'nomenclature' | 'theme' | 'map' | 'icons' | 'shortcuts';
+type SettingsTab =
+  | 'language'
+  | 'nomenclature'
+  | 'theme'
+  | 'fonts'
+  | 'labels'
+  | 'map'
+  | 'icons'
+  | 'shortcuts';
 
 export function SettingsDialog() {
   const open = useSettingsStore((s) => s.settingsOpen);
@@ -72,9 +87,13 @@ export function SettingsDialog() {
   const setShortcutBinding = useSettingsStore((s) => s.setShortcutBinding);
   const resetShortcutBinding = useSettingsStore((s) => s.resetShortcutBinding);
   const resetAllShortcuts = useSettingsStore((s) => s.resetAllShortcuts);
+  const customThemes = useSettingsStore((s) => s.customThemes);
+  const deleteCustomTheme = useSettingsStore((s) => s.deleteCustomTheme);
 
   const { t } = useI18n();
   const [tab, setTab] = useState<SettingsTab>('language');
+  const [creating, setCreating] = useState(false);
+  const themes = useMemo(() => allThemes(customThemes), [customThemes]);
   const detectedLocale = useMemo(() => detectBrowserLocale(), []);
   const nomStatus = useMemo(() => getNomenclatureStatus(locale), [locale]);
 
@@ -106,6 +125,14 @@ export function SettingsDialog() {
             <TabsTrigger value="theme" className="gap-1.5">
               <Palette className="size-3.5" aria-hidden="true" />
               {t('settings.tab.theme')}
+            </TabsTrigger>
+            <TabsTrigger value="fonts" className="gap-1.5">
+              <Type className="size-3.5" aria-hidden="true" />
+              {t('settings.tab.fonts')}
+            </TabsTrigger>
+            <TabsTrigger value="labels" className="gap-1.5">
+              <Tags className="size-3.5" aria-hidden="true" />
+              {t('settings.tab.labels')}
             </TabsTrigger>
             <TabsTrigger value="map" className="gap-1.5">
               <MapIcon className="size-3.5" aria-hidden="true" />
@@ -226,50 +253,83 @@ export function SettingsDialog() {
                   <p className="mt-1 text-xs text-ochre">{t('settings.theme.desc')}</p>
                 </div>
                 <span className="shrink-0 text-xs text-ochre">
-                  {t('settings.theme.count', { count: THEME_CATALOG.length })}
+                  {t('settings.theme.count', { count: themes.length })}
                 </span>
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup">
-                {THEME_CATALOG.map((theme) => {
+                {themes.map((theme) => {
                   const active = themeId === theme.id;
                   return (
-                    <button
-                      key={theme.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => setThemeId(theme.id)}
-                      className={cn(
-                        'flex flex-col gap-2 rounded-md border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                        active
-                          ? 'border-rust bg-ink text-sand'
-                          : 'border-rule-strong bg-ink-surface text-sand hover:bg-ink',
-                      )}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-medium text-sand">{theme.name}</span>
-                        {active && <Check className="size-4 shrink-0 text-rust" />}
-                      </div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="flex items-center gap-1" aria-hidden="true">
-                          {theme.swatches.map((hex, index) => (
-                            <span
-                              key={`${theme.id}-${index}`}
-                              className="size-4 rounded-[2px] border border-rule-strong"
-                              style={{ backgroundColor: hex }}
-                            />
-                          ))}
-                        </span>
-                        {theme.author && (
-                          <span className="truncate text-xs text-ochre">
-                            {t('settings.map.byAuthor', { author: theme.author })}
-                          </span>
+                    <div key={theme.id} className="relative flex">
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setThemeId(theme.id)}
+                        className={cn(
+                          'flex w-full flex-col gap-2 rounded-md border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                          active
+                            ? 'border-rust bg-ink text-sand'
+                            : 'border-rule-strong bg-ink-surface text-sand hover:bg-ink',
                         )}
-                      </div>
-                    </button>
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="min-w-0 truncate text-sm font-medium text-sand">
+                            {theme.name}
+                          </span>
+                          {active && <Check className="size-4 shrink-0 text-rust" />}
+                        </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-1" aria-hidden="true">
+                            {theme.swatches.map((hex, index) => (
+                              <span
+                                key={`${theme.id}-${index}`}
+                                className="size-4 rounded-[2px] border border-rule-strong"
+                                style={{ backgroundColor: hex }}
+                              />
+                            ))}
+                          </span>
+                          {theme.author && (
+                            <span className="truncate text-xs text-ochre">
+                              {t('settings.map.byAuthor', { author: theme.author })}
+                            </span>
+                          )}
+                        </div>
+                      </button>
+                      {theme.isCustom && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={`${t('settings.theme.deleteCustom')} — ${theme.name}`}
+                          className="absolute right-1 bottom-1"
+                          onClick={() => deleteCustomTheme(theme.id)}
+                        >
+                          <Trash2 className="size-3.5" />
+                        </Button>
+                      )}
+                    </div>
                   );
                 })}
               </div>
+              {creating ? (
+                <ThemeCreator onDone={() => setCreating(false)} />
+              ) : (
+                <div>
+                  <Button variant="outline" size="sm" onClick={() => setCreating(true)}>
+                    <Plus className="size-3.5" />
+                    {t('settings.theme.createBtn')}
+                  </Button>
+                </div>
+              )}
+            </TabsContent>
+
+            <TabsContent value="fonts" className="m-0">
+              <FontsPanel />
+            </TabsContent>
+
+            <TabsContent value="labels" className="m-0">
+              <LabelsPanel />
             </TabsContent>
 
             <TabsContent value="map" className="m-0 grid gap-4">

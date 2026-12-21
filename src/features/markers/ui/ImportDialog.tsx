@@ -19,6 +19,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
 import { cn } from '@/lib/utils';
 import { exportCurrentMarkers } from '../data/exportMarkers';
@@ -170,6 +171,9 @@ function ImportDialogBody({
     const winners = mergeMarkers(markers, importable.markers);
     if (winners.length > 0) upsertMany(winners);
     hydrateCustomFilters(importable.customFilters);
+    useAnnotationsStore
+      .getState()
+      .mergeFromImport(importable.customStatuses, importable.locationAnnotations);
     onImported(t('import.done.merged', { count: winners.length }));
     onClose();
   }
@@ -179,6 +183,9 @@ function ImportDialogBody({
     const { replaceAll, hydrateCustomFilters } = useMarkersStore.getState();
     replaceAll(importable.markers);
     hydrateCustomFilters(importable.customFilters);
+    useAnnotationsStore
+      .getState()
+      .replaceFromImport(importable.customStatuses, importable.locationAnnotations);
     onImported(t('import.done.replaced', { count: importable.markers.length }));
     onClose();
   }

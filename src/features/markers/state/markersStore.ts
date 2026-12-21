@@ -22,7 +22,6 @@ import {
   type DraftErrorCode,
   type MarkerCategory,
   type MarkerDraft,
-  type MarkerStatus,
   type UserMarker,
 } from '../model/marker';
 
@@ -82,7 +81,7 @@ type MarkersActions = {
   applySync(markers: Readonly<Record<string, UserMarker>>): void;
   setQuery(query: string): void;
   toggleCategory(category: MarkerCategory): void;
-  toggleStatus(status: MarkerStatus): void;
+  toggleStatus(status: string): void;
   toggleTagFilter(tag: string): void;
   setSortBy(sortBy: MarkerSort): void;
   resetFilters(): void;
@@ -113,6 +112,10 @@ function toDraft(marker: UserMarker): MarkerDraft {
     icon: marker.icon,
     iconColor: marker.iconColor,
     tags: [...marker.tags],
+    ...(marker.labelPosition !== undefined ? { labelPosition: marker.labelPosition } : {}),
+    ...(marker.labelSize !== undefined ? { labelSize: marker.labelSize } : {}),
+    ...(marker.labelColor !== undefined ? { labelColor: marker.labelColor } : {}),
+    ...(marker.labelFont !== undefined ? { labelFont: marker.labelFont } : {}),
   };
 }
 
@@ -129,6 +132,10 @@ function sameContent(a: UserMarker, b: UserMarker): boolean {
     icon,
     iconColor,
     tags,
+    labelPosition,
+    labelSize,
+    labelColor,
+    labelFont,
   } = toDraft(a);
   return (
     name === b.name &&
@@ -142,6 +149,10 @@ function sameContent(a: UserMarker, b: UserMarker): boolean {
     status === b.status &&
     icon === b.icon &&
     iconColor === b.iconColor &&
+    labelPosition === b.labelPosition &&
+    labelSize === b.labelSize &&
+    labelColor === b.labelColor &&
+    labelFont === b.labelFont &&
     sameTags(tags, b.tags)
   );
 }
