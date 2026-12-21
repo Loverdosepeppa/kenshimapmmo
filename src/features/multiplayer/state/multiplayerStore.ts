@@ -6,6 +6,7 @@ import {
   createFaction,
   createPlayer,
   dedupeLocationRefs,
+  insertBackup,
   localBackupSchema,
   multiplayerById,
   serverFactionSchema,
@@ -89,7 +90,7 @@ type MultiplayerActions = {
     backups: readonly LocalBackup[],
   ): void;
   setBackups(backups: readonly unknown[]): void;
-  addBackupEntry(backup: LocalBackup): boolean;
+  addBackupEntry(backup: LocalBackup): { added: boolean; evicted: LocalBackup[] };
   removeBackupEntry(id: string): boolean;
 };
 
@@ -442,14 +443,10 @@ export const useMultiplayerStore = create<MultiplayerStore>()((set, get) => ({
 
   addBackupEntry: (backup) => {
     const parsed = localBackupSchema.safeParse(backup);
-    if (!parsed.success) return false;
-    set((s) => ({
-      backups: sortBackups([
-        ...s.backups.filter((b) => b.id !== parsed.data.id),
-        parsed.data,
-      ]).slice(0, MAX_BACKUPS),
-    }));
-    return true;
+    if (!parsed.success) return { added: false, evicted: [] };
+    const result = insertBackup(get().backups, parsed.data);
+    set({ backups: result.backups });
+    return { added: true, evicted: result.evicted };
   },
 
   removeBackupEntry: (id) => {

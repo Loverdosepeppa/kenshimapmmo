@@ -316,6 +316,9 @@ export const esES: MessageCatalog = {
     'Tus marcadores, jugadores, facciones y datos de seguimiento actuales se reemplazarán por los de «{name}».',
   'backups.restoredNotice': 'Se ha restaurado la copia «{name}».',
   'backups.createdNotice': 'Se ha creado una copia de seguridad local.',
+  'backups.deleteConfirmTitle': '¿Eliminar esta copia de seguridad?',
+  'backups.deleteConfirmBody': 'La copia «{name}» se eliminará definitivamente de este navegador.',
+  'backups.evictedNotice': 'Límite de {max} copias alcanzado: se ha eliminado «{name}».',
   'backups.autoBeforeReplace': 'Automática antes del reemplazo',
   'backups.summary': '{markers} marcadores · {players} jugadores · {factions} facciones',
 
@@ -398,6 +401,11 @@ export const esES: MessageCatalog = {
   },
   'import.replaceConfirm.exportFirst': 'Exportar primero',
   'import.replaceConfirm.confirm': 'Reemplazar',
+  'import.replaceConfirm.backupFailed':
+    'La copia de seguridad automática ha fallado: no se ha sustituido nada. Exporta antes tus datos o vuelve a confirmar para sustituir sin copia.',
+  'import.replaceConfirm.confirmWithoutBackup': 'Sustituir sin copia',
+  'import.replaceConfirm.exportFailed':
+    'La exportación ha fallado: no se ha creado ningún archivo.',
   'import.done.merged': {
     one: 'Importación completada: {count} marcador combinado.',
     other: 'Importación completada: {count} marcadores combinados.',

@@ -329,6 +329,10 @@ export const frFR = {
     'Vos marqueurs, joueurs, factions et suivis actuels seront remplacés par « {name} ».',
   'backups.restoredNotice': 'Sauvegarde « {name} » restaurée.',
   'backups.createdNotice': 'Sauvegarde locale créée.',
+  'backups.deleteConfirmTitle': 'Supprimer cette sauvegarde ?',
+  'backups.deleteConfirmBody':
+    'La sauvegarde « {name} » sera définitivement supprimée de ce navigateur.',
+  'backups.evictedNotice': 'Limite de {max} sauvegardes atteinte : « {name} » a été supprimée.',
   'backups.autoBeforeReplace': 'Automatique avant remplacement',
   'backups.summary': '{markers} marqueurs · {players} joueurs · {factions} factions',
   'markers.shape.circle': 'Cercle',
@@ -412,6 +416,10 @@ export const frFR = {
   },
   'import.replaceConfirm.exportFirst': "Exporter d'abord",
   'import.replaceConfirm.confirm': 'Remplacer',
+  'import.replaceConfirm.backupFailed':
+    "La sauvegarde automatique a échoué : rien n'a été remplacé. Exportez d'abord vos données, ou confirmez à nouveau pour remplacer sans sauvegarde.",
+  'import.replaceConfirm.confirmWithoutBackup': 'Remplacer sans sauvegarde',
+  'import.replaceConfirm.exportFailed': "L'export a échoué : aucun fichier n'a été créé.",
   'import.done.merged': {
     one: 'Import terminé : {count} marqueur fusionné.',
     other: 'Import terminé : {count} marqueurs fusionnés.',

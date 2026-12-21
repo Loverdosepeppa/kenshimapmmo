@@ -19,11 +19,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { createLocalBackup } from '@/features/multiplayer/data/multiplayerPersistence';
-import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
-import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
+import { evictionNotice } from '@/features/multiplayer/data/multiplayerPersistence';
 import { useI18n, type MessageKey } from '@/i18n';
+import { showNotice } from '@/lib/transientNotice';
 import { cn } from '@/lib/utils';
+import { applyImportMerge, applyImportReplace, type ValidImport } from '../data/applyImport';
 import { exportCurrentMarkers, hasPersonalData } from '../data/exportMarkers';
 import {
   IMPORT_MAX_BYTES,
@@ -32,7 +32,6 @@ import {
   MAX_IMPORT_MARKERS,
   analyzeImport,
   describeInvalid,
-  mergeMarkers,
   type ImportAnalysis,
   type ImportFailure,
 } from '../data/importMarkers';
@@ -46,8 +45,6 @@ type ImportDialogProps = {
   onImported: (message: string) => void;
   returnFocusRef?: RefObject<HTMLElement | null>;
 };
-
-type ValidAnalysis = Extract<ImportAnalysis, { ok: true }>;
 
 const hasFiles = (event: DragEvent) =>
   Array.from(event.dataTransfer?.types ?? []).includes('Files');
@@ -129,13 +126,16 @@ function ImportDialogBody({
   const [dragOver, setDragOver] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [exportFailed, setExportFailed] = useState(false);
+  const [replacing, setReplacing] = useState(false);
+  const [backupFailed, setBackupFailed] = useState(false);
   const unreadableCount = useSaveStatus().rejectedCount;
   const { t } = useI18n();
   const inputRef = useRef<HTMLInputElement>(null);
   const replaceRef = useRef<HTMLButtonElement>(null);
   const request = useRef(0);
 
-  const importable: ValidAnalysis | null =
+  const importable: ValidImport | null =
     analysis?.ok && hasPersonalData(analysis) ? analysis : null;
 
   async function readFile(file: File) {
@@ -170,36 +170,43 @@ function ImportDialogBody({
 
   function merge() {
     if (!importable) return;
-    const { markers, upsertMany, hydrateCustomFilters } = useMarkersStore.getState();
-    const winners = mergeMarkers(markers, importable.markers);
-    if (winners.length > 0) upsertMany(winners);
-    hydrateCustomFilters(importable.customFilters);
-    useAnnotationsStore
-      .getState()
-      .mergeFromImport(importable.customStatuses, importable.locationAnnotations);
-    useMultiplayerStore.getState().mergeFromImport(importable.players, importable.factions);
-    onImported(t('import.done.merged', { count: winners.length }));
+    const count = applyImportMerge(importable);
+    onImported(t('import.done.merged', { count }));
     onClose();
   }
 
   async function replace() {
-    if (!importable) return;
-    await createLocalBackup(t('backups.autoBeforeReplace')).catch(() => null);
-    const { replaceAll, hydrateCustomFilters } = useMarkersStore.getState();
-    replaceAll(importable.markers);
-    hydrateCustomFilters(importable.customFilters);
-    useAnnotationsStore
-      .getState()
-      .replaceFromImport(importable.customStatuses, importable.locationAnnotations);
-    useMultiplayerStore.getState().replaceFromImport(importable.players, importable.factions);
-    onImported(t('import.done.replaced', { count: importable.markers.length }));
+    if (!importable || replacing) return;
+    setReplacing(true);
+    // Après un premier échec de la sauvegarde automatique, une seconde confirmation remplace sans elle.
+    const outcome = await applyImportReplace(importable, {
+      backupName: t('backups.autoBeforeReplace'),
+      withoutBackup: backupFailed,
+    });
+    if (!outcome.ok) {
+      setBackupFailed(true);
+      setReplacing(false);
+      showNotice(t('import.replaceConfirm.backupFailed'));
+      return;
+    }
+    const done = t('import.done.replaced', { count: importable.markers.length });
+    const evicted = evictionNotice(outcome.evicted);
+    onImported(evicted ? `${done} ${evicted}` : done);
+    setConfirming(false);
     onClose();
   }
 
   async function exportFirst() {
     setExporting(true);
-    await exportCurrentMarkers().catch(() => undefined);
-    setExporting(false);
+    setExportFailed(false);
+    try {
+      await exportCurrentMarkers();
+    } catch {
+      setExportFailed(true);
+      showNotice(t('import.replaceConfirm.exportFailed'));
+    } finally {
+      setExporting(false);
+    }
   }
 
   return (
@@ -258,7 +265,11 @@ function ImportDialogBody({
           ref={replaceRef}
           variant="outline"
           disabled={!importable}
-          onClick={() => setConfirming(true)}
+          onClick={() => {
+            setBackupFailed(false);
+            setExportFailed(false);
+            setConfirming(true);
+          }}
         >
           {t('import.mode.replace')}
         </Button>
@@ -284,13 +295,37 @@ function ImportDialogBody({
               )}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          {(backupFailed || exportFailed) && (
+            <div role="alert" className="grid gap-1 text-sm text-sand">
+              {backupFailed && (
+                <p className="flex items-start gap-2">
+                  <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-rust" />
+                  {t('import.replaceConfirm.backupFailed')}
+                </p>
+              )}
+              {exportFailed && (
+                <p className="flex items-start gap-2">
+                  <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-rust" />
+                  {t('import.replaceConfirm.exportFailed')}
+                </p>
+              )}
+            </div>
+          )}
           <AlertDialogFooter className="flex-wrap">
             <Button variant="outline" disabled={exporting} onClick={() => void exportFirst()}>
               {t('import.replaceConfirm.exportFirst')}
             </Button>
             <AlertDialogCancel>{t('app.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={() => void replace()}>
-              {t('import.replaceConfirm.confirm')}
+            <AlertDialogAction
+              disabled={replacing}
+              onClick={(event) => {
+                event.preventDefault();
+                void replace();
+              }}
+            >
+              {backupFailed
+                ? t('import.replaceConfirm.confirmWithoutBackup')
+                : t('import.replaceConfirm.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

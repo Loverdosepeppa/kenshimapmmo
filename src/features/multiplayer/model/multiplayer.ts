@@ -102,6 +102,7 @@ export const localBackupSchema = z.object({
     factions: z.number().int().min(0),
   }),
   payload: z.unknown(),
+  automatic: z.boolean().optional(),
 });
 
 export type LocalBackup = z.output<typeof localBackupSchema>;
@@ -209,6 +210,22 @@ export function sortBackups(backups: readonly LocalBackup[]): LocalBackup[] {
     if (a.id === b.id) return 0;
     return a.id < b.id ? -1 : 1;
   });
+}
+
+/** Ajoute une sauvegarde ; à la limite, évince d'abord la plus ancienne automatique. */
+export function insertBackup(
+  backups: readonly LocalBackup[],
+  backup: LocalBackup,
+  max: number = MAX_BACKUPS,
+): { backups: LocalBackup[]; evicted: LocalBackup[] } {
+  const kept = sortBackups(backups.filter((b) => b.id !== backup.id));
+  const evicted: LocalBackup[] = [];
+  while (kept.length >= max && kept.length > 0) {
+    let index = kept.findLastIndex((b) => b.automatic === true);
+    if (index < 0) index = kept.length - 1;
+    evicted.push(...kept.splice(index, 1));
+  }
+  return { backups: sortBackups([...kept, backup]), evicted };
 }
 
 export function summarizeBackup(payload: {

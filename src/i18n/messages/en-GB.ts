@@ -326,6 +326,9 @@ export const enGB: MessageCatalog = {
     'Your current markers, players, factions and tracking data will be replaced with ‘{name}’.',
   'backups.restoredNotice': 'Backup ‘{name}’ restored.',
   'backups.createdNotice': 'Local backup created.',
+  'backups.deleteConfirmTitle': 'Delete this backup?',
+  'backups.deleteConfirmBody': 'The backup “{name}” will be permanently deleted from this browser.',
+  'backups.evictedNotice': 'Limit of {max} backups reached: “{name}” was deleted.',
   'backups.autoBeforeReplace': 'Automatic backup before replacement',
   'backups.summary': '{markers} markers · {players} players · {factions} factions',
 
@@ -410,6 +413,10 @@ export const enGB: MessageCatalog = {
   },
   'import.replaceConfirm.exportFirst': 'Export first',
   'import.replaceConfirm.confirm': 'Replace',
+  'import.replaceConfirm.backupFailed':
+    'The automatic backup failed: nothing has been replaced. Export your data first, or confirm again to replace without a backup.',
+  'import.replaceConfirm.confirmWithoutBackup': 'Replace without backup',
+  'import.replaceConfirm.exportFailed': 'The export failed: no file was created.',
   'import.done.merged': {
     one: 'Import complete: {count} marker merged.',
     other: 'Import complete: {count} markers merged.',

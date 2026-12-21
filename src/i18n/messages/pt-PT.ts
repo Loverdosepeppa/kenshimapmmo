@@ -312,6 +312,9 @@ export const ptPT: MessageCatalog = {
     'Os seus marcadores, jogadores, fações e dados de acompanhamento atuais serão substituídos pelos de «{name}».',
   'backups.restoredNotice': 'Cópia de segurança «{name}» restaurada.',
   'backups.createdNotice': 'Cópia de segurança local criada.',
+  'backups.deleteConfirmTitle': 'Eliminar esta cópia de segurança?',
+  'backups.deleteConfirmBody': 'A cópia «{name}» será eliminada definitivamente deste navegador.',
+  'backups.evictedNotice': 'Limite de {max} cópias atingido: «{name}» foi eliminada.',
   'backups.autoBeforeReplace': 'Automática antes da substituição',
   'backups.summary': '{markers} marcadores · {players} jogadores · {factions} fações',
 
@@ -393,6 +396,10 @@ export const ptPT: MessageCatalog = {
   },
   'import.replaceConfirm.exportFirst': 'Exportar primeiro',
   'import.replaceConfirm.confirm': 'Substituir',
+  'import.replaceConfirm.backupFailed':
+    'A cópia de segurança automática falhou: nada foi substituído. Exporte primeiro os seus dados ou confirme novamente para substituir sem cópia.',
+  'import.replaceConfirm.confirmWithoutBackup': 'Substituir sem cópia',
+  'import.replaceConfirm.exportFailed': 'A exportação falhou: nenhum ficheiro foi criado.',
   'import.done.merged': {
     one: 'Importação concluída: {count} marcador combinado.',
     other: 'Importação concluída: {count} marcadores combinados.',

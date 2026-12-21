@@ -1,5 +1,4 @@
 import { flushPending } from '@/features/markers/data/persistence';
-import { mergeFilterNames } from '@/features/markers/model/customFilters';
 import { parseStoredMarker, type UserMarker } from '@/features/markers/model/marker';
 import { useMarkersStore } from '@/features/markers/state/markersStore';
 import type { BackupAdapter } from '@/features/multiplayer/data/multiplayerPersistence';
@@ -26,7 +25,7 @@ export function createLocalBackupAdapter(): BackupAdapter {
         if (parsed.ok) markers.push(parsed.marker);
       }
       useMarkersStore.getState().replaceAll(markers);
-      useMarkersStore.setState({ customFilters: mergeFilterNames(snapshot.customFilters) });
+      useMarkersStore.getState().replaceCustomFilters(snapshot.customFilters);
       useAnnotationsStore
         .getState()
         .replaceFromImport(snapshot.customStatuses, snapshot.locationAnnotations);

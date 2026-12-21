@@ -5,9 +5,11 @@ import {
   type SecondaryHandle,
 } from '@/features/markers/data/secondaryPersistence';
 import type { TabChannel } from '@/features/markers/data/tabSync';
+import { tCurrent } from '@/i18n';
 import { mergeMaps } from '@/lib/threeWayMerge';
 import {
   MAX_BACKUP_NAME_LENGTH,
+  MAX_BACKUPS,
   localBackupSchema,
   summarizeBackup,
   type LocalBackup,
@@ -37,6 +39,8 @@ const backupPayloadSchema = z.object({
   factions: z.array(z.unknown()).default([]),
 });
 
+export type CreatedBackup = { backup: LocalBackup; evicted: LocalBackup[] };
+
 let adapter: BackupAdapter | null = null;
 
 export function registerLocalBackupAdapter(next: BackupAdapter | null): void {
@@ -46,7 +50,8 @@ export function registerLocalBackupAdapter(next: BackupAdapter | null): void {
 export async function createLocalBackup(
   name: string,
   now: Date = new Date(),
-): Promise<LocalBackup | null> {
+  { automatic = false }: { automatic?: boolean } = {},
+): Promise<CreatedBackup | null> {
   if (!adapter) return null;
   const snapshot = await adapter.capture();
   const { players, factions } = useMultiplayerStore.getState();
@@ -64,9 +69,19 @@ export async function createLocalBackup(
     createdAt: now.toISOString(),
     summary: summarizeBackup(payload),
     payload,
+    ...(automatic ? { automatic: true } : {}),
   });
   if (!parsed.success) return null;
-  return useMultiplayerStore.getState().addBackupEntry(parsed.data) ? parsed.data : null;
+  const { added, evicted } = useMultiplayerStore.getState().addBackupEntry(parsed.data);
+  return added ? { backup: parsed.data, evicted } : null;
+}
+
+export function evictionNotice(evicted: readonly LocalBackup[]): string | null {
+  if (evicted.length === 0) return null;
+  return tCurrent('backups.evictedNotice', {
+    name: evicted.map((b) => b.name).join(', '),
+    max: MAX_BACKUPS,
+  });
 }
 
 export async function restoreLocalBackup(backupId: string): Promise<boolean> {

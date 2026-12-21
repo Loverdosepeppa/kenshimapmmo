@@ -24,6 +24,7 @@ import { showNotice } from '@/lib/transientNotice';
 import {
   createLocalBackup,
   deleteLocalBackup,
+  evictionNotice,
   restoreLocalBackup,
 } from '../data/multiplayerPersistence';
 import { MAX_BACKUP_NAME_LENGTH, MAX_BACKUPS, type LocalBackup } from '../model/multiplayer';
@@ -37,6 +38,7 @@ export function LocalBackupsDialog() {
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [restoreTarget, setRestoreTarget] = useState<LocalBackup | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<LocalBackup | null>(null);
 
   const create = async (event: FormEvent) => {
     event.preventDefault();
@@ -44,10 +46,10 @@ export function LocalBackupsDialog() {
     setBusy(true);
     try {
       const label = name.trim() === '' ? formatDateTime(new Date().toISOString()) : name.trim();
-      const saved = await createLocalBackup(label);
-      if (saved) {
+      const created = await createLocalBackup(label);
+      if (created) {
         setName('');
-        showNotice(t('backups.createdNotice'));
+        showNotice(evictionNotice(created.evicted) ?? t('backups.createdNotice'));
       } else {
         showNotice(t('status.saveError'));
       }
@@ -138,7 +140,7 @@ export function LocalBackupsDialog() {
                         size="icon-sm"
                         disabled={busy}
                         aria-label={`${t('app.delete')} - ${backup.name}`}
-                        onClick={() => deleteLocalBackup(backup.id)}
+                        onClick={() => setDeleteTarget(backup)}
                       >
                         <Trash2 />
                       </Button>
@@ -166,6 +168,31 @@ export function LocalBackupsDialog() {
             <AlertDialogCancel>{t('app.cancel')}</AlertDialogCancel>
             <AlertDialogAction onClick={() => void restore()}>
               {t('backups.restoreBtn')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog
+        open={deleteTarget !== null}
+        onOpenChange={(next) => !next && setDeleteTarget(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('backups.deleteConfirmTitle')}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t('backups.deleteConfirmBody', { name: deleteTarget?.name ?? '' })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('app.cancel')}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                if (deleteTarget) deleteLocalBackup(deleteTarget.id);
+                setDeleteTarget(null);
+              }}
+            >
+              {t('app.delete')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

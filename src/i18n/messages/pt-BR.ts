@@ -313,6 +313,9 @@ export const ptBR: MessageCatalog = {
     'Seus marcadores, jogadores, facções e dados de acompanhamento atuais serão substituídos pelos de “{name}”.',
   'backups.restoredNotice': 'Backup “{name}” restaurado.',
   'backups.createdNotice': 'Backup local criado.',
+  'backups.deleteConfirmTitle': 'Excluir este backup?',
+  'backups.deleteConfirmBody': 'O backup “{name}” será excluído definitivamente deste navegador.',
+  'backups.evictedNotice': 'Limite de {max} backups atingido: “{name}” foi excluído.',
   'backups.autoBeforeReplace': 'Automático antes da substituição',
   'backups.summary': '{markers} marcadores · {players} jogadores · {factions} facções',
 
@@ -394,6 +397,10 @@ export const ptBR: MessageCatalog = {
   },
   'import.replaceConfirm.exportFirst': 'Exportar primeiro',
   'import.replaceConfirm.confirm': 'Substituir',
+  'import.replaceConfirm.backupFailed':
+    'O backup automático falhou: nada foi substituído. Exporte seus dados primeiro ou confirme novamente para substituir sem backup.',
+  'import.replaceConfirm.confirmWithoutBackup': 'Substituir sem backup',
+  'import.replaceConfirm.exportFailed': 'A exportação falhou: nenhum arquivo foi criado.',
   'import.done.merged': {
     one: 'Importação concluída: {count} marcador mesclado.',
     other: 'Importação concluída: {count} marcadores mesclados.',

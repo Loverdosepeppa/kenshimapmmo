@@ -184,9 +184,14 @@ const shortcutsSchema = z.object({
   bindings: z.record(z.string(), z.string().nullable()),
 });
 
+// Hors navigateur (tests, Node récent), lire le global `localStorage` émet un avertissement.
+function preferenceStorage(): Storage | null {
+  return typeof window !== 'undefined' ? window.localStorage : null;
+}
+
 function readRaw(key: string): string | null {
   try {
-    return typeof localStorage !== 'undefined' ? localStorage.getItem(key) : null;
+    return preferenceStorage()?.getItem(key) ?? null;
   } catch {
     return null;
   }
@@ -194,7 +199,7 @@ function readRaw(key: string): string | null {
 
 function writeRaw(key: string, value: string): void {
   try {
-    if (typeof localStorage !== 'undefined') localStorage.setItem(key, value);
+    preferenceStorage()?.setItem(key, value);
   } catch {
     // Quota dépassé ou navigation privée.
   }

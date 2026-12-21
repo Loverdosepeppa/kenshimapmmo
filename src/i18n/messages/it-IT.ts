@@ -330,6 +330,10 @@ export const itIT: MessageCatalog = {
     'I tuoi segnaposto, giocatori, fazioni e progressi attuali verranno sostituiti con i dati del backup «{name}».',
   'backups.restoredNotice': 'Backup «{name}» ripristinato.',
   'backups.createdNotice': 'Backup locale creato.',
+  'backups.deleteConfirmTitle': 'Eliminare questo backup?',
+  'backups.deleteConfirmBody':
+    'Il backup «{name}» verrà eliminato definitivamente da questo browser.',
+  'backups.evictedNotice': 'Limite di {max} backup raggiunto: «{name}» è stato eliminato.',
   'backups.autoBeforeReplace': 'Backup automatico prima della sostituzione',
   'backups.summary': '{markers} segnaposto · {players} giocatori · {factions} fazioni',
 
@@ -414,6 +418,10 @@ export const itIT: MessageCatalog = {
   },
   'import.replaceConfirm.exportFirst': 'Esporta prima',
   'import.replaceConfirm.confirm': 'Sostituisci',
+  'import.replaceConfirm.backupFailed':
+    'Il backup automatico non è riuscito: non è stato sostituito nulla. Esporta prima i tuoi dati o conferma di nuovo per sostituire senza backup.',
+  'import.replaceConfirm.confirmWithoutBackup': 'Sostituisci senza backup',
+  'import.replaceConfirm.exportFailed': "L'esportazione non è riuscita: nessun file creato.",
   'import.done.merged': {
     one: 'Importazione completata: {count} segnaposto unito.',
     other: 'Importazione completata: {count} segnaposto uniti.',

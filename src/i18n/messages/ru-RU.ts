@@ -348,6 +348,9 @@ export const ruRU: MessageCatalog = {
     'Ваши текущие метки, игроки, фракции и личные отметки будут заменены данными из копии «{name}».',
   'backups.restoredNotice': 'Резервная копия «{name}» восстановлена.',
   'backups.createdNotice': 'Локальная резервная копия создана.',
+  'backups.deleteConfirmTitle': 'Удалить эту резервную копию?',
+  'backups.deleteConfirmBody': 'Копия «{name}» будет безвозвратно удалена из этого браузера.',
+  'backups.evictedNotice': 'Достигнут лимит в {max} копий: «{name}» удалена.',
   'backups.autoBeforeReplace': 'Автоматическая копия перед заменой',
   'backups.summary': 'Метки: {markers} · Игроки: {players} · Фракции: {factions}',
 
@@ -441,6 +444,10 @@ export const ruRU: MessageCatalog = {
   },
   'import.replaceConfirm.exportFirst': 'Сначала экспортировать',
   'import.replaceConfirm.confirm': 'Заменить',
+  'import.replaceConfirm.backupFailed':
+    'Автоматическая резервная копия не создана: ничего не заменено. Сначала экспортируйте данные или подтвердите ещё раз, чтобы заменить без копии.',
+  'import.replaceConfirm.confirmWithoutBackup': 'Заменить без копии',
+  'import.replaceConfirm.exportFailed': 'Экспорт не удался: файл не создан.',
   'import.done.merged': {
     one: 'Импорт завершён: объединена {count} метка.',
     few: 'Импорт завершён: объединено {count} метки.',

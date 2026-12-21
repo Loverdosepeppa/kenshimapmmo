@@ -346,6 +346,9 @@ export const ukUA: MessageCatalog = {
     'Ваші поточні позначки, гравців, фракції та особисті відмітки буде замінено даними з копії «{name}».',
   'backups.restoredNotice': 'Резервну копію «{name}» відновлено.',
   'backups.createdNotice': 'Локальну резервну копію створено.',
+  'backups.deleteConfirmTitle': 'Видалити цю резервну копію?',
+  'backups.deleteConfirmBody': 'Копію «{name}» буде остаточно видалено з цього браузера.',
+  'backups.evictedNotice': 'Досягнуто ліміту в {max} копій: «{name}» видалено.',
   'backups.autoBeforeReplace': 'Автоматична копія перед заміною',
   'backups.summary': 'Позначки: {markers} · Гравці: {players} · Фракції: {factions}',
 
@@ -439,6 +442,10 @@ export const ukUA: MessageCatalog = {
   },
   'import.replaceConfirm.exportFirst': 'Спочатку експортувати',
   'import.replaceConfirm.confirm': 'Замінити',
+  'import.replaceConfirm.backupFailed':
+    'Автоматичну резервну копію не створено: нічого не замінено. Спершу експортуйте дані або підтвердьте ще раз, щоб замінити без копії.',
+  'import.replaceConfirm.confirmWithoutBackup': 'Замінити без копії',
+  'import.replaceConfirm.exportFailed': 'Експорт не вдався: файл не створено.',
   'import.done.merged': {
     one: 'Імпорт завершено: об’єднано {count} позначку.',
     few: 'Імпорт завершено: об’єднано {count} позначки.',
