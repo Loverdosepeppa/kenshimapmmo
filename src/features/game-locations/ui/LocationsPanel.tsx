@@ -21,6 +21,7 @@ import { useAnnotationsStore } from '@/features/user-annotations/state/annotatio
 import { useI18n, type MessageKey } from '@/i18n';
 import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
 import { focusProgrammatically } from '@/lib/programmaticFocus';
+import { indexOfTarget, useRouteSelectionStore } from '@/lib/routeSelectionStore';
 import { isImeComposing } from '@/lib/shortcuts/guards';
 import { cn } from '@/lib/utils';
 import { useRenderCount } from '@/map/debug/renderCounts';
@@ -221,6 +222,9 @@ const LocationRow = memo(function LocationRow({
   );
   const statusColors = useSettingsStore((s) => s.statusColors);
   const tagColors = useSettingsStore((s) => s.tagColors);
+  const routeIndex = useRouteSelectionStore((s) =>
+    indexOfTarget(s.points, { kind: 'location', id: location.id }),
+  );
   const tint = personalTint(annotation, statusColors, tagColors);
   const categoryLabel = t(`locations.category.${location.category}` as MessageKey);
   return (
@@ -234,7 +238,14 @@ const LocationRow = memo(function LocationRow({
         title={name}
         tabIndex={tabbable ? 0 : -1}
         onFocus={() => onFocusRow(location.id)}
-        onClick={() => openAndCenterLocation(location.id)}
+        onClick={(event) => {
+          const route = useRouteSelectionStore.getState();
+          if (event.ctrlKey || event.metaKey || route.modeActive) {
+            route.togglePoint({ kind: 'location', id: location.id });
+            return;
+          }
+          openAndCenterLocation(location.id);
+        }}
         className="flex w-full items-center gap-2.5 rounded-[2px] border-l-2 border-transparent px-2 py-0.5 text-left outline-none hover:bg-ink focus-visible:ring-2 focus-visible:ring-ring aria-[current=true]:border-rust aria-[current=true]:bg-ink"
       >
         <LocationIcon
@@ -256,6 +267,11 @@ const LocationRow = memo(function LocationRow({
             className="size-2.5 shrink-0 rounded-full border border-rule-strong"
             style={{ backgroundColor: tint }}
           />
+        )}
+        {routeIndex >= 0 && (
+          <span aria-hidden="true" className="shrink-0 text-[13px] font-medium text-rust tabular-nums">
+            {routeIndex + 1}
+          </span>
         )}
       </button>
     </li>

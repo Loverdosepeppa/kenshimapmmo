@@ -17,6 +17,9 @@ import { RegistryPanel } from '@/features/registry-panel/RegistryPanel';
 import { SettingsDialog } from '@/features/settings/ui/SettingsDialog';
 import { StatusBar } from '@/features/status-bar/StatusBar';
 import { Toolbar } from '@/features/toolbar/Toolbar';
+import { Button } from '@/components/ui/button';
+import { useI18n } from '@/i18n';
+import { useRouteSelectionStore } from '@/lib/routeSelectionStore';
 import { SHEET_WIDTH_PX } from '@/lib/sheetLayout';
 import { MapViewport } from '@/map/viewport/MapViewport';
 import { useGlobalShortcuts } from './useGlobalShortcuts';
@@ -40,6 +43,10 @@ export function AppLayout() {
   const locationSheetOpen = useGameLocationsStore((s) => s.selectedId !== null);
   const playerSheetOpen = useMultiplayerStore((s) => s.selectedPlayerId !== null);
   const factionSheetOpen = useMultiplayerStore((s) => s.selectedFactionId !== null);
+  const routeModeActive = useRouteSelectionStore((s) => s.modeActive);
+  const routeCount = useRouteSelectionStore((s) => s.points.length);
+  const resetSelection = useRouteSelectionStore((s) => s.resetSelection);
+  const { t } = useI18n();
   const sheetOpen = markerSheetOpen || locationSheetOpen || playerSheetOpen || factionSheetOpen;
 
   return (
@@ -65,6 +72,29 @@ export function AppLayout() {
           }
         >
           <MapViewport crosshair={adding} sheetInset={sheetOpen ? SHEET_WIDTH_PX : 0} />
+          {(routeModeActive || routeCount > 0) && (
+            <div
+              data-slot="route-banner"
+              role="status"
+              className="absolute top-2 left-1/2 z-20 flex max-w-[calc(100%-1rem)] -translate-x-1/2 items-center gap-2 rounded-lg border border-rule bg-ink-raised py-1 pr-1 pl-3 text-sm text-sand"
+            >
+              <span className="truncate">
+                {routeCount > 0
+                  ? t('route.selectedCount', { count: routeCount })
+                  : t('route.modeActive')}
+              </span>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  resetSelection();
+                  useMultiplayerStore.getState().clearHighlight();
+                }}
+              >
+                {t('route.clear')}
+              </Button>
+            </div>
+          )}
           <MarkerSheet />
           <LocationSheet />
           <PlayerSheet />

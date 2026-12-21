@@ -9,8 +9,9 @@ import {
   PanelLeftOpen,
   Settings,
   Upload,
+  Waypoints,
 } from 'lucide-react';
-import { useRef, useState, type Ref } from 'react';
+import { useEffect, useRef, useState, type Ref } from 'react';
 import { Button } from '@/components/ui/button';
 import { Toggle } from '@/components/ui/toggle';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -21,6 +22,7 @@ import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerSto
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useI18n } from '@/i18n';
 import { requestMarkersTab } from '@/lib/registryTab';
+import { useRouteSelectionStore } from '@/lib/routeSelectionStore';
 import { formatShortcutLabel } from '@/lib/shortcuts/whitelist';
 
 function ActionButton({
@@ -114,7 +116,14 @@ export function Toolbar({
   const setHelpOpen = useSettingsStore((s) => s.setHelpOpen);
   const setBackupsOpen = useMultiplayerStore((s) => s.setBackupsOpen);
   const shortcuts = useSettingsStore((s) => s.shortcuts);
+  const routeModeActive = useRouteSelectionStore((s) => s.modeActive);
+  const toggleRouteMode = useRouteSelectionStore((s) => s.toggleMode);
+  const setRouteModeActive = useRouteSelectionStore((s) => s.setModeActive);
   const { t } = useI18n();
+
+  useEffect(() => {
+    if (mode === 'add') setRouteModeActive(false);
+  }, [mode, setRouteModeActive]);
 
   const [importOpen, setImportOpen] = useState(false);
   const [announcement, setAnnouncement] = useState('');
@@ -129,7 +138,7 @@ export function Toolbar({
     <div
       role="toolbar"
       aria-label={t('toolbar.aria')}
-      className="flex h-11 items-center gap-1 overflow-x-auto border-b border-rule bg-ink-raised px-2 [scrollbar-width:none]"
+      className="flex h-11 [scrollbar-width:none] items-center gap-1 overflow-x-auto border-b border-rule bg-ink-raised px-2"
     >
       <Tooltip>
         <TooltipTrigger asChild>
@@ -166,6 +175,16 @@ export function Toolbar({
         addsMarker
         pressed={mode === 'add'}
         onPressedChange={(on) => setMode(on ? 'add' : 'pan')}
+      />
+      <ModeToggle
+        label={t('toolbar.multiSelect')}
+        hint={t('toolbar.multiSelectHint')}
+        Icon={Waypoints}
+        pressed={routeModeActive}
+        onPressedChange={() => {
+          if (!routeModeActive) setMode('pan');
+          toggleRouteMode();
+        }}
       />
       <div className="ml-auto flex shrink-0 items-center gap-1">
         <ActionButton

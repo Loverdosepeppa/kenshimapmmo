@@ -8,6 +8,7 @@ import { closeFocusTarget, requestFocusReturn } from '@/features/markers/ui/focu
 import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { focusProgrammatically } from '@/lib/programmaticFocus';
+import { useRouteSelectionStore } from '@/lib/routeSelectionStore';
 import {
   isImeComposing,
   isInsideModalDialog,
@@ -56,6 +57,11 @@ export function useGlobalShortcuts(onToggleRegistry: () => void) {
         }
         if (multiplayerState.selectedFactionId !== null) {
           multiplayerState.selectFaction(null);
+          return;
+        }
+        const routeState = useRouteSelectionStore.getState();
+        if (routeState.points.length > 0 || routeState.modeActive) {
+          routeState.resetSelection();
           return;
         }
         if (markersState.mode === 'add') {

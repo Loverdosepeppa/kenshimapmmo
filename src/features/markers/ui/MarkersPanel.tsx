@@ -30,6 +30,7 @@ import {
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
 import { focusProgrammatically } from '@/lib/programmaticFocus';
+import { indexOfTarget, useRouteSelectionStore } from '@/lib/routeSelectionStore';
 import { isImeComposing } from '@/lib/shortcuts/guards';
 import { cn } from '@/lib/utils';
 import { useRenderCount } from '@/map/debug/renderCounts';
@@ -320,6 +321,9 @@ const ResultRow = memo(function ResultRow({
   useRenderCount('MarkerRow');
   const metaId = useId();
   const { t } = useI18n();
+  const routeIndex = useRouteSelectionStore((s) =>
+    indexOfTarget(s.points, { kind: 'marker', id: marker.id }),
+  );
   const statusColor = colorOf(statusColors, marker.status);
   const tagDots = marker.tags.flatMap((tag) => {
     const color = colorOf(tagColors, tag);
@@ -336,7 +340,14 @@ const ResultRow = memo(function ResultRow({
         title={marker.name}
         tabIndex={tabbable ? 0 : -1}
         onFocus={() => onFocusRow(marker.id)}
-        onClick={() => openAndCenterMarker(marker.id)}
+        onClick={(event) => {
+          const route = useRouteSelectionStore.getState();
+          if (event.ctrlKey || event.metaKey || route.modeActive) {
+            route.togglePoint({ kind: 'marker', id: marker.id });
+            return;
+          }
+          openAndCenterMarker(marker.id);
+        }}
         className="flex w-full items-center gap-2.5 rounded-[2px] border-l-2 border-transparent px-2 py-1 text-left outline-none hover:bg-ink focus-visible:ring-2 focus-visible:ring-ring aria-[current=true]:border-rust aria-[current=true]:bg-ink"
       >
         <ShapeGlyph
@@ -362,6 +373,11 @@ const ResultRow = memo(function ResultRow({
             ))}
           </span>
         </span>
+        {routeIndex >= 0 && (
+          <span aria-hidden="true" className="shrink-0 text-[13px] font-medium text-rust tabular-nums">
+            {routeIndex + 1}
+          </span>
+        )}
       </button>
     </li>
   );

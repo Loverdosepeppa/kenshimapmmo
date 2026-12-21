@@ -4,7 +4,7 @@ import { useMarkersStore } from '../state/markersStore';
 import { flushPending } from './persistence';
 
 export const EXPORT_FORMAT = 'kenshi-map-markers';
-export const EXPORT_SCHEMA_VERSION = 4;
+export const EXPORT_SCHEMA_VERSION = 5;
 
 export type MarkersExport = {
   format: typeof EXPORT_FORMAT;
@@ -38,8 +38,8 @@ function exportedMarker(m: UserMarker): UserMarker {
     ...(m.labelSize !== undefined ? { labelSize: m.labelSize } : {}),
     ...(m.labelColor !== undefined ? { labelColor: m.labelColor } : {}),
     ...(m.labelFont !== undefined ? { labelFont: m.labelFont } : {}),
-    ...(m.ownerPlayerId !== undefined ? { ownerPlayerId: m.ownerPlayerId } : {}),
-    ...(m.factionId !== undefined ? { factionId: m.factionId } : {}),
+    ...(m.ownerPlayerIds?.length ? { ownerPlayerIds: [...m.ownerPlayerIds] } : {}),
+    ...(m.factionIds?.length ? { factionIds: [...m.factionIds] } : {}),
     createdAt: m.createdAt,
     updatedAt: m.updatedAt,
   };

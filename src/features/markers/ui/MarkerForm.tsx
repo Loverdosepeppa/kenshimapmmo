@@ -96,7 +96,6 @@ const NUDGE_STEP_FAST = 0.015;
 const NAME_ERRORS: readonly DraftErrorCode[] = ['nameRequired', 'nameTooLong'];
 
 const GLOBAL_VALUE = '__global__';
-const NONE_VALUE = '__none__';
 const LABEL_POSITIONS = ['top', 'bottom', 'hidden'] as const;
 const LABEL_SIZES = Array.from(
   { length: MAX_LABEL_SIZE - MIN_LABEL_SIZE + 1 },
@@ -531,54 +530,59 @@ export function MarkerForm() {
             </Field>
           </div>
 
-          <div className="grid grid-cols-2 items-start gap-3">
-            <Field>
-              <Label htmlFor={ids.ownerPlayer}>{t('markers.field.ownerPlayer')}</Label>
-              <Select
-                value={draft.ownerPlayerId ?? NONE_VALUE}
-                onValueChange={(value) =>
-                  updateDraft({ ownerPlayerId: value === NONE_VALUE ? undefined : value })
+          <Field>
+            <span id={ids.ownerPlayer} className="text-[13px] leading-none font-medium text-ochre">
+              {t('markers.field.ownerPlayer')}
+            </span>
+            {sortedPlayers.length === 0 ? (
+              <p className="m-0 text-[13px] text-ochre">{t('markers.field.ownerNone')}</p>
+            ) : (
+              <ToggleGroup
+                type="multiple"
+                variant="outline"
+                size="sm"
+                spacing={1}
+                aria-labelledby={ids.ownerPlayer}
+                className="w-full flex-wrap justify-start"
+                value={draft.ownerPlayerIds ?? []}
+                onValueChange={(next) =>
+                  updateDraft({ ownerPlayerIds: next.length > 0 ? next : undefined })
                 }
               >
-                <SelectTrigger id={ids.ownerPlayer}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NONE_VALUE}>{t('markers.field.ownerNone')}</SelectItem>
-                  {sortedPlayers.map((player) => (
-                    <SelectItem key={player.id} value={player.id}>
-                      {player.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-            <Field>
-              <Label htmlFor={ids.ownerFaction}>{t('markers.field.ownerFaction')}</Label>
-              <Select
-                value={draft.factionId ?? NONE_VALUE}
-                onValueChange={(value) =>
-                  updateDraft({ factionId: value === NONE_VALUE ? undefined : value })
-                }
+                {sortedPlayers.map((player) => (
+                  <ToggleGroupItem key={player.id} value={player.id}>
+                    {player.name}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            )}
+          </Field>
+          <Field>
+            <span id={ids.ownerFaction} className="text-[13px] leading-none font-medium text-ochre">
+              {t('markers.field.ownerFaction')}
+            </span>
+            {sortedFactions.length === 0 ? (
+              <p className="m-0 text-[13px] text-ochre">{t('markers.field.ownerNone')}</p>
+            ) : (
+              <ToggleGroup
+                type="multiple"
+                variant="outline"
+                size="sm"
+                spacing={1}
+                aria-labelledby={ids.ownerFaction}
+                className="w-full flex-wrap justify-start"
+                value={draft.factionIds ?? []}
+                onValueChange={(next) => updateDraft({ factionIds: next.length > 0 ? next : undefined })}
               >
-                <SelectTrigger id={ids.ownerFaction}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NONE_VALUE}>{t('markers.field.ownerNone')}</SelectItem>
-                  {sortedFactions.map((faction) => (
-                    <SelectItem key={faction.id} value={faction.id}>
-                      <span className="inline-flex items-center gap-2">
-                        <ColorDot color={faction.color} />
-                        {faction.name}
-                      </span>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-          </div>
-
+                {sortedFactions.map((faction) => (
+                  <ToggleGroupItem key={faction.id} value={faction.id}>
+                    <ColorDot color={faction.color} />
+                    {faction.name}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            )}
+          </Field>
           <Field>
             <span id={ids.shape} className="text-[13px] leading-none font-medium text-ochre">
               {t('markers.field.shape')}

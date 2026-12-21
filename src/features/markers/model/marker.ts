@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { BUILTIN_STATUS_IDS, type BuiltinStatusId } from '@/lib/builtinStatuses';
 import { isForbiddenKey } from '@/lib/forbiddenKeys';
+import { MAX_REF_IDS, dedupeIds, foldLegacyRefs, sameIds } from '@/lib/legacyRefs';
 import { isNormalizedPoint, type NormalizedPoint } from '@/map/coords';
 import { FONT_CATALOG, type FontId } from '@/themes/fontCatalog';
 import { describeIssue } from './describeIssue';
@@ -169,40 +170,55 @@ export const markerReferenceIdSchema = z
   .max(MAX_ID_LENGTH)
   .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' });
 
-export const userMarkerSchema = z
-  .object({
-    id: z
-      .string()
-      .min(1)
-      .max(MAX_ID_LENGTH)
-      .refine((id) => !id.startsWith(RESERVED_ID_PREFIX), {
-        message: 'identifiant réservé aux lieux du jeu',
-      })
-      .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' }),
-    name: z.string().trim().min(1).max(MAX_NAME_LENGTH),
-    description: z.string().max(MAX_DESCRIPTION_LENGTH),
-    position: positionSchema.transform((p) => ({ u: p.u, v: p.v })),
-    shape: z.enum(MARKER_SHAPES),
-    color: markerColorSchema,
-    size: z.number().int().min(MIN_MARKER_SIZE).max(MAX_MARKER_SIZE),
-    category: z.enum(CATEGORY_IDS),
-    status: markerStatusSchema,
-    icon: z.enum(MARKER_ICONS).default(MARKER_DEFAULTS.icon),
-    iconColor: markerColorSchema.default(MARKER_DEFAULTS.iconColor),
-    tags: tagsSchema,
-    labelPosition: z.enum(['top', 'bottom', 'hidden']).optional(),
-    labelSize: z.number().int().min(MIN_LABEL_SIZE).max(MAX_LABEL_SIZE).optional(),
-    labelColor: markerLabelColorSchema.optional(),
-    labelFont: z.enum(FONT_IDS).optional(),
-    ownerPlayerId: markerReferenceIdSchema.optional(),
-    factionId: markerReferenceIdSchema.optional(),
-    createdAt: z.iso.datetime(),
-    updatedAt: z.iso.datetime(),
-  })
-  .refine((m) => Date.parse(m.updatedAt) >= Date.parse(m.createdAt), {
-    path: ['updatedAt'],
-    message: 'dates incohérentes',
-  });
+const referenceIdsSchema = z
+  .array(markerReferenceIdSchema)
+  .max(MAX_REF_IDS)
+  .transform(dedupeIds)
+  .optional();
+
+const foldLegacyMarker = (raw: unknown): unknown =>
+  foldLegacyRefs(raw, [
+    ['ownerPlayerId', 'ownerPlayerIds'],
+    ['factionId', 'factionIds'],
+  ]);
+
+export const userMarkerSchema = z.preprocess(
+  foldLegacyMarker,
+  z
+    .object({
+      id: z
+        .string()
+        .min(1)
+        .max(MAX_ID_LENGTH)
+        .refine((id) => !id.startsWith(RESERVED_ID_PREFIX), {
+          message: 'identifiant réservé aux lieux du jeu',
+        })
+        .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' }),
+      name: z.string().trim().min(1).max(MAX_NAME_LENGTH),
+      description: z.string().max(MAX_DESCRIPTION_LENGTH),
+      position: positionSchema.transform((p) => ({ u: p.u, v: p.v })),
+      shape: z.enum(MARKER_SHAPES),
+      color: markerColorSchema,
+      size: z.number().int().min(MIN_MARKER_SIZE).max(MAX_MARKER_SIZE),
+      category: z.enum(CATEGORY_IDS),
+      status: markerStatusSchema,
+      icon: z.enum(MARKER_ICONS).default(MARKER_DEFAULTS.icon),
+      iconColor: markerColorSchema.default(MARKER_DEFAULTS.iconColor),
+      tags: tagsSchema,
+      labelPosition: z.enum(['top', 'bottom', 'hidden']).optional(),
+      labelSize: z.number().int().min(MIN_LABEL_SIZE).max(MAX_LABEL_SIZE).optional(),
+      labelColor: markerLabelColorSchema.optional(),
+      labelFont: z.enum(FONT_IDS).optional(),
+      ownerPlayerIds: referenceIdsSchema,
+      factionIds: referenceIdsSchema,
+      createdAt: z.iso.datetime(),
+      updatedAt: z.iso.datetime(),
+    })
+    .refine((m) => Date.parse(m.updatedAt) >= Date.parse(m.createdAt), {
+      path: ['updatedAt'],
+      message: 'dates incohérentes',
+    }),
+);
 
 export type UserMarker = z.output<typeof userMarkerSchema>;
 export type MarkerDraft = Omit<UserMarker, 'id' | 'createdAt' | 'updatedAt'>;
@@ -285,8 +301,8 @@ export function sameMarker(a: UserMarker | undefined, b: UserMarker | undefined)
     a.labelSize === b.labelSize &&
     a.labelColor === b.labelColor &&
     a.labelFont === b.labelFont &&
-    a.ownerPlayerId === b.ownerPlayerId &&
-    a.factionId === b.factionId &&
+    sameIds(a.ownerPlayerIds, b.ownerPlayerIds) &&
+    sameIds(a.factionIds, b.factionIds) &&
     sameTags(a.tags, b.tags) &&
     a.createdAt === b.createdAt &&
     a.updatedAt === b.updatedAt

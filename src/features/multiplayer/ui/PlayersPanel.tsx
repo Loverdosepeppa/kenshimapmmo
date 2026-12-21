@@ -52,16 +52,18 @@ export function PlayersPanel() {
       .map((player) => {
         const faction =
           player.factionId === null ? undefined : multiplayerById(factions, player.factionId);
+        const labels = player.locationRefs.flatMap((ref) => refLabel(ref, naming, markers) ?? []);
         return {
           player,
           faction,
-          location: refLabel(player.locationRef, naming, markers),
+          labels,
+          location: labels.length === 1 ? (labels[0] ?? null) : null,
         };
       })
-      .filter(({ player, faction, location }) => {
+      .filter(({ player, faction, labels }) => {
         if (activeFilter !== ALL_VALUE && player.factionId !== activeFilter) return false;
         if (normalizedQuery === '') return true;
-        return normalizeText(`${player.name} ${faction?.name ?? ''} ${location ?? ''}`).includes(
+        return normalizeText(`${player.name} ${faction?.name ?? ''} ${labels.join(' ')}`).includes(
           normalizedQuery,
         );
       })
@@ -146,7 +148,7 @@ export function PlayersPanel() {
       ) : (
         <ScrollArea className="min-h-0 flex-1">
           <ul className="m-0 grid list-none gap-px p-0.5 pr-1">
-            {rows.map(({ player, faction, location }) => (
+            {rows.map(({ player, faction, labels, location }) => (
               <li key={player.id}>
                 <button
                   type="button"
@@ -169,7 +171,9 @@ export function PlayersPanel() {
                     <span className="truncate text-sm leading-tight text-sand">{player.name}</span>
                     <span className="text-[13px] leading-tight break-words text-ochre">
                       {faction?.name ?? t('players.field.noFaction')} ·{' '}
-                      {location ?? t('players.field.noLocation')}
+                      {labels.length >= 2
+                        ? t('players.locationsCount', { count: labels.length })
+                        : (location ?? t('players.field.noLocation'))}
                     </span>
                   </span>
                 </button>

@@ -2,6 +2,7 @@ import { Pencil, Trash2, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { SHEET_FRAME_CLASS } from '@/components/sheetFrame';
 import { Button } from '@/components/ui/button';
+import { multiplayerById } from '@/features/multiplayer/model/multiplayer';
 import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useI18n } from '@/i18n';
@@ -39,16 +40,10 @@ function MarkerView({ marker, confirmDelete }: { marker: UserMarker; confirmDele
   const deleteButtonRef = useRef<HTMLButtonElement>(null);
   const statusColors = useSettingsStore((s) => s.statusColors);
   const tagColors = useSettingsStore((s) => s.tagColors);
-  const ownerPlayer = useMultiplayerStore((s) =>
-    marker.ownerPlayerId !== undefined && Object.hasOwn(s.players, marker.ownerPlayerId)
-      ? s.players[marker.ownerPlayerId]
-      : undefined,
-  );
-  const ownerFaction = useMultiplayerStore((s) =>
-    marker.factionId !== undefined && Object.hasOwn(s.factions, marker.factionId)
-      ? s.factions[marker.factionId]
-      : undefined,
-  );
+  const players = useMultiplayerStore((s) => s.players);
+  const factions = useMultiplayerStore((s) => s.factions);
+  const ownerPlayers = (marker.ownerPlayerIds ?? []).flatMap((id) => multiplayerById(players, id) ?? []);
+  const ownerFactions = (marker.factionIds ?? []).flatMap((id) => multiplayerById(factions, id) ?? []);
   const { t, formatDateTime } = useI18n();
   const statusColor = Object.hasOwn(statusColors, marker.status)
     ? statusColors[marker.status]
@@ -100,13 +95,21 @@ function MarkerView({ marker, confirmDelete }: { marker: UserMarker; confirmDele
               </span>
             )}
           </Row>
-          {ownerPlayer && <Row label={t('markers.field.ownerPlayer')}>{ownerPlayer.name}</Row>}
-          {ownerFaction && (
+          {ownerPlayers.length > 0 && (
+            <Row label={t('markers.field.ownerPlayer')}>
+              {ownerPlayers.map((player) => player.name).join(', ')}
+            </Row>
+          )}
+          {ownerFactions.length > 0 && (
             <Row label={t('markers.field.ownerFaction')}>
-              <span className="inline-flex items-center gap-2">
-                <ColorDot color={ownerFaction.color} />
-                {ownerFaction.name}
-              </span>
+              <ul className="m-0 grid list-none gap-1 p-0">
+                {ownerFactions.map((faction) => (
+                  <li key={faction.id} className="inline-flex items-center gap-2">
+                    <ColorDot color={faction.color} />
+                    {faction.name}
+                  </li>
+                ))}
+              </ul>
             </Row>
           )}
           <Row label={t('markers.field.shape')}>

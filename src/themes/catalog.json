@@ -39,7 +39,8 @@
         "--panel-texture-band": "0px",
         "--panel-padding": "14px",
         "--control-gap": "8px",
-        "--control-min-height": "32px"
+        "--control-min-height": "32px",
+        "--route-dash": "10 6"
       },
       "defaultFont": "figtree"
     },
@@ -81,7 +82,8 @@
         "--panel-texture-band": "0px",
         "--panel-padding": "10px",
         "--control-gap": "6px",
-        "--control-min-height": "28px"
+        "--control-min-height": "28px",
+        "--route-dash": "6 4"
       },
       "defaultFont": "exo-2"
     },
@@ -123,7 +125,8 @@
         "--panel-texture-band": "6px",
         "--panel-padding": "10px",
         "--control-gap": "6px",
-        "--control-min-height": "28px"
+        "--control-min-height": "28px",
+        "--route-dash": "12 4 3 4"
       },
       "defaultFont": "pt-sans-narrow"
     },
@@ -165,7 +168,8 @@
         "--panel-texture-band": "0px",
         "--panel-padding": "14px",
         "--control-gap": "8px",
-        "--control-min-height": "32px"
+        "--control-min-height": "32px",
+        "--route-dash": "8 6"
       },
       "defaultFont": "exo-2"
     },
@@ -207,7 +211,8 @@
         "--panel-texture-band": "8px",
         "--panel-padding": "14px",
         "--control-gap": "8px",
-        "--control-min-height": "32px"
+        "--control-min-height": "32px",
+        "--route-dash": "10 5"
       },
       "defaultFont": "noto-serif"
     },
@@ -249,7 +254,8 @@
         "--panel-texture-band": "0px",
         "--panel-padding": "18px",
         "--control-gap": "12px",
-        "--control-min-height": "36px"
+        "--control-min-height": "36px",
+        "--route-dash": "4 5"
       },
       "defaultFont": "figtree"
     },
@@ -291,7 +297,8 @@
         "--panel-texture-band": "4px",
         "--panel-padding": "14px",
         "--control-gap": "8px",
-        "--control-min-height": "32px"
+        "--control-min-height": "32px",
+        "--route-dash": "8 4 2 4"
       },
       "defaultFont": "noto-sans"
     },
@@ -333,7 +340,8 @@
         "--panel-texture-band": "0px",
         "--panel-padding": "18px",
         "--control-gap": "12px",
-        "--control-min-height": "36px"
+        "--control-min-height": "36px",
+        "--route-dash": "12 6"
       },
       "defaultFont": "noto-sans"
     }

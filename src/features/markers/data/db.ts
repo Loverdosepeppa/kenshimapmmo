@@ -11,6 +11,8 @@ export type LocationAnnotationRow = {
   status: string;
   tags: string[];
   dimmed: boolean;
+  ownerPlayerIds?: string[];
+  factionIds?: string[];
   ownerPlayerId?: string;
   factionId?: string;
   updatedAt: string;

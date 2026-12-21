@@ -34,8 +34,6 @@ import { closeLocationAndRestoreFocus, focusLocationSheetTitle } from './focusLo
 import { LocationIcon } from './LocationIcon';
 import { NAMED_BUILTIN_STATUSES, statusLabel } from './statusLabel';
 
-const NONE_VALUE = '__none__';
-
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <>
@@ -143,8 +141,8 @@ function PersonalTracking({ locationId }: { locationId: string }) {
   const addFilter = useSharedCustomFilters((s) => s.addFilter);
   const statusColors = useSettingsStore((s) => s.statusColors);
   const tagColors = useSettingsStore((s) => s.tagColors);
-  const setLocationOwner = useAnnotationsStore((s) => s.setLocationOwner);
-  const setLocationFaction = useAnnotationsStore((s) => s.setLocationFaction);
+  const toggleLocationOwner = useAnnotationsStore((s) => s.toggleLocationOwner);
+  const toggleLocationFaction = useAnnotationsStore((s) => s.toggleLocationFaction);
   const players = useMultiplayerStore((s) => s.players);
   const factions = useMultiplayerStore((s) => s.factions);
   const { locale, t } = useI18n();
@@ -219,56 +217,63 @@ function PersonalTracking({ locationId }: { locationId: string }) {
       </div>
 
       <div className="mt-3 grid gap-1.5">
-        <Label htmlFor={`${uid}-owner`} className="text-[13px] font-normal text-ochre">
-          {t('locations.ownerPlayer')}
-        </Label>
-        <Select
-          value={annotation?.ownerPlayerId ?? NONE_VALUE}
-          onValueChange={(value) =>
-            setLocationOwner(locationId, value === NONE_VALUE ? undefined : value)
-          }
-        >
-          <SelectTrigger id={`${uid}-owner`} className="h-8 w-full text-sm">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={NONE_VALUE}>{t('locations.ownerNone')}</SelectItem>
-            {sortedPlayers.map((player) => (
-              <SelectItem key={player.id} value={player.id}>
-                {player.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <span className="text-[13px] text-ochre">{t('locations.ownerPlayer')}</span>
+        {sortedPlayers.length === 0 ? (
+          <p className="m-0 text-[13px] text-ochre">{t('locations.ownerNone')}</p>
+        ) : (
+          <div className="flex flex-wrap gap-1.5">
+            {sortedPlayers.map((player) => {
+              const pressed = annotation?.ownerPlayerIds?.includes(player.id) ?? false;
+              return (
+                <button
+                  key={player.id}
+                  type="button"
+                  aria-pressed={pressed}
+                  onClick={() => toggleLocationOwner(locationId, player.id)}
+                  className={cn(
+                    'inline-flex min-h-6 items-center gap-1.5 rounded-[2px] border px-2 text-[13px] text-sand outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    pressed
+                      ? 'border-rust bg-ink'
+                      : 'border-rule-strong bg-ink-surface hover:bg-ink',
+                  )}
+                >
+                  {player.name}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <div className="mt-3 grid gap-1.5">
-        <Label htmlFor={`${uid}-faction`} className="text-[13px] font-normal text-ochre">
-          {t('locations.ownerFaction')}
-        </Label>
-        <Select
-          value={annotation?.factionId ?? NONE_VALUE}
-          onValueChange={(value) =>
-            setLocationFaction(locationId, value === NONE_VALUE ? undefined : value)
-          }
-        >
-          <SelectTrigger id={`${uid}-faction`} className="h-8 w-full text-sm">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={NONE_VALUE}>{t('locations.ownerNone')}</SelectItem>
-            {sortedFactions.map((faction) => (
-              <SelectItem key={faction.id} value={faction.id}>
-                <span className="inline-flex items-center gap-2">
+        <span className="text-[13px] text-ochre">{t('locations.ownerFaction')}</span>
+        {sortedFactions.length === 0 ? (
+          <p className="m-0 text-[13px] text-ochre">{t('locations.ownerNone')}</p>
+        ) : (
+          <div className="flex flex-wrap gap-1.5">
+            {sortedFactions.map((faction) => {
+              const pressed = annotation?.factionIds?.includes(faction.id) ?? false;
+              return (
+                <button
+                  key={faction.id}
+                  type="button"
+                  aria-pressed={pressed}
+                  onClick={() => toggleLocationFaction(locationId, faction.id)}
+                  className={cn(
+                    'inline-flex min-h-6 items-center gap-1.5 rounded-[2px] border px-2 text-[13px] text-sand outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    pressed
+                      ? 'border-rust bg-ink'
+                      : 'border-rule-strong bg-ink-surface hover:bg-ink',
+                  )}
+                >
                   <ColorDot color={faction.color} />
                   {faction.name}
-                </span>
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
-
       <div className="mt-3 grid gap-1.5">
         <span className="text-[13px] text-ochre">{t('locations.personalTags')}</span>
         {tagOptions.length === 0 ? (
@@ -406,7 +411,8 @@ function LocationView({ location }: { location: LoadedGameLocation }) {
   const { locale, t } = useI18n();
 
   const playersHere = Object.values(players).filter(
-    (player) => player.locationRef?.kind === 'location' && player.locationRef.id === location.id,
+    (player) =>
+      player.locationRefs.some((ref) => ref.kind === 'location' && ref.id === location.id),
   );
   const naming = { mode: nomenclature, locale };
   const name = displayLocationName(location, naming);

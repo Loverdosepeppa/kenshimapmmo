@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { sameIds } from '@/lib/legacyRefs';
 import { readSession } from '@/lib/sessionPersist';
 import { clampNormalized, type NormalizedPoint } from '@/map/coords';
 import type { MarkerFilters, MarkerSort } from '../model/filterMarkers';
@@ -118,8 +119,8 @@ function toDraft(marker: UserMarker): MarkerDraft {
     ...(marker.labelSize !== undefined ? { labelSize: marker.labelSize } : {}),
     ...(marker.labelColor !== undefined ? { labelColor: marker.labelColor } : {}),
     ...(marker.labelFont !== undefined ? { labelFont: marker.labelFont } : {}),
-    ...(marker.ownerPlayerId !== undefined ? { ownerPlayerId: marker.ownerPlayerId } : {}),
-    ...(marker.factionId !== undefined ? { factionId: marker.factionId } : {}),
+    ...(marker.ownerPlayerIds?.length ? { ownerPlayerIds: [...marker.ownerPlayerIds] } : {}),
+    ...(marker.factionIds?.length ? { factionIds: [...marker.factionIds] } : {}),
   };
 }
 
@@ -140,8 +141,8 @@ function sameContent(a: UserMarker, b: UserMarker): boolean {
     labelSize,
     labelColor,
     labelFont,
-    ownerPlayerId,
-    factionId,
+    ownerPlayerIds,
+    factionIds,
   } = toDraft(a);
   return (
     name === b.name &&
@@ -159,8 +160,8 @@ function sameContent(a: UserMarker, b: UserMarker): boolean {
     labelSize === b.labelSize &&
     labelColor === b.labelColor &&
     labelFont === b.labelFont &&
-    ownerPlayerId === b.ownerPlayerId &&
-    factionId === b.factionId &&
+    sameIds(ownerPlayerIds, b.ownerPlayerIds) &&
+    sameIds(factionIds, b.factionIds) &&
     sameTags(tags, b.tags)
   );
 }
@@ -177,16 +178,19 @@ function recreateMarker(
 
 function clearedRefs(
   markers: Record<string, UserMarker>,
-  field: 'ownerPlayerId' | 'factionId',
+  field: 'ownerPlayerIds' | 'factionIds',
   id: string,
   now: Date,
 ): { markers: Record<string, UserMarker> } | null {
   const next = { ...markers };
   let changed = false;
   for (const marker of Object.values(markers)) {
-    if (marker[field] !== id) continue;
+    const ids = marker[field];
+    if (!ids?.includes(id)) continue;
     const rest = { ...marker };
-    delete rest[field];
+    const remaining = ids.filter((known) => known !== id);
+    if (remaining.length > 0) rest[field] = remaining;
+    else delete rest[field];
     next[marker.id] = updateMarker(rest, {}, now);
     changed = true;
   }
@@ -434,10 +438,10 @@ export const useMarkersStore = create<MarkersStore>()((set, get) => ({
   upsertMany: (list) => set((s) => ({ markers: { ...s.markers, ...toRecord(list) } })),
 
   clearDeletedPlayerRefs: (playerId, now = new Date()) =>
-    set((s) => clearedRefs(s.markers, 'ownerPlayerId', playerId, now) ?? s),
+    set((s) => clearedRefs(s.markers, 'ownerPlayerIds', playerId, now) ?? s),
 
   clearDeletedFactionRefs: (factionId, now = new Date()) =>
-    set((s) => clearedRefs(s.markers, 'factionId', factionId, now) ?? s),
+    set((s) => clearedRefs(s.markers, 'factionIds', factionId, now) ?? s),
 
   applySync: (markers) =>
     set((s) => {

@@ -17,9 +17,7 @@ import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
@@ -34,23 +32,29 @@ import { useAnnotationsStore } from '@/features/user-annotations/state/annotatio
 import { useI18n } from '@/i18n';
 import { showNotice } from '@/lib/transientNotice';
 import {
+  locationRefKey,
   MAX_NOTES_LENGTH,
+  MAX_PLAYER_LOCATION_REFS,
   MAX_PLAYER_NAME_LENGTH,
   multiplayerById,
-  sameLocationRef,
+  sameLocationRefs,
   type PlayerLocationRef,
   type ServerPlayer,
 } from '../model/multiplayer';
 import { useMultiplayerStore } from '../state/multiplayerStore';
-import { locateRef, NEW_ENTITY_ID, openPlayer, refPosition } from './locateHelper';
+import {
+  locatePlayer,
+  locateRef,
+  locateRefs,
+  NEW_ENTITY_ID,
+  openPlayer,
+  refLabel,
+  refPosition,
+} from './locateHelper';
 
 const NONE_VALUE = '__none__';
 
-function refToValue(ref: PlayerLocationRef): string {
-  return ref ? `${ref.kind}:${ref.id}` : NONE_VALUE;
-}
-
-function valueToRef(value: string): PlayerLocationRef {
+function valueToRef(value: string): PlayerLocationRef | null {
   const separator = value.indexOf(':');
   if (separator < 0) return null;
   const kind = value.slice(0, separator);
@@ -68,7 +72,7 @@ function PlayerForm({ player }: { player: ServerPlayer | null }) {
 
   const [name, setName] = useState(player?.name ?? '');
   const [factionId, setFactionId] = useState(player?.factionId ?? NONE_VALUE);
-  const [locationRef, setLocationRef] = useState<PlayerLocationRef>(player?.locationRef ?? null);
+  const [locationRefs, setLocationRefs] = useState<PlayerLocationRef[]>(player?.locationRefs ?? []);
   const [notes, setNotes] = useState(player?.notes ?? '');
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -99,14 +103,14 @@ function PlayerForm({ player }: { player: ServerPlayer | null }) {
       player === null
         ? []
         : Object.values(markers)
-            .filter((marker) => marker.ownerPlayerId === player.id)
+            .filter((marker) => marker.ownerPlayerIds?.includes(player.id))
             .sort((a, b) => collator.compare(a.name, b.name)),
     [markers, player, collator],
   );
   const ownedLocations = useMemo(() => {
     if (player === null) return [];
     return Object.values(annotations)
-      .filter((annotation) => annotation.ownerPlayerId === player.id)
+      .filter((annotation) => annotation.ownerPlayerIds?.includes(player.id))
       .flatMap((annotation) => {
         const location = getGameLocation(annotation.locationId);
         return location ? [{ id: location.id, label: displayLocationName(location, naming) }] : [];
@@ -114,24 +118,35 @@ function PlayerForm({ player }: { player: ServerPlayer | null }) {
       .sort((a, b) => collator.compare(a.label, b.label));
   }, [annotations, player, naming, collator]);
 
-  const locationValue = refToValue(locationRef);
-  const knownLocationValue =
-    locationValue === NONE_VALUE ||
-    markerOptions.some((o) => o.value === locationValue) ||
-    locationOptions.some((o) => o.value === locationValue)
-      ? locationValue
-      : NONE_VALUE;
+  const refRows = useMemo(
+    () =>
+      locationRefs.flatMap((ref) => {
+        const refName = refLabel(ref, naming, markers);
+        return refName === null ? [] : [{ ref, name: refName }];
+      }),
+    [locationRefs, naming, markers],
+  );
+  const knownRefs = useMemo(() => refRows.map((row) => row.ref), [refRows]);
+  const takenKeys = useMemo(() => new Set(knownRefs.map(locationRefKey)), [knownRefs]);
+  const availableMarkers = markerOptions.filter((o) => !takenKeys.has(o.value));
+  const availableLocations = locationOptions.filter((o) => !takenKeys.has(o.value));
   const factionValue =
     factionId === NONE_VALUE || Object.hasOwn(factions, factionId) ? factionId : NONE_VALUE;
   const nextFactionId = factionValue === NONE_VALUE ? null : factionValue;
-  const nextRef = knownLocationValue === NONE_VALUE ? null : locationRef;
+
+  const addLocation = (value: string) => {
+    const ref = valueToRef(value);
+    if (ref) setLocationRefs([...knownRefs, ref]);
+  };
+  const removeLocation = (ref: PlayerLocationRef) =>
+    setLocationRefs(knownRefs.filter((known) => locationRefKey(known) !== locationRefKey(ref)));
 
   const trimmed = name.trim();
   const dirty =
     player === null ||
     trimmed !== player.name ||
     nextFactionId !== player.factionId ||
-    !sameLocationRef(nextRef, player.locationRef) ||
+    !sameLocationRefs(knownRefs, player.locationRefs) ||
     notes !== player.notes;
 
   const title = player?.name ?? t('players.newTitle');
@@ -145,7 +160,7 @@ function PlayerForm({ player }: { player: ServerPlayer | null }) {
       id: player?.id,
       name: trimmed,
       factionId: nextFactionId,
-      locationRef: nextRef,
+      locationRefs: knownRefs,
       notes,
     });
     if (!saved) {
@@ -163,8 +178,8 @@ function PlayerForm({ player }: { player: ServerPlayer | null }) {
   };
 
   const locate = () => {
-    if (!locateRef(nextRef)) return;
-    if (player) useMultiplayerStore.getState().highlightPlayer(player.id);
+    if (player && sameLocationRefs(knownRefs, player.locationRefs)) locatePlayer(player);
+    else locateRefs(knownRefs);
   };
 
   return (
@@ -213,41 +228,71 @@ function PlayerForm({ player }: { player: ServerPlayer | null }) {
 
           <div className="grid gap-1.5">
             <Label htmlFor={`${uid}-location`}>{t('players.field.location')}</Label>
-            <Select
-              value={knownLocationValue}
-              onValueChange={(value) => setLocationRef(valueToRef(value))}
+            {refRows.length === 0 ? (
+              <p className="m-0 text-sm text-ochre">{t('players.field.noLocation')}</p>
+            ) : (
+              <ul className="m-0 grid list-none gap-px p-0">
+                {refRows.map(({ ref, name: refName }) => (
+                  <li key={locationRefKey(ref)} className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => locateRef(ref)}
+                      className="flex min-w-0 flex-1 items-center gap-2 rounded-[2px] px-1.5 py-1 text-left text-sm text-sand outline-none hover:bg-ink focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {ref.kind === 'marker' ? (
+                        <MapPin aria-hidden="true" className="size-3.5 shrink-0 text-ochre" />
+                      ) : (
+                        <Landmark aria-hidden="true" className="size-3.5 shrink-0 text-ochre" />
+                      )}
+                      <span className="min-w-0 break-words">{refName}</span>
+                    </button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-xs"
+                      aria-label={t('players.field.removeLocation', { name: refName })}
+                      onClick={() => removeLocation(ref)}
+                    >
+                      <X />
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <select
+              id={`${uid}-location`}
+              aria-label={t('players.field.addLocation')}
+              value=""
+              disabled={knownRefs.length >= MAX_PLAYER_LOCATION_REFS}
+              onChange={(event) => {
+                if (event.target.value) addLocation(event.target.value);
+              }}
+              className="h-8 w-full rounded-lg border border-input bg-ink-surface px-2.5 text-sm text-sand outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <SelectTrigger id={`${uid}-location`}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={NONE_VALUE}>{t('players.field.noLocation')}</SelectItem>
-                {markerOptions.length > 0 && (
-                  <SelectGroup>
-                    <SelectLabel>{t('players.field.locationGroupMarkers')}</SelectLabel>
-                    {markerOptions.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                )}
-                <SelectGroup>
-                  <SelectLabel>{t('players.field.locationGroupGame')}</SelectLabel>
-                  {locationOptions.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
+              <option value="">{t('players.field.addLocation')}</option>
+              {availableMarkers.length > 0 && (
+                <optgroup label={t('players.field.locationGroupMarkers')}>
+                  {availableMarkers.map((option) => (
+                    <option key={option.value} value={option.value}>
                       {option.label}
-                    </SelectItem>
+                    </option>
                   ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
+                </optgroup>
+              )}
+              <optgroup label={t('players.field.locationGroupGame')}>
+                {availableLocations.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
             <Button
               type="button"
               variant="outline"
               size="sm"
               className="justify-self-start"
-              disabled={refPosition(nextRef) === null}
+              disabled={!knownRefs.some((ref) => refPosition(ref) !== null)}
               onClick={locate}
             >
               <Eye />

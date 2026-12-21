@@ -23,8 +23,8 @@ function sameAnnotation(a: LocationAnnotation, b: LocationAnnotation): boolean {
     a.locationId === b.locationId &&
     a.status === b.status &&
     a.dimmed === b.dimmed &&
-    a.ownerPlayerId === b.ownerPlayerId &&
-    a.factionId === b.factionId &&
+    sameList(a.ownerPlayerIds ?? [], b.ownerPlayerIds ?? []) &&
+    sameList(a.factionIds ?? [], b.factionIds ?? []) &&
     a.labelColor === b.labelColor &&
     a.iconColor === b.iconColor &&
     a.showLabel === b.showLabel &&

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { MAX_REF_IDS, dedupeIds, sameIds } from '@/lib/legacyRefs';
 import { normalizeText } from '@/lib/normalizeText';
 import {
   cleanStatusName,
@@ -14,6 +15,8 @@ import {
 
 export type AnnotationsRecord = Record<string, LocationAnnotation>;
 
+type RefField = 'ownerPlayerIds' | 'factionIds';
+
 type AnnotationsState = {
   customStatuses: string[];
   annotations: AnnotationsRecord;
@@ -26,8 +29,10 @@ type AnnotationsActions = {
   setLocationStatus(locationId: string, status: string, now?: Date): void;
   toggleLocationTag(locationId: string, tag: string, now?: Date): void;
   setLocationDimmed(locationId: string, dimmed: boolean, now?: Date): void;
-  setLocationOwner(locationId: string, ownerPlayerId: string | undefined, now?: Date): void;
-  setLocationFaction(locationId: string, factionId: string | undefined, now?: Date): void;
+  toggleLocationOwner(locationId: string, playerId: string, now?: Date): void;
+  setLocationOwners(locationId: string, ids: readonly string[], now?: Date): void;
+  toggleLocationFaction(locationId: string, factionId: string, now?: Date): void;
+  setLocationFactions(locationId: string, ids: readonly string[], now?: Date): void;
   setLocationLabelColor(locationId: string, color: string | undefined, now?: Date): void;
   setLocationIconColor(locationId: string, color: string | undefined, now?: Date): void;
   setLocationShowLabel(locationId: string, show: boolean | undefined, now?: Date): void;
@@ -89,23 +94,47 @@ function withAnnotation(
 
 function withoutRef(
   annotations: AnnotationsRecord,
-  field: 'ownerPlayerId' | 'factionId',
+  field: RefField,
   id: string,
   now: Date,
 ): AnnotationsRecord | null {
   const result: AnnotationsRecord = {};
   let changed = false;
   for (const annotation of Object.values(annotations)) {
-    if (annotation[field] !== id) {
+    const ids = annotation[field];
+    if (!ids?.includes(id)) {
       result[annotation.locationId] = annotation;
       continue;
     }
     changed = true;
     const next = { ...annotation, updatedAt: now.toISOString() };
-    delete next[field];
+    const remaining = ids.filter((known) => known !== id);
+    if (remaining.length > 0) next[field] = remaining;
+    else delete next[field];
     if (!isAnnotationEmpty(next)) result[annotation.locationId] = next;
   }
   return changed ? result : null;
+}
+
+function withIds(
+  annotations: AnnotationsRecord,
+  locationId: string,
+  field: RefField,
+  change: (ids: readonly string[]) => readonly string[],
+  now: Date,
+): AnnotationsRecord | null {
+  const current = currentOf(annotations, locationId, now);
+  const before = current[field] ?? [];
+  const after = dedupeIds(change(before)).slice(0, MAX_REF_IDS);
+  if (sameIds(before, after)) return null;
+  const next: LocationAnnotation = { ...current, updatedAt: now.toISOString() };
+  if (after.length > 0) next[field] = after;
+  else delete next[field];
+  return withAnnotation(annotations, next);
+}
+
+function toggledId(ids: readonly string[], id: string): readonly string[] {
+  return ids.includes(id) ? ids.filter((known) => known !== id) : [...ids, id];
 }
 
 function bulkUpdate(
@@ -197,25 +226,29 @@ export const useAnnotationsStore = create<AnnotationsStore>()((set, get) => ({
       return next ? { annotations: next } : s;
     }),
 
-  setLocationOwner: (locationId, ownerPlayerId, now = new Date()) =>
+  toggleLocationOwner: (locationId, playerId, now = new Date()) =>
     set((s) => {
-      const current = currentOf(s.annotations, locationId, now);
-      if (current.ownerPlayerId === ownerPlayerId) return s;
-      const next: LocationAnnotation = { ...current, updatedAt: now.toISOString() };
-      if (ownerPlayerId === undefined) delete next.ownerPlayerId;
-      else next.ownerPlayerId = ownerPlayerId;
-      const annotations = withAnnotation(s.annotations, next);
+      const change = (ids: readonly string[]) => toggledId(ids, playerId);
+      const annotations = withIds(s.annotations, locationId, 'ownerPlayerIds', change, now);
       return annotations ? { annotations } : s;
     }),
 
-  setLocationFaction: (locationId, factionId, now = new Date()) =>
+  setLocationOwners: (locationId, ids, now = new Date()) =>
     set((s) => {
-      const current = currentOf(s.annotations, locationId, now);
-      if (current.factionId === factionId) return s;
-      const next: LocationAnnotation = { ...current, updatedAt: now.toISOString() };
-      if (factionId === undefined) delete next.factionId;
-      else next.factionId = factionId;
-      const annotations = withAnnotation(s.annotations, next);
+      const annotations = withIds(s.annotations, locationId, 'ownerPlayerIds', () => ids, now);
+      return annotations ? { annotations } : s;
+    }),
+
+  toggleLocationFaction: (locationId, factionId, now = new Date()) =>
+    set((s) => {
+      const change = (ids: readonly string[]) => toggledId(ids, factionId);
+      const annotations = withIds(s.annotations, locationId, 'factionIds', change, now);
+      return annotations ? { annotations } : s;
+    }),
+
+  setLocationFactions: (locationId, ids, now = new Date()) =>
+    set((s) => {
+      const annotations = withIds(s.annotations, locationId, 'factionIds', () => ids, now);
       return annotations ? { annotations } : s;
     }),
 
@@ -256,13 +289,13 @@ export const useAnnotationsStore = create<AnnotationsStore>()((set, get) => ({
 
   clearDeletedPlayerRefs: (playerId, now = new Date()) =>
     set((s) => {
-      const annotations = withoutRef(s.annotations, 'ownerPlayerId', playerId, now);
+      const annotations = withoutRef(s.annotations, 'ownerPlayerIds', playerId, now);
       return annotations ? { annotations } : s;
     }),
 
   clearDeletedFactionRefs: (factionId, now = new Date()) =>
     set((s) => {
-      const annotations = withoutRef(s.annotations, 'factionId', factionId, now);
+      const annotations = withoutRef(s.annotations, 'factionIds', factionId, now);
       return annotations ? { annotations } : s;
     }),
 

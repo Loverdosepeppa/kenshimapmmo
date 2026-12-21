@@ -66,7 +66,7 @@ function FactionForm({ faction }: { faction: ServerFaction | null }) {
     () =>
       faction === null
         ? null
-        : collectFactionTargets(faction.id, players, markers, annotations),
+        : collectFactionTargets(faction.id, { players, markers, annotations }),
     [faction, players, markers, annotations],
   );
   const members = useMemo(

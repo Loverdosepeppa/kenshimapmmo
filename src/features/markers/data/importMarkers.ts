@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { foldLegacyRefs } from '@/lib/legacyRefs';
 import { normalizeText } from '@/lib/normalizeText';
 import {
   isAnnotationEmpty,
@@ -10,6 +11,7 @@ import {
 import {
   MAX_FACTIONS,
   MAX_PLAYERS,
+  foldLegacyLocationRef,
   serverFactionSchema,
   serverPlayerSchema,
   type ServerFaction,
@@ -60,6 +62,15 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+const LEGACY_REF_PAIRS = [
+  ['ownerPlayerId', 'ownerPlayerIds'],
+  ['factionId', 'factionIds'],
+] as const;
+
+function mapEntries(list: unknown, convert: (entry: unknown) => unknown): unknown {
+  return Array.isArray(list) ? list.map(convert) : list;
+}
+
 const MIGRATION_STEPS: MigrationSteps = {
   1: (data) => ({
     ...data,
@@ -85,6 +96,14 @@ const MIGRATION_STEPS: MigrationSteps = {
     ...data,
     players: Array.isArray(data.players) ? data.players : [],
     factions: Array.isArray(data.factions) ? data.factions : [],
+  }),
+  4: (data) => ({
+    ...data,
+    players: mapEntries(data.players, (player) => foldLegacyLocationRef(player)),
+    markers: mapEntries(data.markers, (marker) => foldLegacyRefs(marker, LEGACY_REF_PAIRS)),
+    locationAnnotations: mapEntries(data.locationAnnotations, (annotation) =>
+      foldLegacyRefs(annotation, LEGACY_REF_PAIRS),
+    ),
   }),
 };
 

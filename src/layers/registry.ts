@@ -1,4 +1,5 @@
 import { BaseMapLayer } from '@/layers/base-map/BaseMapLayer';
+import { ConnectionLinesLayer } from '@/layers/connection-lines/ConnectionLinesLayer';
 import { GameLocationsLayer } from '@/layers/game-locations/GameLocationsLayer';
 import type { LayerDefinition } from '@/layers/types';
 import { UserMarkersLayer } from '@/layers/user-markers/UserMarkersLayer';
@@ -23,6 +24,15 @@ const definitions: LayerDefinition[] = [
     defaultVisible: true,
     zIndex: 10,
     Renderer: GameLocationsLayer,
+  },
+  {
+    id: 'connection-lines',
+    label: 'Liaisons en pointillés',
+    kind: 'polylines',
+    origin: 'user',
+    defaultVisible: true,
+    zIndex: 15,
+    Renderer: ConnectionLinesLayer,
   },
   {
     id: 'user-markers',

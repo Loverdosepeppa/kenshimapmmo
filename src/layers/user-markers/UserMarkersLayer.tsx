@@ -1,4 +1,4 @@
-import { memo, type ComponentType, type KeyboardEvent } from 'react';
+import { memo, type ComponentType, type KeyboardEvent, type SyntheticEvent } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
@@ -21,7 +21,9 @@ import {
   useRovingTabIndex,
   type RovingSource,
 } from '@/lib/useRoving';
+import { wantsRouteToggle } from '@/layers/connection-lines/routeClick';
 import type { LayerRenderProps } from '@/layers/types';
+import { indexOfTarget, useRouteSelectionStore } from '@/lib/routeSelectionStore';
 import { useRenderCount } from '@/map/debug/renderCounts';
 import { MapAnchor } from '@/map/viewport/MapAnchor';
 import { revealOnKeyboardFocus } from '@/map/viewport/revealOnFocus';
@@ -110,17 +112,21 @@ const MarkerItem = memo(function MarkerItem({ id }: { id: string }) {
   const draft = useMarkersStore((s) =>
     s.sheet.kind === 'edit' && s.sheet.id === id ? s.sheet.draft : null,
   );
-  const highlightColor = useMultiplayerStore((s): string | undefined => {
+  const inRoute = useRouteSelectionStore(
+    (s) => indexOfTarget(s.points, { kind: 'marker', id }) >= 0,
+  );
+  const routeMode = useRouteSelectionStore((s) => s.modeActive);
+  const playerColor = useMultiplayerStore((s): string | undefined => {
     const highlight = s.mapHighlight;
-    if (highlight.kind === 'player') {
-      return highlight.locationRef?.kind === 'marker' && highlight.locationRef.id === id
-        ? highlight.color
-        : undefined;
-    }
-    return highlight.kind === 'faction' && highlight.markerIds.has(id) ? highlight.color : undefined;
+    return highlight.kind !== 'none' && highlight.markerIds.has(id) ? highlight.color : undefined;
   });
+  const highlightColor = inRoute ? 'var(--rust)' : playerColor;
   const openStore = useMarkersStore((s) => s.openMarker);
-  const openMarker = (id: string) => {
+  const openMarker = (id: string, event: SyntheticEvent<Element>) => {
+    if (wantsRouteToggle(event)) {
+      useRouteSelectionStore.getState().togglePoint({ kind: 'marker', id });
+      return;
+    }
     if (refuseWhileDrafting()) return;
     openStore(id);
     rememberMarkerOrigin(id, 'map');
@@ -135,7 +141,7 @@ const MarkerItem = memo(function MarkerItem({ id }: { id: string }) {
     if (rovingKeyDown(event, rovingStore, id, locateMarker)) return;
     if (event.key === 'Enter') {
       event.preventDefault();
-      openMarker(id);
+      openMarker(id, event);
     } else if (event.key === ' ') {
       event.preventDefault();
     }
@@ -143,7 +149,7 @@ const MarkerItem = memo(function MarkerItem({ id }: { id: string }) {
   const onKeyUp = (event: KeyboardEvent<HTMLSpanElement>) => {
     if (event.key !== ' ') return;
     event.preventDefault();
-    openMarker(id);
+    openMarker(id, event);
   };
 
   return (
@@ -164,9 +170,9 @@ const MarkerItem = memo(function MarkerItem({ id }: { id: string }) {
         aria-label={t('markers.ariaPrefix', { name: marker.name })}
         aria-pressed={selected}
         style={hitStyle(shown.size)}
-        onPointerDown={onPointerDown}
+        onPointerDown={routeMode ? undefined : onPointerDown}
         onClickCapture={onClickCapture}
-        onClick={() => openMarker(id)}
+        onClick={(event) => openMarker(id, event)}
         onKeyDown={onKeyDown}
         onKeyUp={onKeyUp}
         onFocus={(event) => {
@@ -187,7 +193,7 @@ const MarkerItem = memo(function MarkerItem({ id }: { id: string }) {
       {(shown.labelPosition ?? defaultLabelPosition) === 'hidden' && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 max-w-48 -translate-x-1/2 truncate rounded-sm border border-rule-strong bg-ink px-1.5 py-0.5 text-xs whitespace-nowrap text-sand opacity-0 peer-hover:opacity-100 peer-focus-visible:opacity-100"
+          className="border-rule-strong pointer-events-none absolute left-0 max-w-48 -translate-x-1/2 truncate rounded-sm border bg-ink px-1.5 py-0.5 text-xs whitespace-nowrap text-sand opacity-0 peer-hover:opacity-100 peer-focus-visible:opacity-100"
           style={{ top: Math.max(shown.size, MIN_HIT_SIZE) / 2 + LABEL_GAP }}
         >
           {shown.name}

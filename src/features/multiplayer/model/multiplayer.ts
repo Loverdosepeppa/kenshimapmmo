@@ -9,6 +9,7 @@ export const MAX_PLAYER_NAME_LENGTH = 80;
 export const MAX_FACTION_NAME_LENGTH = 80;
 export const MAX_NOTES_LENGTH = 2000;
 export const MAX_BACKUP_NAME_LENGTH = 100;
+export const MAX_PLAYER_LOCATION_REFS = 50;
 export const DEFAULT_FACTION_COLOR = '#3b82c4';
 
 const idSchema = z
@@ -38,23 +39,53 @@ export const serverFactionSchema = z
 
 export type ServerFaction = z.output<typeof serverFactionSchema>;
 
-export const playerLocationRefSchema = z
-  .object({ kind: z.enum(['marker', 'location']), id: idSchema })
-  .nullable();
+export const playerLocationRefSchema = z.object({
+  kind: z.enum(['marker', 'location']),
+  id: idSchema,
+});
 
 export type PlayerLocationRef = z.output<typeof playerLocationRefSchema>;
 
-export const serverPlayerSchema = z
-  .object({
-    id: idSchema,
-    name: z.string().trim().min(1).max(MAX_PLAYER_NAME_LENGTH),
-    factionId: idSchema.nullable().default(null),
-    locationRef: playerLocationRefSchema.default(null),
-    notes: z.string().max(MAX_NOTES_LENGTH).default(''),
-    createdAt: z.iso.datetime(),
-    updatedAt: z.iso.datetime(),
-  })
-  .refine(datesAreConsistent, { path: ['updatedAt'], message: 'dates incohérentes' });
+export const locationRefKey = (ref: PlayerLocationRef): string => `${ref.kind}:${ref.id}`;
+
+export function dedupeLocationRefs(refs: readonly PlayerLocationRef[]): PlayerLocationRef[] {
+  const seen = new Set<string>();
+  const result: PlayerLocationRef[] = [];
+  for (const ref of refs) {
+    const key = locationRefKey(ref);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push({ kind: ref.kind, id: ref.id });
+  }
+  return result;
+}
+
+export function foldLegacyLocationRef(raw: unknown): unknown {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return raw;
+  if (!Object.hasOwn(raw, 'locationRef')) return raw;
+  const { locationRef, ...rest } = raw as Record<string, unknown>;
+  if (Object.hasOwn(rest, 'locationRefs')) return rest;
+  return { ...rest, locationRefs: locationRef === null || locationRef === undefined ? [] : [locationRef] };
+}
+
+export const serverPlayerSchema = z.preprocess(
+  foldLegacyLocationRef,
+  z
+    .object({
+      id: idSchema,
+      name: z.string().trim().min(1).max(MAX_PLAYER_NAME_LENGTH),
+      factionId: idSchema.nullable().default(null),
+      locationRefs: z
+        .array(playerLocationRefSchema)
+        .max(MAX_PLAYER_LOCATION_REFS)
+        .transform(dedupeLocationRefs)
+        .default([]),
+      notes: z.string().max(MAX_NOTES_LENGTH).default(''),
+      createdAt: z.iso.datetime(),
+      updatedAt: z.iso.datetime(),
+    })
+    .refine(datesAreConsistent, { path: ['updatedAt'], message: 'dates incohérentes' }),
+);
 
 export type ServerPlayer = z.output<typeof serverPlayerSchema>;
 
@@ -81,7 +112,7 @@ export type FactionDraft = {
 export type PlayerDraft = {
   name: string;
   factionId?: string | null;
-  locationRef?: PlayerLocationRef;
+  locationRefs?: PlayerLocationRef[];
   notes?: string;
 };
 
@@ -147,12 +178,21 @@ function laterOf(createdAt: string, now: Date): string {
   return Date.parse(createdAt) > now.getTime() ? createdAt : now.toISOString();
 }
 
-export function sameLocationRef(a: PlayerLocationRef, b: PlayerLocationRef): boolean {
+export function sameLocationRef(
+  a: PlayerLocationRef | null | undefined,
+  b: PlayerLocationRef | null | undefined,
+): boolean {
   if (a === b) return true;
   if (!a || !b) return false;
   return a.kind === b.kind && a.id === b.id;
 }
 
+export function sameLocationRefs(
+  a: readonly PlayerLocationRef[],
+  b: readonly PlayerLocationRef[],
+): boolean {
+  return a.length === b.length && a.every((ref, index) => sameLocationRef(ref, b[index]));
+}
 export function multiplayerById<T>(
   records: Readonly<Record<string, T>>,
   id: string,

@@ -9,7 +9,7 @@ import { useAnnotationsStore } from '@/features/user-annotations/state/annotatio
 import { SHEET_WIDTH_PX } from '@/lib/sheetLayout';
 import type { NormalizedPoint } from '@/map/coords';
 import { viewportBridge } from '@/map/viewport/viewportBridge';
-import type { PlayerLocationRef, ServerPlayer } from '../model/multiplayer';
+import { dedupeLocationRefs, type PlayerLocationRef, type ServerPlayer } from '../model/multiplayer';
 import { useMultiplayerStore, type PlayerRecord } from '../state/multiplayerStore';
 
 export const NEW_ENTITY_ID = '__new__';
@@ -23,6 +23,13 @@ export type FactionTargets = {
   playerIds: string[];
   markerIds: string[];
   locationIds: string[];
+  chain: PlayerLocationRef[];
+};
+
+type TargetSource = {
+  players: PlayerRecord;
+  markers: MarkerRecord;
+  annotations: AnnotationRecord;
 };
 
 function own<T>(record: Readonly<Record<string, T>>, id: string): T | undefined {
@@ -35,7 +42,6 @@ export function currentNaming(): LocationNaming {
 }
 
 export function refPosition(ref: PlayerLocationRef): NormalizedPoint | null {
-  if (!ref) return null;
   if (ref.kind === 'marker') return own(useMarkersStore.getState().markers, ref.id)?.position ?? null;
   return getGameLocation(ref.id)?.position ?? null;
 }
@@ -45,53 +51,83 @@ export function refLabel(
   naming: LocationNaming,
   markers: MarkerRecord = useMarkersStore.getState().markers,
 ): string | null {
-  if (!ref) return null;
   if (ref.kind === 'marker') return own(markers, ref.id)?.name ?? null;
   const location = getGameLocation(ref.id);
   return location ? displayLocationName(location, naming) : null;
 }
 
+export function orderChainNearestNeighbor(refs: readonly PlayerLocationRef[]): PlayerLocationRef[] {
+  const remaining = dedupeLocationRefs(refs).flatMap((ref) => {
+    const position = refPosition(ref);
+    return position ? [{ ref, position }] : [];
+  });
+  const ordered: PlayerLocationRef[] = [];
+  let current = remaining.reduce<(typeof remaining)[number] | undefined>(
+    (best, item) => (best === undefined || item.position.u < best.position.u ? item : best),
+    undefined,
+  );
+  while (current) {
+    const from = current.position;
+    ordered.push(current.ref);
+    remaining.splice(remaining.indexOf(current), 1);
+    let nearest: (typeof remaining)[number] | undefined;
+    let nearestDistance = Infinity;
+    for (const item of remaining) {
+      const distance = (item.position.u - from.u) ** 2 + (item.position.v - from.v) ** 2;
+      if (distance < nearestDistance) {
+        nearest = item;
+        nearestDistance = distance;
+      }
+    }
+    current = nearest;
+  }
+  return ordered;
+}
+
+function currentSource(): TargetSource {
+  return {
+    players: useMultiplayerStore.getState().players,
+    markers: useMarkersStore.getState().markers,
+    annotations: useAnnotationsStore.getState().annotations,
+  };
+}
+
 export function collectFactionTargets(
   factionId: string,
-  players: PlayerRecord,
-  markers: MarkerRecord,
-  annotations: AnnotationRecord,
+  source: TargetSource = currentSource(),
 ): FactionTargets {
+  const { players, markers, annotations } = source;
   const members = Object.values(players).filter((p) => p.factionId === factionId);
   const memberIds = new Set(members.map((p) => p.id));
   const markerIds = new Set<string>();
   const locationIds = new Set<string>();
 
   for (const [id, marker] of Object.entries(markers)) {
-    const owned = marker.ownerPlayerId !== undefined && memberIds.has(marker.ownerPlayerId);
-    if (marker.factionId === factionId || owned) markerIds.add(id);
+    const owned = marker.ownerPlayerIds?.some((playerId) => memberIds.has(playerId)) ?? false;
+    if (marker.factionIds?.includes(factionId) || owned) markerIds.add(id);
   }
   for (const annotation of Object.values(annotations)) {
-    const owned = annotation.ownerPlayerId !== undefined && memberIds.has(annotation.ownerPlayerId);
-    if ((annotation.factionId === factionId || owned) && hasGameLocation(annotation.locationId)) {
+    const owned = annotation.ownerPlayerIds?.some((playerId) => memberIds.has(playerId)) ?? false;
+    if ((annotation.factionIds?.includes(factionId) || owned) && hasGameLocation(annotation.locationId)) {
       locationIds.add(annotation.locationId);
     }
   }
   for (const member of members) {
-    const ref = member.locationRef;
-    if (!ref) continue;
-    if (ref.kind === 'marker' && Object.hasOwn(markers, ref.id)) markerIds.add(ref.id);
-    if (ref.kind === 'location' && hasGameLocation(ref.id)) locationIds.add(ref.id);
+    for (const ref of member.locationRefs) {
+      if (ref.kind === 'marker' && Object.hasOwn(markers, ref.id)) markerIds.add(ref.id);
+      if (ref.kind === 'location' && hasGameLocation(ref.id)) locationIds.add(ref.id);
+    }
   }
+  const chain = orderChainNearestNeighbor([
+    ...[...markerIds].map((id): PlayerLocationRef => ({ kind: 'marker', id })),
+    ...[...locationIds].map((id): PlayerLocationRef => ({ kind: 'location', id })),
+  ]);
   return {
     playerIds: members.map((p) => p.id),
     markerIds: [...markerIds],
     locationIds: [...locationIds],
+    chain,
   };
-}
-
-export function currentFactionTargets(factionId: string): FactionTargets {
-  return collectFactionTargets(
-    factionId,
-    useMultiplayerStore.getState().players,
-    useMarkersStore.getState().markers,
-    useAnnotationsStore.getState().annotations,
-  );
 }
 
 function currentScale(): number {
@@ -103,27 +139,7 @@ function centerOnPoint(position: NormalizedPoint, zoomIn: boolean): void {
   viewportBridge.centerOn(position, scale, { right: SHEET_WIDTH_PX });
 }
 
-export function locateRef(ref: PlayerLocationRef): boolean {
-  const position = refPosition(ref);
-  if (!position) return false;
-  centerOnPoint(position, true);
-  return true;
-}
-
-export function locatePlayer(player: ServerPlayer): boolean {
-  return locateRef(player.locationRef);
-}
-
-export function locateAndHighlightFaction(factionId: string): boolean {
-  const targets = currentFactionTargets(factionId);
-  useMultiplayerStore
-    .getState()
-    .highlightFaction(factionId, targets.markerIds, targets.locationIds);
-  const markers = useMarkersStore.getState().markers;
-  const points: NormalizedPoint[] = [
-    ...targets.markerIds.flatMap((id) => own(markers, id)?.position ?? []),
-    ...targets.locationIds.flatMap((id) => getGameLocation(id)?.position ?? []),
-  ];
+function centerOnPoints(points: readonly NormalizedPoint[]): boolean {
   const first = points[0];
   if (!first) return false;
   if (points.length === 1) {
@@ -135,6 +151,59 @@ export function locateAndHighlightFaction(factionId: string): boolean {
   return true;
 }
 
+function positionsOf(markerIds: readonly string[], locationIds: readonly string[]): NormalizedPoint[] {
+  const markers = useMarkersStore.getState().markers;
+  return [
+    ...markerIds.flatMap((id) => own(markers, id)?.position ?? []),
+    ...locationIds.flatMap((id) => getGameLocation(id)?.position ?? []),
+  ];
+}
+
+export function locateRef(ref: PlayerLocationRef): boolean {
+  const position = refPosition(ref);
+  if (!position) return false;
+  centerOnPoint(position, true);
+  return true;
+}
+
+export function locateRefs(refs: readonly PlayerLocationRef[]): boolean {
+  return centerOnPoints(refs.flatMap((ref) => refPosition(ref) ?? []));
+}
+
+export function locatePlayer(player: ServerPlayer): boolean {
+  const { markers } = useMarkersStore.getState();
+  const { annotations } = useAnnotationsStore.getState();
+  const ownedMarkerIds = Object.values(markers)
+    .filter((marker) => marker.ownerPlayerIds?.includes(player.id))
+    .map((marker) => marker.id);
+  const ownedLocationIds = Object.values(annotations)
+    .filter((a) => a.ownerPlayerIds?.includes(player.id) && hasGameLocation(a.locationId))
+    .map((a) => a.locationId);
+
+  const store = useMultiplayerStore.getState();
+  store.highlightPlayer(player.id, ownedMarkerIds, ownedLocationIds);
+  const highlight = useMultiplayerStore.getState().mapHighlight;
+  if (highlight.kind === 'player' && highlight.playerId === player.id) {
+    useMultiplayerStore.setState({
+      mapHighlight: { ...highlight, chain: orderChainNearestNeighbor(player.locationRefs) },
+    });
+  }
+
+  const refMarkerIds = player.locationRefs.filter((r) => r.kind === 'marker').map((r) => r.id);
+  const refLocationIds = player.locationRefs.filter((r) => r.kind === 'location').map((r) => r.id);
+  return centerOnPoints(
+    positionsOf(
+      [...new Set([...refMarkerIds, ...ownedMarkerIds])],
+      [...new Set([...refLocationIds, ...ownedLocationIds])],
+    ),
+  );
+}
+
+export function locateAndHighlightFaction(factionId: string): boolean {
+  const { markerIds, locationIds, chain } = collectFactionTargets(factionId);
+  useMultiplayerStore.getState().highlightFaction(factionId, markerIds, locationIds, chain);
+  return centerOnPoints(positionsOf(markerIds, locationIds));
+}
 export function openPlayer(id: string): boolean {
   if (refuseWhileDrafting()) return false;
   const store = useMultiplayerStore.getState();

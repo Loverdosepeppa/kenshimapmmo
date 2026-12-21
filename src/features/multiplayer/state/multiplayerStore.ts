@@ -5,6 +5,7 @@ import {
   MAX_PLAYERS,
   createFaction,
   createPlayer,
+  dedupeLocationRefs,
   localBackupSchema,
   multiplayerById,
   serverFactionSchema,
@@ -24,13 +25,21 @@ export const DEFAULT_HIGHLIGHT_COLOR = '#b4532a';
 
 export type MapHighlight =
   | { kind: 'none' }
-  | { kind: 'player'; playerId: string; color: string; locationRef: PlayerLocationRef }
+  | {
+      kind: 'player';
+      playerId: string;
+      color: string;
+      markerIds: ReadonlySet<string>;
+      locationIds: ReadonlySet<string>;
+      chain: readonly PlayerLocationRef[];
+    }
   | {
       kind: 'faction';
       factionId: string;
       color: string;
       markerIds: ReadonlySet<string>;
       locationIds: ReadonlySet<string>;
+      chain: readonly PlayerLocationRef[];
     };
 
 export type FactionRecord = Record<string, ServerFaction>;
@@ -51,11 +60,16 @@ type MultiplayerActions = {
   selectPlayer(id: string | null): void;
   selectFaction(id: string | null): void;
   setBackupsOpen(open: boolean): void;
-  highlightPlayer(playerId: string): void;
+  highlightPlayer(
+    playerId: string,
+    extraMarkerIds?: Iterable<string>,
+    extraLocationIds?: Iterable<string>,
+  ): void;
   highlightFaction(
     factionId: string,
     markerIds: Iterable<string>,
     locationIds: Iterable<string>,
+    chain?: readonly PlayerLocationRef[],
   ): void;
   clearHighlight(): void;
   upsertFaction(draft: FactionDraft & { id?: string }, now?: Date): ServerFaction | null;
@@ -131,6 +145,10 @@ function colorOfPlayer(player: ServerPlayer, factions: FactionRecord): string {
   return faction?.color ?? DEFAULT_HIGHLIGHT_COLOR;
 }
 
+function idsOfKind(refs: readonly PlayerLocationRef[], kind: PlayerLocationRef['kind']): string[] {
+  return refs.filter((ref) => ref.kind === kind).map((ref) => ref.id);
+}
+
 function consistentSelection(state: MultiplayerState): Partial<MultiplayerState> {
   const patch: Partial<MultiplayerState> = {};
   const { selectedPlayerId, selectedFactionId, mapHighlight } = state;
@@ -152,12 +170,37 @@ function consistentSelection(state: MultiplayerState): Partial<MultiplayerState>
 function refreshedPlayerHighlight(
   state: MultiplayerState,
   factions: FactionRecord,
+  previousPlayers: PlayerRecord = state.players,
 ): Partial<MultiplayerState> {
   const highlight = state.mapHighlight;
   if (highlight.kind !== 'player') return {};
   const player = multiplayerById(state.players, highlight.playerId);
   if (!player) return { mapHighlight: { kind: 'none' } };
-  return { mapHighlight: { ...highlight, color: colorOfPlayer(player, factions) } };
+  return {
+    mapHighlight: movedPlayerHighlight(
+      highlight,
+      multiplayerById(previousPlayers, highlight.playerId),
+      player,
+      colorOfPlayer(player, factions),
+    ),
+  };
+}
+
+function movedPlayerHighlight(
+  highlight: Extract<MapHighlight, { kind: 'player' }>,
+  previous: ServerPlayer | undefined,
+  saved: ServerPlayer,
+  color: string,
+): MapHighlight {
+  const markerIds = new Set(highlight.markerIds);
+  const locationIds = new Set(highlight.locationIds);
+  for (const ref of previous?.locationRefs ?? []) {
+    (ref.kind === 'marker' ? markerIds : locationIds).delete(ref.id);
+  }
+  for (const ref of saved.locationRefs) {
+    (ref.kind === 'marker' ? markerIds : locationIds).add(ref.id);
+  }
+  return { ...highlight, color, markerIds, locationIds, chain: saved.locationRefs };
 }
 
 function withRecords(
@@ -174,7 +217,7 @@ function withRecords(
     players: next.players,
     factions,
     ...consistentSelection(next),
-    ...refreshedPlayerHighlight(next, factions),
+    ...refreshedPlayerHighlight(next, factions, state.players),
   };
 }
 
@@ -202,7 +245,7 @@ export const useMultiplayerStore = create<MultiplayerStore>()((set, get) => ({
 
   setBackupsOpen: (open) => set((s) => (s.backupsOpen === open ? s : { backupsOpen: open })),
 
-  highlightPlayer: (playerId) =>
+  highlightPlayer: (playerId, extraMarkerIds = [], extraLocationIds = []) =>
     set((s) => {
       const player = multiplayerById(s.players, playerId);
       if (!player) return { mapHighlight: { kind: 'none' } };
@@ -211,12 +254,14 @@ export const useMultiplayerStore = create<MultiplayerStore>()((set, get) => ({
           kind: 'player',
           playerId,
           color: colorOfPlayer(player, s.factions),
-          locationRef: player.locationRef,
+          markerIds: new Set([...idsOfKind(player.locationRefs, 'marker'), ...extraMarkerIds]),
+          locationIds: new Set([...idsOfKind(player.locationRefs, 'location'), ...extraLocationIds]),
+          chain: player.locationRefs,
         },
       };
     }),
 
-  highlightFaction: (factionId, markerIds, locationIds) =>
+  highlightFaction: (factionId, markerIds, locationIds, chain = []) =>
     set((s) => {
       const faction = multiplayerById(s.factions, factionId);
       if (!faction) return { mapHighlight: { kind: 'none' } };
@@ -227,6 +272,7 @@ export const useMultiplayerStore = create<MultiplayerStore>()((set, get) => ({
           color: faction.color,
           markerIds: new Set(markerIds),
           locationIds: new Set(locationIds),
+          chain: dedupeLocationRefs(chain),
         },
       };
     }),
@@ -300,11 +346,12 @@ export const useMultiplayerStore = create<MultiplayerStore>()((set, get) => ({
         players: { ...s.players, [saved.id]: saved },
         ...(highlight.kind === 'player' && highlight.playerId === saved.id
           ? {
-              mapHighlight: {
-                ...highlight,
-                color: colorOfPlayer(saved, s.factions),
-                locationRef: saved.locationRef,
-              },
+              mapHighlight: movedPlayerHighlight(
+                highlight,
+                multiplayerById(s.players, saved.id),
+                saved,
+                colorOfPlayer(saved, s.factions),
+              ),
             }
           : {}),
       };

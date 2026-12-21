@@ -1,3 +1,4 @@
+import { sameIds } from '@/lib/legacyRefs';
 import { MARKER_DEFAULTS, sameTags, type MarkerDraft, type UserMarker } from './marker';
 
 export function isCreateDraftDirty(draft: MarkerDraft): boolean {
@@ -15,8 +16,8 @@ export function isCreateDraftDirty(draft: MarkerDraft): boolean {
     draft.labelSize !== undefined ||
     draft.labelColor !== undefined ||
     draft.labelFont !== undefined ||
-    draft.ownerPlayerId !== undefined ||
-    draft.factionId !== undefined ||
+    (draft.ownerPlayerIds?.length ?? 0) > 0 ||
+    (draft.factionIds?.length ?? 0) > 0 ||
     draft.tags.length > 0
   );
 }
@@ -38,8 +39,8 @@ export function isEditDraftDirty(draft: MarkerDraft, original: UserMarker): bool
     draft.labelSize !== original.labelSize ||
     draft.labelColor !== original.labelColor ||
     draft.labelFont !== original.labelFont ||
-    draft.ownerPlayerId !== original.ownerPlayerId ||
-    draft.factionId !== original.factionId ||
+    !sameIds(draft.ownerPlayerIds, original.ownerPlayerIds) ||
+    !sameIds(draft.factionIds, original.factionIds) ||
     !sameTags(draft.tags, original.tags)
   );
 }

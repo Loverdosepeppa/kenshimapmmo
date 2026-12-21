@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { isBuiltinStatusId } from '@/lib/builtinStatuses';
 import { isForbiddenKey } from '@/lib/forbiddenKeys';
+import { MAX_REF_IDS, dedupeIds, foldLegacyRefs } from '@/lib/legacyRefs';
 import { normalizeText } from '@/lib/normalizeText';
 
 export const MAX_CUSTOM_STATUSES = 50;
@@ -18,40 +19,55 @@ const referenceIdSchema = z
   .max(MAX_LOCATION_ID_LENGTH)
   .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' });
 
-export const locationAnnotationSchema = z.object({
-  locationId: z
-    .string()
-    .min(1)
-    .max(MAX_LOCATION_ID_LENGTH)
-    .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' }),
-  status: z
-    .string()
-    .trim()
-    .min(1)
-    .max(MAX_STATUS_NAME_LENGTH)
-    .refine((status) => !isForbiddenKey(status), { message: 'statut interdit' })
-    .default('none'),
-  tags: z
-    .array(z.string().trim().min(1).max(MAX_ANNOTATION_TAG_LENGTH))
-    .max(MAX_ANNOTATION_TAGS)
-    .transform((tags) => [...new Set(tags)])
-    .default([]),
-  dimmed: z.boolean().default(false),
-  ownerPlayerId: referenceIdSchema.optional(),
-  factionId: referenceIdSchema.optional(),
-  labelColor: z
-    .string()
-    .regex(/^#[0-9a-fA-F]{6}$/)
-    .transform((s) => s.toLowerCase())
-    .optional(),
-  iconColor: z
-    .string()
-    .regex(/^#[0-9a-fA-F]{6}$/)
-    .transform((s) => s.toLowerCase())
-    .optional(),
-  showLabel: z.boolean().optional(),
-  updatedAt: z.iso.datetime(),
-});
+const referenceIdsSchema = z
+  .array(referenceIdSchema)
+  .max(MAX_REF_IDS)
+  .transform(dedupeIds)
+  .optional();
+
+const foldLegacyAnnotation = (raw: unknown): unknown =>
+  foldLegacyRefs(raw, [
+    ['ownerPlayerId', 'ownerPlayerIds'],
+    ['factionId', 'factionIds'],
+  ]);
+
+export const locationAnnotationSchema = z.preprocess(
+  foldLegacyAnnotation,
+  z.object({
+    locationId: z
+      .string()
+      .min(1)
+      .max(MAX_LOCATION_ID_LENGTH)
+      .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' }),
+    status: z
+      .string()
+      .trim()
+      .min(1)
+      .max(MAX_STATUS_NAME_LENGTH)
+      .refine((status) => !isForbiddenKey(status), { message: 'statut interdit' })
+      .default('none'),
+    tags: z
+      .array(z.string().trim().min(1).max(MAX_ANNOTATION_TAG_LENGTH))
+      .max(MAX_ANNOTATION_TAGS)
+      .transform((tags) => [...new Set(tags)])
+      .default([]),
+    dimmed: z.boolean().default(false),
+    ownerPlayerIds: referenceIdsSchema,
+    factionIds: referenceIdsSchema,
+    labelColor: z
+      .string()
+      .regex(/^#[0-9a-fA-F]{6}$/)
+      .transform((s) => s.toLowerCase())
+      .optional(),
+    iconColor: z
+      .string()
+      .regex(/^#[0-9a-fA-F]{6}$/)
+      .transform((s) => s.toLowerCase())
+      .optional(),
+    showLabel: z.boolean().optional(),
+    updatedAt: z.iso.datetime(),
+  }),
+);
 
 export type LocationAnnotation = z.output<typeof locationAnnotationSchema>;
 
@@ -87,15 +103,15 @@ export function mergeStatusNames(...lists: readonly (readonly unknown[])[]): str
 export function isAnnotationEmpty(
   annotation: Pick<
     LocationAnnotation,
-    'status' | 'tags' | 'dimmed' | 'ownerPlayerId' | 'factionId' | 'labelColor' | 'iconColor' | 'showLabel'
+    'status' | 'tags' | 'dimmed' | 'ownerPlayerIds' | 'factionIds' | 'labelColor' | 'iconColor' | 'showLabel'
   >,
 ): boolean {
   return (
     annotation.status === 'none' &&
     annotation.tags.length === 0 &&
     !annotation.dimmed &&
-    annotation.ownerPlayerId === undefined &&
-    annotation.factionId === undefined &&
+    (annotation.ownerPlayerIds?.length ?? 0) === 0 &&
+    (annotation.factionIds?.length ?? 0) === 0 &&
     annotation.labelColor === undefined &&
     annotation.iconColor === undefined &&
     annotation.showLabel === undefined

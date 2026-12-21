@@ -27,7 +27,9 @@ import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerSto
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
+import { wantsRouteToggle } from '@/layers/connection-lines/routeClick';
 import type { LayerRenderProps } from '@/layers/types';
+import { indexOfTarget, useRouteSelectionStore } from '@/lib/routeSelectionStore';
 import { normalizeText } from '@/lib/normalizeText';
 import { createRovingStore, readingOrder } from '@/lib/roving';
 import {
@@ -82,17 +84,14 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
   const location = getGameLocation(id);
   const selected = useGameLocationsStore((s) => s.selectedId === id);
   const select = useGameLocationsStore((s) => s.select);
+  const inRoute = useRouteSelectionStore(
+    (s) => indexOfTarget(s.points, { kind: 'location', id }) >= 0,
+  );
   const highlightColor = useMultiplayerStore((s): string | undefined => {
     const highlight = s.mapHighlight;
-    if (highlight.kind === 'player') {
-      return highlight.locationRef?.kind === 'location' && highlight.locationRef.id === id
-        ? highlight.color
-        : undefined;
-    }
-    return highlight.kind === 'faction' && highlight.locationIds.has(id)
-      ? highlight.color
-      : undefined;
+    return highlight.kind !== 'none' && highlight.locationIds.has(id) ? highlight.color : undefined;
   });
+  const pinColor = inRoute ? 'var(--rust)' : highlightColor;
   const nomenclature = useSettingsStore((s) => s.nomenclature);
   const cityLabelColor = useSettingsStore((s) => s.cityLabelColor);
   const annotation = useAnnotationsStore((s) =>
@@ -110,7 +109,9 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
   };
   const activate = (event: SyntheticEvent<Element>) => {
     if (inAddMode(event)) probeLocationSelection(id);
-    else open();
+    else if (wantsRouteToggle(event)) {
+      useRouteSelectionStore.getState().togglePoint({ kind: 'location', id });
+    } else open();
   };
   const pointer = usePanThroughClick<HTMLSpanElement>(activate);
   if (!location) return null;
@@ -143,7 +144,7 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
     width: PIN_SIZE,
     height: PIN_SIZE,
     ...(tintColor ? { '--pin-tint': tintColor } : null),
-    ...(highlightColor ? { '--highlight-color': highlightColor } : null),
+    ...(pinColor ? { '--highlight-color': pinColor } : null),
   } as CSSProperties;
 
   return (
@@ -153,8 +154,8 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
       data-location-id={id}
       data-dimmed={dimmed ? 'true' : undefined}
       data-tinted={tintColor ? 'true' : undefined}
-      data-multiplayer-highlight={highlightColor ? 'true' : undefined}
-      className={highlightColor ? 'z-20' : selected ? 'z-10' : undefined}
+      data-multiplayer-highlight={pinColor ? 'true' : undefined}
+      className={pinColor ? 'z-20' : selected ? 'z-10' : undefined}
     >
       <span
         ref={isTown ? undefined : trackPinRef}
