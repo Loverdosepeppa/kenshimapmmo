@@ -59,6 +59,9 @@ const PREVIEW_CATEGORIES: readonly GameCategoryId[] = [
   'military',
 ];
 
+const TRIGGER_CLASS =
+  'min-w-0 flex-none justify-center gap-1.5 px-2 py-1.5 text-center text-xs leading-tight whitespace-normal md:mb-0 md:w-full md:justify-start md:border-b-0 md:border-l-2 md:px-3 md:py-2 md:text-left md:text-[13px]';
+
 type SettingsTab =
   | 'language'
   | 'nomenclature'
@@ -101,7 +104,7 @@ export function SettingsDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent
         aria-label={t('settings.aria')}
-        className="flex max-h-[85vh] w-[min(94vw,44rem)] max-w-none flex-col gap-0 overflow-hidden p-0"
+        className="flex max-h-[88vh] w-[min(95vw,54rem)] max-w-none flex-col gap-0 overflow-hidden p-0 sm:max-w-[min(95vw,54rem)]"
       >
         <DialogHeader className="shrink-0 border-b border-rule px-5 py-4">
           <DialogTitle>{t('settings.title')}</DialogTitle>
@@ -111,44 +114,44 @@ export function SettingsDialog() {
         <Tabs
           value={tab}
           onValueChange={(v) => setTab(v as SettingsTab)}
-          className="flex min-h-0 flex-1 flex-col"
+          className="flex min-h-0 flex-1 flex-col md:flex-row"
         >
-          <TabsList className="shrink-0 flex-wrap justify-start gap-1 border-b border-rule bg-ink px-4 py-1.5">
-            <TabsTrigger value="language" className="gap-1.5">
+          <TabsList className="grid shrink-0 grid-cols-2 gap-1 bg-ink p-2 sm:grid-cols-4 md:flex md:w-48 md:flex-col md:justify-start md:gap-0 md:overflow-y-auto md:border-r md:border-b-0 md:p-0">
+            <TabsTrigger value="language" className={TRIGGER_CLASS}>
               <Languages className="size-3.5" aria-hidden="true" />
               {t('settings.tab.language')}
             </TabsTrigger>
-            <TabsTrigger value="nomenclature" className="gap-1.5">
+            <TabsTrigger value="nomenclature" className={TRIGGER_CLASS}>
               <Globe className="size-3.5" aria-hidden="true" />
               {t('settings.tab.nomenclature')}
             </TabsTrigger>
-            <TabsTrigger value="theme" className="gap-1.5">
+            <TabsTrigger value="theme" className={TRIGGER_CLASS}>
               <Palette className="size-3.5" aria-hidden="true" />
               {t('settings.tab.theme')}
             </TabsTrigger>
-            <TabsTrigger value="fonts" className="gap-1.5">
+            <TabsTrigger value="fonts" className={TRIGGER_CLASS}>
               <Type className="size-3.5" aria-hidden="true" />
               {t('settings.tab.fonts')}
             </TabsTrigger>
-            <TabsTrigger value="labels" className="gap-1.5">
+            <TabsTrigger value="labels" className={TRIGGER_CLASS}>
               <Tags className="size-3.5" aria-hidden="true" />
               {t('settings.tab.labels')}
             </TabsTrigger>
-            <TabsTrigger value="map" className="gap-1.5">
+            <TabsTrigger value="map" className={TRIGGER_CLASS}>
               <MapIcon className="size-3.5" aria-hidden="true" />
               {t('settings.tab.map')}
             </TabsTrigger>
-            <TabsTrigger value="icons" className="gap-1.5">
+            <TabsTrigger value="icons" className={TRIGGER_CLASS}>
               <Shapes className="size-3.5" aria-hidden="true" />
               {t('settings.tab.icons')}
             </TabsTrigger>
-            <TabsTrigger value="shortcuts" className="gap-1.5">
+            <TabsTrigger value="shortcuts" className={TRIGGER_CLASS}>
               <Keyboard className="size-3.5" aria-hidden="true" />
               {t('settings.tab.shortcuts')}
             </TabsTrigger>
           </TabsList>
 
-          <div className="scrollbar-themed min-h-0 flex-1 overflow-y-auto px-5 py-4">
+          <div className="scrollbar-themed min-h-0 min-w-0 flex-1 overflow-y-auto px-5 py-4">
             <TabsContent value="language" className="m-0 grid gap-4">
               <div>
                 <h3 className="text-sm font-semibold text-sand">
@@ -176,8 +179,8 @@ export function SettingsDialog() {
                           : 'border-rule-strong bg-ink-surface text-sand hover:bg-ink',
                       )}
                     >
-                      <span>{entry.nativeName}</span>
-                      <span className="flex items-center gap-1.5 text-xs text-ochre">
+                      <span className="truncate">{entry.nativeName}</span>
+                      <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs text-ochre">
                         <span>{entry.id}</span>
                         {active && <Check className="size-3.5 text-rust" aria-hidden="true" />}
                       </span>

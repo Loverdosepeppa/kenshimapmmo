@@ -19,6 +19,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { createLocalBackup } from '@/features/multiplayer/data/multiplayerPersistence';
+import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
 import { cn } from '@/lib/utils';
@@ -83,6 +85,8 @@ function Preview({ analysis }: { analysis: ImportAnalysis }) {
     );
   }
   const { lines, more } = describeInvalid(analysis.invalid);
+  const invalidTotal =
+    analysis.invalid.length + analysis.invalidPlayerCount + analysis.invalidFactionCount;
   return (
     <div className="grid gap-2">
       <ul className="m-0 grid list-none gap-0.5 p-0 text-sm text-sand tabular-nums">
@@ -96,13 +100,11 @@ function Preview({ analysis }: { analysis: ImportAnalysis }) {
         {analysis.nearDuplicateCount > 0 && (
           <li>{t('import.summary.nearDuplicates', { count: analysis.nearDuplicateCount })}</li>
         )}
-        {analysis.invalid.length > 0 && (
-          <li>{t('import.summary.invalid', { count: analysis.invalid.length })}</li>
-        )}
+        {invalidTotal > 0 && <li>{t('import.summary.invalid', { count: invalidTotal })}</li>}
       </ul>
       {lines.length > 0 && (
         <ul
-          aria-label={t('import.summary.invalid', { count: analysis.invalid.length })}
+          aria-label={t('import.summary.invalid', { count: invalidTotal })}
           className="m-0 grid max-h-40 list-none gap-1 overflow-y-auto rounded-sm border border-rule bg-ink p-2 text-[13px] break-words text-ochre"
         >
           {lines.map((line) => (
@@ -174,18 +176,21 @@ function ImportDialogBody({
     useAnnotationsStore
       .getState()
       .mergeFromImport(importable.customStatuses, importable.locationAnnotations);
+    useMultiplayerStore.getState().mergeFromImport(importable.players, importable.factions);
     onImported(t('import.done.merged', { count: winners.length }));
     onClose();
   }
 
-  function replace() {
+  async function replace() {
     if (!importable) return;
+    await createLocalBackup(t('backups.autoBeforeReplace')).catch(() => null);
     const { replaceAll, hydrateCustomFilters } = useMarkersStore.getState();
     replaceAll(importable.markers);
     hydrateCustomFilters(importable.customFilters);
     useAnnotationsStore
       .getState()
       .replaceFromImport(importable.customStatuses, importable.locationAnnotations);
+    useMultiplayerStore.getState().replaceFromImport(importable.players, importable.factions);
     onImported(t('import.done.replaced', { count: importable.markers.length }));
     onClose();
   }
@@ -283,7 +288,7 @@ function ImportDialogBody({
               {t('import.replaceConfirm.exportFirst')}
             </Button>
             <AlertDialogCancel>{t('app.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={replace}>
+            <AlertDialogAction onClick={() => void replace()}>
               {t('import.replaceConfirm.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>

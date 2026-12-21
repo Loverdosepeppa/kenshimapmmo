@@ -3,6 +3,12 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@/styles/index.css';
 import App from '@/app/App';
+import { createLocalBackupAdapter } from '@/app/localBackupAdapter';
+import {
+  registerLocalBackupAdapter,
+  startMultiplayerPersistence,
+} from '@/features/multiplayer/data/multiplayerPersistence';
+import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { USER_DB_NAME, openUserMarkersDb } from '@/features/markers/data/db';
 import { startAnnotationsPersistence } from '@/features/user-annotations/data/annotationsPersistence';
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
@@ -30,8 +36,15 @@ useMarkersStore.subscribe((state, prev) => {
 });
 registerExportExtras(() => {
   const { customStatuses, annotations } = useAnnotationsStore.getState();
-  return { customStatuses: [...customStatuses], locationAnnotations: Object.values(annotations) };
+  const { players, factions } = useMultiplayerStore.getState();
+  return {
+    customStatuses: [...customStatuses],
+    locationAnnotations: Object.values(annotations),
+    players: Object.values(players),
+    factions: Object.values(factions),
+  };
 });
+registerLocalBackupAdapter(createLocalBackupAdapter());
 startLocationFiltersPersistence();
 
 createRoot(document.getElementById('root')!).render(
@@ -43,6 +56,7 @@ createRoot(document.getElementById('root')!).render(
 try {
   const db = openUserMarkersDb();
   startAnnotationsPersistence(db);
+  startMultiplayerPersistence(db);
   void startPersistence(createMarkersRepository(db), {
     syncWriter: createIdbSyncWriter(db),
     channel: openTabChannel(`${USER_DB_NAME}:sync`),

@@ -14,6 +14,9 @@ const SELECTION_GAP = INK_STROKE / 2 + SELECTION_STROKE / 2;
 const OUTER_RING_STROKE = 3;
 const OUTER_RING_OFFSET = 3;
 const PULSE_OFFSET = 4;
+const HIGHLIGHT_OFFSET = 3;
+const HIGHLIGHT_STROKE = 3.5;
+const HIGHLIGHT_CASING_STROKE = 6.5;
 const PREVIEW_DASH = '4 3';
 const PREVIEW_CASING_STROKE = 3.5;
 const PREVIEW_FILL_OPACITY = 0.6;
@@ -76,6 +79,7 @@ export function MarkerShape({
   selected = false,
   preview = false,
   outline,
+  highlightColor,
 }: {
   shape: Shape;
   color: string;
@@ -85,7 +89,10 @@ export function MarkerShape({
   selected?: boolean;
   preview?: boolean;
   outline?: MarkerOutline;
+  highlightColor?: string;
 }) {
+  const highlightGrow =
+    SELECTION_GAP + OUTER_RING_OFFSET + (selected ? PULSE_OFFSET + HIGHLIGHT_OFFSET : 0);
   const outlineColor = outline ?? markerOutline(color);
   const transparent = color === TRANSPARENT;
   const iconSide = Math.round(size * (shape === 'triangle' ? TRIANGLE_ICON_RATIO : ICON_RATIO));
@@ -137,6 +144,35 @@ export function MarkerShape({
             strokeWidth={SELECTION_STROKE}
           />
         </>
+      )}
+      {highlightColor !== undefined && (
+        <g data-multiplayer-highlight="">
+          <Outline
+            shape={shape}
+            size={size}
+            grow={highlightGrow}
+            fill="none"
+            stroke="var(--sand)"
+            strokeWidth={HIGHLIGHT_CASING_STROKE}
+          />
+          <Outline
+            shape={shape}
+            size={size}
+            grow={highlightGrow}
+            fill="none"
+            stroke={highlightColor}
+            strokeWidth={HIGHLIGHT_STROKE}
+          />
+          <Outline
+            shape={shape}
+            size={size}
+            grow={highlightGrow + PULSE_OFFSET}
+            data-marker-pulse=""
+            fill="none"
+            stroke={highlightColor}
+            strokeWidth={SELECTION_STROKE}
+          />
+        </g>
       )}
       {preview ? (
         <>

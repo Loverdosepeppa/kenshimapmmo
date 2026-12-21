@@ -78,6 +78,8 @@ type MarkersActions = {
   deleteMarker(id: string): UserMarker | undefined;
   replaceAll(markers: UserMarker[]): void;
   upsertMany(markers: UserMarker[]): void;
+  clearDeletedPlayerRefs(playerId: string, now?: Date): void;
+  clearDeletedFactionRefs(factionId: string, now?: Date): void;
   applySync(markers: Readonly<Record<string, UserMarker>>): void;
   setQuery(query: string): void;
   toggleCategory(category: MarkerCategory): void;
@@ -116,6 +118,8 @@ function toDraft(marker: UserMarker): MarkerDraft {
     ...(marker.labelSize !== undefined ? { labelSize: marker.labelSize } : {}),
     ...(marker.labelColor !== undefined ? { labelColor: marker.labelColor } : {}),
     ...(marker.labelFont !== undefined ? { labelFont: marker.labelFont } : {}),
+    ...(marker.ownerPlayerId !== undefined ? { ownerPlayerId: marker.ownerPlayerId } : {}),
+    ...(marker.factionId !== undefined ? { factionId: marker.factionId } : {}),
   };
 }
 
@@ -136,6 +140,8 @@ function sameContent(a: UserMarker, b: UserMarker): boolean {
     labelSize,
     labelColor,
     labelFont,
+    ownerPlayerId,
+    factionId,
   } = toDraft(a);
   return (
     name === b.name &&
@@ -153,6 +159,8 @@ function sameContent(a: UserMarker, b: UserMarker): boolean {
     labelSize === b.labelSize &&
     labelColor === b.labelColor &&
     labelFont === b.labelFont &&
+    ownerPlayerId === b.ownerPlayerId &&
+    factionId === b.factionId &&
     sameTags(tags, b.tags)
   );
 }
@@ -165,6 +173,24 @@ function recreateMarker(
   const updatedAt =
     Date.parse(original.createdAt) > now.getTime() ? original.createdAt : now.toISOString();
   return userMarkerSchema.parse({ ...original, ...draft, updatedAt });
+}
+
+function clearedRefs(
+  markers: Record<string, UserMarker>,
+  field: 'ownerPlayerId' | 'factionId',
+  id: string,
+  now: Date,
+): { markers: Record<string, UserMarker> } | null {
+  const next = { ...markers };
+  let changed = false;
+  for (const marker of Object.values(markers)) {
+    if (marker[field] !== id) continue;
+    const rest = { ...marker };
+    delete rest[field];
+    next[marker.id] = updateMarker(rest, {}, now);
+    changed = true;
+  }
+  return changed ? { markers: next } : null;
 }
 
 function sheetShowing(sheet: SheetState, id: string): boolean {
@@ -406,6 +432,12 @@ export const useMarkersStore = create<MarkersStore>()((set, get) => ({
     }),
 
   upsertMany: (list) => set((s) => ({ markers: { ...s.markers, ...toRecord(list) } })),
+
+  clearDeletedPlayerRefs: (playerId, now = new Date()) =>
+    set((s) => clearedRefs(s.markers, 'ownerPlayerId', playerId, now) ?? s),
+
+  clearDeletedFactionRefs: (factionId, now = new Date()) =>
+    set((s) => clearedRefs(s.markers, 'factionId', factionId, now) ?? s),
 
   applySync: (markers) =>
     set((s) => {

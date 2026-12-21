@@ -26,6 +26,10 @@ type AnnotationsActions = {
   setLocationStatus(locationId: string, status: string, now?: Date): void;
   toggleLocationTag(locationId: string, tag: string, now?: Date): void;
   setLocationDimmed(locationId: string, dimmed: boolean, now?: Date): void;
+  setLocationOwner(locationId: string, ownerPlayerId: string | undefined, now?: Date): void;
+  setLocationFaction(locationId: string, factionId: string | undefined, now?: Date): void;
+  clearDeletedPlayerRefs(playerId: string, now?: Date): void;
+  clearDeletedFactionRefs(factionId: string, now?: Date): void;
   clearLocationAnnotation(locationId: string): void;
   hydrateFromDb(customStatuses: readonly unknown[], annotations: readonly unknown[]): void;
   mergeFromImport(customStatuses: readonly unknown[], annotations: readonly unknown[]): void;
@@ -74,6 +78,27 @@ function withAnnotation(
     return null;
   } else result[parsed.locationId] = parsed;
   return result;
+}
+
+function withoutRef(
+  annotations: AnnotationsRecord,
+  field: 'ownerPlayerId' | 'factionId',
+  id: string,
+  now: Date,
+): AnnotationsRecord | null {
+  const result: AnnotationsRecord = {};
+  let changed = false;
+  for (const annotation of Object.values(annotations)) {
+    if (annotation[field] !== id) {
+      result[annotation.locationId] = annotation;
+      continue;
+    }
+    changed = true;
+    const next = { ...annotation, updatedAt: now.toISOString() };
+    delete next[field];
+    if (!isAnnotationEmpty(next)) result[annotation.locationId] = next;
+  }
+  return changed ? result : null;
 }
 
 function sameList(a: readonly string[], b: readonly string[]): boolean {
@@ -143,6 +168,40 @@ export const useAnnotationsStore = create<AnnotationsStore>()((set, get) => ({
         updatedAt: now.toISOString(),
       });
       return next ? { annotations: next } : s;
+    }),
+
+  setLocationOwner: (locationId, ownerPlayerId, now = new Date()) =>
+    set((s) => {
+      const current = currentOf(s.annotations, locationId, now);
+      if (current.ownerPlayerId === ownerPlayerId) return s;
+      const next: LocationAnnotation = { ...current, updatedAt: now.toISOString() };
+      if (ownerPlayerId === undefined) delete next.ownerPlayerId;
+      else next.ownerPlayerId = ownerPlayerId;
+      const annotations = withAnnotation(s.annotations, next);
+      return annotations ? { annotations } : s;
+    }),
+
+  setLocationFaction: (locationId, factionId, now = new Date()) =>
+    set((s) => {
+      const current = currentOf(s.annotations, locationId, now);
+      if (current.factionId === factionId) return s;
+      const next: LocationAnnotation = { ...current, updatedAt: now.toISOString() };
+      if (factionId === undefined) delete next.factionId;
+      else next.factionId = factionId;
+      const annotations = withAnnotation(s.annotations, next);
+      return annotations ? { annotations } : s;
+    }),
+
+  clearDeletedPlayerRefs: (playerId, now = new Date()) =>
+    set((s) => {
+      const annotations = withoutRef(s.annotations, 'ownerPlayerId', playerId, now);
+      return annotations ? { annotations } : s;
+    }),
+
+  clearDeletedFactionRefs: (factionId, now = new Date()) =>
+    set((s) => {
+      const annotations = withoutRef(s.annotations, 'factionId', factionId, now);
+      return annotations ? { annotations } : s;
     }),
 
   clearLocationAnnotation: (locationId) =>

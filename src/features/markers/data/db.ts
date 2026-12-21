@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie';
+import type { LocalBackup, ServerFaction, ServerPlayer } from '@/features/multiplayer/model/multiplayer';
 import type { UserMarker } from '../model/marker';
 
 export const USER_DB_NAME = 'kenshi-map-user';
@@ -10,6 +11,8 @@ export type LocationAnnotationRow = {
   status: string;
   tags: string[];
   dimmed: boolean;
+  ownerPlayerId?: string;
+  factionId?: string;
   updatedAt: string;
 };
 
@@ -18,6 +21,9 @@ export class UserMarkersDb extends Dexie {
   customFilters!: Table<CustomFilterRow, string>;
   customStatuses!: Table<CustomStatusRow, string>;
   locationAnnotations!: Table<LocationAnnotationRow, string>;
+  players!: Table<ServerPlayer, string>;
+  factions!: Table<ServerFaction, string>;
+  backups!: Table<LocalBackup, string>;
 
   constructor(name: string) {
     super(name);
@@ -39,6 +45,15 @@ export class UserMarkersDb extends Dexie {
       customFilters: 'id, name',
       customStatuses: 'id, name',
       locationAnnotations: 'locationId, updatedAt',
+    });
+    this.version(4).stores({
+      markers: 'id, updatedAt',
+      customFilters: 'id, name',
+      customStatuses: 'id, name',
+      locationAnnotations: 'locationId, updatedAt',
+      players: 'id, updatedAt',
+      factions: 'id, updatedAt',
+      backups: 'id, createdAt',
     });
   }
 }

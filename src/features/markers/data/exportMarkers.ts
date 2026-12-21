@@ -4,7 +4,7 @@ import { useMarkersStore } from '../state/markersStore';
 import { flushPending } from './persistence';
 
 export const EXPORT_FORMAT = 'kenshi-map-markers';
-export const EXPORT_SCHEMA_VERSION = 3;
+export const EXPORT_SCHEMA_VERSION = 4;
 
 export type MarkersExport = {
   format: typeof EXPORT_FORMAT;
@@ -13,6 +13,8 @@ export type MarkersExport = {
   customFilters?: string[];
   customStatuses: string[];
   locationAnnotations: unknown[];
+  players: unknown[];
+  factions: unknown[];
   markers: UserMarker[];
 };
 
@@ -36,6 +38,8 @@ function exportedMarker(m: UserMarker): UserMarker {
     ...(m.labelSize !== undefined ? { labelSize: m.labelSize } : {}),
     ...(m.labelColor !== undefined ? { labelColor: m.labelColor } : {}),
     ...(m.labelFont !== undefined ? { labelFont: m.labelFont } : {}),
+    ...(m.ownerPlayerId !== undefined ? { ownerPlayerId: m.ownerPlayerId } : {}),
+    ...(m.factionId !== undefined ? { factionId: m.factionId } : {}),
     createdAt: m.createdAt,
     updatedAt: m.updatedAt,
   };
@@ -51,7 +55,12 @@ export function buildExport(
   ms: readonly UserMarker[],
   now: Date = new Date(),
   customFilters: readonly string[] = [],
-  extras: ExportExtras = { customStatuses: [], locationAnnotations: [] },
+  extras: ExportExtras = {
+    customStatuses: [],
+    locationAnnotations: [],
+    players: [],
+    factions: [],
+  },
 ): MarkersExport {
   return {
     format: EXPORT_FORMAT,
@@ -60,6 +69,8 @@ export function buildExport(
     ...(customFilters.length > 0 ? { customFilters: [...customFilters] } : {}),
     customStatuses: [...extras.customStatuses],
     locationAnnotations: [...extras.locationAnnotations],
+    players: [...extras.players],
+    factions: [...extras.factions],
     markers: [...ms].sort(byCreation).map(exportedMarker),
   };
 }

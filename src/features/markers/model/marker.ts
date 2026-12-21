@@ -163,6 +163,12 @@ export const markerStatusSchema = z
 
 const FONT_IDS = FONT_CATALOG.map((font) => font.id) as [FontId, ...FontId[]];
 
+export const markerReferenceIdSchema = z
+  .string()
+  .min(1)
+  .max(MAX_ID_LENGTH)
+  .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' });
+
 export const userMarkerSchema = z
   .object({
     id: z
@@ -188,6 +194,8 @@ export const userMarkerSchema = z
     labelSize: z.number().int().min(MIN_LABEL_SIZE).max(MAX_LABEL_SIZE).optional(),
     labelColor: markerLabelColorSchema.optional(),
     labelFont: z.enum(FONT_IDS).optional(),
+    ownerPlayerId: markerReferenceIdSchema.optional(),
+    factionId: markerReferenceIdSchema.optional(),
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),
   })
@@ -277,6 +285,8 @@ export function sameMarker(a: UserMarker | undefined, b: UserMarker | undefined)
     a.labelSize === b.labelSize &&
     a.labelColor === b.labelColor &&
     a.labelFont === b.labelFont &&
+    a.ownerPlayerId === b.ownerPlayerId &&
+    a.factionId === b.factionId &&
     sameTags(a.tags, b.tags) &&
     a.createdAt === b.createdAt &&
     a.updatedAt === b.updatedAt

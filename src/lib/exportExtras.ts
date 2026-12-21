@@ -1,11 +1,18 @@
 export type ExportExtras = {
   customStatuses: string[];
   locationAnnotations: unknown[];
+  players: unknown[];
+  factions: unknown[];
 };
 
 export type ExportExtrasProvider = () => ExportExtras;
 
-const EMPTY: ExportExtras = { customStatuses: [], locationAnnotations: [] };
+const EMPTY: ExportExtras = {
+  customStatuses: [],
+  locationAnnotations: [],
+  players: [],
+  factions: [],
+};
 
 let provider: ExportExtrasProvider | null = null;
 

@@ -1,5 +1,6 @@
 import { memo, type ComponentType, type KeyboardEvent } from 'react';
 import { useShallow } from 'zustand/react/shallow';
+import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useI18n } from '@/i18n';
 import { refuseWhileDrafting } from '@/features/markers/ui/draftGuard';
@@ -12,6 +13,7 @@ import {
   visibleReadingOrder,
 } from '@/features/markers/state/visibleMarkers';
 import { createRovingStore } from '@/lib/roving';
+import { cn } from '@/lib/utils';
 import {
   activateOnFocus,
   rovingKeyDown,
@@ -108,6 +110,15 @@ const MarkerItem = memo(function MarkerItem({ id }: { id: string }) {
   const draft = useMarkersStore((s) =>
     s.sheet.kind === 'edit' && s.sheet.id === id ? s.sheet.draft : null,
   );
+  const highlightColor = useMultiplayerStore((s): string | undefined => {
+    const highlight = s.mapHighlight;
+    if (highlight.kind === 'player') {
+      return highlight.locationRef?.kind === 'marker' && highlight.locationRef.id === id
+        ? highlight.color
+        : undefined;
+    }
+    return highlight.kind === 'faction' && highlight.markerIds.has(id) ? highlight.color : undefined;
+  });
   const openStore = useMarkersStore((s) => s.openMarker);
   const openMarker = (id: string) => {
     if (refuseWhileDrafting()) return;
@@ -141,7 +152,7 @@ const MarkerItem = memo(function MarkerItem({ id }: { id: string }) {
       interactive
       data-marker-id={id}
       data-dragging={dragging || undefined}
-      className="focus-within:z-10 hover:z-10"
+      className={cn('focus-within:z-10 hover:z-10', (selected || highlightColor) && 'z-10')}
     >
       <span
         data-marker-hit
@@ -170,6 +181,7 @@ const MarkerItem = memo(function MarkerItem({ id }: { id: string }) {
         icon={shown.icon}
         iconColor={shown.iconColor}
         selected={selected}
+        highlightColor={highlightColor}
       />
       <MarkerLabel source={shown} />
       {(shown.labelPosition ?? defaultLabelPosition) === 'hidden' && (

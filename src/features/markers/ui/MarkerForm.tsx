@@ -34,6 +34,7 @@ import {
 import { Slider } from '@/components/ui/slider';
 import { Textarea } from '@/components/ui/textarea';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import {
   cleanStatusName,
@@ -76,6 +77,7 @@ import { rememberFormField } from './formFocus';
 import { HiddenByFiltersNote } from './HiddenByFiltersNote';
 import { MarkerIcon } from './MarkerIcon';
 import { categoryKey, colorKey, iconKey, shapeKey, statusLabel } from './markerLabels';
+import { ColorDot } from './ColorSwatch';
 import { ShapeGlyph } from './ShapeGlyph';
 import { swatchStyle } from './swatchStyle';
 
@@ -94,6 +96,7 @@ const NUDGE_STEP_FAST = 0.015;
 const NAME_ERRORS: readonly DraftErrorCode[] = ['nameRequired', 'nameTooLong'];
 
 const GLOBAL_VALUE = '__global__';
+const NONE_VALUE = '__none__';
 const LABEL_POSITIONS = ['top', 'bottom', 'hidden'] as const;
 const LABEL_SIZES = Array.from(
   { length: MAX_LABEL_SIZE - MIN_LABEL_SIZE + 1 },
@@ -205,7 +208,9 @@ export function MarkerForm() {
   const customStatuses = useAnnotationsStore((s) => s.customStatuses);
   const addCustomStatus = useAnnotationsStore((s) => s.addCustomStatus);
   const labelDefaults = useSettingsStore((s) => s.markerLabelDefaults);
-  const { t } = useI18n();
+  const players = useMultiplayerStore((s) => s.players);
+  const factions = useMultiplayerStore((s) => s.factions);
+  const { t, locale } = useI18n();
   const [texts, setTexts] = useState<FieldTexts>(NO_TEXTS);
   const [shown, setShown] = useState<FieldShown>(NO_ERRORS);
   const [newFilter, setNewFilter] = useState('');
@@ -246,7 +251,13 @@ export function MarkerForm() {
     labelSize: `${uid}-label-size`,
     labelColor: `${uid}-label-color`,
     labelFont: `${uid}-label-font`,
+    ownerPlayer: `${uid}-owner-player`,
+    ownerFaction: `${uid}-owner-faction`,
   };
+  const sortedPlayers = Object.values(players).sort((a, b) => a.name.localeCompare(b.name, locale));
+  const sortedFactions = Object.values(factions).sort((a, b) =>
+    a.name.localeCompare(b.name, locale),
+  );
   const fieldIds: Record<ColorField, string> = { color: ids.hex, iconColor: ids.iconHex };
 
   const nameError =
@@ -517,6 +528,54 @@ export function MarkerForm() {
                   <Plus />
                 </Button>
               </div>
+            </Field>
+          </div>
+
+          <div className="grid grid-cols-2 items-start gap-3">
+            <Field>
+              <Label htmlFor={ids.ownerPlayer}>{t('markers.field.ownerPlayer')}</Label>
+              <Select
+                value={draft.ownerPlayerId ?? NONE_VALUE}
+                onValueChange={(value) =>
+                  updateDraft({ ownerPlayerId: value === NONE_VALUE ? undefined : value })
+                }
+              >
+                <SelectTrigger id={ids.ownerPlayer}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={NONE_VALUE}>{t('markers.field.ownerNone')}</SelectItem>
+                  {sortedPlayers.map((player) => (
+                    <SelectItem key={player.id} value={player.id}>
+                      {player.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+            <Field>
+              <Label htmlFor={ids.ownerFaction}>{t('markers.field.ownerFaction')}</Label>
+              <Select
+                value={draft.factionId ?? NONE_VALUE}
+                onValueChange={(value) =>
+                  updateDraft({ factionId: value === NONE_VALUE ? undefined : value })
+                }
+              >
+                <SelectTrigger id={ids.ownerFaction}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={NONE_VALUE}>{t('markers.field.ownerNone')}</SelectItem>
+                  {sortedFactions.map((faction) => (
+                    <SelectItem key={faction.id} value={faction.id}>
+                      <span className="inline-flex items-center gap-2">
+                        <ColorDot color={faction.color} />
+                        {faction.name}
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </Field>
           </div>
 

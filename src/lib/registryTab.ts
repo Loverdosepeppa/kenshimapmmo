@@ -1,11 +1,13 @@
 export const REGISTRY_TAB_KEY = 'kenshi-map.registry-tab';
 
-export type RegistryTab = 'locations' | 'markers';
+export type RegistryTab = 'locations' | 'markers' | 'players' | 'factions';
 
 const DEFAULT_TAB: RegistryTab = 'locations';
 
 function isRegistryTab(value: unknown): value is RegistryTab {
-  return value === 'locations' || value === 'markers';
+  return (
+    value === 'locations' || value === 'markers' || value === 'players' || value === 'factions'
+  );
 }
 
 export function readRegistryTab(): RegistryTab {

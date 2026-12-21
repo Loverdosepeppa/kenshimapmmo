@@ -1,4 +1,4 @@
-import { Compass, Landmark, MapPinPlus, Palette, Share2, type LucideIcon } from 'lucide-react';
+import { Compass, Landmark, MapPinPlus, Palette, Share2, Users, type LucideIcon } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -18,6 +18,12 @@ const SECTIONS: readonly {
   { id: 'nav', Icon: Compass, title: 'help.nav.title', body: 'help.nav.body' },
   { id: 'locations', Icon: Landmark, title: 'help.locations.title', body: 'help.locations.body' },
   { id: 'markers', Icon: MapPinPlus, title: 'help.markers.title', body: 'help.markers.body' },
+  {
+    id: 'multiplayer',
+    Icon: Users,
+    title: 'help.multiplayer.title',
+    body: 'help.multiplayer.body',
+  },
   { id: 'share', Icon: Share2, title: 'help.share.title', body: 'help.share.body' },
   { id: 'customize', Icon: Palette, title: 'help.customize.title', body: 'help.customize.body' },
 ];

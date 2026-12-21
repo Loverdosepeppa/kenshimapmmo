@@ -23,6 +23,7 @@ import {
 } from '@/features/game-locations/state/gameLocationsStore';
 import { rememberLocationOrigin } from '@/features/game-locations/ui/focusLocation';
 import { LocationIcon } from '@/features/game-locations/ui/LocationIcon';
+import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
@@ -81,6 +82,17 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
   const location = getGameLocation(id);
   const selected = useGameLocationsStore((s) => s.selectedId === id);
   const select = useGameLocationsStore((s) => s.select);
+  const highlightColor = useMultiplayerStore((s): string | undefined => {
+    const highlight = s.mapHighlight;
+    if (highlight.kind === 'player') {
+      return highlight.locationRef?.kind === 'location' && highlight.locationRef.id === id
+        ? highlight.color
+        : undefined;
+    }
+    return highlight.kind === 'faction' && highlight.locationIds.has(id)
+      ? highlight.color
+      : undefined;
+  });
   const nomenclature = useSettingsStore((s) => s.nomenclature);
   const annotation = useAnnotationsStore((s) =>
     Object.hasOwn(s.annotations, id) ? s.annotations[id] : undefined,
@@ -129,6 +141,7 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
     width: PIN_SIZE,
     height: PIN_SIZE,
     ...(tintColor ? { '--pin-tint': tintColor } : null),
+    ...(highlightColor ? { '--highlight-color': highlightColor } : null),
   } as CSSProperties;
 
   return (
@@ -138,7 +151,8 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
       data-location-id={id}
       data-dimmed={dimmed ? 'true' : undefined}
       data-tinted={tintColor ? 'true' : undefined}
-      className={selected ? 'z-10' : undefined}
+      data-multiplayer-highlight={highlightColor ? 'true' : undefined}
+      className={highlightColor ? 'z-20' : selected ? 'z-10' : undefined}
     >
       <span
         ref={isTown ? undefined : trackPinRef}

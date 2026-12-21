@@ -2,6 +2,7 @@ import { Pencil, Trash2, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { SHEET_FRAME_CLASS } from '@/components/sheetFrame';
 import { Button } from '@/components/ui/button';
+import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useI18n } from '@/i18n';
 import type { UserMarker } from '../model/marker';
@@ -38,6 +39,16 @@ function MarkerView({ marker, confirmDelete }: { marker: UserMarker; confirmDele
   const deleteButtonRef = useRef<HTMLButtonElement>(null);
   const statusColors = useSettingsStore((s) => s.statusColors);
   const tagColors = useSettingsStore((s) => s.tagColors);
+  const ownerPlayer = useMultiplayerStore((s) =>
+    marker.ownerPlayerId !== undefined && Object.hasOwn(s.players, marker.ownerPlayerId)
+      ? s.players[marker.ownerPlayerId]
+      : undefined,
+  );
+  const ownerFaction = useMultiplayerStore((s) =>
+    marker.factionId !== undefined && Object.hasOwn(s.factions, marker.factionId)
+      ? s.factions[marker.factionId]
+      : undefined,
+  );
   const { t, formatDateTime } = useI18n();
   const statusColor = Object.hasOwn(statusColors, marker.status)
     ? statusColors[marker.status]
@@ -89,6 +100,15 @@ function MarkerView({ marker, confirmDelete }: { marker: UserMarker; confirmDele
               </span>
             )}
           </Row>
+          {ownerPlayer && <Row label={t('markers.field.ownerPlayer')}>{ownerPlayer.name}</Row>}
+          {ownerFaction && (
+            <Row label={t('markers.field.ownerFaction')}>
+              <span className="inline-flex items-center gap-2">
+                <ColorDot color={ownerFaction.color} />
+                {ownerFaction.name}
+              </span>
+            </Row>
+          )}
           <Row label={t('markers.field.shape')}>
             <span className="inline-flex items-center gap-2">
               <ShapeGlyph

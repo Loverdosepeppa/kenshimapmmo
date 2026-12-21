@@ -12,6 +12,12 @@ export const MAX_LOCATION_ID_LENGTH = 128;
 
 const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
 
+const referenceIdSchema = z
+  .string()
+  .min(1)
+  .max(MAX_LOCATION_ID_LENGTH)
+  .refine((id) => !isForbiddenKey(id), { message: 'identifiant interdit' });
+
 export const locationAnnotationSchema = z.object({
   locationId: z
     .string()
@@ -31,6 +37,8 @@ export const locationAnnotationSchema = z.object({
     .transform((tags) => [...new Set(tags)])
     .default([]),
   dimmed: z.boolean().default(false),
+  ownerPlayerId: referenceIdSchema.optional(),
+  factionId: referenceIdSchema.optional(),
   updatedAt: z.iso.datetime(),
 });
 
@@ -66,7 +74,13 @@ export function mergeStatusNames(...lists: readonly (readonly unknown[])[]): str
 }
 
 export function isAnnotationEmpty(
-  annotation: Pick<LocationAnnotation, 'status' | 'tags' | 'dimmed'>,
+  annotation: Pick<LocationAnnotation, 'status' | 'tags' | 'dimmed' | 'ownerPlayerId' | 'factionId'>,
 ): boolean {
-  return annotation.status === 'none' && annotation.tags.length === 0 && !annotation.dimmed;
+  return (
+    annotation.status === 'none' &&
+    annotation.tags.length === 0 &&
+    !annotation.dimmed &&
+    annotation.ownerPlayerId === undefined &&
+    annotation.factionId === undefined
+  );
 }

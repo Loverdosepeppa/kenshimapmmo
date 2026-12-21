@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  Archive,
   Download,
   CircleHelp,
   Hand,
@@ -16,6 +17,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { exportCurrentMarkers } from '@/features/markers/data/exportMarkers';
 import { useMarkersStore } from '@/features/markers/state/markersStore';
 import { ImportDialog } from '@/features/markers/ui/ImportDialog';
+import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useI18n } from '@/i18n';
 import { requestMarkersTab } from '@/lib/registryTab';
@@ -43,17 +45,18 @@ function ActionButton({
       <TooltipTrigger asChild>
         <span
           tabIndex={disabled ? 0 : undefined}
-          className="inline-flex rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="inline-flex shrink-0 rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           <Button
             ref={buttonRef}
             variant="ghost"
             disabled={disabled}
             aria-label={label}
+            className="shrink-0"
             onClick={onClick}
           >
             <Icon />
-            <span className={compactLabel ? 'hidden md:inline' : 'hidden sm:inline'}>{label}</span>
+            <span className={compactLabel ? 'hidden xl:inline' : 'hidden lg:inline'}>{label}</span>
           </Button>
         </span>
       </TooltipTrigger>
@@ -84,10 +87,11 @@ function ModeToggle({
           pressed={pressed}
           onPressedChange={onPressedChange}
           aria-label={label}
+          className="shrink-0"
           data-add-marker-button={addsMarker ? '' : undefined}
         >
           <Icon />
-          <span className="hidden sm:inline">{label}</span>
+          <span className="hidden lg:inline">{label}</span>
         </Toggle>
       </TooltipTrigger>
       <TooltipContent>{hint}</TooltipContent>
@@ -108,6 +112,7 @@ export function Toolbar({
   const typing = useMarkersStore((s) => s.sheet.kind === 'create' || s.sheet.kind === 'edit');
   const setSettingsOpen = useSettingsStore((s) => s.setSettingsOpen);
   const setHelpOpen = useSettingsStore((s) => s.setHelpOpen);
+  const setBackupsOpen = useMultiplayerStore((s) => s.setBackupsOpen);
   const shortcuts = useSettingsStore((s) => s.shortcuts);
   const { t } = useI18n();
 
@@ -124,13 +129,14 @@ export function Toolbar({
     <div
       role="toolbar"
       aria-label={t('toolbar.aria')}
-      className="flex h-11 items-center gap-1 border-b border-rule bg-ink-raised px-2"
+      className="flex h-11 items-center gap-1 overflow-x-auto border-b border-rule bg-ink-raised px-2 [scrollbar-width:none]"
     >
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
             variant="ghost"
             size="icon-sm"
+            className="shrink-0"
             aria-label={registryOpen ? t('app.registry.toggleClose') : t('app.registry.toggleOpen')}
             aria-expanded={registryOpen}
             onClick={onToggleRegistry}
@@ -161,7 +167,7 @@ export function Toolbar({
         pressed={mode === 'add'}
         onPressedChange={(on) => setMode(on ? 'add' : 'pan')}
       />
-      <div className="ml-auto flex items-center gap-1">
+      <div className="ml-auto flex shrink-0 items-center gap-1">
         <ActionButton
           label={t('toolbar.import')}
           hint={typing ? t('toolbar.importDisabledHint') : t('toolbar.importHint')}
@@ -185,6 +191,13 @@ export function Toolbar({
           disabled={!hasMarkers}
           compactLabel
           onClick={() => void exportCurrentMarkers()}
+        />
+        <ActionButton
+          label={t('toolbar.backups')}
+          hint={t('toolbar.backupsHint')}
+          Icon={Archive}
+          compactLabel
+          onClick={() => setBackupsOpen(true)}
         />
         <ActionButton
           label={t('toolbar.settings')}

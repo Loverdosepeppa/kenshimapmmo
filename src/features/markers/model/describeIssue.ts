@@ -16,6 +16,8 @@ const FIELD_LABELS: Record<string, string> = {
   labelSize: 'taille du libellé',
   labelColor: 'couleur du libellé',
   labelFont: 'police du libellé',
+  ownerPlayerId: 'joueur propriétaire',
+  factionId: 'faction',
   tags: 'filtres personnalisés',
   createdAt: 'date de création',
   updatedAt: 'date de modification',

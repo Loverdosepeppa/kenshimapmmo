@@ -15,6 +15,8 @@ export function isCreateDraftDirty(draft: MarkerDraft): boolean {
     draft.labelSize !== undefined ||
     draft.labelColor !== undefined ||
     draft.labelFont !== undefined ||
+    draft.ownerPlayerId !== undefined ||
+    draft.factionId !== undefined ||
     draft.tags.length > 0
   );
 }
@@ -36,6 +38,8 @@ export function isEditDraftDirty(draft: MarkerDraft, original: UserMarker): bool
     draft.labelSize !== original.labelSize ||
     draft.labelColor !== original.labelColor ||
     draft.labelFont !== original.labelFont ||
+    draft.ownerPlayerId !== original.ownerPlayerId ||
+    draft.factionId !== original.factionId ||
     !sameTags(draft.tags, original.tags)
   );
 }

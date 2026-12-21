@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/select';
 import { getGameLocation, type LoadedGameLocation } from '@/data/game/loadLocations';
 import { gameSourceLabel } from '@/data/game/sources';
+import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import {
   cleanStatusName,
@@ -31,6 +32,8 @@ import { hiddenSelectionId, useGameLocationsStore } from '../state/gameLocations
 import { closeLocationAndRestoreFocus, focusLocationSheetTitle } from './focusLocation';
 import { LocationIcon } from './LocationIcon';
 import { NAMED_BUILTIN_STATUSES, statusLabel } from './statusLabel';
+
+const NONE_VALUE = '__none__';
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -135,8 +138,16 @@ function PersonalTracking({ locationId }: { locationId: string }) {
   const addFilter = useSharedCustomFilters((s) => s.addFilter);
   const statusColors = useSettingsStore((s) => s.statusColors);
   const tagColors = useSettingsStore((s) => s.tagColors);
-  const { t } = useI18n();
+  const setLocationOwner = useAnnotationsStore((s) => s.setLocationOwner);
+  const setLocationFaction = useAnnotationsStore((s) => s.setLocationFaction);
+  const players = useMultiplayerStore((s) => s.players);
+  const factions = useMultiplayerStore((s) => s.factions);
+  const { locale, t } = useI18n();
   const uid = useId();
+  const sortedPlayers = Object.values(players).sort((a, b) => a.name.localeCompare(b.name, locale));
+  const sortedFactions = Object.values(factions).sort((a, b) =>
+    a.name.localeCompare(b.name, locale),
+  );
   const [newStatus, setNewStatus] = useState('');
   const [newFilter, setNewFilter] = useState('');
 
@@ -199,6 +210,57 @@ function PersonalTracking({ locationId }: { locationId: string }) {
           onChange={setNewStatus}
           onSubmit={submitStatus}
         />
+      </div>
+
+      <div className="mt-3 grid gap-1.5">
+        <Label htmlFor={`${uid}-owner`} className="text-[13px] font-normal text-ochre">
+          {t('locations.ownerPlayer')}
+        </Label>
+        <Select
+          value={annotation?.ownerPlayerId ?? NONE_VALUE}
+          onValueChange={(value) =>
+            setLocationOwner(locationId, value === NONE_VALUE ? undefined : value)
+          }
+        >
+          <SelectTrigger id={`${uid}-owner`} className="h-8 w-full text-sm">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={NONE_VALUE}>{t('locations.ownerNone')}</SelectItem>
+            {sortedPlayers.map((player) => (
+              <SelectItem key={player.id} value={player.id}>
+                {player.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="mt-3 grid gap-1.5">
+        <Label htmlFor={`${uid}-faction`} className="text-[13px] font-normal text-ochre">
+          {t('locations.ownerFaction')}
+        </Label>
+        <Select
+          value={annotation?.factionId ?? NONE_VALUE}
+          onValueChange={(value) =>
+            setLocationFaction(locationId, value === NONE_VALUE ? undefined : value)
+          }
+        >
+          <SelectTrigger id={`${uid}-faction`} className="h-8 w-full text-sm">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={NONE_VALUE}>{t('locations.ownerNone')}</SelectItem>
+            {sortedFactions.map((faction) => (
+              <SelectItem key={faction.id} value={faction.id}>
+                <span className="inline-flex items-center gap-2">
+                  <ColorDot color={faction.color} />
+                  {faction.name}
+                </span>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="mt-3 grid gap-1.5">
@@ -293,8 +355,13 @@ function LocationView({ location }: { location: LoadedGameLocation }) {
   useAnnotationsStore((s) => s.annotations[location.id]);
   const hidden = useGameLocationsStore((s) => hiddenSelectionId(s) === location.id);
   const nomenclature = useSettingsStore((s) => s.nomenclature);
+  const players = useMultiplayerStore((s) => s.players);
+  const factions = useMultiplayerStore((s) => s.factions);
   const { locale, t } = useI18n();
 
+  const playersHere = Object.values(players).filter(
+    (player) => player.locationRef?.kind === 'location' && player.locationRef.id === location.id,
+  );
   const naming = { mode: nomenclature, locale };
   const name = displayLocationName(location, naming);
   const faction = displayFactionName(location, naming);
@@ -344,6 +411,24 @@ function LocationView({ location }: { location: LoadedGameLocation }) {
             </span>
           </Row>
           <Row label={t('locations.faction')}>{faction ?? t('locations.noFaction')}</Row>
+          {playersHere.length > 0 && (
+            <Row label={t('locations.playersHere')}>
+              <ul className="m-0 grid list-none gap-1 p-0">
+                {playersHere.map((player) => (
+                  <li key={player.id} className="inline-flex items-center gap-2">
+                    <ColorDot
+                      color={
+                        player.factionId !== null && Object.hasOwn(factions, player.factionId)
+                          ? factions[player.factionId]?.color
+                          : undefined
+                      }
+                    />
+                    {player.name}
+                  </li>
+                ))}
+              </ul>
+            </Row>
+          )}
           <Row label={t('locations.gameType')}>{typeLabel}</Row>
           {name !== location.sourceName && (
             <Row label={t('locations.originalName')}>{location.sourceName}</Row>

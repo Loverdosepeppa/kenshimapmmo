@@ -5,6 +5,7 @@ import { exportCurrentMarkers } from '@/features/markers/data/exportMarkers';
 import { useMarkersStore } from '@/features/markers/state/markersStore';
 import { cancelDraft } from '@/features/markers/ui/cancelDraft';
 import { closeFocusTarget, requestFocusReturn } from '@/features/markers/ui/focusReturn';
+import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { focusProgrammatically } from '@/lib/programmaticFocus';
 import {
@@ -46,6 +47,15 @@ export function useGlobalShortcuts(onToggleRegistry: () => void) {
         }
         if (locationState.selectedId !== null) {
           closeLocationAndRestoreFocus(locationState.selectedId);
+          return;
+        }
+        const multiplayerState = useMultiplayerStore.getState();
+        if (multiplayerState.selectedPlayerId !== null) {
+          multiplayerState.selectPlayer(null);
+          return;
+        }
+        if (multiplayerState.selectedFactionId !== null) {
+          multiplayerState.selectFaction(null);
           return;
         }
         if (markersState.mode === 'add') {

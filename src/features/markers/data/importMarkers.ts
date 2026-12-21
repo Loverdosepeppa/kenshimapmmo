@@ -7,6 +7,14 @@ import {
   parseLocationAnnotation,
   type LocationAnnotation,
 } from '@/features/user-annotations/model/annotations';
+import {
+  MAX_FACTIONS,
+  MAX_PLAYERS,
+  serverFactionSchema,
+  serverPlayerSchema,
+  type ServerFaction,
+  type ServerPlayer,
+} from '@/features/multiplayer/model/multiplayer';
 import { mergeFilterNames } from '../model/customFilters';
 import { MARKER_DEFAULTS, markerById, parseStoredMarker, type UserMarker } from '../model/marker';
 import { EXPORT_FORMAT, EXPORT_SCHEMA_VERSION } from './exportMarkers';
@@ -41,6 +49,8 @@ export type RawMarkersExport = {
   customFilters?: unknown;
   customStatuses?: unknown;
   locationAnnotations?: unknown;
+  players?: unknown;
+  factions?: unknown;
   markers: unknown[];
 };
 
@@ -70,6 +80,11 @@ const MIGRATION_STEPS: MigrationSteps = {
     ...data,
     customStatuses: Array.isArray(data.customStatuses) ? data.customStatuses : [],
     locationAnnotations: Array.isArray(data.locationAnnotations) ? data.locationAnnotations : [],
+  }),
+  3: (data) => ({
+    ...data,
+    players: Array.isArray(data.players) ? data.players : [],
+    factions: Array.isArray(data.factions) ? data.factions : [],
   }),
 };
 
@@ -122,6 +137,10 @@ export type ImportAnalysis =
       customStatuses: string[];
       locationAnnotations: LocationAnnotation[];
       invalidAnnotationCount: number;
+      players: ServerPlayer[];
+      factions: ServerFaction[];
+      invalidPlayerCount: number;
+      invalidFactionCount: number;
       newCount: number;
       conflictCount: number;
       newerCount: number;
@@ -194,6 +213,41 @@ function parseAnnotations(raw: unknown): { kept: LocationAnnotation[]; invalidCo
   return { kept: [...byId.values()], invalidCount };
 }
 
+function parseEntities<T extends { id: string; updatedAt: string }>(
+  raw: unknown,
+  parse: (entry: unknown) => T | null,
+  max: number,
+): { kept: T[]; invalidCount: number } {
+  if (!Array.isArray(raw)) return { kept: [], invalidCount: 0 };
+  const byId = new Map<string, T>();
+  let invalidCount = 0;
+  for (const entry of raw) {
+    const item = parse(entry);
+    if (!item) {
+      invalidCount += 1;
+      continue;
+    }
+    const previous = byId.get(item.id);
+    if (previous && !isNewer(item, previous)) continue;
+    if (!previous && byId.size >= max) {
+      invalidCount += 1;
+      continue;
+    }
+    byId.set(item.id, item);
+  }
+  return { kept: [...byId.values()], invalidCount };
+}
+
+function parseServerPlayer(entry: unknown): ServerPlayer | null {
+  const result = serverPlayerSchema.safeParse(entry);
+  return result.success ? result.data : null;
+}
+
+function parseServerFaction(entry: unknown): ServerFaction | null {
+  const result = serverFactionSchema.safeParse(entry);
+  return result.success ? result.data : null;
+}
+
 export function analyzeImport(
   text: string,
   existing: Readonly<Record<string, UserMarker>>,
@@ -262,6 +316,16 @@ export function analyzeImport(
     markers.map((m) => m.status),
     locationAnnotations.map((a) => a.status),
   );
+  const { kept: players, invalidCount: invalidPlayerCount } = parseEntities(
+    migrated.data.players,
+    parseServerPlayer,
+    MAX_PLAYERS,
+  );
+  const { kept: factions, invalidCount: invalidFactionCount } = parseEntities(
+    migrated.data.factions,
+    parseServerFaction,
+    MAX_FACTIONS,
+  );
   return {
     ok: true,
     markers,
@@ -269,6 +333,10 @@ export function analyzeImport(
     customStatuses,
     locationAnnotations,
     invalidAnnotationCount,
+    players,
+    factions,
+    invalidPlayerCount,
+    invalidFactionCount,
     newCount,
     conflictCount,
     newerCount,

@@ -9,6 +9,10 @@ import { SyncConflictDialog } from '@/features/markers/ui/SyncConflictDialog';
 import { useMapClickActions } from '@/features/markers/ui/useMapClickActions';
 import { useRevealOnOpen } from '@/features/markers/ui/useRevealOnOpen';
 import { HelpDialog } from '@/features/help/HelpDialog';
+import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
+import { FactionSheet } from '@/features/multiplayer/ui/FactionSheet';
+import { LocalBackupsDialog } from '@/features/multiplayer/ui/LocalBackupsDialog';
+import { PlayerSheet } from '@/features/multiplayer/ui/PlayerSheet';
 import { RegistryPanel } from '@/features/registry-panel/RegistryPanel';
 import { SettingsDialog } from '@/features/settings/ui/SettingsDialog';
 import { StatusBar } from '@/features/status-bar/StatusBar';
@@ -34,7 +38,9 @@ export function AppLayout() {
   const adding = useMarkersStore((s) => s.mode === 'add');
   const markerSheetOpen = useMarkersStore((s) => s.sheet.kind !== 'closed');
   const locationSheetOpen = useGameLocationsStore((s) => s.selectedId !== null);
-  const sheetOpen = markerSheetOpen || locationSheetOpen;
+  const playerSheetOpen = useMultiplayerStore((s) => s.selectedPlayerId !== null);
+  const factionSheetOpen = useMultiplayerStore((s) => s.selectedFactionId !== null);
+  const sheetOpen = markerSheetOpen || locationSheetOpen || playerSheetOpen || factionSheetOpen;
 
   return (
     <div
@@ -61,12 +67,15 @@ export function AppLayout() {
           <MapViewport crosshair={adding} sheetInset={sheetOpen ? SHEET_WIDTH_PX : 0} />
           <MarkerSheet />
           <LocationSheet />
+          <PlayerSheet />
+          <FactionSheet />
         </div>
       </div>
       <StatusBar />
       <SyncConflictDialog />
       <SettingsDialog />
       <HelpDialog />
+      <LocalBackupsDialog />
     </div>
   );
 }
