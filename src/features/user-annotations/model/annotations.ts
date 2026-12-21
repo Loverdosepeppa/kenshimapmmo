@@ -103,7 +103,14 @@ export function mergeStatusNames(...lists: readonly (readonly unknown[])[]): str
 export function isAnnotationEmpty(
   annotation: Pick<
     LocationAnnotation,
-    'status' | 'tags' | 'dimmed' | 'ownerPlayerIds' | 'factionIds' | 'labelColor' | 'iconColor' | 'showLabel'
+    | 'status'
+    | 'tags'
+    | 'dimmed'
+    | 'ownerPlayerIds'
+    | 'factionIds'
+    | 'labelColor'
+    | 'iconColor'
+    | 'showLabel'
   >,
 ): boolean {
   return (

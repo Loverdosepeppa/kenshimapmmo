@@ -96,7 +96,10 @@ export const ConnectionLinesLayer: ComponentType<LayerRenderProps> = ({ imageSiz
   if (!active) return null;
 
   const polylinePoints = active.points
-    .map(({ pos }) => `${(pos.u * imageSize.width).toFixed(1)},${(pos.v * imageSize.height).toFixed(1)}`)
+    .map(
+      ({ pos }) =>
+        `${(pos.u * imageSize.width).toFixed(1)},${(pos.v * imageSize.height).toFixed(1)}`,
+    )
     .join(' ');
 
   return (

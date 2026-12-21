@@ -28,7 +28,9 @@ import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
 
 startMarkerFiltersPersistence();
 useSharedCustomFilters.getState().setFilters(useMarkersStore.getState().customFilters);
-useSharedCustomFilters.getState().registerAdd((name) => useMarkersStore.getState().addCustomFilter(name));
+useSharedCustomFilters
+  .getState()
+  .registerAdd((name) => useMarkersStore.getState().addCustomFilter(name));
 useMarkersStore.subscribe((state, prev) => {
   if (state.customFilters !== prev.customFilters) {
     useSharedCustomFilters.getState().setFilters(state.customFilters);

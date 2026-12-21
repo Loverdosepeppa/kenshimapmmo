@@ -306,7 +306,10 @@ export function parseColorMap(raw: unknown): Record<string, string> {
 }
 
 export function loadStoredStatusColors(): Record<string, string> {
-  return { ...DEFAULT_STATUS_COLORS, ...parseColorMap(readJson(SETTINGS_STORAGE_KEYS.statusColors)) };
+  return {
+    ...DEFAULT_STATUS_COLORS,
+    ...parseColorMap(readJson(SETTINGS_STORAGE_KEYS.statusColors)),
+  };
 }
 
 export function saveStoredStatusColors(colors: Readonly<Record<string, string>>): void {
@@ -380,12 +383,15 @@ export function saveStoredCustomIconPacks(packs: readonly CustomIconPack[]): voi
 export function loadStoredIconPackId(customPacks: readonly CustomIconPack[] = []): string {
   const raw = readRaw(SETTINGS_STORAGE_KEYS.icons);
   if (raw && isKnownIconPackId(raw, customPacks)) return raw;
-  const migrated = raw && Object.hasOwn(LEGACY_ICON_PACK_IDS, raw) ? LEGACY_ICON_PACK_IDS[raw] : undefined;
+  const migrated =
+    raw && Object.hasOwn(LEGACY_ICON_PACK_IDS, raw) ? LEGACY_ICON_PACK_IDS[raw] : undefined;
   return migrated && isKnownIconPackId(migrated) ? migrated : DEFAULT_ICON_PACK_ID;
 }
 
 export function loadStoredCategoryIconOverrides(): CategoryIconOverrides {
-  const result = categoryIconOverridesSchema.safeParse(readJson(SETTINGS_STORAGE_KEYS.categoryIcons));
+  const result = categoryIconOverridesSchema.safeParse(
+    readJson(SETTINGS_STORAGE_KEYS.categoryIcons),
+  );
   return result.success ? result.data : {};
 }
 

@@ -374,7 +374,10 @@ const ResultRow = memo(function ResultRow({
           </span>
         </span>
         {routeIndex >= 0 && (
-          <span aria-hidden="true" className="shrink-0 text-[13px] font-medium text-rust tabular-nums">
+          <span
+            aria-hidden="true"
+            className="shrink-0 text-[13px] font-medium text-rust tabular-nums"
+          >
             {routeIndex + 1}
           </span>
         )}

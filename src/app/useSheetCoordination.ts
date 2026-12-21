@@ -51,7 +51,8 @@ export function useSheetCoordination(): void {
     const unsubscribeMultiplayer = useMultiplayerStore.subscribe((state, previous) => {
       const opened =
         (state.selectedPlayerId !== null && state.selectedPlayerId !== previous.selectedPlayerId) ||
-        (state.selectedFactionId !== null && state.selectedFactionId !== previous.selectedFactionId);
+        (state.selectedFactionId !== null &&
+          state.selectedFactionId !== previous.selectedFactionId);
       if (!opened || applying) return;
       applying = true;
       try {

@@ -34,7 +34,15 @@ function TabLabel({ label, count, unit }: { label: string; count?: number; unit?
   );
 }
 
-function TabPanel({ value, tab, children }: { value: RegistryTab; tab: RegistryTab; children: ReactNode }) {
+function TabPanel({
+  value,
+  tab,
+  children,
+}: {
+  value: RegistryTab;
+  tab: RegistryTab;
+  children: ReactNode;
+}) {
   return (
     <TabsContent value={value} hidden={tab !== value} tabIndex={-1} className={PANEL_CLASS}>
       {children}

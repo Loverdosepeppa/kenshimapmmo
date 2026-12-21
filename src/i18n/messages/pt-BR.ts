@@ -229,8 +229,7 @@ export const ptBR: MessageCatalog = {
   'locations.bulkResetAll': 'Todo o acompanhamento pessoal ({count})',
   'locations.bulkResetNone': 'Ainda não há dados de acompanhamento registrados.',
   'locations.bulkResetConfirmTitle': 'Confirmar a redefinição?',
-  'locations.bulkResetConfirmBody':
-    'Esta ação vai redefinir “{target}” em {count} local/locais.',
+  'locations.bulkResetConfirmBody': 'Esta ação vai redefinir “{target}” em {count} local/locais.',
   'locations.ownerPlayer': 'Jogador proprietário',
   'locations.ownerFaction': 'Facção (servidor)',
   'locations.playersHere': 'Jogadores presentes',
@@ -270,7 +269,8 @@ export const ptBR: MessageCatalog = {
   'players.field.notes': 'Notas',
   'players.field.ownedBases': 'Bases e locais atribuídos',
   'players.locateBtn': 'Ver no mapa',
-  'players.doubleClickHint': 'Dê um clique duplo em um jogador para aproximar o mapa da posição dele.',
+  'players.doubleClickHint':
+    'Dê um clique duplo em um jogador para aproximar o mapa da posição dele.',
   'players.deleteTitle': 'Excluir este jogador?',
   'players.deleteBody': 'O jogador “{name}” será excluído.',
   'players.filterFaction': 'Filtrar por facção',
@@ -504,7 +504,10 @@ export const ptBR: MessageCatalog = {
   'settings.icons.heading': 'Pacote de ícones',
   'settings.icons.desc':
     'Altera o estilo dos ícones dos locais do jogo e dos marcadores sem modificar seus dados nem seu tema.',
-  'settings.icons.count': { one: '{count} pacote disponível', other: '{count} pacotes disponíveis' },
+  'settings.icons.count': {
+    one: '{count} pacote disponível',
+    other: '{count} pacotes disponíveis',
+  },
   'settings.shortcuts.heading': 'Atalhos do teclado',
   'settings.icons.perCategoryTitle': 'Ícone por categoria',
   'settings.icons.perCategoryDesc':

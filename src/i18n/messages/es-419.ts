@@ -35,7 +35,8 @@ export const es419: MessageCatalog = {
   'toolbar.backups': 'Copias de seguridad',
   'toolbar.backupsHint': 'Copias de seguridad locales en el navegador',
   'toolbar.multiSelect': 'Conectar',
-  'toolbar.multiSelectHint': 'Selecciona varias ubicaciones/marcadores para conectarlos (o Ctrl+Clic)',
+  'toolbar.multiSelectHint':
+    'Selecciona varias ubicaciones/marcadores para conectarlos (o Ctrl+Clic)',
   'toolbar.settings': 'Configuración',
   'toolbar.settingsHint': 'Abrir la configuración',
   'toolbar.help': 'Ayuda',
@@ -233,8 +234,7 @@ export const es419: MessageCatalog = {
   'locations.bulkResetAll': 'Todo el seguimiento personal ({count})',
   'locations.bulkResetNone': 'Aún no hay datos de seguimiento registrados.',
   'locations.bulkResetConfirmTitle': '¿Confirmar restablecimiento?',
-  'locations.bulkResetConfirmBody':
-    'Esta acción restablecerá «{target}» en {count} lugar(es).',
+  'locations.bulkResetConfirmBody': 'Esta acción restablecerá «{target}» en {count} lugar(es).',
   'locations.ownerPlayer': 'Jugador propietario',
   'locations.ownerFaction': 'Facción (servidor)',
   'locations.playersHere': 'Jugadores presentes',
@@ -508,7 +508,10 @@ export const es419: MessageCatalog = {
   'settings.icons.heading': 'Paquete de íconos',
   'settings.icons.desc':
     'Cambia el estilo de los íconos de los lugares del juego y de los marcadores sin modificar tus datos ni tu tema.',
-  'settings.icons.count': { one: '{count} paquete disponible', other: '{count} paquetes disponibles' },
+  'settings.icons.count': {
+    one: '{count} paquete disponible',
+    other: '{count} paquetes disponibles',
+  },
   'settings.shortcuts.heading': 'Accesos directos del teclado',
   'settings.icons.perCategoryTitle': 'Ícono por categoría',
   'settings.icons.perCategoryDesc':

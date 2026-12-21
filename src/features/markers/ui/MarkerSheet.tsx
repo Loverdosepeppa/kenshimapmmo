@@ -42,8 +42,12 @@ function MarkerView({ marker, confirmDelete }: { marker: UserMarker; confirmDele
   const tagColors = useSettingsStore((s) => s.tagColors);
   const players = useMultiplayerStore((s) => s.players);
   const factions = useMultiplayerStore((s) => s.factions);
-  const ownerPlayers = (marker.ownerPlayerIds ?? []).flatMap((id) => multiplayerById(players, id) ?? []);
-  const ownerFactions = (marker.factionIds ?? []).flatMap((id) => multiplayerById(factions, id) ?? []);
+  const ownerPlayers = (marker.ownerPlayerIds ?? []).flatMap(
+    (id) => multiplayerById(players, id) ?? [],
+  );
+  const ownerFactions = (marker.factionIds ?? []).flatMap(
+    (id) => multiplayerById(factions, id) ?? [],
+  );
   const { t, formatDateTime } = useI18n();
   const statusColor = Object.hasOwn(statusColors, marker.status)
     ? statusColors[marker.status]

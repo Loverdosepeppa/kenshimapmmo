@@ -34,7 +34,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { GameCategoryId } from '@/data/game/categoryIds';
 import { getNomenclatureStatus } from '@/data/game/nomenclature';
 import { LocationIcon } from '@/features/game-locations/ui/LocationIcon';
-import { detectBrowserLocale, SUPPORTED_LOCALES, useI18n, type LocaleId, type MessageKey } from '@/i18n';
+import {
+  detectBrowserLocale,
+  SUPPORTED_LOCALES,
+  useI18n,
+  type LocaleId,
+  type MessageKey,
+} from '@/i18n';
 import {
   ACTIVE_PACK_ID,
   allIconPacks,
@@ -72,14 +78,7 @@ const TRIGGER_CLASS =
   'min-w-0 flex-none justify-center gap-1.5 px-2 py-1.5 text-center text-xs leading-tight whitespace-normal md:mb-0 md:w-full md:justify-start md:border-b-0 md:border-l-2 md:px-3 md:py-2 md:text-left md:text-[13px]';
 
 type SettingsTab =
-  | 'language'
-  | 'nomenclature'
-  | 'theme'
-  | 'fonts'
-  | 'labels'
-  | 'map'
-  | 'icons'
-  | 'shortcuts';
+  'language' | 'nomenclature' | 'theme' | 'fonts' | 'labels' | 'map' | 'icons' | 'shortcuts';
 
 function CategoryIconRow({
   slot,
@@ -462,9 +461,7 @@ export function SettingsDialog() {
             <TabsContent value="icons" className="m-0 grid gap-4">
               <div className="flex items-baseline justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-sand">
-                    {t('settings.icons.heading')}
-                  </h3>
+                  <h3 className="text-sm font-semibold text-sand">{t('settings.icons.heading')}</h3>
                   <p className="mt-1 text-xs text-ochre">{t('settings.icons.desc')}</p>
                 </div>
                 <span className="shrink-0 text-xs text-ochre">
@@ -500,7 +497,9 @@ export function SettingsDialog() {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="truncate text-sm font-medium text-sand">{pack.name}</div>
+                            <div className="truncate text-sm font-medium text-sand">
+                              {pack.name}
+                            </div>
                             {pack.author !== null && (
                               <div className="text-xs text-ochre">
                                 {t('settings.map.byAuthor', { author: pack.author })}
@@ -570,7 +569,11 @@ export function SettingsDialog() {
                         if (packId !== null) {
                           setCategoryIconOverride(slot, { packId, key: slot, ...colorPart });
                         } else if (color !== undefined) {
-                          setCategoryIconOverride(slot, { packId: ACTIVE_PACK_ID, key: slot, color });
+                          setCategoryIconOverride(slot, {
+                            packId: ACTIVE_PACK_ID,
+                            key: slot,
+                            color,
+                          });
                         } else {
                           setCategoryIconOverride(slot, null);
                         }
@@ -579,7 +582,11 @@ export function SettingsDialog() {
                         const current = categoryIconOverrides[slot];
                         const packId = current?.packId ?? ACTIVE_PACK_ID;
                         if (color !== undefined) {
-                          setCategoryIconOverride(slot, { packId, key: current?.key ?? slot, color });
+                          setCategoryIconOverride(slot, {
+                            packId,
+                            key: current?.key ?? slot,
+                            color,
+                          });
                         } else if (packId === ACTIVE_PACK_ID) {
                           setCategoryIconOverride(slot, null);
                         } else {

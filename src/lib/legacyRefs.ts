@@ -4,7 +4,10 @@ export function dedupeIds(ids: readonly string[]): string[] {
   return [...new Set(ids)];
 }
 
-export function sameIds(a: readonly string[] | undefined, b: readonly string[] | undefined): boolean {
+export function sameIds(
+  a: readonly string[] | undefined,
+  b: readonly string[] | undefined,
+): boolean {
   const left = a ?? [];
   const right = b ?? [];
   return left.length === right.length && left.every((id, index) => id === right[index]);

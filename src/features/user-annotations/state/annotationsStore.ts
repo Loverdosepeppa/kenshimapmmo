@@ -69,10 +69,12 @@ function blank(locationId: string, now: Date): LocationAnnotation {
   return { locationId, status: 'none', tags: [], dimmed: false, updatedAt: now.toISOString() };
 }
 
-function currentOf(annotations: AnnotationsRecord, locationId: string, now: Date): LocationAnnotation {
-  return Object.hasOwn(annotations, locationId)
-    ? annotations[locationId]!
-    : blank(locationId, now);
+function currentOf(
+  annotations: AnnotationsRecord,
+  locationId: string,
+  now: Date,
+): LocationAnnotation {
+  return Object.hasOwn(annotations, locationId) ? annotations[locationId]! : blank(locationId, now);
 }
 
 function withAnnotation(
@@ -210,7 +212,11 @@ export const useAnnotationsStore = create<AnnotationsStore>()((set, get) => ({
       const has = current.tags.includes(clean);
       if (!has && current.tags.length >= MAX_ANNOTATION_TAGS) return s;
       const tags = has ? current.tags.filter((t) => t !== clean) : [...current.tags, clean];
-      const next = withAnnotation(s.annotations, { ...current, tags, updatedAt: now.toISOString() });
+      const next = withAnnotation(s.annotations, {
+        ...current,
+        tags,
+        updatedAt: now.toISOString(),
+      });
       return next ? { annotations: next } : s;
     }),
 

@@ -67,7 +67,10 @@ export function isKnownFontId(id: string): id is FontId {
   return FONT_MAP.has(id);
 }
 
-export function fontStackFor(id: FontId | null | undefined, fallback: FontId = DEFAULT_FONT_ID): string {
+export function fontStackFor(
+  id: FontId | null | undefined,
+  fallback: FontId = DEFAULT_FONT_ID,
+): string {
   return (id ? FONT_MAP.get(id) : undefined)?.stack ?? FONT_MAP.get(fallback)!.stack;
 }
 

@@ -1,10 +1,5 @@
 import { normalizeText } from '@/lib/normalizeText';
-import {
-  MARKER_CATEGORIES,
-  MARKER_STATUSES,
-  type MarkerCategory,
-  type UserMarker,
-} from './marker';
+import { MARKER_CATEGORIES, MARKER_STATUSES, type MarkerCategory, type UserMarker } from './marker';
 
 export const SORT_KEYS = ['name', 'category', 'status', 'updated', 'customFilter'] as const;
 export type MarkerSort = (typeof SORT_KEYS)[number];

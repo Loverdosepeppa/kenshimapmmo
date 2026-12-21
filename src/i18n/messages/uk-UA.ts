@@ -250,8 +250,7 @@ export const ukUA: MessageCatalog = {
   'locations.bulkResetAll': 'Усі особисті відмітки ({count})',
   'locations.bulkResetNone': 'Особистих відміток поки немає.',
   'locations.bulkResetConfirmTitle': 'Підтвердити скидання?',
-  'locations.bulkResetConfirmBody':
-    'Буде скинуто дані «{target}». Кількість місць: {count}.',
+  'locations.bulkResetConfirmBody': 'Буде скинуто дані «{target}». Кількість місць: {count}.',
   'locations.ownerPlayer': 'Гравець-власник',
   'locations.ownerFaction': 'Фракція на сервері',
   'locations.playersHere': 'Присутні гравці',

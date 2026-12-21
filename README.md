@@ -4,7 +4,7 @@ Carte interactive autonome côté client pour l'univers de **Kenshi** (solo et p
 
 ## Fonctionnalités
 
-- **304 lieux officiels de Kenshi** répartis en 9 catégories, avec recherche, filtres, pastilles adaptatives au zoom et **suivi personnel** (statuts colorés comme *Visité*, filtres personnalisés, atténuation/transparence individuelle).
+- **304 lieux officiels de Kenshi** répartis en 9 catégories, avec recherche, filtres, pastilles adaptatives au zoom et **suivi personnel** (statuts colorés comme _Visité_, filtres personnalisés, atténuation/transparence individuelle).
 - **Marqueurs personnalisés** (ma base, base alliée, ressources, commerce, danger, recrutement, butin, point d'intérêt…) :
   - 3 formes géométriques, 12 icônes optionnelles (Kenshi originales par défaut ou Lucide), palettes de couleurs dédiées (dont transparence) et taille réglable.
   - **Libellés de nom sur la carte** (au-dessus, en dessous ou masqué ; taille, couleur et police réglables globalement et marqueur par marqueur).
@@ -17,7 +17,7 @@ Carte interactive autonome côté client pour l'univers de **Kenshi** (solo et p
   1. **Langue de l'interface** (détection navigateur, repli `en-GB`) : `fr-FR`, `en-GB`, `en-US`, `es-ES`, `es-419`, `ru-RU`, `uk-UA`, `it-IT`, `pt-PT`, `pt-BR`, avec **guide d'utilisation (« Aide »)** intégré.
   2. **Nomenclature Kenshi** : noms originaux anglais ou traductions officielles vérifiées du jeu.
   3. **Thème graphique** : 8 thèmes CSS complets + **créateur de thème personnalisé** (couleurs, opacité, arrondis, police).
-  4. **Polices par zone** : 6 polices libres auto-hébergées (dont *Exo 2*) réglables indépendamment sur 6 zones de l'interface.
+  4. **Polices par zone** : 6 polices libres auto-hébergées (dont _Exo 2_) réglables indépendamment sur 6 zones de l'interface.
   5. **Apparence de la carte** : 5 fonds cartographiques alignés (WebP optimisés).
   6. **Lot d'icônes** : icônes cartographiques originales de Kenshi (défaut) ou icônes Lucide.
   7. **Libellés & couleurs** : style par défaut des libellés de marqueurs, couleurs configurables pour chaque statut et filtre personnalisé, opacité des lieux atténués.
@@ -66,7 +66,7 @@ Les positions `u` et `v` sont des coordonnées normalisées dans `[0, 1]` indép
 
 ## Développement et publication sur GitHub Pages
 
-Le dépôt inclut un workflow GitHub Actions (`.github/workflows/deploy-pages.yml`) qui compile et publie automatiquement le site sur GitHub Pages à chaque push sur `main` (activer *Settings → Pages → Source: GitHub Actions*).
+Le dépôt inclut un workflow GitHub Actions (`.github/workflows/deploy-pages.yml`) qui compile et publie automatiquement le site sur GitHub Pages à chaque push sur `main` (activer _Settings → Pages → Source: GitHub Actions_).
 
 Pour lancer en local (un serveur HTTP est nécessaire ; l'ouverture directe en `file://` n'est pas prise en charge par les modules ES des navigateurs) :
 

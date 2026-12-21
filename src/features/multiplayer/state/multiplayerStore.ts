@@ -255,7 +255,10 @@ export const useMultiplayerStore = create<MultiplayerStore>()((set, get) => ({
           playerId,
           color: colorOfPlayer(player, s.factions),
           markerIds: new Set([...idsOfKind(player.locationRefs, 'marker'), ...extraMarkerIds]),
-          locationIds: new Set([...idsOfKind(player.locationRefs, 'location'), ...extraLocationIds]),
+          locationIds: new Set([
+            ...idsOfKind(player.locationRefs, 'location'),
+            ...extraLocationIds,
+          ]),
           chain: player.locationRefs,
         },
       };
@@ -418,10 +421,10 @@ export const useMultiplayerStore = create<MultiplayerStore>()((set, get) => ({
     const parsed = localBackupSchema.safeParse(backup);
     if (!parsed.success) return false;
     set((s) => ({
-      backups: sortBackups([...s.backups.filter((b) => b.id !== parsed.data.id), parsed.data]).slice(
-        0,
-        MAX_BACKUPS,
-      ),
+      backups: sortBackups([
+        ...s.backups.filter((b) => b.id !== parsed.data.id),
+        parsed.data,
+      ]).slice(0, MAX_BACKUPS),
     }));
     return true;
   },

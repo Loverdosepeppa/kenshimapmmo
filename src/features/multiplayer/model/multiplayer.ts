@@ -65,7 +65,10 @@ export function foldLegacyLocationRef(raw: unknown): unknown {
   if (!Object.hasOwn(raw, 'locationRef')) return raw;
   const { locationRef, ...rest } = raw as Record<string, unknown>;
   if (Object.hasOwn(rest, 'locationRefs')) return rest;
-  return { ...rest, locationRefs: locationRef === null || locationRef === undefined ? [] : [locationRef] };
+  return {
+    ...rest,
+    locationRefs: locationRef === null || locationRef === undefined ? [] : [locationRef],
+  };
 }
 
 export const serverPlayerSchema = z.preprocess(

@@ -16,13 +16,13 @@
 
 ## Fonds cartographiques (`public/assets/maps/`)
 
-| Identifiant | Nom | Auteur | Steam Workshop |
-|---|---|---|---|
-| `map-0` | Relief (Vanilla) | Lo-Fi Games Ltd | — (carte du jeu d'origine) |
-| `map-1` | Map Boarder | PlushBanshee | [2941832638](https://steamcommunity.com/sharedfiles/filedetails/?id=2941832638) |
-| `map-2` | Nice Map [Zones + Zone names + Roads] | Djeeshka | [1613829988](https://steamcommunity.com/sharedfiles/filedetails/?id=1613829988) |
-| `map-3` | In-Game Biome Map | Shidan | [1329419583](https://steamcommunity.com/sharedfiles/filedetails/?id=1329419583) |
-| `map-4` | Satellite map | Genik | [3459330161](https://steamcommunity.com/sharedfiles/filedetails/?id=3459330161) |
+| Identifiant | Nom                                   | Auteur          | Steam Workshop                                                                  |
+| ----------- | ------------------------------------- | --------------- | ------------------------------------------------------------------------------- |
+| `map-0`     | Relief (Vanilla)                      | Lo-Fi Games Ltd | — (carte du jeu d'origine)                                                      |
+| `map-1`     | Map Boarder                           | PlushBanshee    | [2941832638](https://steamcommunity.com/sharedfiles/filedetails/?id=2941832638) |
+| `map-2`     | Nice Map [Zones + Zone names + Roads] | Djeeshka        | [1613829988](https://steamcommunity.com/sharedfiles/filedetails/?id=1613829988) |
+| `map-3`     | In-Game Biome Map                     | Shidan          | [1329419583](https://steamcommunity.com/sharedfiles/filedetails/?id=1329419583) |
+| `map-4`     | Satellite map                         | Genik           | [3459330161](https://steamcommunity.com/sharedfiles/filedetails/?id=3459330161) |
 
 ## Thèmes CSS (`src/themes/catalog.json`)
 

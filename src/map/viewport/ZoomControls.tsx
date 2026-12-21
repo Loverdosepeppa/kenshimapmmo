@@ -76,7 +76,11 @@ export function ZoomControls() {
       data-zoom-controls
       className="absolute right-[calc(0.75rem+var(--sheet-inset,0px))] bottom-3 z-10 flex cursor-default flex-col gap-1"
     >
-      <ZoomButton label={t('map.zoomIn')} disabled={!state.canZoomIn} onClick={viewportBridge.zoomIn}>
+      <ZoomButton
+        label={t('map.zoomIn')}
+        disabled={!state.canZoomIn}
+        onClick={viewportBridge.zoomIn}
+      >
         <Plus />
       </ZoomButton>
       <ZoomButton
@@ -86,11 +90,7 @@ export function ZoomControls() {
       >
         <Minus />
       </ZoomButton>
-      <ZoomButton
-        label={t('map.recenter')}
-        disabled={!state.attached}
-        onClick={viewportBridge.fit}
-      >
+      <ZoomButton label={t('map.recenter')} disabled={!state.attached} onClick={viewportBridge.fit}>
         <LocateFixed />
       </ZoomButton>
     </div>

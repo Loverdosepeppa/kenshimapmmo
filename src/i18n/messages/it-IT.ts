@@ -276,13 +276,15 @@ export const itIT: MessageCatalog = {
     other: '{count} punti collegati da linee tratteggiate',
   },
   'route.clear': 'Cancella il tracciato',
-  'route.modeActive': 'Modalità collegamento attiva — fai clic su città o segnaposto (o Ctrl+Clic).',
+  'route.modeActive':
+    'Modalità collegamento attiva — fai clic su città o segnaposto (o Ctrl+Clic).',
   'players.field.locationGroupMarkers': 'I miei segnaposto / basi',
   'players.field.locationGroupGame': 'Luoghi ufficiali di Kenshi',
   'players.field.notes': 'Note',
   'players.field.ownedBases': 'Basi e luoghi assegnati',
   'players.locateBtn': 'Mostra sulla mappa',
-  'players.doubleClickHint': 'Fai doppio clic su un giocatore per ingrandire la mappa sulla sua posizione.',
+  'players.doubleClickHint':
+    'Fai doppio clic su un giocatore per ingrandire la mappa sulla sua posizione.',
   'players.deleteTitle': 'Eliminare questo giocatore?',
   'players.deleteBody': 'Il giocatore «{name}» verrà eliminato.',
   'players.filterFaction': 'Filtra per fazione',
@@ -308,9 +310,11 @@ export const itIT: MessageCatalog = {
   'factions.noTerritories': 'Nessun luogo o base associato.',
   'factions.highlightBtn': 'Evidenzia sulla mappa',
   'factions.clearHighlight': 'Rimuovi l’evidenziazione',
-  'factions.doubleClickHint': 'Fai doppio clic su una fazione per evidenziare tutti i suoi giocatori e le sue basi.',
+  'factions.doubleClickHint':
+    'Fai doppio clic su una fazione per evidenziare tutti i suoi giocatori e le sue basi.',
   'factions.deleteTitle': 'Eliminare questa fazione?',
-  'factions.deleteBody': 'La fazione «{name}» verrà eliminata. I suoi giocatori resteranno registrati senza una fazione.',
+  'factions.deleteBody':
+    'La fazione «{name}» verrà eliminata. I suoi giocatori resteranno registrati senza una fazione.',
 
   'backups.title': 'Backup locali (browser)',
   'backups.desc':
@@ -529,7 +533,10 @@ export const itIT: MessageCatalog = {
   'settings.icons.heading': 'Pacchetto di icone',
   'settings.icons.desc':
     'Cambia lo stile delle icone dei luoghi del gioco e dei segnaposto senza modificare i tuoi dati o il tema.',
-  'settings.icons.count': { one: '{count} pacchetto disponibile', other: '{count} pacchetti disponibili' },
+  'settings.icons.count': {
+    one: '{count} pacchetto disponibile',
+    other: '{count} pacchetti disponibili',
+  },
 
   'settings.shortcuts.heading': 'Scorciatoie da tastiera',
   'settings.icons.perCategoryTitle': 'Icona per categoria',

@@ -250,8 +250,7 @@ export const ruRU: MessageCatalog = {
   'locations.bulkResetAll': 'Все личные отметки ({count})',
   'locations.bulkResetNone': 'Личных отметок пока нет.',
   'locations.bulkResetConfirmTitle': 'Подтвердить сброс?',
-  'locations.bulkResetConfirmBody':
-    'Будут сброшены данные «{target}». Количество мест: {count}.',
+  'locations.bulkResetConfirmBody': 'Будут сброшены данные «{target}». Количество мест: {count}.',
   'locations.ownerPlayer': 'Игрок-владелец',
   'locations.ownerFaction': 'Фракция на сервере',
   'locations.playersHere': 'Игроки в этом месте',
@@ -294,13 +293,15 @@ export const ruRU: MessageCatalog = {
     other: '{count} точки соединены пунктиром',
   },
   'route.clear': 'Очистить маршрут',
-  'route.modeActive': 'Режим соединения активен — щёлкайте по городам или меткам (или Ctrl+щелчок).',
+  'route.modeActive':
+    'Режим соединения активен — щёлкайте по городам или меткам (или Ctrl+щелчок).',
   'players.field.locationGroupMarkers': 'Мои метки и базы',
   'players.field.locationGroupGame': 'Места из мира Kenshi',
   'players.field.notes': 'Заметки',
   'players.field.ownedBases': 'Закреплённые базы и места',
   'players.locateBtn': 'Показать на карте',
-  'players.doubleClickHint': 'Дважды нажмите на игрока, чтобы приблизить его местоположение на карте.',
+  'players.doubleClickHint':
+    'Дважды нажмите на игрока, чтобы приблизить его местоположение на карте.',
   'players.deleteTitle': 'Удалить этого игрока?',
   'players.deleteBody': 'Игрок «{name}» будет удалён.',
   'players.filterFaction': 'Фильтровать по фракции',

@@ -322,7 +322,9 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
       const index = customThemes.findIndex((t) => t.id === theme.id);
       if (index < 0 && customThemes.length >= MAX_CUSTOM_THEMES) return false;
       const next =
-        index < 0 ? [...customThemes, theme] : customThemes.map((t, i) => (i === index ? theme : t));
+        index < 0
+          ? [...customThemes, theme]
+          : customThemes.map((t, i) => (i === index ? theme : t));
       applyTheming(themeId, next, fontOverrides);
       saveStoredCustomThemes(next);
       set({ customThemes: next });
@@ -341,7 +343,10 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
     },
 
     setMarkerLabelDefaults(patch) {
-      const result = markerLabelDefaultsSchema.safeParse({ ...get().markerLabelDefaults, ...patch });
+      const result = markerLabelDefaultsSchema.safeParse({
+        ...get().markerLabelDefaults,
+        ...patch,
+      });
       if (!result.success) return;
       saveStoredMarkerLabelDefaults(result.data);
       set({ markerLabelDefaults: result.data });
@@ -368,7 +373,8 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
 
     resetStatusColor(statusId) {
       const next = { ...get().statusColors };
-      if (Object.hasOwn(DEFAULT_STATUS_COLORS, statusId)) next[statusId] = DEFAULT_STATUS_COLORS[statusId]!;
+      if (Object.hasOwn(DEFAULT_STATUS_COLORS, statusId))
+        next[statusId] = DEFAULT_STATUS_COLORS[statusId]!;
       else delete next[statusId];
       saveStoredStatusColors(next);
       set({ statusColors: next });

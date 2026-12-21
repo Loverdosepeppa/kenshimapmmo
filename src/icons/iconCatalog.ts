@@ -78,7 +78,10 @@ export function allIconPacks(customPacks: readonly CustomIconPack[] = []): IconP
   ];
 }
 
-export function isKnownIconPackId(id: string, customPacks: readonly CustomIconPack[] = []): boolean {
+export function isKnownIconPackId(
+  id: string,
+  customPacks: readonly CustomIconPack[] = [],
+): boolean {
   return PACK_BY_ID.has(id) || customPacks.some((pack) => pack.id === id);
 }
 

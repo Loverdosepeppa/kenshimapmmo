@@ -55,9 +55,8 @@ export const MARKER_CATEGORIES: readonly { id: MarkerCategory; label: string }[]
   (id) => ({ id, label: CATEGORY_LABELS[id] }),
 );
 
-export const MARKER_STATUSES: readonly { id: MarkerStatus; label: string }[] = BUILTIN_STATUS_IDS.map(
-  (id) => ({ id, label: STATUS_LABELS[id] }),
-);
+export const MARKER_STATUSES: readonly { id: MarkerStatus; label: string }[] =
+  BUILTIN_STATUS_IDS.map((id) => ({ id, label: STATUS_LABELS[id] }));
 
 export const MARKER_ICONS = [
   'none',

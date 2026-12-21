@@ -46,7 +46,10 @@ const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 function FactionForm({ faction }: { faction: ServerFaction | null }) {
   const players = useMultiplayerStore((s) => s.players);
   const highlightedHere = useMultiplayerStore(
-    (s) => faction !== null && s.mapHighlight.kind === 'faction' && s.mapHighlight.factionId === faction.id,
+    (s) =>
+      faction !== null &&
+      s.mapHighlight.kind === 'faction' &&
+      s.mapHighlight.factionId === faction.id,
   );
   const markers = useMarkersStore((s) => s.markers);
   const annotations = useAnnotationsStore((s) => s.annotations);

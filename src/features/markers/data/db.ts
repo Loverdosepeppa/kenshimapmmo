@@ -1,5 +1,9 @@
 import Dexie, { type Table } from 'dexie';
-import type { LocalBackup, ServerFaction, ServerPlayer } from '@/features/multiplayer/model/multiplayer';
+import type {
+  LocalBackup,
+  ServerFaction,
+  ServerPlayer,
+} from '@/features/multiplayer/model/multiplayer';
 import type { UserMarker } from '../model/marker';
 
 export const USER_DB_NAME = 'kenshi-map-user';

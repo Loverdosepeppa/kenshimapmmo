@@ -128,7 +128,9 @@ export function ResetLocationsTrackingDialog({
                         <ResetButton
                           key={status}
                           label={`${label} (${count})`}
-                          color={Object.hasOwn(statusColors, status) ? statusColors[status] : undefined}
+                          color={
+                            Object.hasOwn(statusColors, status) ? statusColors[status] : undefined
+                          }
                           onClick={() =>
                             askConfirm(label, count, () => clearLocationsByStatus(status))
                           }

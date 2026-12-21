@@ -572,7 +572,9 @@ export function MarkerForm() {
                 aria-labelledby={ids.ownerFaction}
                 className="w-full flex-wrap justify-start"
                 value={draft.factionIds ?? []}
-                onValueChange={(next) => updateDraft({ factionIds: next.length > 0 ? next : undefined })}
+                onValueChange={(next) =>
+                  updateDraft({ factionIds: next.length > 0 ? next : undefined })
+                }
               >
                 {sortedFactions.map((faction) => (
                   <ToggleGroupItem key={faction.id} value={faction.id}>
@@ -779,7 +781,9 @@ export function MarkerForm() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value={GLOBAL_VALUE}>{t('markers.labelStyle.useGlobal')}</SelectItem>
+                    <SelectItem value={GLOBAL_VALUE}>
+                      {t('markers.labelStyle.useGlobal')}
+                    </SelectItem>
                     {LABEL_POSITIONS.map((position) => (
                       <SelectItem key={position} value={position}>
                         {t(`markers.labelStyle.${position}` as MessageKey)}
@@ -800,7 +804,9 @@ export function MarkerForm() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value={GLOBAL_VALUE}>{t('markers.labelStyle.useGlobal')}</SelectItem>
+                    <SelectItem value={GLOBAL_VALUE}>
+                      {t('markers.labelStyle.useGlobal')}
+                    </SelectItem>
                     {LABEL_SIZES.map((size) => (
                       <SelectItem key={size} value={String(size)}>
                         {size} px
@@ -816,7 +822,9 @@ export function MarkerForm() {
                     id={ids.labelColor}
                     type="color"
                     value={draft.labelColor ?? labelDefaults.color}
-                    onChange={(event) => updateDraft({ labelColor: event.target.value.toLowerCase() })}
+                    onChange={(event) =>
+                      updateDraft({ labelColor: event.target.value.toLowerCase() })
+                    }
                     className="h-9 w-14 cursor-pointer rounded-[2px] border border-rule bg-ink p-0.5 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand"
                   />
                   <Button
@@ -831,7 +839,9 @@ export function MarkerForm() {
                     <RotateCcw />
                   </Button>
                   {draft.labelColor === undefined && (
-                    <span className="text-[13px] text-ochre">{t('markers.labelStyle.useGlobal')}</span>
+                    <span className="text-[13px] text-ochre">
+                      {t('markers.labelStyle.useGlobal')}
+                    </span>
                   )}
                 </div>
               </Field>
@@ -847,7 +857,9 @@ export function MarkerForm() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value={GLOBAL_VALUE}>{t('markers.labelStyle.useGlobal')}</SelectItem>
+                    <SelectItem value={GLOBAL_VALUE}>
+                      {t('markers.labelStyle.useGlobal')}
+                    </SelectItem>
                     {FONT_CATALOG.map((font) => (
                       <SelectItem key={font.id} value={font.id}>
                         {font.name}

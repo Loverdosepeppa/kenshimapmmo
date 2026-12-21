@@ -327,10 +327,16 @@ function PersonalTracking({ locationId }: { locationId: string }) {
           id={`${uid}-show-label`}
           checked={annotation?.showLabel ?? isTown}
           onCheckedChange={(checked) =>
-            setLocationShowLabel(locationId, (checked === true) === isTown ? undefined : checked === true)
+            setLocationShowLabel(
+              locationId,
+              (checked === true) === isTown ? undefined : checked === true,
+            )
           }
         />
-        <Label htmlFor={`${uid}-show-label`} className="cursor-pointer text-sm font-normal text-sand">
+        <Label
+          htmlFor={`${uid}-show-label`}
+          className="cursor-pointer text-sm font-normal text-sand"
+        >
           {t('locations.showLabel')}
         </Label>
       </div>
@@ -410,9 +416,8 @@ function LocationView({ location }: { location: LoadedGameLocation }) {
   const factions = useMultiplayerStore((s) => s.factions);
   const { locale, t } = useI18n();
 
-  const playersHere = Object.values(players).filter(
-    (player) =>
-      player.locationRefs.some((ref) => ref.kind === 'location' && ref.id === location.id),
+  const playersHere = Object.values(players).filter((player) =>
+    player.locationRefs.some((ref) => ref.kind === 'location' && ref.id === location.id),
   );
   const naming = { mode: nomenclature, locale };
   const name = displayLocationName(location, naming);

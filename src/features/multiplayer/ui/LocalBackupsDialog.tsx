@@ -117,7 +117,9 @@ export function LocalBackupsDialog() {
                       <div className="text-xs text-ochre tabular-nums">
                         {formatDateTime(backup.createdAt)}
                       </div>
-                      <div className="text-xs text-ochre">{t('backups.summary', backup.summary)}</div>
+                      <div className="text-xs text-ochre">
+                        {t('backups.summary', backup.summary)}
+                      </div>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <Button

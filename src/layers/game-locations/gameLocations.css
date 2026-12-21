@@ -37,7 +37,9 @@
   transform: none !important;
 }
 
-[data-layer='game-locations'] [data-location-id][data-multiplayer-highlight='true'] [data-location-hit] {
+[data-layer='game-locations']
+  [data-location-id][data-multiplayer-highlight='true']
+  [data-location-hit] {
   transform: translate(-50%, -50%) !important;
 }
 

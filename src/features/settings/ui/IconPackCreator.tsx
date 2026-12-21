@@ -139,7 +139,9 @@ export function IconPackCreator({ onDone }: { onDone(): void }) {
                 label={`${t('settings.icons.baseColor')} — ${label}`}
                 resetLabel={`${t('settings.icons.originalColor')} — ${label}`}
                 onChange={(color) => update(slot, { color })}
-                onReset={() => setDrafts((current) => ({ ...current, [slot]: { packId: current[slot].packId } }))}
+                onReset={() =>
+                  setDrafts((current) => ({ ...current, [slot]: { packId: current[slot].packId } }))
+                }
               />
             </li>
           );

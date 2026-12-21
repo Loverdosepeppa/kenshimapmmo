@@ -7,12 +7,7 @@
       "name": "Carnet de géomètre (Défaut)",
       "author": null,
       "workshopId": null,
-      "swatches": [
-        "#1b1814",
-        "#231f1a",
-        "#d9c9a8",
-        "#df956d"
-      ],
+      "swatches": ["#1b1814", "#231f1a", "#d9c9a8", "#df956d"],
       "selectionStyle": "fill",
       "tokens": {
         "--ink": "#1b1814",
@@ -50,12 +45,7 @@
       "name": "Compact Dark UI",
       "author": "mife",
       "workshopId": "3142884217",
-      "swatches": [
-        "#101213",
-        "#1d2022",
-        "#ececea",
-        "#8ac5d4"
-      ],
+      "swatches": ["#101213", "#1d2022", "#ececea", "#8ac5d4"],
       "selectionStyle": "fill",
       "tokens": {
         "--ink": "#101213",
@@ -93,12 +83,7 @@
       "name": "Complexy UI",
       "author": "Statwise",
       "workshopId": "3503445776",
-      "swatches": [
-        "#1a1513",
-        "#302a27",
-        "#f0e6d3",
-        "#e1bb51"
-      ],
+      "swatches": ["#1a1513", "#302a27", "#f0e6d3", "#e1bb51"],
       "selectionStyle": "rail",
       "tokens": {
         "--ink": "#1a1513",
@@ -136,12 +121,7 @@
       "name": "Dark UI",
       "author": "Eldryn",
       "workshopId": "1200632417",
-      "swatches": [
-        "#0e0e0e",
-        "#1d1d1d",
-        "#e8e7df",
-        "#c1a36b"
-      ],
+      "swatches": ["#0e0e0e", "#1d1d1d", "#e8e7df", "#c1a36b"],
       "selectionStyle": "fill",
       "tokens": {
         "--ink": "#0e0e0e",
@@ -179,12 +159,7 @@
       "name": "Dark Vanilla UI",
       "author": "_ikarian",
       "workshopId": "1423253598",
-      "swatches": [
-        "#211714",
-        "#332823",
-        "#e9deca",
-        "#df9772"
-      ],
+      "swatches": ["#211714", "#332823", "#e9deca", "#df9772"],
       "selectionStyle": "fill",
       "tokens": {
         "--ink": "#211714",
@@ -222,12 +197,7 @@
       "name": "Minimal UI",
       "author": "Trist",
       "workshopId": "1331442016",
-      "swatches": [
-        "#151511",
-        "#211f19",
-        "#f3efe3",
-        "#d7cfb1"
-      ],
+      "swatches": ["#151511", "#211f19", "#f3efe3", "#d7cfb1"],
       "selectionStyle": "rail",
       "tokens": {
         "--ink": "#151511",
@@ -265,12 +235,7 @@
       "name": "Clean Grey UI",
       "author": "Seelenschwarz",
       "workshopId": "1686585724",
-      "swatches": [
-        "#191919",
-        "#242424",
-        "#ededeb",
-        "#9ac4a0"
-      ],
+      "swatches": ["#191919", "#242424", "#ededeb", "#9ac4a0"],
       "selectionStyle": "rail",
       "tokens": {
         "--ink": "#191919",
@@ -308,12 +273,7 @@
       "name": "Transparent UI",
       "author": "serene",
       "workshopId": "1681013987",
-      "swatches": [
-        "#101011",
-        "#181818",
-        "#f8f5ea",
-        "#e8c685"
-      ],
+      "swatches": ["#101011", "#181818", "#f8f5ea", "#e8c685"],
       "selectionStyle": "rail",
       "tokens": {
         "--ink": "#101011",

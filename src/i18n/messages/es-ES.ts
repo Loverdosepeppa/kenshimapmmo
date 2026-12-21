@@ -233,8 +233,7 @@ export const esES: MessageCatalog = {
   'locations.bulkResetAll': 'Todo el seguimiento personal ({count})',
   'locations.bulkResetNone': 'Todavía no hay datos de seguimiento registrados.',
   'locations.bulkResetConfirmTitle': '¿Confirmar el restablecimiento?',
-  'locations.bulkResetConfirmBody':
-    'Esta acción restablecerá «{target}» en {count} lugar(es).',
+  'locations.bulkResetConfirmBody': 'Esta acción restablecerá «{target}» en {count} lugar(es).',
   'locations.ownerPlayer': 'Jugador propietario',
   'locations.ownerFaction': 'Facción (servidor)',
   'locations.playersHere': 'Jugadores presentes',
@@ -509,7 +508,10 @@ export const esES: MessageCatalog = {
   'settings.icons.heading': 'Paquete de iconos',
   'settings.icons.desc':
     'Cambia el estilo de los iconos de los lugares del juego y de los marcadores sin modificar tus datos ni tu tema.',
-  'settings.icons.count': { one: '{count} paquete disponible', other: '{count} paquetes disponibles' },
+  'settings.icons.count': {
+    one: '{count} paquete disponible',
+    other: '{count} paquetes disponibles',
+  },
   'settings.shortcuts.heading': 'Atajos de teclado',
   'settings.icons.perCategoryTitle': 'Icono por categoría',
   'settings.icons.perCategoryDesc':

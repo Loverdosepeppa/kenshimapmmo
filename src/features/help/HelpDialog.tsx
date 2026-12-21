@@ -1,4 +1,12 @@
-import { Compass, Landmark, MapPinPlus, Palette, Share2, Users, type LucideIcon } from 'lucide-react';
+import {
+  Compass,
+  Landmark,
+  MapPinPlus,
+  Palette,
+  Share2,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
 import {
   Dialog,
   DialogContent,

@@ -1,5 +1,8 @@
 import { getGameLocation, hasGameLocation } from '@/data/game/loadLocations';
-import { displayLocationName, type LocationNaming } from '@/features/game-locations/model/filterLocations';
+import {
+  displayLocationName,
+  type LocationNaming,
+} from '@/features/game-locations/model/filterLocations';
 import type { UserMarker } from '@/features/markers/model/marker';
 import { useMarkersStore } from '@/features/markers/state/markersStore';
 import { refuseWhileDrafting } from '@/features/markers/ui/draftGuard';
@@ -9,7 +12,11 @@ import { useAnnotationsStore } from '@/features/user-annotations/state/annotatio
 import { SHEET_WIDTH_PX } from '@/lib/sheetLayout';
 import type { NormalizedPoint } from '@/map/coords';
 import { viewportBridge } from '@/map/viewport/viewportBridge';
-import { dedupeLocationRefs, type PlayerLocationRef, type ServerPlayer } from '../model/multiplayer';
+import {
+  dedupeLocationRefs,
+  type PlayerLocationRef,
+  type ServerPlayer,
+} from '../model/multiplayer';
 import { useMultiplayerStore, type PlayerRecord } from '../state/multiplayerStore';
 
 export const NEW_ENTITY_ID = '__new__';
@@ -42,7 +49,8 @@ export function currentNaming(): LocationNaming {
 }
 
 export function refPosition(ref: PlayerLocationRef): NormalizedPoint | null {
-  if (ref.kind === 'marker') return own(useMarkersStore.getState().markers, ref.id)?.position ?? null;
+  if (ref.kind === 'marker')
+    return own(useMarkersStore.getState().markers, ref.id)?.position ?? null;
   return getGameLocation(ref.id)?.position ?? null;
 }
 
@@ -108,7 +116,10 @@ export function collectFactionTargets(
   }
   for (const annotation of Object.values(annotations)) {
     const owned = annotation.ownerPlayerIds?.some((playerId) => memberIds.has(playerId)) ?? false;
-    if ((annotation.factionIds?.includes(factionId) || owned) && hasGameLocation(annotation.locationId)) {
+    if (
+      (annotation.factionIds?.includes(factionId) || owned) &&
+      hasGameLocation(annotation.locationId)
+    ) {
       locationIds.add(annotation.locationId);
     }
   }
@@ -151,7 +162,10 @@ function centerOnPoints(points: readonly NormalizedPoint[]): boolean {
   return true;
 }
 
-function positionsOf(markerIds: readonly string[], locationIds: readonly string[]): NormalizedPoint[] {
+function positionsOf(
+  markerIds: readonly string[],
+  locationIds: readonly string[],
+): NormalizedPoint[] {
   const markers = useMarkersStore.getState().markers;
   return [
     ...markerIds.flatMap((id) => own(markers, id)?.position ?? []),

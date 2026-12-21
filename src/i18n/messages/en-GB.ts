@@ -238,8 +238,7 @@ export const enGB: MessageCatalog = {
   'locations.bulkResetAll': 'All personal tracking ({count})',
   'locations.bulkResetNone': 'No tracking data recorded yet.',
   'locations.bulkResetConfirmTitle': 'Confirm reset?',
-  'locations.bulkResetConfirmBody':
-    'This will reset “{target}” for {count} location(s).',
+  'locations.bulkResetConfirmBody': 'This will reset “{target}” for {count} location(s).',
   'locations.ownerPlayer': 'Player owner',
   'locations.ownerFaction': 'Faction (server)',
   'locations.playersHere': 'Players here',
@@ -310,7 +309,8 @@ export const enGB: MessageCatalog = {
   'factions.clearHighlight': 'Remove highlighting',
   'factions.doubleClickHint': 'Double-click a faction to highlight all its players and bases.',
   'factions.deleteTitle': 'Delete this faction?',
-  'factions.deleteBody': 'The faction ‘{name}’ will be deleted. Its players will remain recorded without a faction.',
+  'factions.deleteBody':
+    'The faction ‘{name}’ will be deleted. Its players will remain recorded without a faction.',
 
   'backups.title': 'Local backups (browser)',
   'backups.desc':

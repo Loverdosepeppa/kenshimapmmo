@@ -229,8 +229,7 @@ export const ptPT: MessageCatalog = {
   'locations.bulkResetAll': 'Todo o acompanhamento pessoal ({count})',
   'locations.bulkResetNone': 'Ainda não há dados de acompanhamento registados.',
   'locations.bulkResetConfirmTitle': 'Confirmar a reposição?',
-  'locations.bulkResetConfirmBody':
-    'Esta ação irá repor «{target}» em {count} local/locais.',
+  'locations.bulkResetConfirmBody': 'Esta ação irá repor «{target}» em {count} local/locais.',
   'locations.ownerPlayer': 'Jogador proprietário',
   'locations.ownerFaction': 'Fação (servidor)',
   'locations.playersHere': 'Jogadores presentes',
@@ -504,7 +503,10 @@ export const ptPT: MessageCatalog = {
   'settings.icons.heading': 'Conjunto de ícones',
   'settings.icons.desc':
     'Altera o estilo dos ícones dos locais do jogo e dos marcadores sem modificar os seus dados nem o seu tema.',
-  'settings.icons.count': { one: '{count} conjunto disponível', other: '{count} conjuntos disponíveis' },
+  'settings.icons.count': {
+    one: '{count} conjunto disponível',
+    other: '{count} conjuntos disponíveis',
+  },
   'settings.shortcuts.heading': 'Atalhos de teclado',
   'settings.icons.perCategoryTitle': 'Ícone por categoria',
   'settings.icons.perCategoryDesc':

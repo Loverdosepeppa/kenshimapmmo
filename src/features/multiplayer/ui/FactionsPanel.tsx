@@ -35,7 +35,10 @@ export function FactionsPanel() {
   const rows = useMemo(() => {
     const normalizedQuery = normalizeText(query);
     return Object.values(factions)
-      .filter((faction) => normalizedQuery === '' || normalizeText(faction.name).includes(normalizedQuery))
+      .filter(
+        (faction) =>
+          normalizedQuery === '' || normalizeText(faction.name).includes(normalizedQuery),
+      )
       .sort((a, b) => collator.compare(a.name, b.name));
   }, [factions, collator, query]);
 

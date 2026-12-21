@@ -309,9 +309,11 @@ export const frFR = {
   'factions.noTerritories': 'Aucun lieu ni base associé.',
   'factions.highlightBtn': 'Surligner sur la carte',
   'factions.clearHighlight': 'Retirer le surlignage',
-  'factions.doubleClickHint': 'Double-cliquez sur une faction pour surligner tous ses joueurs et bases.',
+  'factions.doubleClickHint':
+    'Double-cliquez sur une faction pour surligner tous ses joueurs et bases.',
   'factions.deleteTitle': 'Supprimer cette faction ?',
-  'factions.deleteBody': 'La faction « {name} » sera supprimée. Ses joueurs resteront enregistrés sans faction.',
+  'factions.deleteBody':
+    'La faction « {name} » sera supprimée. Ses joueurs resteront enregistrés sans faction.',
 
   'backups.title': 'Sauvegardes locales (navigateur)',
   'backups.desc':
@@ -491,7 +493,7 @@ export const frFR = {
     'Réglage général du nom affiché près de vos marqueurs sur la carte (surchargeable marqueur par marqueur).',
   'settings.colors.heading': 'Couleurs des statuts et filtres',
   'settings.colors.desc':
-    "Définissez la couleur qui teinte les lieux et badges selon leur statut ou leur filtre personnalisé.",
+    'Définissez la couleur qui teinte les lieux et badges selon leur statut ou leur filtre personnalisé.',
   'settings.dimmed.heading': 'Lieux atténués',
   'settings.dimmed.desc':
     'Opacité des lieux officiels que vous choisissez de mettre en retrait sur la carte (0 % = masqués).',
@@ -528,7 +530,7 @@ export const frFR = {
   'settings.map.byAuthor': 'par {author}',
   'settings.icons.heading': "Lot d'icônes",
   'settings.icons.desc':
-    "Change le style des icônes des lieux du jeu et des marqueurs sans modifier vos données ni votre thème.",
+    'Change le style des icônes des lieux du jeu et des marqueurs sans modifier vos données ni votre thème.',
   'settings.icons.count': { one: '{count} lot disponible', other: '{count} lots disponibles' },
   'settings.icons.perCategoryTitle': 'Icône par catégorie',
   'settings.icons.perCategoryDesc':

@@ -1,6 +1,10 @@
 import type { UserMarkersDb } from '@/features/markers/data/db';
 import { normalizeText } from '@/lib/normalizeText';
-import { mergeStatusNames, parseLocationAnnotation, type LocationAnnotation } from '../model/annotations';
+import {
+  mergeStatusNames,
+  parseLocationAnnotation,
+  type LocationAnnotation,
+} from '../model/annotations';
 import { useAnnotationsStore, type AnnotationsRecord } from '../state/annotationsStore';
 
 export type LoadedAnnotations = { customStatuses: string[]; annotations: LocationAnnotation[] };
@@ -62,7 +66,9 @@ export function startAnnotationsPersistence(db: UserMarkersDb): () => void {
         await db.transaction('rw', db.customStatuses, db.locationAnnotations, async () => {
           if (statusesChanged) {
             await db.customStatuses.clear();
-            await db.customStatuses.bulkPut(customStatuses.map((name) => ({ id: normalizeText(name), name })));
+            await db.customStatuses.bulkPut(
+              customStatuses.map((name) => ({ id: normalizeText(name), name })),
+            );
           }
           if (deletes.length > 0) await db.locationAnnotations.bulkDelete(deletes);
           if (puts.length > 0) await db.locationAnnotations.bulkPut(puts);
@@ -75,7 +81,10 @@ export function startAnnotationsPersistence(db: UserMarkersDb): () => void {
 
   const unsubscribe = useAnnotationsStore.subscribe((state, previous) => {
     if (!ready) return;
-    if (state.customStatuses !== previous.customStatuses || state.annotations !== previous.annotations) {
+    if (
+      state.customStatuses !== previous.customStatuses ||
+      state.annotations !== previous.annotations
+    ) {
       save();
     }
   });

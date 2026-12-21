@@ -163,9 +163,15 @@ export function startMultiplayerPersistence(db: UserMarkersDb): () => void {
       };
       const loaded = currentSnapshot();
       persisted = {
-        players: new Map([...loaded.players].filter(([id]) => rows.players.has(id) && !before.players.has(id))),
-        factions: new Map([...loaded.factions].filter(([id]) => rows.factions.has(id) && !before.factions.has(id))),
-        backups: new Map([...loaded.backups].filter(([id]) => rows.backups.has(id) && !before.backups.has(id))),
+        players: new Map(
+          [...loaded.players].filter(([id]) => rows.players.has(id) && !before.players.has(id)),
+        ),
+        factions: new Map(
+          [...loaded.factions].filter(([id]) => rows.factions.has(id) && !before.factions.has(id)),
+        ),
+        backups: new Map(
+          [...loaded.backups].filter(([id]) => rows.backups.has(id) && !before.backups.has(id)),
+        ),
       };
       ready = true;
       save();
