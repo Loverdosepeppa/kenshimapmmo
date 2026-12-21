@@ -1,0 +1,157 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import './tokens.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@property --inv-scale {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree);
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-surface: var(--ink-surface);
+  --color-sand: var(--sand);
+  --color-ochre: var(--ochre);
+  --color-rust: var(--rust);
+  --color-rust-contrast: var(--rust-contrast);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+}
+
+:root {
+  --background: var(--ink);
+  --foreground: var(--sand);
+  --card: var(--ink-raised);
+  --card-foreground: var(--sand);
+  --popover: var(--ink-raised);
+  --popover-foreground: var(--sand);
+  --primary: var(--rust);
+  --primary-foreground: var(--rust-contrast);
+  --secondary: var(--ink-surface);
+  --secondary-foreground: var(--sand);
+  --muted: var(--ink-surface);
+  --muted-foreground: var(--ochre);
+  --accent: var(--ink-surface);
+  --accent-foreground: var(--sand);
+  --destructive: var(--rust);
+  --border: var(--rule-strong);
+  --input: var(--rule-strong);
+  --ring: var(--rust);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground tabular-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--letter-spacing-heading);
+  }
+}
+
+.themed-panel {
+  background-color: var(--ink-raised);
+  background-color: rgb(from var(--ink-raised) r g b / var(--panel-opacity));
+  backdrop-filter: var(--panel-backdrop-filter);
+  box-shadow: var(--panel-edge-shadow);
+}
+
+.themed-panel-band {
+  height: var(--panel-texture-band);
+  background-image: var(--panel-texture);
+  background-size: var(--panel-texture-size);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .themed-panel {
+    background-color: var(--ink-raised);
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='tooltip-content'] {
+    animation: none !important;
+  }
+}
+
+[data-marker-hit]:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 2px;
+}
+
+[data-marker-hit] {
+  cursor: grab;
+}
+[data-dragging] [data-marker-hit] {
+  cursor: grabbing;
+}
+[data-layer='user-markers'][data-drag-scope='none'] [data-marker-hit],
+[data-layer='user-markers'][data-drag-scope='edit'] [data-marker-hit]:not([data-editing]) {
+  cursor: pointer;
+}
+
+.scrollbar-themed {
+  overscroll-behavior: contain;
+}
+@supports selector(::-webkit-scrollbar) {
+  .scrollbar-themed::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-themed::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-themed::-webkit-scrollbar-thumb {
+    background-color: var(--ochre);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-sm);
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  .scrollbar-themed {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ochre) var(--ink);
+  }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "icons-0",
+    "order": 0,
+    "name": "Lucide (Défaut)",
+    "kind": "lucide",
+    "author": "Lucide Contributors",
+    "basePath": null,
+    "locations": {},
+    "markers": {}
+  },
+  {
+    "id": "icons-1",
+    "order": 1,
+    "name": "Kenshi (Original)",
+    "kind": "image",
+    "author": "Lo-Fi Games",
+    "basePath": "assets/icons/icons-1",
+    "locations": {
+      "town": "loc-town.png",
+      "village": "loc-village.png",
+      "outpost": "loc-outpost.png",
+      "ruins": "loc-ruins.png",
+      "ancient": "loc-ancient.png",
+      "camp": "loc-camp.png",
+      "military": "loc-military.png",
+      "trade": "loc-trade.png",
+      "other": "loc-other.png",
+      "nest": "loc-nest.png"
+    },
+    "markers": {
+      "home": "marker-home.png",
+      "shield": "marker-shield.png",
+      "swords": "marker-swords.png",
+      "pickaxe": "marker-pickaxe.png",
+      "coins": "marker-coins.png",
+      "skull": "marker-skull.png",
+      "users": "marker-users.png",
+      "package": "marker-package.png",
+      "flag": "marker-flag.png",
+      "tent": "marker-tent.png",
+      "star": "marker-star.png",
+      "compass": "marker-compass.png"
+    }
+  }
+]

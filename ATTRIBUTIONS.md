@@ -1,0 +1,43 @@
+# Attributions et licences
+
+## Polices auto-hébergées
+
+- **Figtree** — SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
+- **Noto Sans** (ensembles `cyrillic`, `cyrillic-ext`, `latin-ext`) — SIL Open Font License 1.1 (`public/fonts/OFL-NotoSans.txt`).
+
+## Données géographiques et nomenclature Kenshi
+
+- **Kenshi** — © Lo-Fi Games Ltd. Les noms officiels localisés (`src/data/game/nomenclature.json`) proviennent des fichiers de localisation officiels de Kenshi v1.0.65 (noms de lieux et factions uniquement).
+- **Kenshi Mapping Resources** — BigTedK (Steam Workshop `2671537888`), utilisé pour les positions des 304 lieux.
+
+## Fonds cartographiques (`public/assets/maps/`)
+
+| Identifiant | Nom | Auteur | Steam Workshop |
+|---|---|---|---|
+| `map-0` | Relief (Vanilla) | Lo-Fi Games Ltd | — (carte du jeu d'origine) |
+| `map-1` | Map Boarder | PlushBanshee | [2941832638](https://steamcommunity.com/sharedfiles/filedetails/?id=2941832638) |
+| `map-2` | Nice Map [Zones + Zone names + Roads] | Djeeshka | [1613829988](https://steamcommunity.com/sharedfiles/filedetails/?id=1613829988) |
+| `map-3` | In-Game Biome Map | Shidan | [1329419583](https://steamcommunity.com/sharedfiles/filedetails/?id=1329419583) |
+| `map-4` | Satellite map | Genik | [3459330161](https://steamcommunity.com/sharedfiles/filedetails/?id=3459330161) |
+
+## Thèmes CSS (`src/themes/catalog.json`)
+
+Les 8 thèmes sont des créations CSS originales (design tokens et motifs CSS purs, sans aucune image, texture ni sprite redistribué des mods) inspirées par l'esthétique des interfaces communautaires suivantes :
+
+- `theme-0` — Carnet de géomètre (thème d'origine du projet)
+- `theme-1` — Compact Dark UI (inspiration : mife, Workshop `3142884217`)
+- `theme-2` — Complexy UI (inspiration : Statwise, Workshop `3503445776`)
+- `theme-3` — Dark UI (inspiration : Eldryn, Workshop `1200632417`)
+- `theme-4` — Dark Vanilla UI (inspiration : _ikarian, Workshop `1423253598`)
+- `theme-7` — Minimal UI (inspiration : Trist, Workshop `1331442016`)
+- `theme-8` — Clean Grey UI (inspiration : Seelenschwarz, Workshop `1686585724`)
+- `theme-9` — Transparent UI (inspiration : serene / Bayrock, Workshop `1681013987`)
+
+## Lots d'icônes (`public/assets/icons/`)
+
+- `icons-0` — **Lucide (Défaut)** : icônes vectorielles Lucide (licence ISC).
+- `icons-1` — **Kenshi (Original)** : icônes cartographiques originales extraites de Kenshi (`data/gui/gfx/Kenshi_UI.png`, © Lo-Fi Games Ltd).
+
+## Bibliothèques tierces
+
+React, Tailwind CSS, Radix UI, Lucide React, react-zoom-pan-pinch, Dexie, Zustand et Zod (licences MIT / Apache-2.0 via npm).

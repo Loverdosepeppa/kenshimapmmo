@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="8192" height="8192" viewBox="0 0 8192 8192">
+  <rect width="8192" height="8192" fill="#2a251f"/>
+  <g stroke="#3a332a" stroke-width="2" fill="none">
+    <path d="M512 0V8192M0 512H8192"/>
+    <path d="M1024 0V8192M0 1024H8192"/>
+    <path d="M1536 0V8192M0 1536H8192"/>
+    <path d="M2048 0V8192M0 2048H8192"/>
+    <path d="M2560 0V8192M0 2560H8192"/>
+    <path d="M3072 0V8192M0 3072H8192"/>
+    <path d="M3584 0V8192M0 3584H8192"/>
+    <path d="M4096 0V8192M0 4096H8192"/>
+    <path d="M4608 0V8192M0 4608H8192"/>
+    <path d="M5120 0V8192M0 5120H8192"/>
+    <path d="M5632 0V8192M0 5632H8192"/>
+    <path d="M6144 0V8192M0 6144H8192"/>
+    <path d="M6656 0V8192M0 6656H8192"/>
+    <path d="M7168 0V8192M0 7168H8192"/>
+    <path d="M7680 0V8192M0 7680H8192"/>
+  </g>
+  <rect x="4" y="4" width="8184" height="8184" fill="none" stroke="#3a332a" stroke-width="8"/>
+  <g fill="#a58a5f" font-family="Figtree, sans-serif" text-anchor="middle">
+    <text x="4096" y="4096" font-size="320" font-weight="600">Image temporaire</text>
+    <text x="4096" y="4296" font-size="120">La carte de Kenshi sera ajoutée à l'étape de conversion des cartes.</text>
+  </g>
+</svg>

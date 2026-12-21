@@ -1,0 +1,209 @@
+import type { LucideIcon } from 'lucide-react';
+import {
+  Download,
+  Hand,
+  MapPinPlus,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings,
+  Upload,
+} from 'lucide-react';
+import { useRef, useState, type Ref } from 'react';
+import { Button } from '@/components/ui/button';
+import { Toggle } from '@/components/ui/toggle';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { exportCurrentMarkers } from '@/features/markers/data/exportMarkers';
+import { useMarkersStore } from '@/features/markers/state/markersStore';
+import { ImportDialog } from '@/features/markers/ui/ImportDialog';
+import { useSettingsStore } from '@/features/settings/state/settingsStore';
+import { useI18n } from '@/i18n';
+import { requestMarkersTab } from '@/lib/registryTab';
+import { formatShortcutLabel } from '@/lib/shortcuts/whitelist';
+
+function ActionButton({
+  label,
+  hint,
+  Icon,
+  disabled = false,
+  onClick,
+  buttonRef,
+  compactLabel = false,
+}: {
+  label: string;
+  hint: string;
+  Icon: LucideIcon;
+  disabled?: boolean;
+  onClick: () => void;
+  buttonRef?: Ref<HTMLButtonElement>;
+  compactLabel?: boolean;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span
+          tabIndex={disabled ? 0 : undefined}
+          className="inline-flex rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          <Button
+            ref={buttonRef}
+            variant="ghost"
+            disabled={disabled}
+            aria-label={label}
+            onClick={onClick}
+          >
+            <Icon />
+            <span className={compactLabel ? 'hidden md:inline' : 'hidden sm:inline'}>{label}</span>
+          </Button>
+        </span>
+      </TooltipTrigger>
+      <TooltipContent>{hint}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+function ModeToggle({
+  label,
+  hint,
+  Icon,
+  pressed,
+  onPressedChange,
+  addsMarker = false,
+}: {
+  label: string;
+  hint: string;
+  Icon: LucideIcon;
+  pressed: boolean;
+  onPressedChange: (pressed: boolean) => void;
+  addsMarker?: boolean;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Toggle
+          pressed={pressed}
+          onPressedChange={onPressedChange}
+          aria-label={label}
+          data-add-marker-button={addsMarker ? '' : undefined}
+        >
+          <Icon />
+          <span className="hidden sm:inline">{label}</span>
+        </Toggle>
+      </TooltipTrigger>
+      <TooltipContent>{hint}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+export function Toolbar({
+  registryOpen,
+  onToggleRegistry,
+}: {
+  registryOpen: boolean;
+  onToggleRegistry: () => void;
+}) {
+  const mode = useMarkersStore((s) => s.mode);
+  const setMode = useMarkersStore((s) => s.setMode);
+  const hasMarkers = useMarkersStore((s) => Object.keys(s.markers).length > 0);
+  const typing = useMarkersStore((s) => s.sheet.kind === 'create' || s.sheet.kind === 'edit');
+  const setSettingsOpen = useSettingsStore((s) => s.setSettingsOpen);
+  const shortcuts = useSettingsStore((s) => s.shortcuts);
+  const { t } = useI18n();
+
+  const [importOpen, setImportOpen] = useState(false);
+  const [announcement, setAnnouncement] = useState('');
+  const importRef = useRef<HTMLButtonElement>(null);
+
+  const hintWithShortcut = (base: string, binding: string | null) => {
+    if (!shortcuts.enabled || !binding) return base;
+    return `${base} (${formatShortcutLabel(binding)})`;
+  };
+
+  return (
+    <div
+      role="toolbar"
+      aria-label={t('toolbar.aria')}
+      className="flex h-11 items-center gap-1 border-b border-rule bg-ink-raised px-2"
+    >
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={registryOpen ? t('app.registry.toggleClose') : t('app.registry.toggleOpen')}
+            aria-expanded={registryOpen}
+            onClick={onToggleRegistry}
+          >
+            {registryOpen ? <PanelLeftClose /> : <PanelLeftOpen />}
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>
+          {hintWithShortcut(
+            registryOpen ? t('app.registry.toggleClose') : t('app.registry.toggleOpen'),
+            shortcuts.bindings.toggleRegistry,
+          )}
+        </TooltipContent>
+      </Tooltip>
+
+      <ModeToggle
+        label={t('toolbar.pan')}
+        hint={t('toolbar.panHint')}
+        Icon={Hand}
+        pressed={mode === 'pan'}
+        onPressedChange={() => setMode('pan')}
+      />
+      <ModeToggle
+        label={t('toolbar.addMarker')}
+        hint={hintWithShortcut(t('toolbar.addMarkerHint'), shortcuts.bindings.toggleAddMode)}
+        Icon={MapPinPlus}
+        addsMarker
+        pressed={mode === 'add'}
+        onPressedChange={(on) => setMode(on ? 'add' : 'pan')}
+      />
+      <div className="ml-auto flex items-center gap-1">
+        <ActionButton
+          label={t('toolbar.import')}
+          hint={typing ? t('toolbar.importDisabledHint') : t('toolbar.importHint')}
+          Icon={Upload}
+          disabled={typing}
+          compactLabel
+          buttonRef={importRef}
+          onClick={() => {
+            setAnnouncement('');
+            setImportOpen(true);
+          }}
+        />
+        <ActionButton
+          label={t('toolbar.export')}
+          hint={
+            hasMarkers
+              ? hintWithShortcut(t('toolbar.exportHint'), shortcuts.bindings.exportMarkers)
+              : t('toolbar.exportEmptyHint')
+          }
+          Icon={Download}
+          disabled={!hasMarkers}
+          compactLabel
+          onClick={() => void exportCurrentMarkers()}
+        />
+        <ActionButton
+          label={t('toolbar.settings')}
+          hint={hintWithShortcut(t('toolbar.settingsHint'), shortcuts.bindings.openSettings)}
+          Icon={Settings}
+          compactLabel
+          onClick={() => setSettingsOpen(true)}
+        />
+      </div>
+      <ImportDialog
+        open={importOpen}
+        onOpenChange={setImportOpen}
+        onImported={(message) => {
+          setAnnouncement(message);
+          requestMarkersTab();
+        }}
+        returnFocusRef={importRef}
+      />
+      <div role="status" aria-live="polite" className="sr-only">
+        {announcement}
+      </div>
+    </div>
+  );
+}

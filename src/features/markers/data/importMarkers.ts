@@ -1,0 +1,250 @@
+import { z } from 'zod';
+import { normalizeText } from '@/lib/normalizeText';
+import { mergeFilterNames } from '../model/customFilters';
+import { MARKER_DEFAULTS, markerById, parseStoredMarker, type UserMarker } from '../model/marker';
+import { EXPORT_FORMAT, EXPORT_SCHEMA_VERSION } from './exportMarkers';
+
+export const IMPORT_MAX_BYTES = 10 * 1024 * 1024;
+export const MAX_IMPORT_MARKERS = 5000;
+export const NEAR_DUPLICATE_DISTANCE = 0.005;
+export const IMPORT_TOO_LARGE = 'Fichier trop volumineux (10 Mo maximum).';
+export const IMPORT_TOO_MANY = `Trop de marqueurs dans le fichier (${MAX_IMPORT_MARKERS} maximum).`;
+export const MAX_LISTED_INVALID = 20;
+
+export const IMPORT_UNREADABLE = 'Fichier JSON illisible.';
+const NOT_AN_EXPORT = "Ce fichier n'est pas un export de marqueurs Kenshi Map.";
+const unsupportedVersion = (version: number) => `Version ${version} du format non prise en charge.`;
+
+export type ImportErrorCode =
+  'fileTooLarge' | 'invalidJson' | 'invalidFormat' | 'unsupportedVersion' | 'tooManyMarkers';
+
+export type ImportFailure = {
+  ok: false;
+  error: string;
+  code: ImportErrorCode;
+  version?: number;
+};
+
+type ExportData = Record<string, unknown>;
+
+export type RawMarkersExport = {
+  format: typeof EXPORT_FORMAT;
+  schemaVersion: number;
+  exportedAt?: string;
+  customFilters?: unknown;
+  markers: unknown[];
+};
+
+export type MigrationSteps = Readonly<Record<number, (data: ExportData) => ExportData>>;
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+const MIGRATION_STEPS: MigrationSteps = {
+  1: (data) => ({
+    ...data,
+    markers: Array.isArray(data.markers)
+      ? data.markers.map((entry: unknown) =>
+          isPlainObject(entry)
+            ? {
+                icon: MARKER_DEFAULTS.icon,
+                iconColor: MARKER_DEFAULTS.iconColor,
+                tags: [],
+                ...entry,
+              }
+            : entry,
+        )
+      : data.markers,
+  }),
+};
+
+const exportedAtSchema = z.iso.datetime().optional();
+
+const invalidFormat = (): ImportFailure => ({
+  ok: false,
+  error: NOT_AN_EXPORT,
+  code: 'invalidFormat',
+});
+
+const unsupported = (version: number): ImportFailure => ({
+  ok: false,
+  error: unsupportedVersion(version),
+  code: 'unsupportedVersion',
+  version,
+});
+
+export function migrateExport(
+  raw: unknown,
+  steps: MigrationSteps = MIGRATION_STEPS,
+  target: number = EXPORT_SCHEMA_VERSION,
+): { ok: true; data: RawMarkersExport } | ImportFailure {
+  if (!isPlainObject(raw) || raw.format !== EXPORT_FORMAT) return invalidFormat();
+  const declared = raw.schemaVersion;
+  if (typeof declared !== 'number' || !Number.isInteger(declared) || declared < 1) {
+    return invalidFormat();
+  }
+  if (declared > target) return unsupported(declared);
+  if (!exportedAtSchema.safeParse(raw.exportedAt).success) return invalidFormat();
+
+  let data: ExportData = raw;
+  for (let version = declared; version < target; version += 1) {
+    const step = steps[version];
+    if (!step) return unsupported(declared);
+    data = { ...step(data), schemaVersion: version + 1 };
+  }
+  if (!Array.isArray(data.markers)) return invalidFormat();
+  return { ok: true, data: data as RawMarkersExport };
+}
+
+export type InvalidEntry = { index: number; reason: string };
+
+export type ImportAnalysis =
+  | ImportFailure
+  | {
+      ok: true;
+      markers: UserMarker[];
+      customFilters: string[];
+      newCount: number;
+      conflictCount: number;
+      newerCount: number;
+      nearDuplicateCount: number;
+      invalid: InvalidEntry[];
+    };
+
+const isNewer = (incoming: UserMarker, current: UserMarker) =>
+  Date.parse(incoming.updatedAt) > Date.parse(current.updatedAt);
+
+const isStored = (existing: Readonly<Record<string, UserMarker>>, id: string) =>
+  Object.hasOwn(existing, id);
+
+const CELL = NEAR_DUPLICATE_DISTANCE;
+const cellKey = (cu: number, cv: number) => `${cu}:${cv}`;
+
+function countNearDuplicates(
+  incoming: readonly UserMarker[],
+  existing: Readonly<Record<string, UserMarker>>,
+): number {
+  const stored = Object.values(existing);
+  if (stored.length === 0 || incoming.length === 0) return 0;
+  const names = new Set(stored.map((m) => normalizeText(m.name)));
+  const grid = new Map<string, UserMarker[]>();
+  for (const m of stored) {
+    const key = cellKey(Math.floor(m.position.u / CELL), Math.floor(m.position.v / CELL));
+    const bucket = grid.get(key);
+    if (bucket) bucket.push(m);
+    else grid.set(key, [m]);
+  }
+  let count = 0;
+  for (const marker of incoming) {
+    if (isStored(existing, marker.id)) continue;
+    let near = names.has(normalizeText(marker.name));
+    const cu = Math.floor(marker.position.u / CELL);
+    const cv = Math.floor(marker.position.v / CELL);
+    for (let du = -1; du <= 1 && !near; du += 1) {
+      for (let dv = -1; dv <= 1 && !near; dv += 1) {
+        near = (grid.get(cellKey(cu + du, cv + dv)) ?? []).some(
+          (m) =>
+            Math.hypot(m.position.u - marker.position.u, m.position.v - marker.position.v) <
+            NEAR_DUPLICATE_DISTANCE,
+        );
+      }
+    }
+    if (near) count += 1;
+  }
+  return count;
+}
+
+export function analyzeImport(
+  text: string,
+  existing: Readonly<Record<string, UserMarker>>,
+): ImportAnalysis {
+  if (new Blob([text]).size > IMPORT_MAX_BYTES) {
+    return { ok: false, error: IMPORT_TOO_LARGE, code: 'fileTooLarge' };
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return { ok: false, error: IMPORT_UNREADABLE, code: 'invalidJson' };
+  }
+  const migrated = migrateExport(parsed);
+  if (!migrated.ok) return migrated;
+  if (migrated.data.markers.length > MAX_IMPORT_MARKERS) {
+    return { ok: false, error: IMPORT_TOO_MANY, code: 'tooManyMarkers' };
+  }
+
+  const invalid: InvalidEntry[] = [];
+  const kept = new Map<string, { index: number; marker: UserMarker }>();
+
+  migrated.data.markers.forEach((entry, index) => {
+    const result = parseStoredMarker(entry);
+    if (!result.ok) {
+      invalid.push({ index, reason: result.reason });
+      return;
+    }
+    const { marker } = result;
+    const previous = kept.get(marker.id);
+    if (!previous) {
+      kept.set(marker.id, { index, marker });
+    } else if (isNewer(marker, previous.marker)) {
+      invalid.push({ index: previous.index, reason: 'identifiant en double' });
+      kept.set(marker.id, { index, marker });
+    } else {
+      invalid.push({ index, reason: 'identifiant en double' });
+    }
+  });
+
+  const markers = [...kept.values()].sort((a, b) => a.index - b.index).map((k) => k.marker);
+  let newCount = 0;
+  let conflictCount = 0;
+  let newerCount = 0;
+  for (const marker of markers) {
+    const current = markerById(existing, marker.id);
+    if (!current) newCount += 1;
+    else {
+      conflictCount += 1;
+      if (isNewer(marker, current)) newerCount += 1;
+    }
+  }
+  invalid.sort((a, b) => a.index - b.index);
+  const declaredFilters = Array.isArray(migrated.data.customFilters)
+    ? (migrated.data.customFilters as unknown[])
+    : [];
+  const customFilters = mergeFilterNames(
+    declaredFilters,
+    markers.flatMap((m) => m.tags),
+  );
+  return {
+    ok: true,
+    markers,
+    customFilters,
+    newCount,
+    conflictCount,
+    newerCount,
+    nearDuplicateCount: countNearDuplicates(markers, existing),
+    invalid,
+  };
+}
+
+export function mergeMarkers(
+  existing: Readonly<Record<string, UserMarker>>,
+  incoming: readonly UserMarker[],
+): UserMarker[] {
+  return incoming.filter((marker) => {
+    const current = markerById(existing, marker.id);
+    return !current || isNewer(marker, current);
+  });
+}
+
+export function describeInvalid(invalid: readonly InvalidEntry[]): {
+  lines: string[];
+  more: number;
+} {
+  return {
+    lines: invalid
+      .slice(0, MAX_LISTED_INVALID)
+      .map(({ index, reason }) => `#${index + 1} : ${reason}`),
+    more: Math.max(0, invalid.length - MAX_LISTED_INVALID),
+  };
+}

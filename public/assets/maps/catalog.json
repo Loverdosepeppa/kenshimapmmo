@@ -1,0 +1,122 @@
+[
+  {
+    "id": "map-0",
+    "order": 0,
+    "defaultName": "Relief (Vanilla)",
+    "author": "Lo-Fi Games",
+    "workshopId": null,
+    "sourceDimensions": {
+      "width": 8192,
+      "height": 8192
+    },
+    "image": "assets/maps/map-0/map.webp",
+    "preview": "assets/maps/map-0/preview.webp",
+    "dimensions": {
+      "width": 4096,
+      "height": 4096
+    },
+    "alignment": {
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "verified": true
+    }
+  },
+  {
+    "id": "map-1",
+    "order": 1,
+    "defaultName": "Map Boarder",
+    "author": "PlushBanshee",
+    "workshopId": "2941832638",
+    "sourceDimensions": {
+      "width": 7700,
+      "height": 7700
+    },
+    "image": "assets/maps/map-1/map.webp",
+    "preview": "assets/maps/map-1/preview.webp",
+    "dimensions": {
+      "width": 4096,
+      "height": 4096
+    },
+    "alignment": {
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "verified": true
+    }
+  },
+  {
+    "id": "map-2",
+    "order": 2,
+    "defaultName": "Nice Map [Zones + Zone names + Roads]",
+    "author": "Djeeshka",
+    "workshopId": "1613829988",
+    "sourceDimensions": {
+      "width": 8192,
+      "height": 8192
+    },
+    "image": "assets/maps/map-2/map.webp",
+    "preview": "assets/maps/map-2/preview.webp",
+    "dimensions": {
+      "width": 4096,
+      "height": 4096
+    },
+    "alignment": {
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "verified": true
+    }
+  },
+  {
+    "id": "map-3",
+    "order": 3,
+    "defaultName": "In-Game Biome Map",
+    "author": "Shidan",
+    "workshopId": "1329419583",
+    "sourceDimensions": {
+      "width": 8192,
+      "height": 8192
+    },
+    "image": "assets/maps/map-3/map.webp",
+    "preview": "assets/maps/map-3/preview.webp",
+    "dimensions": {
+      "width": 4096,
+      "height": 4096
+    },
+    "alignment": {
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "verified": true
+    }
+  },
+  {
+    "id": "map-4",
+    "order": 4,
+    "defaultName": "Satellite map",
+    "author": "Genik",
+    "workshopId": "3459330161",
+    "sourceDimensions": {
+      "width": 8192,
+      "height": 8192
+    },
+    "image": "assets/maps/map-4/map.webp",
+    "preview": "assets/maps/map-4/preview.webp",
+    "dimensions": {
+      "width": 4096,
+      "height": 4096
+    },
+    "alignment": {
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "verified": true
+    }
+  }
+]

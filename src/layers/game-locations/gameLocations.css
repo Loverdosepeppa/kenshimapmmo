@@ -1,0 +1,67 @@
+[data-layer='game-locations'] [data-location-hit] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  user-select: none;
+}
+
+[data-layer='game-locations'] [data-pin-visual] {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ochre);
+  border-radius: 9999px;
+  background: var(--ink-raised);
+  color: var(--sand);
+  pointer-events: none;
+}
+
+[data-layer='game-locations'] [data-location-hit][aria-pressed='true'] > [data-pin-visual] {
+  border: 2px solid var(--rust);
+}
+
+/* Le lieu ouvert garde sa taille pleine aux faibles zooms (anneau rouille de 2 px lisible) : !important,
+   car pinScale.ts écrit son réglage en ligne sur toutes les pastilles réduites. */
+[data-layer='game-locations'] [data-location-hit][aria-pressed='true'] {
+  transform: translate(-50%, -50%) !important;
+}
+
+[data-layer='game-locations'] [data-location-hit][aria-pressed='true'] > [data-pin-visual] {
+  transform: none !important;
+}
+
+[data-layer='game-locations'] [data-location-hit]:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 2px;
+}
+
+[data-layer='game-locations'] [data-location-label] {
+  position: absolute;
+  left: 15px;
+  top: 0;
+  transform: translateY(-50%);
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 80%, transparent);
+  color: var(--sand);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+[data-layer='game-locations'] [data-location-label][data-side='left'] {
+  right: 15px;
+  left: auto;
+}
+
+[data-map-mode='add'] [data-layer='game-locations'] [data-map-anchor],
+[data-map-mode='add'] [data-layer='game-locations'] [data-location-hit] {
+  pointer-events: none !important;
+}

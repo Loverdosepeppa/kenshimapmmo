@@ -1,0 +1,494 @@
+import {
+  Check,
+  Globe,
+  Keyboard,
+  Languages,
+  Map as MapIcon,
+  Palette,
+  RotateCcw,
+  Shapes,
+} from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import type { GameCategoryId } from '@/data/game/categoryIds';
+import { getNomenclatureStatus } from '@/data/game/nomenclature';
+import { LocationIcon } from '@/features/game-locations/ui/LocationIcon';
+import { detectBrowserLocale, SUPPORTED_LOCALES, useI18n, type LocaleId } from '@/i18n';
+import { ICON_PACK_CATALOG } from '@/icons/iconCatalog';
+import {
+  findShortcutConflict,
+  SHORTCUT_ACTIONS,
+  SHORTCUT_WHITELIST,
+} from '@/lib/shortcuts/whitelist';
+import { cn } from '@/lib/utils';
+import { MAP_CATALOG, resolvePublicAssetUrl } from '@/map/mapCatalog';
+import { THEME_CATALOG } from '@/themes/themeCatalog';
+import { useSettingsStore } from '../state/settingsStore';
+
+const NONE_VALUE = '__none__';
+const PREVIEW_CATEGORIES: readonly GameCategoryId[] = [
+  'town',
+  'village',
+  'outpost',
+  'ruins',
+  'camp',
+  'military',
+];
+
+type SettingsTab = 'language' | 'nomenclature' | 'theme' | 'map' | 'icons' | 'shortcuts';
+
+export function SettingsDialog() {
+  const open = useSettingsStore((s) => s.settingsOpen);
+  const setOpen = useSettingsStore((s) => s.setSettingsOpen);
+  const locale = useSettingsStore((s) => s.locale);
+  const setLocale = useSettingsStore((s) => s.setLocale);
+  const nomenclature = useSettingsStore((s) => s.nomenclature);
+  const setNomenclature = useSettingsStore((s) => s.setNomenclature);
+  const themeId = useSettingsStore((s) => s.themeId);
+  const setThemeId = useSettingsStore((s) => s.setThemeId);
+  const mapId = useSettingsStore((s) => s.mapId);
+  const setMapId = useSettingsStore((s) => s.setMapId);
+  const iconPackId = useSettingsStore((s) => s.iconPackId);
+  const setIconPackId = useSettingsStore((s) => s.setIconPackId);
+  const shortcuts = useSettingsStore((s) => s.shortcuts);
+  const setShortcutsEnabled = useSettingsStore((s) => s.setShortcutsEnabled);
+  const setShortcutBinding = useSettingsStore((s) => s.setShortcutBinding);
+  const resetShortcutBinding = useSettingsStore((s) => s.resetShortcutBinding);
+  const resetAllShortcuts = useSettingsStore((s) => s.resetAllShortcuts);
+
+  const { t } = useI18n();
+  const [tab, setTab] = useState<SettingsTab>('language');
+  const detectedLocale = useMemo(() => detectBrowserLocale(), []);
+  const nomStatus = useMemo(() => getNomenclatureStatus(locale), [locale]);
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent
+        aria-label={t('settings.aria')}
+        className="flex max-h-[85vh] w-[min(94vw,44rem)] max-w-none flex-col gap-0 overflow-hidden p-0"
+      >
+        <DialogHeader className="shrink-0 border-b border-rule px-5 py-4">
+          <DialogTitle>{t('settings.title')}</DialogTitle>
+          <DialogDescription className="sr-only">{t('settings.aria')}</DialogDescription>
+        </DialogHeader>
+
+        <Tabs
+          value={tab}
+          onValueChange={(v) => setTab(v as SettingsTab)}
+          className="flex min-h-0 flex-1 flex-col"
+        >
+          <TabsList className="shrink-0 flex-wrap justify-start gap-1 border-b border-rule bg-ink px-4 py-1.5">
+            <TabsTrigger value="language" className="gap-1.5">
+              <Languages className="size-3.5" aria-hidden="true" />
+              {t('settings.tab.language')}
+            </TabsTrigger>
+            <TabsTrigger value="nomenclature" className="gap-1.5">
+              <Globe className="size-3.5" aria-hidden="true" />
+              {t('settings.tab.nomenclature')}
+            </TabsTrigger>
+            <TabsTrigger value="theme" className="gap-1.5">
+              <Palette className="size-3.5" aria-hidden="true" />
+              {t('settings.tab.theme')}
+            </TabsTrigger>
+            <TabsTrigger value="map" className="gap-1.5">
+              <MapIcon className="size-3.5" aria-hidden="true" />
+              {t('settings.tab.map')}
+            </TabsTrigger>
+            <TabsTrigger value="icons" className="gap-1.5">
+              <Shapes className="size-3.5" aria-hidden="true" />
+              {t('settings.tab.icons')}
+            </TabsTrigger>
+            <TabsTrigger value="shortcuts" className="gap-1.5">
+              <Keyboard className="size-3.5" aria-hidden="true" />
+              {t('settings.tab.shortcuts')}
+            </TabsTrigger>
+          </TabsList>
+
+          <div className="scrollbar-themed min-h-0 flex-1 overflow-y-auto px-5 py-4">
+            <TabsContent value="language" className="m-0 grid gap-4">
+              <div>
+                <h3 className="text-sm font-semibold text-sand">
+                  {t('settings.language.heading')}
+                </h3>
+                <p className="mt-1 text-xs text-ochre">{t('settings.language.desc')}</p>
+                <p className="mt-1 text-xs text-ochre">
+                  {t('settings.language.autoDetected', { locale: detectedLocale })}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup">
+                {SUPPORTED_LOCALES.map((entry) => {
+                  const active = locale === entry.id;
+                  return (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setLocale(entry.id as LocaleId)}
+                      className={cn(
+                        'flex items-center justify-between rounded-md border px-3 py-2 text-left text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                        active
+                          ? 'border-rust bg-ink text-sand'
+                          : 'border-rule-strong bg-ink-surface text-sand hover:bg-ink',
+                      )}
+                    >
+                      <span>{entry.nativeName}</span>
+                      <span className="flex items-center gap-1.5 text-xs text-ochre">
+                        <span>{entry.id}</span>
+                        {active && <Check className="size-3.5 text-rust" aria-hidden="true" />}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="nomenclature" className="m-0 grid gap-4">
+              <div>
+                <h3 className="text-sm font-semibold text-sand">
+                  {t('settings.nomenclature.heading')}
+                </h3>
+                <p className="mt-1 text-xs text-ochre">{t('settings.nomenclature.desc')}</p>
+              </div>
+              <div className="grid gap-2" role="radiogroup">
+                {(
+                  [
+                    {
+                      id: 'original',
+                      title: t('settings.nomenclature.modeOriginal'),
+                      desc: t('settings.nomenclature.modeOriginalDesc'),
+                    },
+                    {
+                      id: 'official',
+                      title: t('settings.nomenclature.modeOfficial'),
+                      desc: t('settings.nomenclature.modeOfficialDesc'),
+                    },
+                  ] as const
+                ).map((option) => {
+                  const active = nomenclature === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setNomenclature(option.id)}
+                      className={cn(
+                        'flex items-start justify-between gap-3 rounded-md border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                        active
+                          ? 'border-rust bg-ink text-sand'
+                          : 'border-rule-strong bg-ink-surface text-sand hover:bg-ink',
+                      )}
+                    >
+                      <div>
+                        <div className="text-sm font-medium text-sand">{option.title}</div>
+                        <div className="mt-0.5 text-xs text-ochre">{option.desc}</div>
+                      </div>
+                      {active && <Check className="mt-0.5 size-4 shrink-0 text-rust" />}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="rounded-md border border-rule bg-ink px-3 py-2 text-xs text-ochre">
+                {nomStatus.kind === 'available' &&
+                  t('settings.nomenclature.statusAvailable', {
+                    count: nomStatus.translatedLocations,
+                  })}
+                {nomStatus.kind === 'regional-fallback' &&
+                  t('settings.nomenclature.statusFallbackRegional', {
+                    source: nomStatus.sourceLocale,
+                  })}
+                {nomStatus.kind === 'unavailable' && t('settings.nomenclature.statusUnavailable')}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="theme" className="m-0 grid gap-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-semibold text-sand">{t('settings.theme.heading')}</h3>
+                  <p className="mt-1 text-xs text-ochre">{t('settings.theme.desc')}</p>
+                </div>
+                <span className="shrink-0 text-xs text-ochre">
+                  {t('settings.theme.count', { count: THEME_CATALOG.length })}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup">
+                {THEME_CATALOG.map((theme) => {
+                  const active = themeId === theme.id;
+                  return (
+                    <button
+                      key={theme.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setThemeId(theme.id)}
+                      className={cn(
+                        'flex flex-col gap-2 rounded-md border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                        active
+                          ? 'border-rust bg-ink text-sand'
+                          : 'border-rule-strong bg-ink-surface text-sand hover:bg-ink',
+                      )}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-medium text-sand">{theme.name}</span>
+                        {active && <Check className="size-4 shrink-0 text-rust" />}
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-1" aria-hidden="true">
+                          {theme.swatches.map((hex, index) => (
+                            <span
+                              key={`${theme.id}-${index}`}
+                              className="size-4 rounded-[2px] border border-rule-strong"
+                              style={{ backgroundColor: hex }}
+                            />
+                          ))}
+                        </span>
+                        {theme.author && (
+                          <span className="truncate text-xs text-ochre">
+                            {t('settings.map.byAuthor', { author: theme.author })}
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="map" className="m-0 grid gap-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-semibold text-sand">{t('settings.map.heading')}</h3>
+                  <p className="mt-1 text-xs text-ochre">{t('settings.map.desc')}</p>
+                </div>
+                <span className="shrink-0 text-xs text-ochre">
+                  {t('settings.map.count', { count: MAP_CATALOG.length })}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup">
+                {MAP_CATALOG.map((entry) => {
+                  const active = mapId === entry.id;
+                  return (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setMapId(entry.id)}
+                      className={cn(
+                        'flex items-center gap-3 rounded-md border p-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                        active
+                          ? 'border-rust bg-ink text-sand'
+                          : 'border-rule-strong bg-ink-surface text-sand hover:bg-ink',
+                      )}
+                    >
+                      <img
+                        src={resolvePublicAssetUrl(entry.preview)}
+                        alt=""
+                        loading="lazy"
+                        className="size-16 shrink-0 rounded-[2px] border border-rule object-cover"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="truncate text-sm font-medium text-sand">
+                            {entry.defaultName}
+                          </span>
+                          {active && <Check className="size-4 shrink-0 text-rust" />}
+                        </div>
+                        <div className="mt-0.5 truncate text-xs text-ochre">
+                          {t('settings.map.byAuthor', { author: entry.author })}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="icons" className="m-0 grid gap-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-semibold text-sand">
+                    {t('settings.icons.heading')}
+                  </h3>
+                  <p className="mt-1 text-xs text-ochre">{t('settings.icons.desc')}</p>
+                </div>
+                <span className="shrink-0 text-xs text-ochre">
+                  {t('settings.icons.count', { count: ICON_PACK_CATALOG.length })}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup">
+                {ICON_PACK_CATALOG.map((pack) => {
+                  const active = iconPackId === pack.id;
+                  return (
+                    <button
+                      key={pack.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setIconPackId(pack.id)}
+                      className={cn(
+                        'flex flex-col gap-2.5 rounded-md border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                        active
+                          ? 'border-rust bg-ink text-sand'
+                          : 'border-rule-strong bg-ink-surface text-sand hover:bg-ink',
+                      )}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <div className="text-sm font-medium text-sand">{pack.name}</div>
+                          <div className="text-xs text-ochre">
+                            {t('settings.map.byAuthor', { author: pack.author })}
+                          </div>
+                        </div>
+                        {active && <Check className="size-4 shrink-0 text-rust" />}
+                      </div>
+                      <div
+                        className="flex items-center gap-2 rounded-[2px] border border-rule bg-ink-raised px-2.5 py-1.5 text-sand"
+                        aria-hidden="true"
+                      >
+                        {PREVIEW_CATEGORIES.map((category) => (
+                          <LocationIcon
+                            key={`${pack.id}-${category}`}
+                            category={category}
+                            size={18}
+                            packIdOverride={pack.id}
+                          />
+                        ))}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="shortcuts" className="m-0 grid gap-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-sm font-semibold text-sand">
+                    {t('settings.shortcuts.heading')}
+                  </h3>
+                  <p className="mt-1 text-xs text-ochre">{t('settings.shortcuts.desc')}</p>
+                </div>
+                <Button variant="outline" size="sm" onClick={resetAllShortcuts}>
+                  <RotateCcw className="size-3.5" />
+                  {t('settings.shortcuts.resetAll')}
+                </Button>
+              </div>
+
+              <div className="flex items-center gap-2 rounded-md border border-rule bg-ink px-3 py-2">
+                <Checkbox
+                  id="shortcuts-global-enabled"
+                  checked={shortcuts.enabled}
+                  onCheckedChange={(checked) => setShortcutsEnabled(checked === true)}
+                />
+                <Label htmlFor="shortcuts-global-enabled" className="cursor-pointer text-sm">
+                  {t('settings.shortcuts.enabled')}
+                </Label>
+              </div>
+
+              <div className="grid gap-2">
+                {SHORTCUT_ACTIONS.map((action) => {
+                  const current = shortcuts.bindings[action.id];
+                  const spec = SHORTCUT_WHITELIST.find((w) => w.id === current);
+                  return (
+                    <div
+                      key={action.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-rule bg-ink-surface px-3 py-2"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="text-sm text-sand">{t(action.labelKey)}</div>
+                        {spec?.noteKey && (
+                          <div className="text-xs text-ochre">{t(spec.noteKey)}</div>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <Select
+                          disabled={!shortcuts.enabled}
+                          value={current ?? NONE_VALUE}
+                          onValueChange={(value) => {
+                            setShortcutBinding(action.id, value === NONE_VALUE ? null : value);
+                          }}
+                        >
+                          <SelectTrigger
+                            aria-label={t(action.labelKey)}
+                            className="h-8 w-40 text-xs"
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value={NONE_VALUE}>
+                              {t('settings.shortcuts.none')}
+                            </SelectItem>
+                            {SHORTCUT_WHITELIST.map((item) => {
+                              const conflictAction = findShortcutConflict(
+                                shortcuts.bindings,
+                                action.id,
+                                item.id,
+                              );
+                              return (
+                                <SelectItem
+                                  key={item.id}
+                                  value={item.id}
+                                  disabled={conflictAction !== null}
+                                >
+                                  {item.label}
+                                  {conflictAction !== null
+                                    ? ` (${t('settings.shortcuts.conflict', {
+                                        action: t(
+                                          SHORTCUT_ACTIONS.find((a) => a.id === conflictAction)!
+                                            .labelKey,
+                                        ),
+                                      })})`
+                                    : ''}
+                                </SelectItem>
+                              );
+                            })}
+                          </SelectContent>
+                        </Select>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={`${t('app.reset')} — ${t(action.labelKey)}`}
+                          disabled={!shortcuts.enabled || current === action.defaultShortcut}
+                          onClick={() => resetShortcutBinding(action.id)}
+                        >
+                          <RotateCcw className="size-3.5" />
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                <div className="flex items-center justify-between gap-2 rounded-md border border-rule bg-ink px-3 py-2 text-xs text-ochre">
+                  <span>{t('settings.shortcuts.action.escape')}</span>
+                  <span className="font-medium text-sand">
+                    Escape — {t('settings.shortcuts.fixedNote')}
+                  </span>
+                </div>
+              </div>
+            </TabsContent>
+          </div>
+        </Tabs>
+      </DialogContent>
+    </Dialog>
+  );
+}
