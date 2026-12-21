@@ -47,8 +47,12 @@ Les 8 thèmes sont des créations CSS originales (design tokens et motifs CSS pu
 
 ## Bibliothèques tierces
 
-React, Tailwind CSS, Radix UI, Lucide React, react-zoom-pan-pinch, Dexie, Zustand et Zod (licences MIT / Apache-2.0 via npm), ainsi que class-variance-authority, clsx, ailwind-merge et w-animate-css (MIT).
+React, Tailwind CSS, Radix UI, Lucide React (ISC), react-zoom-pan-pinch, Dexie, Zustand et Zod (licences MIT / Apache-2.0 via npm), ainsi que `class-variance-authority`, `clsx`, `tailwind-merge` et `tw-animate-css` (MIT).
 
 ## Feuille de style shadcn/ui
 
-- src/styles/shadcn-tailwind.css est une copie de shadcn/tailwind.css (shadcn 4.24.1), Copyright (c) 2023 shadcn, licence MIT. Le paquet shadcn n'est plus une dépendance du projet.
+- `src/styles/shadcn-tailwind.css` est une copie de `shadcn/tailwind.css` (`shadcn` 4.24.1), Copyright (c) 2023 shadcn, licence MIT. Le paquet `shadcn` n’est plus une dépendance du projet.
+
+## Note sur les ressources tierces
+
+Les données du jeu, cartes, polices et lots d’icônes listés ci-dessus restent soumis aux droits et licences de leurs auteurs respectifs (les auteurs exacts des lots Steam Workshop `3433395382`, `1640096531` et `3380758937` pourront être précisés dans `public/assets/icons/catalog.json` dès vérification). Ils ne sont pas couverts par la licence choisie pour le code source de l’application.
