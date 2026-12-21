@@ -1,0 +1,8 @@
+dist
+coverage
+public
+package-lock.json
+docs/audit
+src/assets
+src/data/game/*.json
+src/styles/shadcn-tailwind.css
