@@ -7,7 +7,15 @@ import {
   isWhitelistedShortcut,
 } from '@/lib/shortcuts/whitelist';
 import type { ShortcutActionId, ShortcutsConfig } from '@/lib/shortcuts/types';
-import { DEFAULT_ICON_PACK_ID, isKnownIconPackId } from '@/icons/iconCatalog';
+import {
+  DEFAULT_ICON_PACK_ID,
+  isBuiltinIconPackId,
+  isKnownIconPackId,
+  type CategoryIconOverride,
+  type CategoryIconOverrides,
+  type CategoryIconSlot,
+  type CustomIconPack,
+} from '@/icons/iconCatalog';
 import { DEFAULT_MAP_ID, isKnownMapId } from '@/map/mapCatalog';
 import { refreshLabelMetrics } from '@/map/viewport/labelFlip';
 import { emptyFontOverrides, type FontZoneId, type FontZoneOverrides } from '@/themes/fontCatalog';
@@ -19,8 +27,12 @@ import {
 } from '@/themes/themeCatalog';
 import {
   clampDimmedOpacity,
+  DEFAULT_CITY_LABEL_COLOR,
   DEFAULT_MARKER_LABELS,
   DEFAULT_STATUS_COLORS,
+  loadStoredCategoryIconOverrides,
+  loadStoredCityLabelColor,
+  loadStoredCustomIconPacks,
   loadStoredCustomThemes,
   loadStoredDimmedOpacity,
   loadStoredFontOverrides,
@@ -35,11 +47,17 @@ import {
   loadStoredThemeId,
   MAX_COLOR_ENTRIES,
   MAX_COLOR_KEY_LENGTH,
+  MAX_CUSTOM_ICON_PACKS,
   MAX_CUSTOM_THEMES,
+  categoryIconOverridesSchema,
   markerLabelDefaultsSchema,
   normalizeHexColor,
+  parseCustomIconPack,
   parseCustomTheme,
   resetOneShortcut,
+  saveStoredCategoryIconOverrides,
+  saveStoredCityLabelColor,
+  saveStoredCustomIconPacks,
   saveStoredCustomThemes,
   saveStoredDimmedOpacity,
   saveStoredFontOverrides,
@@ -62,6 +80,9 @@ export interface SettingsState {
   themeId: string;
   mapId: string;
   iconPackId: string;
+  categoryIconOverrides: CategoryIconOverrides;
+  customIconPacks: CustomIconPack[];
+  cityLabelColor: string;
   shortcuts: ShortcutsConfig;
   fontOverrides: FontZoneOverrides;
   customThemes: CustomThemeInput[];
@@ -76,6 +97,12 @@ export interface SettingsState {
   setThemeId(themeId: string): void;
   setMapId(mapId: string): void;
   setIconPackId(iconPackId: string): void;
+  setCategoryIconOverride(slot: CategoryIconSlot, override: CategoryIconOverride | null): void;
+  resetCategoryIconOverrides(): void;
+  saveCustomIconPack(pack: CustomIconPack): boolean;
+  deleteCustomIconPack(id: string): void;
+  setCityLabelColor(color: string): void;
+  resetCityLabelColor(): void;
   setShortcutsEnabled(enabled: boolean): void;
   setShortcutBinding(actionId: ShortcutActionId, shortcutId: string | null): boolean;
   resetShortcutBinding(actionId: ShortcutActionId): void;
@@ -128,6 +155,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
   const initialCustomThemes = loadStoredCustomThemes();
   const initialTheme = loadStoredThemeId(initialCustomThemes);
   const initialFonts = loadStoredFontOverrides();
+  const initialIconPacks = loadStoredCustomIconPacks();
   const initialDimmed = loadStoredDimmedOpacity();
   applyLocaleToDocument(initialLocale);
   applyTheming(initialTheme, initialCustomThemes, initialFonts);
@@ -138,7 +166,10 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
     nomenclature: loadStoredNomenclature(),
     themeId: initialTheme,
     mapId: loadStoredMapId(),
-    iconPackId: loadStoredIconPackId(),
+    iconPackId: loadStoredIconPackId(initialIconPacks),
+    categoryIconOverrides: loadStoredCategoryIconOverrides(),
+    customIconPacks: initialIconPacks,
+    cityLabelColor: loadStoredCityLabelColor(),
     shortcuts: loadStoredShortcuts(),
     fontOverrides: initialFonts,
     customThemes: initialCustomThemes,
@@ -175,9 +206,64 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
     },
 
     setIconPackId(iconPackId) {
-      const safeId = isKnownIconPackId(iconPackId) ? iconPackId : DEFAULT_ICON_PACK_ID;
+      const safeId = isKnownIconPackId(iconPackId, get().customIconPacks)
+        ? iconPackId
+        : DEFAULT_ICON_PACK_ID;
       saveStoredIconPackId(safeId);
       set({ iconPackId: safeId });
+    },
+
+    setCategoryIconOverride(slot, override) {
+      const next: CategoryIconOverrides = { ...get().categoryIconOverrides };
+      if (override === null) delete next[slot];
+      else next[slot] = override;
+      const result = categoryIconOverridesSchema.safeParse(next);
+      if (!result.success) return;
+      saveStoredCategoryIconOverrides(result.data);
+      set({ categoryIconOverrides: result.data });
+    },
+
+    resetCategoryIconOverrides() {
+      saveStoredCategoryIconOverrides({});
+      set({ categoryIconOverrides: {} });
+    },
+
+    saveCustomIconPack(input) {
+      const pack = parseCustomIconPack(input);
+      if (!pack || isBuiltinIconPackId(pack.id)) return false;
+      const { customIconPacks } = get();
+      const index = customIconPacks.findIndex((p) => p.id === pack.id);
+      if (index < 0 && customIconPacks.length >= MAX_CUSTOM_ICON_PACKS) return false;
+      const next =
+        index < 0
+          ? [...customIconPacks, pack]
+          : customIconPacks.map((p, i) => (i === index ? pack : p));
+      saveStoredCustomIconPacks(next);
+      saveStoredIconPackId(pack.id);
+      set({ customIconPacks: next, iconPackId: pack.id });
+      return true;
+    },
+
+    deleteCustomIconPack(id) {
+      const { customIconPacks, iconPackId } = get();
+      if (!customIconPacks.some((p) => p.id === id)) return;
+      const next = customIconPacks.filter((p) => p.id !== id);
+      const nextPackId = iconPackId === id ? DEFAULT_ICON_PACK_ID : iconPackId;
+      saveStoredCustomIconPacks(next);
+      if (nextPackId !== iconPackId) saveStoredIconPackId(nextPackId);
+      set({ customIconPacks: next, iconPackId: nextPackId });
+    },
+
+    setCityLabelColor(color) {
+      const normalized = normalizeHexColor(color);
+      if (normalized === null) return;
+      saveStoredCityLabelColor(normalized);
+      set({ cityLabelColor: normalized });
+    },
+
+    resetCityLabelColor() {
+      saveStoredCityLabelColor(DEFAULT_CITY_LABEL_COLOR);
+      set({ cityLabelColor: DEFAULT_CITY_LABEL_COLOR });
     },
 
     setShortcutsEnabled(enabled) {

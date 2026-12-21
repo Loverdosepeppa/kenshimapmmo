@@ -12,7 +12,7 @@ import {
   Trash2,
   Type,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -34,8 +34,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { GameCategoryId } from '@/data/game/categoryIds';
 import { getNomenclatureStatus } from '@/data/game/nomenclature';
 import { LocationIcon } from '@/features/game-locations/ui/LocationIcon';
-import { detectBrowserLocale, SUPPORTED_LOCALES, useI18n, type LocaleId } from '@/i18n';
-import { ICON_PACK_CATALOG } from '@/icons/iconCatalog';
+import { detectBrowserLocale, SUPPORTED_LOCALES, useI18n, type LocaleId, type MessageKey } from '@/i18n';
+import {
+  ACTIVE_PACK_ID,
+  allIconPacks,
+  CATEGORY_ICON_SLOTS,
+  ICON_PACK_CATALOG,
+  type CategoryIconSlot,
+} from '@/icons/iconCatalog';
 import {
   findShortcutConflict,
   SHORTCUT_ACTIONS,
@@ -46,10 +52,13 @@ import { MAP_CATALOG, resolvePublicAssetUrl } from '@/map/mapCatalog';
 import { allThemes } from '@/themes/themeCatalog';
 import { useSettingsStore } from '../state/settingsStore';
 import { FontsPanel } from './FontsPanel';
+import { IconColorInput } from './IconColorInput';
+import { IconPackCreator } from './IconPackCreator';
 import { LabelsPanel } from './LabelsPanel';
 import { ThemeCreator } from './ThemeCreator';
 
 const NONE_VALUE = '__none__';
+const DEFAULT_PACK_VALUE = '__default__';
 const PREVIEW_CATEGORIES: readonly GameCategoryId[] = [
   'town',
   'village',
@@ -72,6 +81,64 @@ type SettingsTab =
   | 'icons'
   | 'shortcuts';
 
+function CategoryIconRow({
+  slot,
+  packId,
+  color,
+  onChange,
+  onColorChange,
+}: {
+  slot: CategoryIconSlot;
+  packId: string | undefined;
+  color: string | undefined;
+  onChange(packId: string | null): void;
+  onColorChange(color: string | undefined): void;
+}) {
+  const { t } = useI18n();
+  const uid = useId();
+  const label = t(`locations.category.${slot}` as MessageKey);
+  return (
+    <li className="flex items-center gap-3 rounded-md border border-rule bg-ink px-3 py-1.5">
+      <span
+        className="flex size-7 shrink-0 items-center justify-center rounded-[2px] border border-rule bg-ink-raised text-sand"
+        aria-hidden="true"
+      >
+        <LocationIcon
+          category={slot === 'nest' ? 'other' : slot}
+          sourceType={slot === 'nest' ? 'TOWN_NEST_MARKER' : undefined}
+          size={20}
+        />
+      </span>
+      <Label htmlFor={uid} className="min-w-0 flex-1 truncate text-sm font-normal text-sand">
+        {label}
+      </Label>
+      <Select
+        value={packId && packId !== ACTIVE_PACK_ID ? packId : DEFAULT_PACK_VALUE}
+        onValueChange={(value) => onChange(value === DEFAULT_PACK_VALUE ? null : value)}
+      >
+        <SelectTrigger id={uid} className="h-8 w-52 text-sm">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={DEFAULT_PACK_VALUE}>{t('settings.icons.useActivePack')}</SelectItem>
+          {ICON_PACK_CATALOG.map((pack) => (
+            <SelectItem key={pack.id} value={pack.id}>
+              {pack.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <IconColorInput
+        value={color}
+        label={`${t('settings.icons.baseColor')} — ${label}`}
+        resetLabel={`${t('settings.icons.originalColor')} — ${label}`}
+        onChange={onColorChange}
+        onReset={() => onColorChange(undefined)}
+      />
+    </li>
+  );
+}
+
 export function SettingsDialog() {
   const open = useSettingsStore((s) => s.settingsOpen);
   const setOpen = useSettingsStore((s) => s.setSettingsOpen);
@@ -85,6 +152,11 @@ export function SettingsDialog() {
   const setMapId = useSettingsStore((s) => s.setMapId);
   const iconPackId = useSettingsStore((s) => s.iconPackId);
   const setIconPackId = useSettingsStore((s) => s.setIconPackId);
+  const categoryIconOverrides = useSettingsStore((s) => s.categoryIconOverrides);
+  const customIconPacks = useSettingsStore((s) => s.customIconPacks);
+  const deleteCustomIconPack = useSettingsStore((s) => s.deleteCustomIconPack);
+  const setCategoryIconOverride = useSettingsStore((s) => s.setCategoryIconOverride);
+  const resetCategoryIconOverrides = useSettingsStore((s) => s.resetCategoryIconOverrides);
   const shortcuts = useSettingsStore((s) => s.shortcuts);
   const setShortcutsEnabled = useSettingsStore((s) => s.setShortcutsEnabled);
   const setShortcutBinding = useSettingsStore((s) => s.setShortcutBinding);
@@ -96,6 +168,8 @@ export function SettingsDialog() {
   const { t } = useI18n();
   const [tab, setTab] = useState<SettingsTab>('language');
   const [creating, setCreating] = useState(false);
+  const [creatingPack, setCreatingPack] = useState(false);
+  const iconPacks = useMemo(() => allIconPacks(customIconPacks), [customIconPacks]);
   const themes = useMemo(() => allThemes(customThemes), [customThemes]);
   const detectedLocale = useMemo(() => detectBrowserLocale(), []);
   const nomStatus = useMemo(() => getNomenclatureStatus(locale), [locale]);
@@ -394,51 +468,127 @@ export function SettingsDialog() {
                   <p className="mt-1 text-xs text-ochre">{t('settings.icons.desc')}</p>
                 </div>
                 <span className="shrink-0 text-xs text-ochre">
-                  {t('settings.icons.count', { count: ICON_PACK_CATALOG.length })}
+                  {t('settings.icons.count', { count: iconPacks.length })}
                 </span>
               </div>
+              {creatingPack ? (
+                <IconPackCreator onDone={() => setCreatingPack(false)} />
+              ) : (
+                <div>
+                  <Button variant="outline" size="sm" onClick={() => setCreatingPack(true)}>
+                    <Plus className="size-3.5" />
+                    {t('settings.icons.createPackBtn')}
+                  </Button>
+                </div>
+              )}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup">
-                {ICON_PACK_CATALOG.map((pack) => {
+                {iconPacks.map((pack) => {
                   const active = iconPackId === pack.id;
                   return (
-                    <button
-                      key={pack.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => setIconPackId(pack.id)}
-                      className={cn(
-                        'flex flex-col gap-2.5 rounded-md border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                        active
-                          ? 'border-rust bg-ink text-sand'
-                          : 'border-rule-strong bg-ink-surface text-sand hover:bg-ink',
-                      )}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div>
-                          <div className="text-sm font-medium text-sand">{pack.name}</div>
-                          <div className="text-xs text-ochre">
-                            {t('settings.map.byAuthor', { author: pack.author })}
-                          </div>
-                        </div>
-                        {active && <Check className="size-4 shrink-0 text-rust" />}
-                      </div>
-                      <div
-                        className="flex items-center gap-2 rounded-[2px] border border-rule bg-ink-raised px-2.5 py-1.5 text-sand"
-                        aria-hidden="true"
+                    <div key={pack.id} className="relative flex">
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setIconPackId(pack.id)}
+                        className={cn(
+                          'flex w-full flex-col gap-2.5 rounded-md border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                          active
+                            ? 'border-rust bg-ink text-sand'
+                            : 'border-rule-strong bg-ink-surface text-sand hover:bg-ink',
+                        )}
                       >
-                        {PREVIEW_CATEGORIES.map((category) => (
-                          <LocationIcon
-                            key={`${pack.id}-${category}`}
-                            category={category}
-                            size={18}
-                            packIdOverride={pack.id}
-                          />
-                        ))}
-                      </div>
-                    </button>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="truncate text-sm font-medium text-sand">{pack.name}</div>
+                            {pack.author !== null && (
+                              <div className="text-xs text-ochre">
+                                {t('settings.map.byAuthor', { author: pack.author })}
+                              </div>
+                            )}
+                          </div>
+                          {active && <Check className="size-4 shrink-0 text-rust" />}
+                        </div>
+                        <div
+                          className="flex items-center gap-2 rounded-[2px] border border-rule bg-ink-raised px-2.5 py-1.5 text-sand"
+                          aria-hidden="true"
+                        >
+                          {PREVIEW_CATEGORIES.map((category) => (
+                            <LocationIcon
+                              key={`${pack.id}-${category}`}
+                              category={category}
+                              size={18}
+                              packIdOverride={pack.id}
+                            />
+                          ))}
+                        </div>
+                      </button>
+                      {pack.isCustom && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={`${t('settings.icons.deletePack')} — ${pack.name}`}
+                          className="absolute right-1 bottom-1"
+                          onClick={() => deleteCustomIconPack(pack.id)}
+                        >
+                          <Trash2 className="size-3.5" />
+                        </Button>
+                      )}
+                    </div>
                   );
                 })}
+              </div>
+              <div className="grid gap-3 border-t border-rule pt-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sm font-semibold text-sand">
+                      {t('settings.icons.perCategoryTitle')}
+                    </h3>
+                    <p className="mt-1 text-xs text-ochre">{t('settings.icons.perCategoryDesc')}</p>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={Object.keys(categoryIconOverrides).length === 0}
+                    onClick={resetCategoryIconOverrides}
+                  >
+                    <RotateCcw className="size-3.5" />
+                    {t('settings.icons.resetCategories')}
+                  </Button>
+                </div>
+                <ul className="m-0 grid list-none gap-1.5 p-0">
+                  {CATEGORY_ICON_SLOTS.map((slot) => (
+                    <CategoryIconRow
+                      key={slot}
+                      slot={slot}
+                      packId={categoryIconOverrides[slot]?.packId}
+                      color={categoryIconOverrides[slot]?.color}
+                      onChange={(packId) => {
+                        const color = categoryIconOverrides[slot]?.color;
+                        const colorPart = color === undefined ? {} : { color };
+                        if (packId !== null) {
+                          setCategoryIconOverride(slot, { packId, key: slot, ...colorPart });
+                        } else if (color !== undefined) {
+                          setCategoryIconOverride(slot, { packId: ACTIVE_PACK_ID, key: slot, color });
+                        } else {
+                          setCategoryIconOverride(slot, null);
+                        }
+                      }}
+                      onColorChange={(color) => {
+                        const current = categoryIconOverrides[slot];
+                        const packId = current?.packId ?? ACTIVE_PACK_ID;
+                        if (color !== undefined) {
+                          setCategoryIconOverride(slot, { packId, key: current?.key ?? slot, color });
+                        } else if (packId === ACTIVE_PACK_ID) {
+                          setCategoryIconOverride(slot, null);
+                        } else {
+                          setCategoryIconOverride(slot, { packId, key: current?.key ?? slot });
+                        }
+                      }}
+                    />
+                  ))}
+                </ul>
               </div>
             </TabsContent>
 

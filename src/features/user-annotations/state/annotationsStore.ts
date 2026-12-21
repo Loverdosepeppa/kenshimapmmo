@@ -28,6 +28,9 @@ type AnnotationsActions = {
   setLocationDimmed(locationId: string, dimmed: boolean, now?: Date): void;
   setLocationOwner(locationId: string, ownerPlayerId: string | undefined, now?: Date): void;
   setLocationFaction(locationId: string, factionId: string | undefined, now?: Date): void;
+  setLocationLabelColor(locationId: string, color: string | undefined, now?: Date): void;
+  setLocationIconColor(locationId: string, color: string | undefined, now?: Date): void;
+  setLocationShowLabel(locationId: string, show: boolean | undefined, now?: Date): void;
   clearDeletedPlayerRefs(playerId: string, now?: Date): void;
   clearDeletedFactionRefs(factionId: string, now?: Date): void;
   clearLocationAnnotation(locationId: string): void;
@@ -188,6 +191,41 @@ export const useAnnotationsStore = create<AnnotationsStore>()((set, get) => ({
       const next: LocationAnnotation = { ...current, updatedAt: now.toISOString() };
       if (factionId === undefined) delete next.factionId;
       else next.factionId = factionId;
+      const annotations = withAnnotation(s.annotations, next);
+      return annotations ? { annotations } : s;
+    }),
+
+  setLocationLabelColor: (locationId, color, now = new Date()) =>
+    set((s) => {
+      const current = currentOf(s.annotations, locationId, now);
+      const normalized = color?.toLowerCase();
+      if (current.labelColor === normalized) return s;
+      const next: LocationAnnotation = { ...current, updatedAt: now.toISOString() };
+      if (normalized === undefined) delete next.labelColor;
+      else next.labelColor = normalized;
+      const annotations = withAnnotation(s.annotations, next);
+      return annotations ? { annotations } : s;
+    }),
+
+  setLocationIconColor: (locationId, color, now = new Date()) =>
+    set((s) => {
+      const current = currentOf(s.annotations, locationId, now);
+      const normalized = color?.toLowerCase();
+      if (current.iconColor === normalized) return s;
+      const next: LocationAnnotation = { ...current, updatedAt: now.toISOString() };
+      if (normalized === undefined) delete next.iconColor;
+      else next.iconColor = normalized;
+      const annotations = withAnnotation(s.annotations, next);
+      return annotations ? { annotations } : s;
+    }),
+
+  setLocationShowLabel: (locationId, show, now = new Date()) =>
+    set((s) => {
+      const current = currentOf(s.annotations, locationId, now);
+      if (current.showLabel === show) return s;
+      const next: LocationAnnotation = { ...current, updatedAt: now.toISOString() };
+      if (show === undefined) delete next.showLabel;
+      else next.showLabel = show;
       const annotations = withAnnotation(s.annotations, next);
       return annotations ? { annotations } : s;
     }),

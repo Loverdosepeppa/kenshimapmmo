@@ -94,6 +94,7 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
       : undefined;
   });
   const nomenclature = useSettingsStore((s) => s.nomenclature);
+  const cityLabelColor = useSettingsStore((s) => s.cityLabelColor);
   const annotation = useAnnotationsStore((s) =>
     Object.hasOwn(s.annotations, id) ? s.annotations[id] : undefined,
   );
@@ -115,6 +116,7 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
   if (!location) return null;
 
   const isTown = location.category === 'town';
+  const showLabel = annotation?.showLabel !== undefined ? annotation.showLabel : isTown;
   const name = displayLocationName(location, { mode: nomenclature, locale });
   const categoryLabel = t(`locations.category.${location.category}` as MessageKey);
 
@@ -180,15 +182,16 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
             category={location.category}
             sourceType={location.sourceType}
             size={ICON_SIZE}
+            colorOverride={annotation?.iconColor}
           />
         </span>
       </span>
-      {isTown && (
+      {showLabel && (
         <span
           ref={trackLabelRef}
           data-location-label
           aria-hidden="true"
-          style={{ pointerEvents: 'none' }}
+          style={{ pointerEvents: 'none', color: annotation?.labelColor ?? cityLabelColor }}
         >
           {name}
         </span>

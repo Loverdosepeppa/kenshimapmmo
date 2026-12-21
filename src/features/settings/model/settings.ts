@@ -7,7 +7,15 @@ import {
   SHORTCUT_ACTIONS,
 } from '@/lib/shortcuts/whitelist';
 import type { ShortcutActionId, ShortcutsConfig } from '@/lib/shortcuts/types';
-import { DEFAULT_ICON_PACK_ID, isKnownIconPackId } from '@/icons/iconCatalog';
+import {
+  ACTIVE_PACK_ID,
+  CATEGORY_ICON_SLOTS,
+  DEFAULT_ICON_PACK_ID,
+  isBuiltinIconPackId,
+  isKnownIconPackId,
+  type CategoryIconOverrides,
+  type CustomIconPack,
+} from '@/icons/iconCatalog';
 import { DEFAULT_MAP_ID, isKnownMapId } from '@/map/mapCatalog';
 import { isForbiddenKey } from '@/lib/forbiddenKeys';
 import {
@@ -36,6 +44,7 @@ export type MarkerLabelDefaults = {
 };
 
 export const MAX_CUSTOM_THEMES = 20;
+export const MAX_CUSTOM_ICON_PACKS = 20;
 export const MAX_COLOR_ENTRIES = 200;
 export const MAX_COLOR_KEY_LENGTH = 40;
 export const MIN_DIMMED_OPACITY = 0;
@@ -71,7 +80,17 @@ export const SETTINGS_STORAGE_KEYS = {
   statusColors: 'kenshi-map.pref.status-colors',
   tagColors: 'kenshi-map.pref.tag-colors',
   dimmedOpacity: 'kenshi-map.pref.dimmed-opacity',
+  categoryIcons: 'kenshi-map.pref.category-icons',
+  customIconPacks: 'kenshi-map.pref.custom-icon-packs',
+  cityLabelColor: 'kenshi-map.pref.city-label-color',
 } as const;
+
+export const DEFAULT_CITY_LABEL_COLOR = '#d9c9a8';
+
+const LEGACY_ICON_PACK_IDS: Readonly<Record<string, string>> = {
+  'icons-1': 'icons-s1-0',
+  'icons-0': 'icons-lucide',
+};
 
 const FONT_IDS = FONT_CATALOG.map((f) => f.id) as [FontId, ...FontId[]];
 const fontIdSchema = z.enum(FONT_IDS);
@@ -116,6 +135,45 @@ export const markerLabelDefaultsSchema = z.object({
 });
 
 const colorMapSchema = z.record(z.string(), z.unknown());
+
+const categoryIconOverrideSchema = z.object({
+  packId: z.string().refine((id) => id === ACTIVE_PACK_ID || isBuiltinIconPackId(id)),
+  key: z.enum(CATEGORY_ICON_SLOTS),
+  color: hexColorSchema.optional(),
+});
+
+const slotOverridesSchema = z.record(z.string(), z.unknown()).transform((raw) => {
+  const slots: CustomIconPack['slots'] = {};
+  for (const slot of CATEGORY_ICON_SLOTS) {
+    if (!Object.hasOwn(raw, slot)) continue;
+    const parsed = categoryIconOverrideSchema.safeParse(raw[slot]);
+    if (parsed.success) slots[slot] = parsed.data;
+  }
+  return slots;
+});
+
+export const customIconPackSchema = z.object({
+  id: z
+    .string()
+    .min(1)
+    .max(64)
+    .refine((id) => !isForbiddenKey(id) && !isBuiltinIconPackId(id) && id !== ACTIVE_PACK_ID, {
+      message: 'identifiant interdit',
+    }),
+  name: z.string().trim().min(1).max(40),
+  basePackId: z.string().refine(isBuiltinIconPackId),
+  slots: slotOverridesSchema,
+});
+
+export const categoryIconOverridesSchema = z.record(z.string(), z.unknown()).transform((raw) => {
+  const overrides: CategoryIconOverrides = {};
+  for (const slot of CATEGORY_ICON_SLOTS) {
+    if (!Object.hasOwn(raw, slot)) continue;
+    const parsed = categoryIconOverrideSchema.safeParse(raw[slot]);
+    if (parsed.success) overrides[slot] = parsed.data;
+  }
+  return overrides;
+});
 
 const LOCALE_IDS = SUPPORTED_LOCALES.map((l) => l.id) as [LocaleId, ...LocaleId[]];
 const localeSchema = z.enum(LOCALE_IDS);
@@ -295,9 +353,54 @@ export function saveStoredMapId(mapId: string): void {
   writeRaw(SETTINGS_STORAGE_KEYS.map, mapId);
 }
 
-export function loadStoredIconPackId(): string {
+export function parseCustomIconPack(raw: unknown): CustomIconPack | null {
+  const result = customIconPackSchema.safeParse(raw);
+  return result.success ? result.data : null;
+}
+
+export function loadStoredCustomIconPacks(): CustomIconPack[] {
+  const raw = readJson(SETTINGS_STORAGE_KEYS.customIconPacks);
+  if (!Array.isArray(raw)) return [];
+  const packs: CustomIconPack[] = [];
+  const seen = new Set<string>();
+  for (const entry of raw) {
+    const pack = parseCustomIconPack(entry);
+    if (!pack || seen.has(pack.id)) continue;
+    seen.add(pack.id);
+    packs.push(pack);
+    if (packs.length >= MAX_CUSTOM_ICON_PACKS) break;
+  }
+  return packs;
+}
+
+export function saveStoredCustomIconPacks(packs: readonly CustomIconPack[]): void {
+  writeRaw(SETTINGS_STORAGE_KEYS.customIconPacks, JSON.stringify(packs));
+}
+
+export function loadStoredIconPackId(customPacks: readonly CustomIconPack[] = []): string {
   const raw = readRaw(SETTINGS_STORAGE_KEYS.icons);
-  return raw && isKnownIconPackId(raw) ? raw : DEFAULT_ICON_PACK_ID;
+  if (raw && isKnownIconPackId(raw, customPacks)) return raw;
+  const migrated = raw && Object.hasOwn(LEGACY_ICON_PACK_IDS, raw) ? LEGACY_ICON_PACK_IDS[raw] : undefined;
+  return migrated && isKnownIconPackId(migrated) ? migrated : DEFAULT_ICON_PACK_ID;
+}
+
+export function loadStoredCategoryIconOverrides(): CategoryIconOverrides {
+  const result = categoryIconOverridesSchema.safeParse(readJson(SETTINGS_STORAGE_KEYS.categoryIcons));
+  return result.success ? result.data : {};
+}
+
+export function saveStoredCategoryIconOverrides(overrides: CategoryIconOverrides): void {
+  writeRaw(SETTINGS_STORAGE_KEYS.categoryIcons, JSON.stringify(overrides));
+}
+
+export function loadStoredCityLabelColor(): string {
+  const raw = readJson(SETTINGS_STORAGE_KEYS.cityLabelColor);
+  const parsed = hexColorSchema.safeParse(raw);
+  return parsed.success ? parsed.data : DEFAULT_CITY_LABEL_COLOR;
+}
+
+export function saveStoredCityLabelColor(color: string): void {
+  writeRaw(SETTINGS_STORAGE_KEYS.cityLabelColor, JSON.stringify(color));
 }
 
 export function saveStoredIconPackId(iconPackId: string): void {

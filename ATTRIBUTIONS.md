@@ -39,8 +39,11 @@ Les 8 thèmes sont des créations CSS originales (design tokens et motifs CSS pu
 
 ## Lots d'icônes (`public/assets/icons/`)
 
-- `icons-0` — **Lucide (Défaut)** : icônes vectorielles Lucide (licence ISC).
-- `icons-1` — **Kenshi (Original)** : icônes cartographiques originales extraites de Kenshi (`data/gui/gfx/Kenshi_UI.png`, © Lo-Fi Games Ltd).
+- `icons-s1-0` — **Kenshi (Défaut)** : icônes cartographiques originales de Kenshi (© Lo-Fi Games Ltd).
+- `icons-s1-1` — **Transparent Map Icons** : Steam Workshop [3433395382](https://steamcommunity.com/sharedfiles/filedetails/?id=3433395382).
+- `icons-s1-3` — **Simple Map Markers** : Steam Workshop [1640096531](https://steamcommunity.com/sharedfiles/filedetails/?id=1640096531).
+- `icons-s1-4` — **Pictographic Map Symbols** : Steam Workshop [3380758937](https://steamcommunity.com/sharedfiles/filedetails/?id=3380758937).
+- `icons-lucide` — **Lucide (SVG)** : icônes vectorielles Lucide (licence ISC).
 
 ## Bibliothèques tierces
 

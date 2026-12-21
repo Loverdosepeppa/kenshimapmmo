@@ -25,6 +25,9 @@ function sameAnnotation(a: LocationAnnotation, b: LocationAnnotation): boolean {
     a.dimmed === b.dimmed &&
     a.ownerPlayerId === b.ownerPlayerId &&
     a.factionId === b.factionId &&
+    a.labelColor === b.labelColor &&
+    a.iconColor === b.iconColor &&
+    a.showLabel === b.showLabel &&
     a.updatedAt === b.updatedAt &&
     sameList(a.tags, b.tags)
   );

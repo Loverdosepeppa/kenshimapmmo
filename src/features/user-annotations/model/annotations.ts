@@ -39,6 +39,17 @@ export const locationAnnotationSchema = z.object({
   dimmed: z.boolean().default(false),
   ownerPlayerId: referenceIdSchema.optional(),
   factionId: referenceIdSchema.optional(),
+  labelColor: z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}$/)
+    .transform((s) => s.toLowerCase())
+    .optional(),
+  iconColor: z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}$/)
+    .transform((s) => s.toLowerCase())
+    .optional(),
+  showLabel: z.boolean().optional(),
   updatedAt: z.iso.datetime(),
 });
 
@@ -74,13 +85,19 @@ export function mergeStatusNames(...lists: readonly (readonly unknown[])[]): str
 }
 
 export function isAnnotationEmpty(
-  annotation: Pick<LocationAnnotation, 'status' | 'tags' | 'dimmed' | 'ownerPlayerId' | 'factionId'>,
+  annotation: Pick<
+    LocationAnnotation,
+    'status' | 'tags' | 'dimmed' | 'ownerPlayerId' | 'factionId' | 'labelColor' | 'iconColor' | 'showLabel'
+  >,
 ): boolean {
   return (
     annotation.status === 'none' &&
     annotation.tags.length === 0 &&
     !annotation.dimmed &&
     annotation.ownerPlayerId === undefined &&
-    annotation.factionId === undefined
+    annotation.factionId === undefined &&
+    annotation.labelColor === undefined &&
+    annotation.iconColor === undefined &&
+    annotation.showLabel === undefined
   );
 }

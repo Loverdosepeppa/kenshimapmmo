@@ -16,6 +16,7 @@ import { getGameLocation, type LoadedGameLocation } from '@/data/game/loadLocati
 import { gameSourceLabel } from '@/data/game/sources';
 import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
+import { ColorField } from '@/features/settings/ui/ColorField';
 import {
   cleanStatusName,
   MAX_ANNOTATION_TAG_LENGTH,
@@ -133,6 +134,10 @@ function PersonalTracking({ locationId }: { locationId: string }) {
   const setLocationStatus = useAnnotationsStore((s) => s.setLocationStatus);
   const toggleLocationTag = useAnnotationsStore((s) => s.toggleLocationTag);
   const setLocationDimmed = useAnnotationsStore((s) => s.setLocationDimmed);
+  const setLocationShowLabel = useAnnotationsStore((s) => s.setLocationShowLabel);
+  const setLocationLabelColor = useAnnotationsStore((s) => s.setLocationLabelColor);
+  const setLocationIconColor = useAnnotationsStore((s) => s.setLocationIconColor);
+  const cityLabelColor = useSettingsStore((s) => s.cityLabelColor);
   const clearLocationAnnotation = useAnnotationsStore((s) => s.clearLocationAnnotation);
   const sharedFilters = useSharedCustomFilters((s) => s.filters);
   const addFilter = useSharedCustomFilters((s) => s.addFilter);
@@ -151,6 +156,7 @@ function PersonalTracking({ locationId }: { locationId: string }) {
   const [newStatus, setNewStatus] = useState('');
   const [newFilter, setNewFilter] = useState('');
 
+  const isTown = getGameLocation(locationId)?.category === 'town';
   const status = annotation?.status ?? 'none';
   const activeTags = annotation?.tags ?? [];
   const statusOptions = [...NAMED_BUILTIN_STATUSES, ...customStatuses];
@@ -311,6 +317,44 @@ function PersonalTracking({ locationId }: { locationId: string }) {
         </Label>
       </div>
 
+      <div className="mt-3 flex items-center gap-2">
+        <Checkbox
+          id={`${uid}-show-label`}
+          checked={annotation?.showLabel ?? isTown}
+          onCheckedChange={(checked) =>
+            setLocationShowLabel(locationId, (checked === true) === isTown ? undefined : checked === true)
+          }
+        />
+        <Label htmlFor={`${uid}-show-label`} className="cursor-pointer text-sm font-normal text-sand">
+          {t('locations.showLabel')}
+        </Label>
+      </div>
+
+      <div className="mt-3">
+        <ColorField
+          id={`${uid}-label-color`}
+          label={t('locations.labelColor')}
+          value={annotation?.labelColor ?? cityLabelColor}
+          resetLabel={`${t('app.reset')} - ${t('locations.labelColor')}`}
+          resetDisabled={annotation?.labelColor === undefined}
+          onChange={(color) => setLocationLabelColor(locationId, color)}
+          onReset={() => setLocationLabelColor(locationId, undefined)}
+        />
+      </div>
+
+      <div className="mt-3">
+        <ColorField
+          id={`${uid}-icon-color`}
+          label={t('locations.iconColor')}
+          value={annotation?.iconColor ?? cityLabelColor}
+          unset={annotation?.iconColor === undefined}
+          resetLabel={`${t('app.reset')} - ${t('locations.iconColor')}`}
+          resetDisabled={annotation?.iconColor === undefined}
+          onChange={(color) => setLocationIconColor(locationId, color)}
+          onReset={() => setLocationIconColor(locationId, undefined)}
+        />
+      </div>
+
       {annotation && (
         <Button
           type="button"
@@ -352,7 +396,9 @@ function HiddenByFiltersNote() {
 }
 
 function LocationView({ location }: { location: LoadedGameLocation }) {
-  useAnnotationsStore((s) => s.annotations[location.id]);
+  const annotation = useAnnotationsStore((s) =>
+    Object.hasOwn(s.annotations, location.id) ? s.annotations[location.id] : undefined,
+  );
   const hidden = useGameLocationsStore((s) => hiddenSelectionId(s) === location.id);
   const nomenclature = useSettingsStore((s) => s.nomenclature);
   const players = useMultiplayerStore((s) => s.players);
@@ -406,6 +452,7 @@ function LocationView({ location }: { location: LoadedGameLocation }) {
                 category={location.category}
                 sourceType={location.sourceType}
                 size={16}
+                colorOverride={annotation?.iconColor}
               />
               {categoryLabel}
             </span>

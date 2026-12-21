@@ -241,6 +241,7 @@ const LocationRow = memo(function LocationRow({
           sourceType={location.sourceType}
           size={16}
           className="shrink-0 text-ochre"
+          colorOverride={annotation?.iconColor}
         />
         <span className="grid min-w-0 flex-1">
           <span className="truncate text-sm leading-tight text-sand">{name}</span>

@@ -16,6 +16,7 @@ import { useI18n, type MessageKey } from '@/i18n';
 import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
 import { FONT_CATALOG, fontStackFor, isKnownFontId } from '@/themes/fontCatalog';
 import {
+  DEFAULT_CITY_LABEL_COLOR,
   DEFAULT_MARKER_LABELS,
   DEFAULT_STATUS_COLORS,
   MAX_DIMMED_OPACITY,
@@ -51,6 +52,25 @@ function Section({
       </div>
       {children}
     </section>
+  );
+}
+
+function CityLabelColorField() {
+  const color = useSettingsStore((s) => s.cityLabelColor);
+  const setColor = useSettingsStore((s) => s.setCityLabelColor);
+  const resetColor = useSettingsStore((s) => s.resetCityLabelColor);
+  const { t } = useI18n();
+  const uid = useId();
+  return (
+    <ColorField
+      id={uid}
+      label={t('settings.labels.cityColor')}
+      value={color}
+      resetLabel={`${t('app.reset')} - ${t('settings.labels.cityColor')}`}
+      resetDisabled={color === DEFAULT_CITY_LABEL_COLOR}
+      onChange={setColor}
+      onReset={resetColor}
+    />
   );
 }
 
@@ -249,6 +269,7 @@ export function LabelsPanel() {
   return (
     <div className="grid gap-6">
       <MarkerLabelsSection />
+      <CityLabelColorField />
       <ColorsSection />
       <DimmedSection />
     </div>

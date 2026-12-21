@@ -226,6 +226,10 @@ export const frFR = {
   'locations.ownerFaction': 'Faction (serveur)',
   'locations.playersHere': 'Joueurs présents',
   'locations.ownerNone': 'Aucun',
+  'locations.labelColor': 'Couleur du nom sur la carte',
+  'locations.iconColor': "Couleur de l'icône sur la carte",
+  'locations.showLabel': 'Afficher le nom sur la carte',
+  'locations.category.nest': 'Nids / Repaires',
 
   'markers.field.ownerPlayer': 'Joueur propriétaire',
   'markers.field.ownerFaction': 'Faction',
@@ -499,6 +503,19 @@ export const frFR = {
   'settings.icons.desc':
     "Change le style des icônes des lieux du jeu et des marqueurs sans modifier vos données ni votre thème.",
   'settings.icons.count': { one: '{count} lot disponible', other: '{count} lots disponibles' },
+  'settings.icons.perCategoryTitle': 'Icône par catégorie',
+  'settings.icons.perCategoryDesc':
+    'Choisissez librement une icône différente pour chaque catégorie de lieu, indépendamment du lot principal.',
+  'settings.icons.useActivePack': 'Lot actif',
+  'settings.icons.resetCategories': 'Tout rétablir',
+  'settings.icons.createPackBtn': "Créer mon pack d'icônes",
+  'settings.icons.packCreatorTitle': "Pack d'icônes personnalisé",
+  'settings.icons.packName': 'Nom du pack',
+  'settings.icons.packNamePlaceholder': 'Mon pack Kenshi',
+  'settings.icons.deletePack': 'Supprimer ce pack',
+  'settings.icons.baseColor': 'Couleur par défaut',
+  'settings.icons.originalColor': "Couleur d'origine",
+  'settings.labels.cityColor': 'Couleur par défaut des noms de villes',
 
   'settings.shortcuts.heading': 'Raccourcis clavier',
   'settings.shortcuts.desc':
