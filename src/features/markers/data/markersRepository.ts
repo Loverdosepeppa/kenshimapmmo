@@ -1,5 +1,5 @@
 import { parseStoredMarker, sameMarker, type UserMarker } from '../model/marker';
-import type { UserMarkersDb } from './db';
+import { onDatabaseDeleted, type UserMarkersDb } from './db';
 
 export type LoadResult = {
   markers: UserMarker[];
@@ -103,15 +103,7 @@ export function createMarkersRepository(db: UserMarkersDb) {
     },
 
     onReset(listener: () => void): () => void {
-      const onVersionChange = (event: IDBVersionChangeEvent) => {
-        db.close({ disableAutoOpen: false });
-        if (!event.newVersion) listener();
-        return false;
-      };
-      db.on('versionchange', onVersionChange);
-      return () => {
-        db.on('versionchange').unsubscribe(onVersionChange);
-      };
+      return onDatabaseDeleted(db, listener);
     },
   };
 }

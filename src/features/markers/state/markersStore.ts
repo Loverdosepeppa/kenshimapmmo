@@ -91,6 +91,7 @@ type MarkersActions = {
   addCustomFilter(name: string): boolean;
   removeCustomFilter(name: string): void;
   hydrateCustomFilters(names: readonly string[]): void;
+  replaceCustomFilters(names: readonly string[]): void;
   hydrate(markers: UserMarker[]): void;
 };
 
@@ -489,6 +490,12 @@ export const useMarkersStore = create<MarkersStore>()((set, get) => ({
     set((s) => {
       const merged = mergeFilterNames(s.customFilters, names);
       return sameTags(merged, s.customFilters) ? s : { customFilters: merged };
+    }),
+
+  replaceCustomFilters: (names) =>
+    set((s) => {
+      const next = mergeFilterNames(names);
+      return sameTags(next, s.customFilters) ? s : { customFilters: next };
     }),
 
   hydrate: (list) => set((s) => ({ markers: { ...toRecord(list), ...s.markers }, hydrated: true })),

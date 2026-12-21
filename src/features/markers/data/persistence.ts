@@ -1,48 +1,25 @@
-import { create } from 'zustand';
 import { markerById, type UserMarker } from '../model/marker';
 import { useMarkersStore } from '../state/markersStore';
 import { useConflictStore } from './conflictStore';
 import { startCustomFiltersSync, type CustomFiltersRepository } from './customFiltersRepository';
 import type { UserMarkersDb } from './db';
 import type { ExpectedRows, LoadResult, MarkersRepository, WriteResult } from './markersRepository';
+import {
+  errorDetail,
+  patchStatus,
+  resetStatus,
+  useSaveStatusStore,
+  type SaveStatus,
+} from './saveStatus';
 import { rebaseOnRemote, toRecord, type ConflictChoice, type SyncConflict } from './syncMarkers';
 import type { TabChannel } from './tabSync';
 
-export type SaveStatus = {
-  state: 'idle' | 'saving' | 'saved' | 'error' | 'conflict';
-  message?: string;
-  summary?: string;
-  notice?: string;
-  rejectedCount: number;
-  rejectedReasons?: string[];
-};
+export { useSaveStatus, useSaveStatusStore, type SaveStatus } from './saveStatus';
 
 const DEFAULT_DEBOUNCE_MS = 400;
 const UNAVAILABLE_MESSAGE = 'Sauvegarde locale indisponible';
 const UNAVAILABLE_SUMMARY = 'base locale indisponible';
 const UNSAVED_SUMMARY = 'modifications non enregistrées';
-
-type StatusStore = { status: SaveStatus };
-
-export const useSaveStatusStore = create<StatusStore>()(() => ({
-  status: { state: 'idle', rejectedCount: 0 },
-}));
-
-export const useSaveStatus = (): SaveStatus => useSaveStatusStore((s) => s.status);
-
-function patchStatus(patch: Partial<SaveStatus>): void {
-  useSaveStatusStore.setState((s) => {
-    const next: SaveStatus = { ...s.status, ...patch };
-    if (patch.state !== undefined && !('message' in patch)) delete next.message;
-    if (patch.state !== undefined && !('summary' in patch)) delete next.summary;
-    return { status: next };
-  });
-}
-
-function errorDetail(error: unknown): string {
-  if (error instanceof Error && error.message) return error.message;
-  return 'erreur inconnue';
-}
 
 function writeErrorMessage(error: unknown): string {
   return `Écriture locale impossible (${errorDetail(error)}). Vos marqueurs restent en mémoire ; nouvel essai à la prochaine modification.`;
@@ -144,7 +121,7 @@ export async function startPersistence(
   const debounceMs = opts.debounceMs ?? DEFAULT_DEBOUNCE_MS;
   const channel = opts.channel ?? null;
   active?.stop();
-  useSaveStatusStore.setState({ status: { state: 'idle', rejectedCount: 0 } });
+  resetStatus();
   useConflictStore.getState().clear();
 
   const tokenAtStart = useMarkersStore.getState().replaceToken;
@@ -539,7 +516,9 @@ export async function startPersistence(
   window.addEventListener('beforeunload', onBeforeUnload);
   document.addEventListener('visibilitychange', onVisibilityChange);
 
-  const stopCustomFilters = opts.customFilters ? startCustomFiltersSync(opts.customFilters) : null;
+  const customFiltersSync = opts.customFilters
+    ? startCustomFiltersSync(opts.customFilters, channel)
+    : null;
 
   const controller: Controller = {
     flush,
@@ -550,7 +529,7 @@ export async function startPersistence(
       unsubscribe();
       offReset();
       offChannel?.();
-      stopCustomFilters?.();
+      customFiltersSync?.stop();
       channel?.close();
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('beforeunload', onBeforeUnload);

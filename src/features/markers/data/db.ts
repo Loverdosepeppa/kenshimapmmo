@@ -67,3 +67,26 @@ export class UserMarkersDb extends Dexie {
 export function openUserMarkersDb(name: string = USER_DB_NAME): UserMarkersDb {
   return new UserMarkersDb(name);
 }
+
+const deletionListeners = new WeakMap<UserMarkersDb, Set<() => void>>();
+
+// Un seul abonné Dexie par base : renvoyer false (pour éviter la fermeture par défaut) arrête la
+// chaîne, les abonnés suivants ne seraient jamais appelés.
+export function onDatabaseDeleted(db: UserMarkersDb, listener: () => void): () => void {
+  let listeners = deletionListeners.get(db);
+  if (!listeners) {
+    const registered = new Set<() => void>();
+    listeners = registered;
+    deletionListeners.set(db, registered);
+    db.on('versionchange', (event: IDBVersionChangeEvent) => {
+      db.close({ disableAutoOpen: false });
+      if (!event.newVersion) for (const notify of [...registered]) notify();
+      return false;
+    });
+  }
+  const own = listeners;
+  own.add(listener);
+  return () => {
+    own.delete(listener);
+  };
+}

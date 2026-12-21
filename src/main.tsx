@@ -23,6 +23,7 @@ import {
 import { openTabChannel } from '@/features/markers/data/tabSync';
 import { startLocationFiltersPersistence } from '@/features/game-locations/state/sessionFilters';
 import { useMarkersStore } from '@/features/markers/state/markersStore';
+import { startDraftUnloadGuard } from '@/features/markers/ui/draftUnloadGuard';
 import { startMarkerFiltersPersistence } from '@/features/markers/state/sessionFilters';
 import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
 
@@ -55,10 +56,13 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 );
 
+startDraftUnloadGuard();
+
 try {
   const db = openUserMarkersDb();
-  startAnnotationsPersistence(db);
-  startMultiplayerPersistence(db);
+  const secondaryChannel = openTabChannel(`${USER_DB_NAME}:sync`);
+  startAnnotationsPersistence(db, { channel: secondaryChannel });
+  startMultiplayerPersistence(db, { channel: secondaryChannel });
   void startPersistence(createMarkersRepository(db), {
     syncWriter: createIdbSyncWriter(db),
     channel: openTabChannel(`${USER_DB_NAME}:sync`),

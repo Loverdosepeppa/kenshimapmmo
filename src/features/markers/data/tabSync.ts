@@ -1,6 +1,8 @@
+export type TabTopic = 'markers' | 'annotations' | 'multiplayer' | 'customFilters';
+
 export type TabChannel = {
-  notify(): void;
-  subscribe(listener: () => void): () => void;
+  notify(topic?: TabTopic): void;
+  subscribe(listener: () => void, topic?: TabTopic): () => void;
   close(): void;
 };
 
@@ -9,16 +11,21 @@ type ChannelLike = Pick<BroadcastChannel, 'postMessage' | 'close'> & {
   removeEventListener(type: 'message', listener: (event: MessageEvent) => void): void;
 };
 
-const MESSAGE_KIND = 'markers-changed';
+const MESSAGE_KINDS: Readonly<Record<TabTopic, string>> = {
+  markers: 'markers-changed',
+  annotations: 'annotations-changed',
+  multiplayer: 'multiplayer-changed',
+  customFilters: 'custom-filters-changed',
+};
 
 function defaultFactory(name: string): ChannelLike | null {
   return typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(name);
 }
 
-function isChange(data: unknown, own: string): boolean {
+function isChange(data: unknown, own: string, topic: TabTopic): boolean {
   if (typeof data !== 'object' || data === null) return false;
   const message = data as { kind?: unknown; from?: unknown };
-  return message.kind === MESSAGE_KIND && message.from !== own;
+  return message.kind === MESSAGE_KINDS[topic] && message.from !== own;
 }
 
 export function openTabChannel(
@@ -34,23 +41,26 @@ export function openTabChannel(
   if (!channel) return null;
   const open = channel;
   const tabId = crypto.randomUUID();
+  let closed = false;
 
   return {
-    notify() {
+    notify(topic = 'markers') {
       try {
-        open.postMessage({ kind: MESSAGE_KIND, from: tabId });
+        open.postMessage({ kind: MESSAGE_KINDS[topic], from: tabId });
       } catch {
         // Canal fermé : les autres onglets rattraperont à leur prochain contrôle.
       }
     },
-    subscribe(listener) {
+    subscribe(listener, topic = 'markers') {
       const onMessage = (event: MessageEvent) => {
-        if (isChange(event.data, tabId)) listener();
+        if (isChange(event.data, tabId, topic)) listener();
       };
       open.addEventListener('message', onMessage);
       return () => open.removeEventListener('message', onMessage);
     },
     close() {
+      if (closed) return;
+      closed = true;
       open.close();
     },
   };

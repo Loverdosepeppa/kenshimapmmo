@@ -1,6 +1,12 @@
 import { z } from 'zod';
 import type { UserMarkersDb } from '@/features/markers/data/db';
 import {
+  startSecondaryPersistence,
+  type SecondaryHandle,
+} from '@/features/markers/data/secondaryPersistence';
+import type { TabChannel } from '@/features/markers/data/tabSync';
+import { mergeMaps } from '@/lib/threeWayMerge';
+import {
   MAX_BACKUP_NAME_LENGTH,
   localBackupSchema,
   summarizeBackup,
@@ -8,7 +14,7 @@ import {
   type ServerFaction,
   type ServerPlayer,
 } from '../model/multiplayer';
-import { useMultiplayerStore } from '../state/multiplayerStore';
+import { parseMultiplayerRows, useMultiplayerStore } from '../state/multiplayerStore';
 
 export type BackupSnapshot = {
   markers: unknown[];
@@ -94,6 +100,12 @@ type Snapshot = {
   backups: Map<string, LocalBackup>;
 };
 
+const emptySnapshot = (): Snapshot => ({
+  players: new Map(),
+  factions: new Map(),
+  backups: new Map(),
+});
+
 function currentSnapshot(): Snapshot {
   const { players, factions, backups } = useMultiplayerStore.getState();
   return {
@@ -109,16 +121,71 @@ function diff<T>(persisted: ReadonlyMap<string, T>, current: ReadonlyMap<string,
   return { puts, deletes };
 }
 
-export function startMultiplayerPersistence(db: UserMarkersDb): () => void {
-  let stopped = false;
-  let ready = false;
-  let persisted: Snapshot = { players: new Map(), factions: new Map(), backups: new Map() };
-  let queue: Promise<void> = Promise.resolve();
+const sameRef = <T>(a: T | undefined, b: T | undefined) => a === b;
 
-  const save = () => {
-    queue = queue
-      .then(async () => {
-        if (stopped) return;
+async function readRows(db: UserMarkersDb) {
+  return Promise.all([db.players.toArray(), db.factions.toArray(), db.backups.toArray()]);
+}
+
+export function startMultiplayerPersistence(
+  db: UserMarkersDb,
+  opts: { channel?: TabChannel | null } = {},
+): SecondaryHandle {
+  let persisted: Snapshot = emptySnapshot();
+
+  return startSecondaryPersistence(
+    db,
+    {
+      store: 'multiplayer',
+      label: 'les joueurs, factions et sauvegardes',
+      tables: ['players', 'factions', 'backups'],
+
+      async load() {
+        const [players, factions, backups] = await readRows(db);
+        const before = currentSnapshot();
+        useMultiplayerStore.getState().hydrateMultiplayer(players, factions, backups);
+        const rows = {
+          players: new Set(players.map((row) => row.id)),
+          factions: new Set(factions.map((row) => row.id)),
+          backups: new Set(backups.map((row) => row.id)),
+        };
+        const loaded = currentSnapshot();
+        persisted = {
+          players: new Map(
+            [...loaded.players].filter(([id]) => rows.players.has(id) && !before.players.has(id)),
+          ),
+          factions: new Map(
+            [...loaded.factions].filter(
+              ([id]) => rows.factions.has(id) && !before.factions.has(id),
+            ),
+          ),
+          backups: new Map(
+            [...loaded.backups].filter(([id]) => rows.backups.has(id) && !before.backups.has(id)),
+          ),
+        };
+      },
+
+      async reload() {
+        const rows = await readRows(db);
+        const parsed = parseMultiplayerRows(...rows);
+        const remote: Snapshot = {
+          players: new Map(Object.entries(parsed.players)),
+          factions: new Map(Object.entries(parsed.factions)),
+          backups: byId(parsed.backups),
+        };
+        const local = currentSnapshot();
+        const players = mergeMaps(persisted.players, local.players, remote.players, sameRef);
+        const factions = mergeMaps(persisted.factions, local.factions, remote.factions, sameRef);
+        const backups = mergeMaps(persisted.backups, local.backups, remote.backups, sameRef);
+        persisted = remote;
+        useMultiplayerStore
+          .getState()
+          .applyRemote(Object.fromEntries(players), Object.fromEntries(factions), [
+            ...backups.values(),
+          ]);
+      },
+
+      plan() {
         const current = currentSnapshot();
         const players = diff(persisted.players, current.players);
         const factions = diff(persisted.factions, current.factions);
@@ -126,62 +193,35 @@ export function startMultiplayerPersistence(db: UserMarkersDb): () => void {
         const changed = [players, factions, backups].some(
           (d) => d.puts.length > 0 || d.deletes.length > 0,
         );
-        if (!changed) return;
-        await db.transaction('rw', db.players, db.factions, db.backups, async () => {
-          if (players.deletes.length > 0) await db.players.bulkDelete(players.deletes);
-          if (players.puts.length > 0) await db.players.bulkPut(players.puts);
-          if (factions.deletes.length > 0) await db.factions.bulkDelete(factions.deletes);
-          if (factions.puts.length > 0) await db.factions.bulkPut(factions.puts);
-          if (backups.deletes.length > 0) await db.backups.bulkDelete(backups.deletes);
-          if (backups.puts.length > 0) await db.backups.bulkPut(backups.puts);
+        if (!changed) return null;
+        return {
+          writes: [
+            { table: 'players', ...players },
+            { table: 'factions', ...factions },
+            { table: 'backups', ...backups },
+          ],
+          commit() {
+            persisted = current;
+          },
+        };
+      },
+
+      invalidate() {
+        persisted = emptySnapshot();
+      },
+
+      subscribe(onChange) {
+        return useMultiplayerStore.subscribe((state, previous) => {
+          if (
+            state.players !== previous.players ||
+            state.factions !== previous.factions ||
+            state.backups !== previous.backups
+          ) {
+            onChange();
+          }
         });
-        persisted = current;
-      })
-      .catch(() => undefined);
-  };
-
-  const unsubscribe = useMultiplayerStore.subscribe((state, previous) => {
-    if (!ready) return;
-    if (
-      state.players !== previous.players ||
-      state.factions !== previous.factions ||
-      state.backups !== previous.backups
-    ) {
-      save();
-    }
-  });
-
-  Promise.all([db.players.toArray(), db.factions.toArray(), db.backups.toArray()])
-    .then(([players, factions, backups]) => {
-      if (stopped) return;
-      const before = currentSnapshot();
-      useMultiplayerStore.getState().hydrateMultiplayer(players, factions, backups);
-      const rows = {
-        players: new Set(players.map((row) => row.id)),
-        factions: new Set(factions.map((row) => row.id)),
-        backups: new Set(backups.map((row) => row.id)),
-      };
-      const loaded = currentSnapshot();
-      persisted = {
-        players: new Map(
-          [...loaded.players].filter(([id]) => rows.players.has(id) && !before.players.has(id)),
-        ),
-        factions: new Map(
-          [...loaded.factions].filter(([id]) => rows.factions.has(id) && !before.factions.has(id)),
-        ),
-        backups: new Map(
-          [...loaded.backups].filter(([id]) => rows.backups.has(id) && !before.backups.has(id)),
-        ),
-      };
-      ready = true;
-      save();
-    })
-    .catch(() => {
-      ready = false;
-    });
-
-  return () => {
-    stopped = true;
-    unsubscribe();
-  };
+      },
+    },
+    opts,
+  );
 }

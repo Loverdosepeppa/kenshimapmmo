@@ -46,6 +46,7 @@ type AnnotationsActions = {
   hydrateFromDb(customStatuses: readonly unknown[], annotations: readonly unknown[]): void;
   mergeFromImport(customStatuses: readonly unknown[], annotations: readonly unknown[]): void;
   replaceFromImport(customStatuses: readonly unknown[], annotations: readonly unknown[]): void;
+  applyRemote(customStatuses: string[], annotations: AnnotationsRecord): void;
 };
 
 export type AnnotationsStore = AnnotationsState & AnnotationsActions;
@@ -395,4 +396,12 @@ export const useAnnotationsStore = create<AnnotationsStore>()((set, get) => ({
       annotations: record,
     });
   },
+
+  applyRemote: (customStatuses, annotations) =>
+    set((s) => ({
+      customStatuses: sameList(customStatuses, s.customStatuses)
+        ? s.customStatuses
+        : customStatuses,
+      annotations,
+    })),
 }));

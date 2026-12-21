@@ -83,6 +83,11 @@ type MultiplayerActions = {
   ): void;
   mergeFromImport(players: readonly unknown[], factions: readonly unknown[]): void;
   replaceFromImport(players: readonly unknown[], factions: readonly unknown[]): void;
+  applyRemote(
+    players: PlayerRecord,
+    factions: FactionRecord,
+    backups: readonly LocalBackup[],
+  ): void;
   setBackups(backups: readonly unknown[]): void;
   addBackupEntry(backup: LocalBackup): boolean;
   removeBackupEntry(id: string): boolean;
@@ -127,6 +132,18 @@ function parseBackups(list: readonly unknown[]): LocalBackup[] {
     if (result.success) byId.set(result.data.id, result.data);
   }
   return sortBackups([...byId.values()]).slice(0, MAX_BACKUPS);
+}
+
+export function parseMultiplayerRows(
+  players: readonly unknown[],
+  factions: readonly unknown[],
+  backups: readonly unknown[],
+): { players: PlayerRecord; factions: FactionRecord; backups: LocalBackup[] } {
+  return {
+    players: parseRecord(players, parsePlayer, MAX_PLAYERS),
+    factions: parseRecord(factions, parseFaction, MAX_FACTIONS),
+    backups: parseBackups(backups),
+  };
 }
 
 function detachMissingFactions(players: PlayerRecord, factions: FactionRecord): PlayerRecord {
@@ -414,6 +431,12 @@ export const useMultiplayerStore = create<MultiplayerStore>()((set, get) => ({
         parseRecord(factions, parseFaction, MAX_FACTIONS),
       ),
     ),
+
+  applyRemote: (players, factions, backups) =>
+    set((s) => ({
+      ...withRecords(s, players, factions),
+      backups: sortBackups([...backups]).slice(0, MAX_BACKUPS),
+    })),
 
   setBackups: (backups) => set({ backups: parseBackups(backups) }),
 

@@ -1,56 +1,77 @@
 import { normalizeText } from '@/lib/normalizeText';
+import { mergeLists } from '@/lib/threeWayMerge';
 import { mergeFilterNames } from '../model/customFilters';
+import { sameTags } from '../model/marker';
 import { useMarkersStore } from '../state/markersStore';
 import type { UserMarkersDb } from './db';
+import { startSecondaryPersistence, type SecondaryHandle } from './secondaryPersistence';
+import type { TabChannel } from './tabSync';
 
 export type CustomFiltersRepository = ReturnType<typeof createCustomFiltersRepository>;
 
+function filterRows(names: readonly string[]) {
+  return mergeFilterNames(names).map((name) => ({ id: normalizeText(name), name }));
+}
+
 export function createCustomFiltersRepository(db: UserMarkersDb) {
   return {
+    db,
+
     async loadAll(): Promise<string[]> {
       const rows = await db.customFilters.toArray();
       return mergeFilterNames(rows.map((row) => row.name));
     },
-
-    async saveAll(names: readonly string[]): Promise<void> {
-      const rows = mergeFilterNames(names).map((name) => ({ id: normalizeText(name), name }));
-      await db.transaction('rw', db.customFilters, async () => {
-        await db.customFilters.clear();
-        await db.customFilters.bulkPut(rows);
-      });
-    },
   };
 }
 
-export function startCustomFiltersSync(repo: CustomFiltersRepository): () => void {
-  let stopped = false;
-  let ready = false;
-  let queue: Promise<void> = Promise.resolve();
+export function startCustomFiltersSync(
+  repo: CustomFiltersRepository,
+  channel: TabChannel | null = null,
+): SecondaryHandle {
+  let persisted: readonly string[] = [];
 
-  const save = () => {
-    const names = useMarkersStore.getState().customFilters;
-    queue = queue.then(() => repo.saveAll(names)).catch(() => undefined);
-  };
+  return startSecondaryPersistence(
+    repo.db,
+    {
+      store: 'customFilters',
+      label: 'les filtres personnalisés',
+      tables: ['customFilters'],
 
-  const unsubscribe = useMarkersStore.subscribe((state, previous) => {
-    if (ready && state.customFilters !== previous.customFilters) save();
-  });
+      async load() {
+        const names = await repo.loadAll();
+        useMarkersStore.getState().hydrateCustomFilters(names);
+        persisted = names;
+      },
 
-  repo
-    .loadAll()
-    .then((names) => {
-      if (stopped) return;
-      const addedBeforeLoad = useMarkersStore.getState().customFilters.length > 0;
-      useMarkersStore.getState().hydrateCustomFilters(names);
-      if (addedBeforeLoad) save();
-    })
-    .catch(() => undefined)
-    .finally(() => {
-      ready = true;
-    });
+      async reload() {
+        const remote = await repo.loadAll();
+        const local = useMarkersStore.getState().customFilters;
+        const merged = mergeFilterNames(mergeLists(persisted, local, remote));
+        persisted = remote;
+        useMarkersStore.getState().replaceCustomFilters(merged);
+      },
 
-  return () => {
-    stopped = true;
-    unsubscribe();
-  };
+      plan() {
+        const names = useMarkersStore.getState().customFilters;
+        if (sameTags(names, persisted)) return null;
+        return {
+          writes: [{ table: 'customFilters', clear: true, puts: filterRows(names), deletes: [] }],
+          commit() {
+            persisted = names;
+          },
+        };
+      },
+
+      invalidate() {
+        persisted = [];
+      },
+
+      subscribe(onChange) {
+        return useMarkersStore.subscribe((state, previous) => {
+          if (state.customFilters !== previous.customFilters) onChange();
+        });
+      },
+    },
+    { channel },
+  );
 }
