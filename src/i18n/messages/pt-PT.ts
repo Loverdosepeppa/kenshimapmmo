@@ -445,6 +445,10 @@ export const ptPT: MessageCatalog = {
   'settings.theme.createBtn': 'Criar o meu tema',
   'settings.theme.creatorTitle': 'Tema personalizado',
   'settings.theme.creatorName': 'Nome do tema',
+  'settings.creator.limitReached':
+    'Limite de {max} elementos personalizados atingido: elimine um para criar outro.',
+  'settings.creator.saveFailed':
+    'Não foi possível guardar: verifique o nome e os valores introduzidos.',
   'settings.theme.creatorNamePlaceholder': 'A minha interface',
   'settings.theme.colorBg': 'Fundo principal',
   'settings.theme.colorPanel': 'Painéis',

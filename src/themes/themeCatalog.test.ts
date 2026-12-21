@@ -9,6 +9,7 @@ import {
   DEFAULT_THEME_ID,
   getThemeById,
   isKnownThemeId,
+  parseThemeCatalog,
   THEME_CATALOG,
   type CustomThemeInput,
 } from './themeCatalog';
@@ -173,6 +174,16 @@ describe('buildCustomThemeEntry', () => {
     );
   });
 
+  it.each([Number.NaN, Number.POSITIVE_INFINITY])(
+    "n'écrit jamais NaNpx ni une opacité invalide (%s)",
+    (value) => {
+      const theme = buildCustomThemeEntry({ ...CUSTOM, radiusPx: value, panelOpacity: value });
+      expect(theme.tokens['--radius']).toBe('4px');
+      expect(theme.tokens['--panel-opacity']).toBe('1');
+      expect(theme.tokens['--panel-backdrop-filter']).toBe('none');
+    },
+  );
+
   it("n'active le flou d'arrière-plan que sous 96 % d'opacité", () => {
     expect(
       buildCustomThemeEntry({ ...CUSTOM, panelOpacity: 0.95 }).tokens['--panel-backdrop-filter'],
@@ -220,7 +231,6 @@ describe('parseCustomTheme (validation des thèmes enregistrés)', () => {
     ['rayon NaN', { radiusPx: Number.NaN }],
     ['opacité trop faible', { panelOpacity: 0.64 }],
     ['opacité trop forte', { panelOpacity: 1.01 }],
-    ['police inconnue', { defaultFont: 'comic-sans' }],
     ['identifiant interdit', { id: '__proto__' }],
     ['identifiant interdit (constructor)', { id: 'constructor' }],
     ['identifiant vide', { id: '' }],
@@ -281,10 +291,25 @@ describe('recherche de thèmes', () => {
 describe('applyThemeToDocument', () => {
   function fakeDocument() {
     const setProperty = vi.fn();
-    const root = { dataset: {} as Record<string, string>, style: { setProperty } };
+    const removeProperty = vi.fn();
+    const root = { dataset: {} as Record<string, string>, style: { setProperty, removeProperty } };
     vi.stubGlobal('document', { documentElement: root });
-    return { root, setProperty };
+    return { root, setProperty, removeProperty };
   }
+
+  it('retire les jetons du thème précédent absents du nouveau thème (aucune fuite)', () => {
+    const { setProperty, removeProperty } = fakeDocument();
+    applyThemeToDocument('theme-2');
+    expect(setProperty).toHaveBeenCalledWith('--route-dash', expect.any(String));
+    removeProperty.mockClear();
+    applyThemeToDocument('custom-1', [CUSTOM]);
+    expect(removeProperty).toHaveBeenCalledWith('--route-dash');
+    const customTokens = Object.keys(buildCustomThemeEntry(CUSTOM).tokens);
+    for (const token of customTokens) expect(removeProperty).not.toHaveBeenCalledWith(token);
+    removeProperty.mockClear();
+    applyThemeToDocument('theme-2');
+    expect(removeProperty).not.toHaveBeenCalled();
+  });
 
   it('ne fait rien sans document', () => {
     expect(() => applyThemeToDocument('theme-0')).not.toThrow();
@@ -318,5 +343,26 @@ describe('applyThemeToDocument', () => {
     expect(root.dataset.theme).toBe(DEFAULT_THEME_ID);
     const mono = FONT_CATALOG.find((f) => f.id === 'jetbrains-mono')?.stack;
     expect(setProperty).toHaveBeenCalledWith(FONT_ZONE_CSS_VAR.headings, mono);
+  });
+});
+
+describe('parseThemeCatalog', () => {
+  it('écarte les entrées invalides et remplace une police inconnue par la police par défaut', () => {
+    const [first] = THEME_CATALOG;
+    const parsed = parseThemeCatalog([
+      { ...first, id: 'theme-x', defaultFont: 'police-disparue' },
+      { ...first, id: 'theme-y', swatches: ['#000000'] },
+      'pas un thème',
+    ]);
+    expect(parsed.map((t) => t.id)).toEqual(['theme-x']);
+    expect(parsed[0]?.defaultFont).toBe('figtree');
+  });
+});
+
+describe('polices disparues du catalogue', () => {
+  it('garde un thème personnalisé dont la police de base a disparu', () => {
+    const theme = parseCustomTheme({ ...CUSTOM, defaultFont: 'police-disparue' });
+    expect(theme?.id).toBe('custom-1');
+    expect(theme?.defaultFont).toBe('figtree');
   });
 });

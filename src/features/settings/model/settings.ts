@@ -19,6 +19,7 @@ import {
 import { DEFAULT_MAP_ID, isKnownMapId } from '@/map/mapCatalog';
 import { isForbiddenKey } from '@/lib/forbiddenKeys';
 import {
+  DEFAULT_FONT_ID,
   emptyFontOverrides,
   FONT_CATALOG,
   FONT_ZONES,
@@ -124,14 +125,14 @@ export const customThemeSchema = z.object({
   ruleStrong: hexColorSchema,
   radiusPx: z.number().min(0).max(12),
   panelOpacity: z.number().min(0.65).max(1),
-  defaultFont: fontIdSchema,
+  defaultFont: fontIdSchema.catch(DEFAULT_FONT_ID),
 });
 
 export const markerLabelDefaultsSchema = z.object({
   position: z.enum(['top', 'bottom', 'hidden']),
   size: z.number().int().min(MIN_LABEL_SIZE).max(MAX_LABEL_SIZE),
   color: hexColorSchema,
-  font: fontIdSchema.nullable(),
+  font: fontIdSchema.nullable().catch(null),
 });
 
 const colorMapSchema = z.record(z.string(), z.unknown());

@@ -502,6 +502,9 @@ export const ruRU: MessageCatalog = {
   'settings.theme.createBtn': 'Создать свою тему',
   'settings.theme.creatorTitle': 'Своя тема',
   'settings.theme.creatorName': 'Название темы',
+  'settings.creator.limitReached':
+    'Достигнут лимит в {max} пользовательских элементов: удалите один, чтобы создать новый.',
+  'settings.creator.saveFailed': 'Не удалось сохранить: проверьте название и введённые значения.',
   'settings.theme.creatorNamePlaceholder': 'Мой интерфейс',
   'settings.theme.colorBg': 'Основной фон',
   'settings.theme.colorPanel': 'Панели',

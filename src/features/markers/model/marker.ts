@@ -207,7 +207,7 @@ export const userMarkerSchema = z.preprocess(
       labelPosition: z.enum(['top', 'bottom', 'hidden']).optional(),
       labelSize: z.number().int().min(MIN_LABEL_SIZE).max(MAX_LABEL_SIZE).optional(),
       labelColor: markerLabelColorSchema.optional(),
-      labelFont: z.enum(FONT_IDS).optional(),
+      labelFont: z.enum(FONT_IDS).optional().catch(undefined),
       ownerPlayerIds: referenceIdsSchema,
       factionIds: referenceIdsSchema,
       createdAt: z.iso.datetime(),

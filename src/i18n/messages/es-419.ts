@@ -450,6 +450,9 @@ export const es419: MessageCatalog = {
   'settings.theme.createBtn': 'Crear mi tema',
   'settings.theme.creatorTitle': 'Tema personalizado',
   'settings.theme.creatorName': 'Nombre del tema',
+  'settings.creator.limitReached':
+    'Se alcanzó el límite de {max} elementos personalizados: elimina uno para crear otro.',
+  'settings.creator.saveFailed': 'No se pudo guardar: revisa el nombre y los valores ingresados.',
   'settings.theme.creatorNamePlaceholder': 'Mi interfaz',
   'settings.theme.colorBg': 'Fondo principal',
   'settings.theme.colorPanel': 'Paneles',

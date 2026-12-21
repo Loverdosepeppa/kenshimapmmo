@@ -1,6 +1,8 @@
+import { z } from 'zod';
 import rawCatalog from './catalog.json';
 import {
   DEFAULT_FONT_ID,
+  FONT_CATALOG,
   FONT_ZONE_CSS_VAR,
   FONT_ZONES,
   fontStackFor,
@@ -36,9 +38,30 @@ export interface CustomThemeInput {
   defaultFont: FontId;
 }
 
-export const THEME_CATALOG: readonly ThemeEntry[] = (
-  [...rawCatalog.themes] as unknown as ThemeEntry[]
-).sort((a, b) => a.sourceFolder - b.sourceFolder);
+const FONT_IDS = FONT_CATALOG.map((font) => font.id) as [FontId, ...FontId[]];
+
+const themeEntrySchema = z.object({
+  id: z.string().min(1),
+  sourceFolder: z.number(),
+  name: z.string(),
+  author: z.string().nullable(),
+  workshopId: z.string().nullable(),
+  swatches: z.tuple([z.string(), z.string(), z.string(), z.string()]),
+  selectionStyle: z.enum(['fill', 'rail']),
+  defaultFont: z.enum(FONT_IDS).catch(DEFAULT_FONT_ID),
+  tokens: z.record(z.string(), z.string()),
+});
+
+export function parseThemeCatalog(raw: readonly unknown[]): ThemeEntry[] {
+  const themes: ThemeEntry[] = [];
+  for (const entry of raw) {
+    const parsed = themeEntrySchema.safeParse(entry);
+    if (parsed.success) themes.push(parsed.data);
+  }
+  return themes.sort((a, b) => a.sourceFolder - b.sourceFolder);
+}
+
+export const THEME_CATALOG: readonly ThemeEntry[] = parseThemeCatalog(rawCatalog.themes);
 
 export const DEFAULT_THEME_ID = THEME_CATALOG[0]?.id ?? 'theme-0';
 
@@ -61,9 +84,17 @@ export function contrastRatio(hexA: string, hexB: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+const DEFAULT_CUSTOM_RADIUS_PX = 4;
+
+function clampFinite(value: number, min: number, max: number, fallback: number): number {
+  return Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
+}
+
 export function buildCustomThemeEntry(input: CustomThemeInput): ThemeEntry {
   const rustContrast = luminance(input.rust) > 0.35 ? '#111111' : '#f8f5ea';
-  const blur = input.panelOpacity < 0.96 ? 'blur(4px)' : 'none';
+  const radius = clampFinite(Math.round(input.radiusPx), 0, 12, DEFAULT_CUSTOM_RADIUS_PX);
+  const opacity = clampFinite(Number(input.panelOpacity.toFixed(2)), 0.65, 1, 1);
+  const blur = opacity < 0.96 ? 'blur(4px)' : 'none';
   return {
     id: input.id,
     sourceFolder: 900,
@@ -84,8 +115,8 @@ export function buildCustomThemeEntry(input: CustomThemeInput): ThemeEntry {
       '--rust-contrast': rustContrast,
       '--rule': input.ruleStrong,
       '--rule-strong': input.ruleStrong,
-      '--radius': `${Math.max(0, Math.min(12, Math.round(input.radiusPx)))}px`,
-      '--panel-opacity': String(Math.max(0.65, Math.min(1, Number(input.panelOpacity.toFixed(2))))),
+      '--radius': `${radius}px`,
+      '--panel-opacity': String(opacity),
       '--density': 'normal',
       '--panel-width': '288px',
       '--border-style': 'solid',
@@ -126,6 +157,8 @@ export function isKnownThemeId(
   return BUILTIN_MAP.has(id) || customThemes.some((c) => c.id === id);
 }
 
+let appliedTokens: ReadonlySet<string> = new Set();
+
 export function applyThemeToDocument(
   themeId: string,
   customThemes: readonly CustomThemeInput[] = [],
@@ -136,9 +169,15 @@ export function applyThemeToDocument(
   const root = document.documentElement;
   root.dataset.theme = theme.id;
   root.dataset.selectionStyle = theme.selectionStyle;
+  // Un jeton absent du nouveau thème reprend sa valeur de tokens.css au lieu de garder celle du précédent.
+  const tokens = new Set(Object.keys(theme.tokens));
+  for (const token of appliedTokens) {
+    if (!tokens.has(token)) root.style.removeProperty(token);
+  }
   for (const [token, value] of Object.entries(theme.tokens)) {
     root.style.setProperty(token, value);
   }
+  appliedTokens = tokens;
   const baseFont = theme.defaultFont ?? DEFAULT_FONT_ID;
   root.style.setProperty('--font-figtree', fontStackFor(baseFont));
   for (const zone of FONT_ZONES) {

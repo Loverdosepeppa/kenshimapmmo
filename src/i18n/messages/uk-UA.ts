@@ -500,6 +500,9 @@ export const ukUA: MessageCatalog = {
   'settings.theme.createBtn': 'Створити власну тему',
   'settings.theme.creatorTitle': 'Власна тема',
   'settings.theme.creatorName': 'Назва теми',
+  'settings.creator.limitReached':
+    'Досягнуто ліміту в {max} власних елементів: видаліть один, щоб створити новий.',
+  'settings.creator.saveFailed': 'Не вдалося зберегти: перевірте назву та введені значення.',
   'settings.theme.creatorNamePlaceholder': 'Мій інтерфейс',
   'settings.theme.colorBg': 'Основне тло',
   'settings.theme.colorPanel': 'Панелі',

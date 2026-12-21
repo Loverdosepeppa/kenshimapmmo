@@ -473,6 +473,9 @@ export const itIT: MessageCatalog = {
   'settings.theme.createBtn': 'Crea il mio tema',
   'settings.theme.creatorTitle': 'Tema personalizzato',
   'settings.theme.creatorName': 'Nome del tema',
+  'settings.creator.limitReached':
+    'Limite di {max} elementi personalizzati raggiunto: eliminane uno per crearne uno nuovo.',
+  'settings.creator.saveFailed': 'Impossibile salvare: controlla il nome e i valori inseriti.',
   'settings.theme.creatorNamePlaceholder': 'La mia interfaccia',
   'settings.theme.colorBg': 'Sfondo principale',
   'settings.theme.colorPanel': 'Pannelli',

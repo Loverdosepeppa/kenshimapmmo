@@ -471,6 +471,10 @@ export const frFR = {
   'settings.theme.createBtn': 'Créer mon thème',
   'settings.theme.creatorTitle': 'Thème personnalisé',
   'settings.theme.creatorName': 'Nom du thème',
+  'settings.creator.limitReached':
+    'Limite de {max} éléments personnalisés atteinte : supprimez-en un pour en créer un nouveau.',
+  'settings.creator.saveFailed':
+    'Enregistrement impossible : vérifiez le nom et les valeurs saisies.',
   'settings.theme.creatorNamePlaceholder': 'Mon interface',
   'settings.theme.colorBg': 'Fond principal',
   'settings.theme.colorPanel': 'Panneaux',

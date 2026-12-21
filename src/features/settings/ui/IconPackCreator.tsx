@@ -18,6 +18,8 @@ import {
   type CategoryIconSlot,
   type CustomIconPack,
 } from '@/icons/iconCatalog';
+import { createCustomId } from '@/lib/customId';
+import { MAX_CUSTOM_ICON_PACKS } from '../model/settings';
 import { useSettingsStore } from '../state/settingsStore';
 import { IconColorInput } from './IconColorInput';
 
@@ -36,6 +38,7 @@ export function IconPackCreator({ onDone }: { onDone(): void }) {
   const uid = useId();
   const [name, setName] = useState('');
   const [drafts, setDrafts] = useState(initialDrafts);
+  const atLimit = useSettingsStore((s) => s.customIconPacks.length >= MAX_CUSTOM_ICON_PACKS);
   const [failed, setFailed] = useState(false);
 
   const update = (slot: CategoryIconSlot, patch: Partial<SlotDraft>) => {
@@ -52,7 +55,7 @@ export function IconPackCreator({ onDone }: { onDone(): void }) {
         ...(draft.color !== undefined ? { color: draft.color } : {}),
       };
     }
-    const id = `custom-icons-${Date.now().toString(36)}`;
+    const id = createCustomId('custom-icons');
     const pack: CustomIconPack = {
       id,
       name: name.trim(),
@@ -87,12 +90,20 @@ export function IconPackCreator({ onDone }: { onDone(): void }) {
           placeholder={t('settings.icons.packNamePlaceholder')}
           autoComplete="off"
           aria-invalid={failed}
+          aria-describedby={failed ? `${uid}-error` : undefined}
           className="h-8 text-sm"
           onChange={(event) => {
             setName(event.target.value);
             setFailed(false);
           }}
         />
+        {failed && (
+          <p id={`${uid}-error`} role="alert" className="m-0 text-[13px] text-sand">
+            {atLimit
+              ? t('settings.creator.limitReached', { max: MAX_CUSTOM_ICON_PACKS })
+              : t('settings.creator.saveFailed')}
+          </p>
+        )}
       </div>
 
       <ul className="m-0 grid list-none gap-1.5 p-0">

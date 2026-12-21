@@ -13,6 +13,8 @@ import { Slider } from '@/components/ui/slider';
 import { useI18n, type MessageKey } from '@/i18n';
 import { FONT_CATALOG, isKnownFontId, type FontId } from '@/themes/fontCatalog';
 import { contrastRatio, type CustomThemeInput } from '@/themes/themeCatalog';
+import { createCustomId } from '@/lib/customId';
+import { MAX_CUSTOM_THEMES } from '../model/settings';
 import { useSettingsStore } from '../state/settingsStore';
 import { ColorField } from './ColorField';
 
@@ -48,10 +50,11 @@ export function ThemeCreator({ onDone }: { onDone(): void }) {
   const uid = useId();
   const [name, setName] = useState('');
   const [draft, setDraft] = useState(INITIAL_THEME);
+  const atLimit = useSettingsStore((s) => s.customThemes.length >= MAX_CUSTOM_THEMES);
   const [failed, setFailed] = useState(false);
 
   const save = () => {
-    const id = `custom-${Date.now().toString(36)}`;
+    const id = createCustomId('custom');
     if (!saveCustomTheme({ ...draft, id, name: name.trim() })) {
       setFailed(true);
       return;
@@ -80,12 +83,20 @@ export function ThemeCreator({ onDone }: { onDone(): void }) {
           placeholder={t('settings.theme.creatorNamePlaceholder')}
           autoComplete="off"
           aria-invalid={failed}
+          aria-describedby={failed ? `${uid}-error` : undefined}
           className="h-8 text-sm"
           onChange={(event) => {
             setName(event.target.value);
             setFailed(false);
           }}
         />
+        {failed && (
+          <p id={`${uid}-error`} role="alert" className="m-0 text-[13px] text-sand">
+            {atLimit
+              ? t('settings.creator.limitReached', { max: MAX_CUSTOM_THEMES })
+              : t('settings.creator.saveFailed')}
+          </p>
+        )}
       </div>
 
       <div className="grid gap-1.5 sm:grid-cols-2">
