@@ -10,6 +10,7 @@ import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { focusProgrammatically } from '@/lib/programmaticFocus';
 import { useRouteSelectionStore } from '@/lib/routeSelectionStore';
 import {
+  blocksGlobalShortcut,
   isImeComposing,
   isInsideModalDialog,
   isInsideSheetOrControl,
@@ -90,7 +91,7 @@ export function useGlobalShortcuts(onToggleRegistry: () => void) {
         }
       }
 
-      if (isInsideSheetOrControl(event.target)) return;
+      if (blocksGlobalShortcut(event.target, event.key)) return;
 
       const { bindings } = shortcuts;
 

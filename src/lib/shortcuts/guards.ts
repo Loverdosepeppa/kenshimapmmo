@@ -46,13 +46,46 @@ export function isInsideModalDialog(target: EventTarget | null): boolean {
   return Boolean(target.closest('[role="dialog"], [role="alertdialog"]'));
 }
 
-export function isInsideSheetOrControl(target: EventTarget | null): boolean {
-  if (!(target instanceof Element)) return false;
-  if (
+// Zones qui consomment elles-mêmes les touches (fiches, dialogues, listes, onglets, curseurs).
+const SHEET_OR_WIDGET = [
+  '[data-slot="marker-sheet"]',
+  '[data-slot="location-sheet"]',
+  '[role="dialog"]',
+  '[role="alertdialog"]',
+  '[role="listbox"]',
+  '[role="menu"]',
+  '[role="tab"]',
+  '[role="radio"]',
+  '[role="slider"]',
+].join(',');
+
+const ACTIVATABLE = ['button', 'a[href]', '[role="button"]', '[role="checkbox"]', 'summary'].join(
+  ',',
+);
+const ACTIVATION_KEYS = new Set(['Enter', ' ', 'Spacebar']);
+const ERASE_KEYS = new Set(['Delete', 'Backspace']);
+
+function isSheetTitle(target: Element): boolean {
+  return (
     target.hasAttribute('data-marker-sheet-title') ||
     target.hasAttribute('data-location-sheet-title')
-  ) {
-    return false;
-  }
+  );
+}
+
+export function isInsideSheetOrControl(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  if (isSheetTitle(target)) return false;
   return Boolean(target.closest(SHEET_OR_CONTROL));
+}
+
+/**
+ * Raccourcis globaux (M, /, B, Début, Maj+P.) : actifs aussi depuis un bouton de la barre d'outils,
+ * du zoom ou une pastille ; jamais Entrée/Espace sur un élément activable ni Suppr dans un formulaire.
+ */
+export function blocksGlobalShortcut(target: EventTarget | null, key: string): boolean {
+  if (!(target instanceof Element)) return false;
+  if (isSheetTitle(target)) return false;
+  if (target.closest(SHEET_OR_WIDGET)) return true;
+  if (ERASE_KEYS.has(key) && target.closest('form')) return true;
+  return ACTIVATION_KEYS.has(key) && Boolean(target.closest(ACTIVATABLE));
 }

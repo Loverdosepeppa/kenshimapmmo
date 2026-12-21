@@ -456,6 +456,38 @@ export function saveStoredIconPackId(iconPackId: string): void {
   writeRaw(SETTINGS_STORAGE_KEYS.icons, iconPackId);
 }
 
+/**
+ * Liaisons explicites de l'utilisateur d'abord, puis valeurs par défaut des actions non réglées :
+ * un nouveau raccourci par défaut ne retire jamais une touche choisie par l'utilisateur.
+ */
+export function resolveShortcutBindings(
+  stored: Readonly<Record<string, string | null>>,
+): ShortcutsConfig['bindings'] {
+  const defaults = defaultShortcutsConfig().bindings;
+  const bindings = { ...defaults };
+  const used = new Set<string>();
+  const pending: ShortcutActionId[] = [];
+  for (const action of SHORTCUT_ACTIONS) {
+    if (!Object.hasOwn(stored, action.id)) {
+      pending.push(action.id);
+      continue;
+    }
+    const value = stored[action.id];
+    if (typeof value === 'string' && isWhitelistedShortcut(value) && !used.has(value)) {
+      bindings[action.id] = value;
+      used.add(value);
+    } else {
+      bindings[action.id] = null;
+    }
+  }
+  for (const id of pending) {
+    const fallback = defaults[id];
+    if (fallback && !used.has(fallback)) used.add(fallback);
+    else bindings[id] = null;
+  }
+  return bindings;
+}
+
 export function loadStoredShortcuts(): ShortcutsConfig {
   const defaults = defaultShortcutsConfig();
   const raw = readRaw(SETTINGS_STORAGE_KEYS.shortcuts);
@@ -463,28 +495,10 @@ export function loadStoredShortcuts(): ShortcutsConfig {
   try {
     const parsed = shortcutsSchema.safeParse(JSON.parse(raw));
     if (!parsed.success) return defaults;
-    const bindings = { ...defaults.bindings };
-    const used = new Set<string>();
-    for (const action of SHORTCUT_ACTIONS) {
-      const value = parsed.data.bindings[action.id];
-      if (value === undefined) {
-        if (bindings[action.id] && !used.has(bindings[action.id]!)) {
-          used.add(bindings[action.id]!);
-        } else {
-          bindings[action.id] = null;
-        }
-        continue;
-      }
-      if (value === null) {
-        bindings[action.id] = null;
-      } else if (isWhitelistedShortcut(value) && !used.has(value)) {
-        bindings[action.id] = value;
-        used.add(value);
-      } else {
-        bindings[action.id] = null;
-      }
-    }
-    return { enabled: parsed.data.enabled, bindings };
+    return {
+      enabled: parsed.data.enabled,
+      bindings: resolveShortcutBindings(parsed.data.bindings),
+    };
   } catch {
     return defaults;
   }
