@@ -3,6 +3,8 @@
 @import './shadcn-tailwind.css';
 @import './tokens.css';
 
+@source not "../**/*.test.ts";
+
 @custom-variant dark (&:is(.dark *));
 
 @property --inv-scale {
