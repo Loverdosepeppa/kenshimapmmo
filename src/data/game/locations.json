@@ -1,0 +1,6295 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": [
+    {
+      "source": "mapping-resources",
+      "file": "locations.csv",
+      "sha256": "b9fc5740bcbb7d5de0918134e89aff92d190d9a24b3baca82df5f32eec044927",
+      "rows": 304
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc-1032-gamedata-base-339_1040",
+      "name": "Southern Hive",
+      "sourceName": "Southern Hive",
+      "stringId": "1032-gamedata.base",
+      "faction": {
+        "name": "Southern Hive",
+        "stringId": "56777-Dialogue.mod"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 33906.68,
+        "y": 1284.148,
+        "z": 103953.5
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1073-gamedata-base-613_-310",
+      "name": "Slave Farm",
+      "sourceName": "Slave Farm",
+      "stringId": "1073-gamedata.base",
+      "faction": {
+        "name": "Slave Traders",
+        "stringId": "1084-gamedata.base"
+      },
+      "sourceType": "TOWN_SLAVE_CAMP",
+      "category": "camp",
+      "world": {
+        "x": 61290.41,
+        "y": 1038.303,
+        "z": -31012.27
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1074-gamedata-base-480_-420",
+      "name": "Heng",
+      "sourceName": "Heng",
+      "stringId": "1074-gamedata.base",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 48029.59,
+        "y": 1503.591,
+        "z": -41953.01
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1075-gamedata-base--1171_-1190",
+      "name": "Ancient Tech Lab",
+      "sourceName": "Ancient Tech Lab",
+      "stringId": "1075-gamedata.base",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -117142.8,
+        "y": 722.7561,
+        "z": -118984.2
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1075-gamedata-base--1380_687",
+      "name": "Ancient Tech Lab",
+      "sourceName": "Ancient Tech Lab",
+      "stringId": "1075-gamedata.base",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -138031.4,
+        "y": 1088.027,
+        "z": 68742.87
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1076-gamedata-base-878_-1094",
+      "name": "Bark",
+      "sourceName": "Bark",
+      "stringId": "1076-gamedata.base",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 87804.17,
+        "y": 195.0306,
+        "z": -109400
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1078-gamedata-base-688_-715",
+      "name": "Heft",
+      "sourceName": "Heft",
+      "stringId": "1078-gamedata.base",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 68772.98,
+        "y": 1068.334,
+        "z": -71496.61
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1079-gamedata-base--625_163",
+      "name": "Squin",
+      "sourceName": "Squin",
+      "stringId": "1079-gamedata.base",
+      "faction": {
+        "name": "Shek Kingdom",
+        "stringId": "11624-Dialogue (10).mod"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -62461.04,
+        "y": 328.7791,
+        "z": 16346.8
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "verified",
+        "method": "Nom de zone peint sur la carte annotée + wiki (champ Biome)",
+        "evidence": "Wiki https://kenshi.fandom.com/wiki/Squin : champ Biome « Border Zone » ; « Squin is a Town in the Border Zone housed in a narrow canyon. » (ville de la Border Zone, dans un canyon étroit). Sur la carte annotée, « Border Zone » est peint au bord sud de la zone qui contient la croix (aucune bordure peinte entre la croix et ce nom ; bordures peintes à l'ouest, au nord et au sud, vue d'ensemble : docs/data/verification/loc-1079-gamedata-base--625_163-contexte.png). La vignette montre la croix dans un petit bassin rocheux entouré de routes peintes. Concordance au niveau de la région (nom peint éloigné de la croix de plusieurs milliers d'unités).",
+        "checkedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "loc-1080-gamedata-base--305_840",
+      "name": "Slave Markets",
+      "sourceName": "Slave Markets",
+      "stringId": "1080-gamedata.base",
+      "faction": {
+        "name": "Slave Traders",
+        "stringId": "1084-gamedata.base"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": -30521.79,
+        "y": 366.0964,
+        "z": 83964.13
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1081-gamedata-base--416_1002",
+      "name": "Manhunter Base",
+      "sourceName": "Manhunter Base",
+      "stringId": "1081-gamedata.base",
+      "faction": {
+        "name": "Manhunters",
+        "stringId": "54587-rebirth.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": -41625.13,
+        "y": 151.6774,
+        "z": 100239.1
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1082-gamedata-base-190_474",
+      "name": "Flats Lagoon",
+      "sourceName": "Flats Lagoon",
+      "stringId": "1082-gamedata.base",
+      "faction": {
+        "name": "Tech Hunters",
+        "stringId": "1233-gamedata.base"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 18961.91,
+        "y": 146.6764,
+        "z": 47372.78
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "verified",
+        "method": "Nom de zone et bordure de zone peints sur la carte annotée",
+        "evidence": "La carte annotée peint « Flat Lagoon » (sans « s ») le long du bord nord-ouest d'un bassin de lagune entouré d'une bordure de zone peinte (vue d'ensemble : docs/data/verification/loc-1082-gamedata-base-190_474-contexte.png). La croix tombe à l'intérieur de ce bassin, dans la partie lagunaire (eau peu profonde et bancs de sable sur la carte d'origine), à plusieurs milliers d'unités de la bordure de zone peinte la plus proche. Le wiki cite aussi « Flats Lagoon » comme repère de Mourn (https://kenshi.fandom.com/wiki/Mourn).",
+        "checkedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "loc-1200-gamedata-base-272_-423",
+      "name": "Tengu's Vault",
+      "sourceName": "Tengu's Vault",
+      "stringId": "1200-gamedata.base",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_PRISON",
+      "category": "military",
+      "world": {
+        "x": 27200.93,
+        "y": 1722.264,
+        "z": -42287.54
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1201-gamedata-base--436_401",
+      "name": "Mud Town",
+      "sourceName": "Mud Town",
+      "stringId": "1201-gamedata.base",
+      "faction": {
+        "name": "Swampers",
+        "stringId": "41162-Dialogue.mod"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -43560.6,
+        "y": 90.95686,
+        "z": 40055.36
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1220-gamedata-base-573_-1192",
+      "name": "Port North",
+      "sourceName": "Port North",
+      "stringId": "1220-gamedata.base",
+      "faction": {
+        "name": "Slave Traders",
+        "stringId": "1084-gamedata.base"
+      },
+      "sourceType": "TOWN_SLAVE_CAMP",
+      "category": "camp",
+      "world": {
+        "x": 57346.16,
+        "y": 103.0637,
+        "z": -119231.3
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1221-gamedata-base--1026_1388",
+      "name": "Abandoned Town",
+      "sourceName": "Abandoned Town",
+      "stringId": "1221-gamedata.base",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -102551.2,
+        "y": 141.2176,
+        "z": 138826.9
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1221-gamedata-base--1042_1110",
+      "name": "Abandoned Town",
+      "sourceName": "Abandoned Town",
+      "stringId": "1221-gamedata.base",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -104158.8,
+        "y": 106.2704,
+        "z": 111027.1
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1222-gamedata-base--252_-1036",
+      "name": "Fishing Village",
+      "sourceName": "Fishing Village",
+      "stringId": "1222-gamedata.base",
+      "faction": {
+        "name": "Deadcat",
+        "stringId": "513-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -25163.91,
+        "y": 333.4756,
+        "z": -103643.4
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1222-gamedata-base-1089_-23",
+      "name": "Fishing Village",
+      "sourceName": "Fishing Village",
+      "stringId": "1222-gamedata.base",
+      "faction": {
+        "name": "Deadcat",
+        "stringId": "513-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": 108907.9,
+        "y": 133.6228,
+        "z": -2322.655
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1224-gamedata-base--113_-1279",
+      "name": "Cannibal Village",
+      "sourceName": "Cannibal Village",
+      "stringId": "1224-gamedata.base",
+      "faction": {
+        "name": "Cannibals",
+        "stringId": "518-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -11320.92,
+        "y": 1136.107,
+        "z": -127874.2
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1224-gamedata-base--502_-1050",
+      "name": "Cannibal Village",
+      "sourceName": "Cannibal Village",
+      "stringId": "1224-gamedata.base",
+      "faction": {
+        "name": "Cannibals",
+        "stringId": "518-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -50239.02,
+        "y": 560.8756,
+        "z": -104966.2
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1224-gamedata-base--654_-994",
+      "name": "Cannibal Village",
+      "sourceName": "Cannibal Village",
+      "stringId": "1224-gamedata.base",
+      "faction": {
+        "name": "Cannibals",
+        "stringId": "518-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -65388.1,
+        "y": 1291.018,
+        "z": -99378.01
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1224-gamedata-base--719_-1076",
+      "name": "Cannibal Village",
+      "sourceName": "Cannibal Village",
+      "stringId": "1224-gamedata.base",
+      "faction": {
+        "name": "Cannibals",
+        "stringId": "518-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -71933.16,
+        "y": 1647.473,
+        "z": -107596.9
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1224-gamedata-base-7_-1217",
+      "name": "Cannibal Village",
+      "sourceName": "Cannibal Village",
+      "stringId": "1224-gamedata.base",
+      "faction": {
+        "name": "Cannibals",
+        "stringId": "518-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": 726.6581,
+        "y": 564.8012,
+        "z": -121712.1
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-12628-newwworld-mod--373_-436",
+      "name": "Blister Hill",
+      "sourceName": "Blister Hill",
+      "stringId": "12628-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -37262.41,
+        "y": 652.8847,
+        "z": -43586.98
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1364-gamedata-base--613_916",
+      "name": "Clownsteady",
+      "sourceName": "Clownsteady",
+      "stringId": "1364-gamedata.base",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -61297.91,
+        "y": 149.1782,
+        "z": 91649.81
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1365-gamedata-base--33_636",
+      "name": "Empty Ruin",
+      "sourceName": "Empty Ruin",
+      "stringId": "1365-gamedata.base",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -3305.815,
+        "y": 409.5002,
+        "z": 63612.42
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1365-gamedata-base--533_740",
+      "name": "Empty Ruin",
+      "sourceName": "Empty Ruin",
+      "stringId": "1365-gamedata.base",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -53269.34,
+        "y": 2.370392,
+        "z": 74019.79
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1365-gamedata-base--627_621",
+      "name": "Empty Ruin",
+      "sourceName": "Empty Ruin",
+      "stringId": "1365-gamedata.base",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -62721.67,
+        "y": 103.0301,
+        "z": 62082.67
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1366-gamedata-base--799_870",
+      "name": "Lab Ruin",
+      "sourceName": "Lab Ruin",
+      "stringId": "1366-gamedata.base",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -79871.98,
+        "y": 1781.094,
+        "z": 86963.48
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-14539-gamedata-base-803_829",
+      "name": "Skinhouse HQ",
+      "sourceName": "Skinhouse HQ",
+      "stringId": "14539-gamedata.base",
+      "faction": {
+        "name": "Skin Bandits",
+        "stringId": "63028-Dialogue.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 80315.69,
+        "y": 1128.148,
+        "z": 82932.79
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1532814-rebirth-mod-959_456",
+      "name": "Expedition 4",
+      "sourceName": "Expedition 4",
+      "stringId": "1532814-rebirth.mod",
+      "faction": {
+        "name": "Tech Hunters",
+        "stringId": "1233-gamedata.base"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 95909.95,
+        "y": 949.8821,
+        "z": 45649.2
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1532820-rebirth-mod--1126_-477",
+      "name": "Settled Nomad Village",
+      "sourceName": "Settled Nomad Village",
+      "stringId": "1532820-rebirth.mod",
+      "faction": {
+        "name": "Nomads",
+        "stringId": "42097-rebirth.mod"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -112609.6,
+        "y": 456.188,
+        "z": -47698.49
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1532821-rebirth-mod-569_348",
+      "name": "Free Settlement",
+      "sourceName": "Free Settlement",
+      "stringId": "1532821-rebirth.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 56863.87,
+        "y": 142.6299,
+        "z": 34771.08
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1532822-rebirth-mod-856_821",
+      "name": "Barrier Tower",
+      "sourceName": "Barrier Tower",
+      "stringId": "1532822-rebirth.mod",
+      "faction": {
+        "name": "Skeleton Legion",
+        "stringId": "57737-rebirth.mod"
+      },
+      "sourceType": "TOWN_MILITARY",
+      "category": "military",
+      "world": {
+        "x": 85585.48,
+        "y": 106.5074,
+        "z": 82066.1
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1532823-rebirth-mod-389_418",
+      "name": "Secret Drug Farm",
+      "sourceName": "Secret Drug Farm",
+      "stringId": "1532823-rebirth.mod",
+      "faction": {
+        "name": "Blackshifters",
+        "stringId": "48743-Dialogue.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 38856.96,
+        "y": 405.9524,
+        "z": 41831.06
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1532824-rebirth-mod-1055_1256",
+      "name": "Cat-Lon's Exile",
+      "sourceName": "Cat-Lon's Exile",
+      "stringId": "1532824-rebirth.mod",
+      "faction": {
+        "name": "Second Empire Exile",
+        "stringId": "1533874-rebirth.mod"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 105520.2,
+        "y": 3660.911,
+        "z": 125640.9
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1532834-rebirth-mod-944_942",
+      "name": "Ashland Dome I",
+      "sourceName": "Ashland Dome I",
+      "stringId": "1532834-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 94354.52,
+        "y": 2674.549,
+        "z": 94195.9
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1532835-rebirth-mod-1049_1177",
+      "name": "Ashland Dome Ruin",
+      "sourceName": "Ashland Dome Ruin",
+      "stringId": "1532835-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": 104935.7,
+        "y": 2728.338,
+        "z": 117664.5
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1532835-rebirth-mod-921_1174",
+      "name": "Ashland Dome Ruin",
+      "sourceName": "Ashland Dome Ruin",
+      "stringId": "1532835-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": 92081.22,
+        "y": 1669.813,
+        "z": 117371.2
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1533492-world-reactions-slavers-mod-647_-495",
+      "name": "South Stone Camp",
+      "sourceName": "South Stone Camp",
+      "stringId": "1533492-__world reactions Slavers.mod",
+      "faction": {
+        "name": "Slave Traders",
+        "stringId": "1084-gamedata.base"
+      },
+      "sourceType": "TOWN_SLAVE_CAMP",
+      "category": "camp",
+      "world": {
+        "x": 64741.51,
+        "y": 777.3124,
+        "z": -49500.38
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1533495-world-reactions-slavers-mod--534_1098",
+      "name": "Slave Farm South",
+      "sourceName": "Slave Farm South",
+      "stringId": "1533495-__world reactions Slavers.mod",
+      "faction": {
+        "name": "Slave Traders",
+        "stringId": "1084-gamedata.base"
+      },
+      "sourceType": "TOWN_SLAVE_CAMP",
+      "category": "camp",
+      "world": {
+        "x": -53378.51,
+        "y": 145.0538,
+        "z": 109777.3
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1533506-rebirth-mod-918_1071",
+      "name": "Ashland Dome II",
+      "sourceName": "Ashland Dome II",
+      "stringId": "1533506-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 91791.75,
+        "y": 506.3562,
+        "z": 107089.5
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1533507-rebirth-mod-1074_1130",
+      "name": "Ashland Dome IV",
+      "sourceName": "Ashland Dome IV",
+      "stringId": "1533507-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 107402.4,
+        "y": 767.3253,
+        "z": 113037.4
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1533962-se-world-states-mod-315_-1401",
+      "name": "Distant Hive Village",
+      "sourceName": "Distant Hive Village",
+      "stringId": "1533962-__SE world states.mod",
+      "faction": {
+        "name": "Western Hive",
+        "stringId": "18000-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": 31473.57,
+        "y": 162.2457,
+        "z": -140053
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1533962-se-world-states-mod-347_-1205",
+      "name": "Distant Hive Village",
+      "sourceName": "Distant Hive Village",
+      "stringId": "1533962-__SE world states.mod",
+      "faction": {
+        "name": "Western Hive",
+        "stringId": "18000-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": 34743.32,
+        "y": 1016.531,
+        "z": -120463.5
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-1785-gamedata-base-468_-854",
+      "name": "Stone Camp",
+      "sourceName": "Stone Camp",
+      "stringId": "1785-gamedata.base",
+      "faction": {
+        "name": "Slave Traders",
+        "stringId": "1084-gamedata.base"
+      },
+      "sourceType": "TOWN_SLAVE_CAMP",
+      "category": "camp",
+      "world": {
+        "x": 46783.83,
+        "y": 868.1389,
+        "z": -85386.34
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18021-newwworld-mod--334_-200",
+      "name": "Bad Teeth",
+      "sourceName": "Bad Teeth",
+      "stringId": "18021-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -33384.52,
+        "y": 341.7531,
+        "z": -19952.65
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18022-newwworld-mod--826_-376",
+      "name": "Mongrel",
+      "sourceName": "Mongrel",
+      "stringId": "18022-Newwworld.mod",
+      "faction": {
+        "name": "Mongrel",
+        "stringId": "18891-rebirth.mod"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -82558.88,
+        "y": 1542.027,
+        "z": -37630.14
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18024-newwworld-mod--182_-578",
+      "name": "Holy Farm",
+      "sourceName": "Holy Farm",
+      "stringId": "18024-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -18228.57,
+        "y": 2248.552,
+        "z": -57828.54
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18024-newwworld-mod--213_-432",
+      "name": "Holy Farm",
+      "sourceName": "Holy Farm",
+      "stringId": "18024-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -21255.08,
+        "y": 565.0159,
+        "z": -43238.88
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18024-newwworld-mod--244_-700",
+      "name": "Holy Farm",
+      "sourceName": "Holy Farm",
+      "stringId": "18024-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -24416.13,
+        "y": 1758.77,
+        "z": -69976.46
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18024-newwworld-mod--361_-303",
+      "name": "Holy Farm",
+      "sourceName": "Holy Farm",
+      "stringId": "18024-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -36079.91,
+        "y": 563.6385,
+        "z": -30346.54
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18024-newwworld-mod--440_-232",
+      "name": "Holy Farm",
+      "sourceName": "Holy Farm",
+      "stringId": "18024-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -44019.98,
+        "y": 244.3683,
+        "z": -23186.96
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18024-newwworld-mod--500_-314",
+      "name": "Holy Farm",
+      "sourceName": "Holy Farm",
+      "stringId": "18024-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -50047.62,
+        "y": 680.7083,
+        "z": -31390.19
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18919-newwworld-mod--510_29",
+      "name": "The Hub",
+      "sourceName": "The Hub",
+      "stringId": "18919-Newwworld.mod",
+      "faction": {
+        "name": "Holy Nation Outlaws",
+        "stringId": "42022-rebirth.mod"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -50978.8,
+        "y": 1533.152,
+        "z": 2932.477
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "verified",
+        "method": "Nom de zone peint sur la carte annotée + wiki (champ Biome)",
+        "evidence": "Wiki https://kenshi.fandom.com/wiki/The_Hub : champ Biome « Border Zone » ; « The Hub is a town of Holy Nation Outlaws located near the center of The Border Zone » (ville au centre de la Border Zone). Sur la carte annotée, « Border Zone » est peint au bord sud de la zone délimitée par des bordures peintes qui contient la croix, aucune bordure peinte entre les deux (vue d'ensemble : docs/data/verification/loc-18919-newwworld-mod--510_29-contexte.png). Concordance au niveau de la région.",
+        "checkedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "loc-18921-newwworld-mod--473_-556",
+      "name": "Rebirth",
+      "sourceName": "Rebirth",
+      "stringId": "18921-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_SLAVE_CAMP",
+      "category": "camp",
+      "world": {
+        "x": -47333.92,
+        "y": 724.0715,
+        "z": -55622.52
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18923-newwworld-mod--523_-393",
+      "name": "Holy Military Base",
+      "sourceName": "Holy Military Base",
+      "stringId": "18923-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_MILITARY",
+      "category": "military",
+      "world": {
+        "x": -52347.2,
+        "y": 1036.117,
+        "z": -39279.11
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18923-newwworld-mod--620_-286",
+      "name": "Holy Military Base",
+      "sourceName": "Holy Military Base",
+      "stringId": "18923-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_MILITARY",
+      "category": "military",
+      "world": {
+        "x": -62019.32,
+        "y": 1177.681,
+        "z": -28584
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18925-newwworld-mod--560_-132",
+      "name": "Stack",
+      "sourceName": "Stack",
+      "stringId": "18925-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -56046.64,
+        "y": 1060.463,
+        "z": -13188.14
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18948-newwworld-mod--197_-28",
+      "name": "Holy Mines",
+      "sourceName": "Holy Mines",
+      "stringId": "18948-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -19720.38,
+        "y": 1002.761,
+        "z": -2772.015
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18948-newwworld-mod--251_-342",
+      "name": "Holy Mines",
+      "sourceName": "Holy Mines",
+      "stringId": "18948-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -25087.41,
+        "y": 792.4437,
+        "z": -34244.89
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18948-newwworld-mod--259_-147",
+      "name": "Holy Mines",
+      "sourceName": "Holy Mines",
+      "stringId": "18948-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -25892.4,
+        "y": 898.4493,
+        "z": -14735.52
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18948-newwworld-mod--404_-123",
+      "name": "Holy Mines",
+      "sourceName": "Holy Mines",
+      "stringId": "18948-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -40351.49,
+        "y": 1103.597,
+        "z": -12264.48
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-18948-newwworld-mod--607_-391",
+      "name": "Holy Mines",
+      "sourceName": "Holy Mines",
+      "stringId": "18948-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -60654.87,
+        "y": 527.9587,
+        "z": -39050.79
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-2601-gamedata-base-347_-713",
+      "name": "Stoat",
+      "sourceName": "Stoat",
+      "stringId": "2601-gamedata.base",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 34745.38,
+        "y": 985.5063,
+        "z": -71308.34
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-2608-gamedata-base--893_153",
+      "name": "Admag",
+      "sourceName": "Admag",
+      "stringId": "2608-gamedata.base",
+      "faction": {
+        "name": "Shek Kingdom",
+        "stringId": "11624-Dialogue (10).mod"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -89274.62,
+        "y": 1554.887,
+        "z": 15300.55
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-33-gamedata-quack--69_817",
+      "name": "Catun",
+      "sourceName": "Catun",
+      "stringId": "33-gamedata.quack",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -6933.416,
+        "y": 827.7018,
+        "z": 81717.24
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--688_-352",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -68826.91,
+        "y": 163.8941,
+        "z": -35226.42
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--696_-366",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -69574.84,
+        "y": 191.4619,
+        "z": -36565.45
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--715_-493",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -71514.68,
+        "y": 424.5353,
+        "z": -49340.98
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--747_-298",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -74683.34,
+        "y": 228.7938,
+        "z": -29826.61
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--753_-426",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -75284.42,
+        "y": 538.3862,
+        "z": -42555.38
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--756_-393",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -75576.59,
+        "y": 443.3291,
+        "z": -39337.89
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--766_-460",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -76584.75,
+        "y": 232.3743,
+        "z": -46043.75
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--783_-358",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -78260.54,
+        "y": 661.8706,
+        "z": -35790.05
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--792_-389",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -79155.38,
+        "y": 671.2619,
+        "z": -38918.61
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--805_-293",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -80534.29,
+        "y": 240.4486,
+        "z": -29290.38
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--816_-268",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -81634.1,
+        "y": 436.5549,
+        "z": -26815.88
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--816_-457",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -81611.87,
+        "y": 259.5088,
+        "z": -45681.41
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--839_-286",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -83921.68,
+        "y": 244.6687,
+        "z": -28589.05
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--852_-461",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -85230.02,
+        "y": 225.1273,
+        "z": -46112.84
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--853_-309",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -85321.13,
+        "y": 437.2935,
+        "z": -30884.32
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--862_-281",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -86180.13,
+        "y": 172.7792,
+        "z": -28080.79
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--884_-341",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -88379.6,
+        "y": 196.6962,
+        "z": -34050.96
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--887_-384",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -88679.12,
+        "y": 162.3506,
+        "z": -38443.37
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40594-newwworld-mod--898_-430",
+      "name": "Nid de Cower",
+      "sourceName": "MARKER-Nest-Cower",
+      "stringId": "40594-Newwworld.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -89840.07,
+        "y": 137.9511,
+        "z": -42999.15
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40631-newwworld-mod--1052_-280",
+      "name": "Hive Village",
+      "sourceName": "Hive Village",
+      "stringId": "40631-Newwworld.mod",
+      "faction": {
+        "name": "Western Hive",
+        "stringId": "18000-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -105157.4,
+        "y": 135.0238,
+        "z": -28044.75
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40631-newwworld-mod--1093_104",
+      "name": "Hive Village",
+      "sourceName": "Hive Village",
+      "stringId": "40631-Newwworld.mod",
+      "faction": {
+        "name": "Western Hive",
+        "stringId": "18000-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -109295.4,
+        "y": 136.3329,
+        "z": 10387.34
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40631-newwworld-mod--1115_-51",
+      "name": "Hive Village",
+      "sourceName": "Hive Village",
+      "stringId": "40631-Newwworld.mod",
+      "faction": {
+        "name": "Western Hive",
+        "stringId": "18000-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -111540.9,
+        "y": 135.2093,
+        "z": -5132.094
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40631-newwworld-mod--650_-6",
+      "name": "Hive Village",
+      "sourceName": "Hive Village",
+      "stringId": "40631-Newwworld.mod",
+      "faction": {
+        "name": "Western Hive",
+        "stringId": "18000-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -64989.11,
+        "y": 115.9137,
+        "z": -551.6296
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40631-newwworld-mod--797_-44",
+      "name": "Hive Village",
+      "sourceName": "Hive Village",
+      "stringId": "40631-Newwworld.mod",
+      "faction": {
+        "name": "Western Hive",
+        "stringId": "18000-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -79718.59,
+        "y": 1446.251,
+        "z": -4413.143
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40631-newwworld-mod--863_53",
+      "name": "Hive Village",
+      "sourceName": "Hive Village",
+      "stringId": "40631-Newwworld.mod",
+      "faction": {
+        "name": "Western Hive",
+        "stringId": "18000-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -86287.37,
+        "y": 111.7658,
+        "z": 5316.859
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40631-newwworld-mod--968_-532",
+      "name": "Hive Village",
+      "sourceName": "Hive Village",
+      "stringId": "40631-Newwworld.mod",
+      "faction": {
+        "name": "Western Hive",
+        "stringId": "18000-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -96778.41,
+        "y": 138.4726,
+        "z": -53226.71
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-40631-newwworld-mod--973_-43",
+      "name": "Hive Village",
+      "sourceName": "Hive Village",
+      "stringId": "40631-Newwworld.mod",
+      "faction": {
+        "name": "Western Hive",
+        "stringId": "18000-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -97280,
+        "y": 132.191,
+        "z": -4285.84
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1014_678",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -101412.9,
+        "y": 1856.589,
+        "z": 67826.23
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1026_651",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -102555.7,
+        "y": 1391.132,
+        "z": 65134.92
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1038_705",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -103760.2,
+        "y": 1788.32,
+        "z": 70544.23
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1045_670",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -104495.3,
+        "y": 1196.54,
+        "z": 67003.39
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1045_726",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -104543.8,
+        "y": 1893.497,
+        "z": 72598.52
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1058_732",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -105831.6,
+        "y": 1795.79,
+        "z": 73165.2
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1060_690",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -106047.8,
+        "y": 1169.432,
+        "z": 69002.39
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1061_529",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -106116,
+        "y": 1626.939,
+        "z": 52882.51
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1070_540",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -107026.9,
+        "y": 1357.278,
+        "z": 53950.81
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1071_677",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -107110.6,
+        "y": 1949.478,
+        "z": 67675.31
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1110_530",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -111021,
+        "y": 1677.5,
+        "z": 53026.56
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1133_496",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -113314.6,
+        "y": 1452.54,
+        "z": 49593.3
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1133_517",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -113293.5,
+        "y": 1642.332,
+        "z": 51700.36
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1143_506",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -114306.4,
+        "y": 1611.321,
+        "z": 50622.41
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1154_525",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -115419,
+        "y": 1607.214,
+        "z": 52459.84
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1155_484",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -115461.2,
+        "y": 1350.025,
+        "z": 48397.42
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1166_521",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -116643.2,
+        "y": 1576.762,
+        "z": 52119.52
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1173_477",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -117285.5,
+        "y": 1629.562,
+        "z": 47747.4
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1182_521",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -118244.4,
+        "y": 1706.374,
+        "z": 52081.64
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1192_488",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -119164.7,
+        "y": 1202.898,
+        "z": 48812.41
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1202_518",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -120163,
+        "y": 1925.193,
+        "z": 51839.73
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1240_508",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -123997.1,
+        "y": 1685.779,
+        "z": 50769.65
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1243_540",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -124336.9,
+        "y": 1444.354,
+        "z": 53955
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42025-rebirth-mod--1259_521",
+      "name": "Camp d'araignées",
+      "sourceName": "spider camp marker",
+      "stringId": "42025-rebirth.mod",
+      "faction": null,
+      "sourceType": "TOWN_NEST_MARKER",
+      "category": "other",
+      "world": {
+        "x": -125850.3,
+        "y": 1763.131,
+        "z": 52105.52
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42271-newwworld-mod--243_69",
+      "name": "Tiny Settlement",
+      "sourceName": "Tiny Settlement",
+      "stringId": "42271-Newwworld.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -24330.77,
+        "y": 2263.752,
+        "z": 6874.765
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42272-newwworld-mod--531_530",
+      "name": "Swamp Village",
+      "sourceName": "Swamp Village",
+      "stringId": "42272-Newwworld.mod",
+      "faction": {
+        "name": "Swampers",
+        "stringId": "41162-Dialogue.mod"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -53100.78,
+        "y": 117.4478,
+        "z": 52953.56
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42272-newwworld-mod--620_339",
+      "name": "Swamp Village",
+      "sourceName": "Swamp Village",
+      "stringId": "42272-Newwworld.mod",
+      "faction": {
+        "name": "Swampers",
+        "stringId": "41162-Dialogue.mod"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -61979.27,
+        "y": 95.93701,
+        "z": 33880.11
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-42305-newwworld-mod--168_220",
+      "name": "Settled Nomads",
+      "sourceName": "Settled Nomads",
+      "stringId": "42305-Newwworld.mod",
+      "faction": {
+        "name": "Nomads",
+        "stringId": "42097-rebirth.mod"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -16822.06,
+        "y": 246.2828,
+        "z": 21953.54
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-44424-rebirth-mod--506_-10",
+      "name": "Rebel Base",
+      "sourceName": "Rebel Base",
+      "stringId": "44424-rebirth.mod",
+      "faction": {
+        "name": "Holy Nation Outlaws",
+        "stringId": "42022-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -50642.35,
+        "y": 1083.053,
+        "z": -1030.395
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-44852-rebirth-mod--398_78",
+      "name": "Ruined Holy Outpost",
+      "sourceName": "Ruined Holy Outpost",
+      "stringId": "44852-rebirth.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -39775.3,
+        "y": 2711.598,
+        "z": 7753.662
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-44853-rebirth-mod--361_-7",
+      "name": "Dust King Tower",
+      "sourceName": "Dust King Tower",
+      "stringId": "44853-rebirth.mod",
+      "faction": {
+        "name": "Dust Bandits",
+        "stringId": "200-gamedata.base"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -36143.98,
+        "y": 1266.564,
+        "z": -676.8428
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-44854-rebirth-mod--317_110",
+      "name": "Waystation",
+      "sourceName": "Waystation",
+      "stringId": "44854-rebirth.mod",
+      "faction": {
+        "name": "Tech Hunters",
+        "stringId": "1233-gamedata.base"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": -31697.5,
+        "y": 1733.011,
+        "z": 10950.29
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-44854-rebirth-mod--671_1014",
+      "name": "Waystation",
+      "sourceName": "Waystation",
+      "stringId": "44854-rebirth.mod",
+      "faction": {
+        "name": "Tech Hunters",
+        "stringId": "1233-gamedata.base"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": -67095.84,
+        "y": 323.7205,
+        "z": 101363.3
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-44854-rebirth-mod--714_254",
+      "name": "Waystation",
+      "sourceName": "Waystation",
+      "stringId": "44854-rebirth.mod",
+      "faction": {
+        "name": "Tech Hunters",
+        "stringId": "1233-gamedata.base"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": -71377.28,
+        "y": 1620.053,
+        "z": 25376
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-44854-rebirth-mod-295_-105",
+      "name": "Waystation",
+      "sourceName": "Waystation",
+      "stringId": "44854-rebirth.mod",
+      "faction": {
+        "name": "Tech Hunters",
+        "stringId": "1233-gamedata.base"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 29505.82,
+        "y": 1115.986,
+        "z": -10506.78
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-44883-rebirth-mod--611_-508",
+      "name": "Deadhive Overrun",
+      "sourceName": "Deadhive Overrun",
+      "stringId": "44883-rebirth.mod",
+      "faction": {
+        "name": "Fogmen",
+        "stringId": "18893-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -61088.77,
+        "y": 812.8685,
+        "z": -50757.99
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-44884-rebirth-mod--272_-60",
+      "name": "Tower Of Ninjas",
+      "sourceName": "Tower Of Ninjas",
+      "stringId": "44884-rebirth.mod",
+      "faction": {
+        "name": "Black Dragon Ninjas",
+        "stringId": "18007-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -27225.14,
+        "y": 2211.522,
+        "z": -5953.089
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-44885-rebirth-mod--132_-168",
+      "name": "Holy Mine Ruin",
+      "sourceName": "Holy Mine Ruin",
+      "stringId": "44885-rebirth.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -13211.48,
+        "y": 1014.252,
+        "z": -16755.83
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-44885-rebirth-mod--162_-289",
+      "name": "Holy Mine Ruin",
+      "sourceName": "Holy Mine Ruin",
+      "stringId": "44885-rebirth.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -16217.08,
+        "y": 659.8939,
+        "z": -28897.18
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-46401-newwworld-mod--1063_-418",
+      "name": "Gatherer Village",
+      "sourceName": "Gatherer Village",
+      "stringId": "46401-Newwworld.mod",
+      "faction": {
+        "name": "Deadcat",
+        "stringId": "513-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -106335.9,
+        "y": 452.4715,
+        "z": -41801.68
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-46401-newwworld-mod--1153_-402",
+      "name": "Gatherer Village",
+      "sourceName": "Gatherer Village",
+      "stringId": "46401-Newwworld.mod",
+      "faction": {
+        "name": "Deadcat",
+        "stringId": "513-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -115304.4,
+        "y": 131.1595,
+        "z": -40205.49
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-47958-rebirth-mod--1143_607",
+      "name": "Fallen Tower",
+      "sourceName": "Fallen Tower",
+      "stringId": "47958-rebirth.mod",
+      "faction": {
+        "name": "No Faction",
+        "stringId": "nofac"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -114335.9,
+        "y": 32.73555,
+        "z": 60708.5
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-47958-rebirth-mod--604_-789",
+      "name": "Fallen Tower",
+      "sourceName": "Fallen Tower",
+      "stringId": "47958-rebirth.mod",
+      "faction": {
+        "name": "No Faction",
+        "stringId": "nofac"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -60378.29,
+        "y": 112.7927,
+        "z": -78891.16
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-47958-rebirth-mod--923_-1366",
+      "name": "Fallen Tower",
+      "sourceName": "Fallen Tower",
+      "stringId": "47958-rebirth.mod",
+      "faction": {
+        "name": "No Faction",
+        "stringId": "nofac"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -92263.45,
+        "y": 390.4576,
+        "z": -136556.1
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-47958-rebirth-mod--998_117",
+      "name": "Fallen Tower",
+      "sourceName": "Fallen Tower",
+      "stringId": "47958-rebirth.mod",
+      "faction": {
+        "name": "No Faction",
+        "stringId": "nofac"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -99798.98,
+        "y": 1459.1,
+        "z": 11746.41
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-47959-rebirth-mod--629_-776",
+      "name": "Leaning Tower",
+      "sourceName": "Leaning Tower",
+      "stringId": "47959-rebirth.mod",
+      "faction": {
+        "name": "Floodland Ruins",
+        "stringId": "48708-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -62937.41,
+        "y": 99.04933,
+        "z": -77624.84
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-47960-rebirth-mod--637_-1266",
+      "name": "Old Empire Watchtower",
+      "sourceName": "Old Empire Watchtower",
+      "stringId": "47960-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -63730.61,
+        "y": 2892.741,
+        "z": -126622
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-47960-rebirth-mod--907_-1235",
+      "name": "Old Empire Watchtower",
+      "sourceName": "Old Empire Watchtower",
+      "stringId": "47960-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -90700.17,
+        "y": 2650.969,
+        "z": -123526.5
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48446-rebirth-mod--1241_-133",
+      "name": "Post-Ancient Workshop",
+      "sourceName": "Post-Ancient Workshop",
+      "stringId": "48446-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -124121,
+        "y": 62.19744,
+        "z": -13333.07
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48446-rebirth-mod--846_-897",
+      "name": "Post-Ancient Workshop",
+      "sourceName": "Post-Ancient Workshop",
+      "stringId": "48446-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -84647.6,
+        "y": 1204.009,
+        "z": -89729.58
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48447-rebirth-mod--578_-865",
+      "name": "Burn's Tower",
+      "sourceName": "Burn's Tower",
+      "stringId": "48447-rebirth.mod",
+      "faction": {
+        "name": "Skeletons",
+        "stringId": "42088-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -57812.26,
+        "y": 98.4529,
+        "z": -86466.47
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48702-rebirth-mod--593_-726",
+      "name": "Ruined Tower",
+      "sourceName": "Ruined Tower",
+      "stringId": "48702-rebirth.mod",
+      "faction": {
+        "name": "Floodland Ruins",
+        "stringId": "48708-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -59335.47,
+        "y": 83.89479,
+        "z": -72605.52
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48703-rebirth-mod--578_-697",
+      "name": "Empty Ruins",
+      "sourceName": "Empty Ruins",
+      "stringId": "48703-rebirth.mod",
+      "faction": {
+        "name": "Floodland Ruins",
+        "stringId": "48708-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -57781.5,
+        "y": 79.28838,
+        "z": -69732.18
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48703-rebirth-mod--587_-824",
+      "name": "Empty Ruins",
+      "sourceName": "Empty Ruins",
+      "stringId": "48703-rebirth.mod",
+      "faction": {
+        "name": "Floodland Ruins",
+        "stringId": "48708-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -58675.52,
+        "y": 127.651,
+        "z": -82433.96
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48703-rebirth-mod--886_419",
+      "name": "Empty Ruins",
+      "sourceName": "Empty Ruins",
+      "stringId": "48703-rebirth.mod",
+      "faction": {
+        "name": "Floodland Ruins",
+        "stringId": "48708-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -88565.22,
+        "y": 183.3497,
+        "z": 41912.61
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48796-rebirth-mod--1046_920",
+      "name": "Lost Library",
+      "sourceName": "Lost Library",
+      "stringId": "48796-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -104559.9,
+        "y": 235.8731,
+        "z": 92012.06
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48796-rebirth-mod--1091_256",
+      "name": "Lost Library",
+      "sourceName": "Lost Library",
+      "stringId": "48796-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -109146.8,
+        "y": 119.701,
+        "z": 25642.61
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48796-rebirth-mod--1097_777",
+      "name": "Lost Library",
+      "sourceName": "Lost Library",
+      "stringId": "48796-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -109690,
+        "y": 712.5016,
+        "z": 77712.65
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48796-rebirth-mod--1165_953",
+      "name": "Lost Library",
+      "sourceName": "Lost Library",
+      "stringId": "48796-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -116471.5,
+        "y": 145.6016,
+        "z": 95342.32
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48796-rebirth-mod--1250_836",
+      "name": "Lost Library",
+      "sourceName": "Lost Library",
+      "stringId": "48796-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -124955.8,
+        "y": 152.2222,
+        "z": 83581.01
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48796-rebirth-mod--1281_992",
+      "name": "Lost Library",
+      "sourceName": "Lost Library",
+      "stringId": "48796-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -128097.1,
+        "y": 127.8296,
+        "z": 99190.48
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48796-rebirth-mod--379_-606",
+      "name": "Lost Library",
+      "sourceName": "Lost Library",
+      "stringId": "48796-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -37947.04,
+        "y": 1156.855,
+        "z": -60555.89
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48796-rebirth-mod--54_-1326",
+      "name": "Lost Library",
+      "sourceName": "Lost Library",
+      "stringId": "48796-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -5381.415,
+        "y": 494.4587,
+        "z": -132576.1
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48796-rebirth-mod--798_-1377",
+      "name": "Lost Library",
+      "sourceName": "Lost Library",
+      "stringId": "48796-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -79751.98,
+        "y": 318.5391,
+        "z": -137662.9
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-48796-rebirth-mod--957_1035",
+      "name": "Lost Library",
+      "sourceName": "Lost Library",
+      "stringId": "48796-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -95711.16,
+        "y": 151.8474,
+        "z": 103491.3
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49365-rebirth-mod--822_448",
+      "name": "Berserker Village",
+      "sourceName": "Berserker Village",
+      "stringId": "49365-rebirth.mod",
+      "faction": {
+        "name": "Berserkers",
+        "stringId": "42257-rebirth.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": -82246.42,
+        "y": 647.5184,
+        "z": 44768.78
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49366-rebirth-mod--462_-638",
+      "name": "Flotsam Safehouse",
+      "sourceName": "Flotsam Safehouse",
+      "stringId": "49366-rebirth.mod",
+      "faction": {
+        "name": "Flotsam Ninjas",
+        "stringId": "49377-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -46234.61,
+        "y": 1158.142,
+        "z": -63766.18
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49367-rebirth-mod--359_-634",
+      "name": "Drowned Ruins",
+      "sourceName": "Drowned Ruins",
+      "stringId": "49367-rebirth.mod",
+      "faction": {
+        "name": "Skeletons",
+        "stringId": "42088-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -35925.81,
+        "y": 0,
+        "z": -63443.94
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49368-rebirth-mod--385_-846",
+      "name": "Flotsam Village",
+      "sourceName": "Flotsam Village",
+      "stringId": "49368-rebirth.mod",
+      "faction": {
+        "name": "Flotsam Ninjas",
+        "stringId": "49377-rebirth.mod"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -38507.86,
+        "y": 970.8383,
+        "z": -84584.22
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49369-rebirth-mod--543_-932",
+      "name": "Suspicious Lab",
+      "sourceName": "Suspicious Lab",
+      "stringId": "49369-rebirth.mod",
+      "faction": {
+        "name": "Cannibals",
+        "stringId": "518-gamedata.base"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -54304.29,
+        "y": 1618.625,
+        "z": -93238.14
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49386-rebirth-mod--247_-862",
+      "name": "World's End",
+      "sourceName": "World's End",
+      "stringId": "49386-rebirth.mod",
+      "faction": {
+        "name": "Tech Hunters",
+        "stringId": "1233-gamedata.base"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -24740.51,
+        "y": 5054.299,
+        "z": -86186.23
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "verified",
+        "method": "Nom de zone peint sur la carte annotée + wiki (champ Biome)",
+        "evidence": "La carte annotée peint « Arm of Okran » le long d'une crête de montagnes claires, bordée de traits de zone peints ; la croix tombe sur le sommet nord de cette crête, à l'intérieur de la bordure (vignette et vue d'ensemble). Wiki https://kenshi.fandom.com/wiki/World%27s_End : champ Biome « Arm of Okran » ; « World's End is a settlement resembling a very large Waystation found on a mountain top in the Arm of Okran. » (ville sur un sommet dans l'Arm of Okran).",
+        "checkedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "loc-49387-rebirth-mod--357_-1052",
+      "name": "Ghost Village",
+      "sourceName": "Ghost Village",
+      "stringId": "49387-rebirth.mod",
+      "faction": {
+        "name": "Deadcat",
+        "stringId": "513-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -35685.12,
+        "y": 739.0078,
+        "z": -105219
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49765-rebirth-mod--1147_788",
+      "name": "Armoury Ruin",
+      "sourceName": "Armoury Ruin",
+      "stringId": "49765-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -114719.6,
+        "y": 329.2609,
+        "z": 78755.45
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49765-rebirth-mod--548_-1224",
+      "name": "Armoury Ruin",
+      "sourceName": "Armoury Ruin",
+      "stringId": "49765-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -54781.93,
+        "y": 252.667,
+        "z": -122366.9
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49765-rebirth-mod-149_-60",
+      "name": "Armoury Ruin",
+      "sourceName": "Armoury Ruin",
+      "stringId": "49765-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 14874.59,
+        "y": 597.5942,
+        "z": -5988.065
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49765-rebirth-mod-356_661",
+      "name": "Armoury Ruin",
+      "sourceName": "Armoury Ruin",
+      "stringId": "49765-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 35597.53,
+        "y": 1211.1,
+        "z": 66135.34
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49765-rebirth-mod-523_819",
+      "name": "Armoury Ruin",
+      "sourceName": "Armoury Ruin",
+      "stringId": "49765-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 52263.56,
+        "y": 1101.401,
+        "z": 81922.55
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49766-rebirth-mod--426_-994",
+      "name": "Scout Post",
+      "sourceName": "Scout Post",
+      "stringId": "49766-rebirth.mod",
+      "faction": {
+        "name": "Flotsam Ninjas",
+        "stringId": "49377-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -42595.04,
+        "y": 423.9332,
+        "z": -99433.49
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49766-rebirth-mod--454_-931",
+      "name": "Scout Post",
+      "sourceName": "Scout Post",
+      "stringId": "49766-rebirth.mod",
+      "faction": {
+        "name": "Flotsam Ninjas",
+        "stringId": "49377-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -45404.34,
+        "y": 791.2363,
+        "z": -93069.88
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49935-rebirth-mod--1310_888",
+      "name": "Lost Armoury",
+      "sourceName": "Lost Armoury",
+      "stringId": "49935-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -130954.4,
+        "y": 372.4266,
+        "z": 88838.8
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49935-rebirth-mod--573_-1363",
+      "name": "Lost Armoury",
+      "sourceName": "Lost Armoury",
+      "stringId": "49935-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -57349.56,
+        "y": 99.08291,
+        "z": -136328.7
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49935-rebirth-mod--707_-1308",
+      "name": "Lost Armoury",
+      "sourceName": "Lost Armoury",
+      "stringId": "49935-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -70680.91,
+        "y": 74.60033,
+        "z": -130822.3
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49935-rebirth-mod--802_-1237",
+      "name": "Lost Armoury",
+      "sourceName": "Lost Armoury",
+      "stringId": "49935-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -80209.29,
+        "y": 176.9347,
+        "z": -123700.2
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49935-rebirth-mod-1030_563",
+      "name": "Lost Armoury",
+      "sourceName": "Lost Armoury",
+      "stringId": "49935-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 102972.3,
+        "y": 502.1351,
+        "z": 56286.98
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49935-rebirth-mod-12_-14",
+      "name": "Lost Armoury",
+      "sourceName": "Lost Armoury",
+      "stringId": "49935-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 1180.02,
+        "y": 106.568,
+        "z": -1389.062
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49935-rebirth-mod-1364_475",
+      "name": "Lost Armoury",
+      "sourceName": "Lost Armoury",
+      "stringId": "49935-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 136389.8,
+        "y": 195.2647,
+        "z": 47464.14
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49935-rebirth-mod-21_-345",
+      "name": "Lost Armoury",
+      "sourceName": "Lost Armoury",
+      "stringId": "49935-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 2096.544,
+        "y": 407.4252,
+        "z": -34452.85
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49935-rebirth-mod-90_-244",
+      "name": "Lost Armoury",
+      "sourceName": "Lost Armoury",
+      "stringId": "49935-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 9022.715,
+        "y": 973.549,
+        "z": -24365.86
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49942-rebirth-mod--98_-771",
+      "name": "Okran's Fist",
+      "sourceName": "Okran's Fist",
+      "stringId": "49942-rebirth.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_MILITARY",
+      "category": "military",
+      "world": {
+        "x": -9816.922,
+        "y": 1423.398,
+        "z": -77094.93
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-49943-rebirth-mod--159_434",
+      "name": "Farm Ruin",
+      "sourceName": "Farm Ruin",
+      "stringId": "49943-rebirth.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -15941.83,
+        "y": 632.8407,
+        "z": 43439.07
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-50243-rebirth-mod--616_-1036",
+      "name": "Old Village",
+      "sourceName": "Old Village",
+      "stringId": "50243-rebirth.mod",
+      "faction": {
+        "name": "Deadcat",
+        "stringId": "513-gamedata.base"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -61574.27,
+        "y": 1644.193,
+        "z": -103557.5
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-50321-rebirth-mod--470_481",
+      "name": "Shark",
+      "sourceName": "Shark",
+      "stringId": "50321-rebirth.mod",
+      "faction": {
+        "name": "Swampers",
+        "stringId": "41162-Dialogue.mod"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -47040.98,
+        "y": 120.9401,
+        "z": 48137.1
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "verified",
+        "method": "Nom de zone peint sur la carte annotée + wiki (champ Biome)",
+        "evidence": "La carte annotée peint « The Swamp » au centre d'une grande zone de marais entourée d'une bordure peinte ; la croix tombe à l'intérieur, sur le petit massif rocheux près du centre de la zone (vue d'ensemble : docs/data/verification/loc-50321-rebirth-mod--470_481-contexte.png). Wiki https://kenshi.fandom.com/wiki/Shark : champ Biome « The Swamp » ; « It is located in the center of the Swamp » (située au centre du marais).",
+        "checkedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "loc-50326-rebirth-mod--1187_-624",
+      "name": "Raptor Island",
+      "sourceName": "Raptor Island",
+      "stringId": "50326-rebirth.mod",
+      "faction": {
+        "name": "Raptors",
+        "stringId": "58701-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -118739.2,
+        "y": 138.4726,
+        "z": -62406.01
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "verified",
+        "method": "Nom d'île peint sur la carte annotée + trait de côte",
+        "evidence": "Sur la carte annotée (Nice Map), le nom « Raptor Island » est peint le long d'une île isolée en pleine mer, entourée d'un trait de zone peint (vue d'ensemble : docs/data/verification/loc-50326-rebirth-mod--1187_-624-contexte.png). La croix de la vignette (carte d'origine à droite) tombe au cœur de cette île, sur son relief, à plus de 100 px (plus de 3 600 unités) du rivage le plus proche ; l'île mesure plusieurs centaines de pixels de long à pleine résolution (des milliers d'unités), contre une précision de calibrage de 144 à 288 unités.",
+        "checkedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "loc-50522-rebirth-mod--620_-1108",
+      "name": "Cannibal Capital",
+      "sourceName": "Cannibal Capital",
+      "stringId": "50522-rebirth.mod",
+      "faction": {
+        "name": "Cannibals",
+        "stringId": "518-gamedata.base"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -61996.92,
+        "y": 519.3306,
+        "z": -110806.7
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-50992-rebirth-mod--802_168",
+      "name": "Shek Ruins",
+      "sourceName": "Shek Ruins",
+      "stringId": "50992-rebirth.mod",
+      "faction": {
+        "name": "Shek Kingdom",
+        "stringId": "11624-Dialogue (10).mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -80242.49,
+        "y": 1495.441,
+        "z": 16826.94
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-50993-rebirth-mod--793_921",
+      "name": "Empty Lab",
+      "sourceName": "Empty Lab",
+      "stringId": "50993-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -79326.88,
+        "y": 2303.524,
+        "z": 92089.7
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-50993-rebirth-mod--795_811",
+      "name": "Empty Lab",
+      "sourceName": "Empty Lab",
+      "stringId": "50993-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -79519,
+        "y": 1156.662,
+        "z": 81054.1
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-50993-rebirth-mod--870_905",
+      "name": "Empty Lab",
+      "sourceName": "Empty Lab",
+      "stringId": "50993-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -87031.61,
+        "y": 2271.345,
+        "z": 90543.33
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-50994-rebirth-mod--975_447",
+      "name": "Last Stand",
+      "sourceName": "Last Stand",
+      "stringId": "50994-rebirth.mod",
+      "faction": {
+        "name": "Shek Kingdom",
+        "stringId": "11624-Dialogue (10).mod"
+      },
+      "sourceType": "TOWN_MILITARY",
+      "category": "military",
+      "world": {
+        "x": -97455.02,
+        "y": 641.5019,
+        "z": 44691.73
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-50995-rebirth-mod--1173_620",
+      "name": "Throne of the Bugmaster",
+      "sourceName": "Throne of the Bugmaster",
+      "stringId": "50995-rebirth.mod",
+      "faction": {
+        "name": "Spiders",
+        "stringId": "51331-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -117266.6,
+        "y": 1182.648,
+        "z": 62016.15
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51004-rebirth-mod--1012_621",
+      "name": "Old Frontlines",
+      "sourceName": "Old Frontlines",
+      "stringId": "51004-rebirth.mod",
+      "faction": {
+        "name": "Shek Kingdom",
+        "stringId": "11624-Dialogue (10).mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -101165.3,
+        "y": 1508.452,
+        "z": 62129.55
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51005-rebirth-mod--872_262",
+      "name": "The Great Fortress",
+      "sourceName": "The Great Fortress",
+      "stringId": "51005-rebirth.mod",
+      "faction": {
+        "name": "Shek Kingdom",
+        "stringId": "11624-Dialogue (10).mod"
+      },
+      "sourceType": "TOWN_MILITARY",
+      "category": "military",
+      "world": {
+        "x": -87191.34,
+        "y": 1521.681,
+        "z": 26186.76
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51362-rebirth-mod--776_704",
+      "name": "Workshop Complex",
+      "sourceName": "Workshop Complex",
+      "stringId": "51362-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -77580.99,
+        "y": 357.4928,
+        "z": 70359.05
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51381-rebirth-mod--346_402",
+      "name": "Grayflayer Village",
+      "sourceName": "Grayflayer Village",
+      "stringId": "51381-rebirth.mod",
+      "faction": {
+        "name": "Swampers",
+        "stringId": "41162-Dialogue.mod"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -34601.99,
+        "y": 105.6802,
+        "z": 40161.89
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51383-rebirth-mod--574_578",
+      "name": "Swamped Lab",
+      "sourceName": "Swamped Lab",
+      "stringId": "51383-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -57372.7,
+        "y": 103.3121,
+        "z": 57792.31
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51396-rebirth-mod--115_-367",
+      "name": "Narko's Trap",
+      "sourceName": "Narko's Trap",
+      "stringId": "51396-rebirth.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_MILITARY",
+      "category": "military",
+      "world": {
+        "x": -11476.8,
+        "y": 1139.198,
+        "z": -36662.05
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51398-rebirth-mod--159_509",
+      "name": "Ancient Labs",
+      "sourceName": "Ancient Labs",
+      "stringId": "51398-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -15883.32,
+        "y": 766.3143,
+        "z": 50946.96
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51398-rebirth-mod--600_-760",
+      "name": "Ancient Labs",
+      "sourceName": "Ancient Labs",
+      "stringId": "51398-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -60014.73,
+        "y": 72.78627,
+        "z": -76027.71
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51398-rebirth-mod--774_-577",
+      "name": "Ancient Labs",
+      "sourceName": "Ancient Labs",
+      "stringId": "51398-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -77400.57,
+        "y": 163.8941,
+        "z": -57732.38
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51398-rebirth-mod--821_769",
+      "name": "Ancient Labs",
+      "sourceName": "Ancient Labs",
+      "stringId": "51398-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -82075.05,
+        "y": 1777.796,
+        "z": 76922.45
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51398-rebirth-mod-1407_-324",
+      "name": "Ancient Labs",
+      "sourceName": "Ancient Labs",
+      "stringId": "51398-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": 140667.3,
+        "y": 297.4602,
+        "z": -32434.72
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51400-rebirth-mod--336_535",
+      "name": "Infested Lab",
+      "sourceName": "Infested Lab",
+      "stringId": "51400-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -33581.02,
+        "y": 73.35883,
+        "z": 53465.01
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51402-rebirth-mod--799_1148",
+      "name": "Drifter's Last",
+      "sourceName": "Drifter's Last",
+      "stringId": "51402-rebirth.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -79935.26,
+        "y": 156.3546,
+        "z": 114830.3
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51423-rebirth-mod--1152_1108",
+      "name": "Library Ruins",
+      "sourceName": "Library Ruins",
+      "stringId": "51423-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -115197.8,
+        "y": 0,
+        "z": 110779.8
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51423-rebirth-mod--944_1221",
+      "name": "Library Ruins",
+      "sourceName": "Library Ruins",
+      "stringId": "51423-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -94353.74,
+        "y": 339.4921,
+        "z": 122138.4
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51482-rebirth-mod--596_639",
+      "name": "Red Sabre Hideout",
+      "sourceName": "Red Sabre Hideout",
+      "stringId": "51482-rebirth.mod",
+      "faction": {
+        "name": "Red Sabres",
+        "stringId": "51652-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -59567.92,
+        "y": 86.04046,
+        "z": 63932.93
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51646-rebirth-mod--414_718",
+      "name": "Swamp Ninja Base",
+      "sourceName": "Swamp Ninja Base",
+      "stringId": "51646-rebirth.mod",
+      "faction": {
+        "name": "Swamp Ninjas",
+        "stringId": "51638-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -41373.59,
+        "y": 98.20994,
+        "z": 71775.41
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-51817-rebirth-mod--1308_75",
+      "name": "Tower of Fog",
+      "sourceName": "Tower of Fog",
+      "stringId": "51817-rebirth.mod",
+      "faction": {
+        "name": "Fogmen",
+        "stringId": "18893-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -130786.7,
+        "y": 205.1275,
+        "z": 7525.028
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-52160-newwworld-mod-528_618",
+      "name": "Spring",
+      "sourceName": "Spring",
+      "stringId": "52160-Newwworld.mod",
+      "faction": {
+        "name": "Anti-Slavers",
+        "stringId": "58229-Dialogue.mod"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 52758.53,
+        "y": 2530.029,
+        "z": 61799.73
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-52210-newwworld-mod-87_-133",
+      "name": "Black Desert City",
+      "sourceName": "Black Desert City",
+      "stringId": "52210-Newwworld.mod",
+      "faction": {
+        "name": "Skeletons",
+        "stringId": "42088-rebirth.mod"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 8698.1,
+        "y": 644.9133,
+        "z": -13295.17
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-53084-rebirth-mod--47_-794",
+      "name": "Watchtower",
+      "sourceName": "Watchtower",
+      "stringId": "53084-rebirth.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -4692.193,
+        "y": 1824.94,
+        "z": -79399.18
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55394-newwworld-mod-870_-343",
+      "name": "Lost Town",
+      "sourceName": "Lost Town",
+      "stringId": "55394-Newwworld.mod",
+      "faction": {
+        "name": "Crabs",
+        "stringId": "56108-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 86971.99,
+        "y": 490.4405,
+        "z": -34333.76
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55396-newwworld-mod-975_-254",
+      "name": "Archive Town",
+      "sourceName": "Archive Town",
+      "stringId": "55396-Newwworld.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 97548.61,
+        "y": 105.1725,
+        "z": -25350.91
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55396-rebirth-mod-876_-893",
+      "name": "Archive Town",
+      "sourceName": "Archive Town",
+      "stringId": "55396-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 87627.34,
+        "y": 159.473,
+        "z": -89296.07
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55397-newwworld-mod-852_-478",
+      "name": "Looted Ruins",
+      "sourceName": "Looted Ruins",
+      "stringId": "55397-Newwworld.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 85178.7,
+        "y": 269.6147,
+        "z": -47764.67
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55397-rebirth-mod--559_442",
+      "name": "Lost Library Outpost",
+      "sourceName": "Lost Library Outpost",
+      "stringId": "55397-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -55920.83,
+        "y": 108.5219,
+        "z": 44214.95
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55644-rebirth-mod--18_-267",
+      "name": "Deadland Workshop",
+      "sourceName": "Deadland Workshop",
+      "stringId": "55644-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": -1770.017,
+        "y": 120.2463,
+        "z": -26696.61
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55644-rebirth-mod-7_-111",
+      "name": "Deadland Workshop",
+      "sourceName": "Deadland Workshop",
+      "stringId": "55644-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": 656.9636,
+        "y": 138.4726,
+        "z": -11055.61
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55644-rebirth-mod-99_-47",
+      "name": "Deadland Workshop",
+      "sourceName": "Deadland Workshop",
+      "stringId": "55644-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": 9936.24,
+        "y": 119.565,
+        "z": -4661.23
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55649-rebirth-mod-252_-1280",
+      "name": "Fort Simion",
+      "sourceName": "Fort Simion",
+      "stringId": "55649-rebirth.mod",
+      "faction": {
+        "name": "Rebel Farmers",
+        "stringId": "54297-rebirth.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 25227.11,
+        "y": 1255.701,
+        "z": -127999.4
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55651-rebirth-mod-538_-946",
+      "name": "Sho-Battai",
+      "sourceName": "Sho-Battai",
+      "stringId": "55651-rebirth.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 53831.55,
+        "y": 1055.619,
+        "z": -94596.98
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55653-rebirth-mod-250_-980",
+      "name": "Drin",
+      "sourceName": "Drin",
+      "stringId": "55653-rebirth.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 25026.54,
+        "y": 1175.97,
+        "z": -98033.67
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55654-rebirth-mod-59_-999",
+      "name": "Endin",
+      "sourceName": "Endin",
+      "stringId": "55654-rebirth.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 5895.284,
+        "y": 626.5795,
+        "z": -99867.3
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55655-rebirth-mod-125_-873",
+      "name": "Bast",
+      "sourceName": "Bast",
+      "stringId": "55655-rebirth.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 12475.14,
+        "y": 759.8539,
+        "z": -87292.52
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "verified",
+        "method": "Nom de zone peint sur la carte annotée + wiki (champ Biome)",
+        "evidence": "La carte annotée peint « Bast » au bord sud d'une zone délimitée par une bordure peinte, et la croix tombe à l'intérieur de cette zone, sur la plaque claire du plateau (vignette et vue d'ensemble). Wiki https://kenshi.fandom.com/wiki/Bast : champ Biome « Bast » ; « Bast was once a city within the United Cities, now it is only ruins. » (Bast fut une ville des Cités Unies, aujourd'hui en ruines ; la région porte le même nom.)",
+        "checkedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "loc-55656-rebirth-mod-851_44",
+      "name": "Black Scratch",
+      "sourceName": "Black Scratch",
+      "stringId": "55656-rebirth.mod",
+      "faction": {
+        "name": "Tech Hunters",
+        "stringId": "1233-gamedata.base"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 85123.07,
+        "y": 1481.819,
+        "z": 4446.305
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55657-rebirth-mod--66_-474",
+      "name": "Okran's Shield",
+      "sourceName": "Okran's Shield",
+      "stringId": "55657-rebirth.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_MILITARY",
+      "category": "military",
+      "world": {
+        "x": -6638.844,
+        "y": 1157.742,
+        "z": -47390.56
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55660-rebirth-mod-4_144",
+      "name": "Smugglers Bar",
+      "sourceName": "Smugglers Bar",
+      "stringId": "55660-rebirth.mod",
+      "faction": {
+        "name": "Grayflayers",
+        "stringId": "48791-Dialogue.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 399.6232,
+        "y": 785.0525,
+        "z": 14393.27
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55661-rebirth-mod-496_-430",
+      "name": "Trader's Edge",
+      "sourceName": "Trader's Edge",
+      "stringId": "55661-rebirth.mod",
+      "faction": {
+        "name": "Traders Guild",
+        "stringId": "1088-gamedata.base"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 49562.98,
+        "y": 1366.181,
+        "z": -43045.02
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55662-rebirth-mod-137_-1124",
+      "name": "The Bastion",
+      "sourceName": "The Bastion",
+      "stringId": "55662-rebirth.mod",
+      "faction": {
+        "name": "Cannibal Hunters",
+        "stringId": "16855-gamedata.base"
+      },
+      "sourceType": "TOWN_MILITARY",
+      "category": "military",
+      "world": {
+        "x": 13729.85,
+        "y": 731.9507,
+        "z": -112421.4
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-55663-rebirth-mod--125_-902",
+      "name": "Farm Ruins",
+      "sourceName": "Farm Ruins",
+      "stringId": "55663-rebirth.mod",
+      "faction": {
+        "name": "The Holy Nation",
+        "stringId": "1083-gamedata.base"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -12521.61,
+        "y": 1291.555,
+        "z": -90184.94
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56065-newwworld-mod--3_-915",
+      "name": "Ravaged Hamlet",
+      "sourceName": "Ravaged Hamlet",
+      "stringId": "56065-Newwworld.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -284.1938,
+        "y": 1144.187,
+        "z": -91502.8
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56065-newwworld-mod-110_-903",
+      "name": "Ravaged Hamlet",
+      "sourceName": "Ravaged Hamlet",
+      "stringId": "56065-Newwworld.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 11010.11,
+        "y": 529.3168,
+        "z": -90326.57
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56065-newwworld-mod-144_-1006",
+      "name": "Ravaged Hamlet",
+      "sourceName": "Ravaged Hamlet",
+      "stringId": "56065-Newwworld.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 14384.89,
+        "y": 508.9825,
+        "z": -100588.7
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56065-newwworld-mod-154_-925",
+      "name": "Ravaged Hamlet",
+      "sourceName": "Ravaged Hamlet",
+      "stringId": "56065-Newwworld.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 15448.55,
+        "y": 481.6998,
+        "z": -92542.05
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56065-newwworld-mod-174_-949",
+      "name": "Ravaged Hamlet",
+      "sourceName": "Ravaged Hamlet",
+      "stringId": "56065-Newwworld.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 17424.51,
+        "y": 424.3762,
+        "z": -94945.99
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56065-newwworld-mod-196_-892",
+      "name": "Ravaged Hamlet",
+      "sourceName": "Ravaged Hamlet",
+      "stringId": "56065-Newwworld.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 19581.96,
+        "y": 626.4023,
+        "z": -89187.76
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56065-newwworld-mod-38_-889",
+      "name": "Ravaged Hamlet",
+      "sourceName": "Ravaged Hamlet",
+      "stringId": "56065-Newwworld.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 3779.495,
+        "y": 757.7045,
+        "z": -88889.06
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56065-newwworld-mod-67_-850",
+      "name": "Ravaged Hamlet",
+      "sourceName": "Ravaged Hamlet",
+      "stringId": "56065-Newwworld.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 6666.99,
+        "y": 600.3605,
+        "z": -85024.8
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56065-newwworld-mod-87_-957",
+      "name": "Ravaged Hamlet",
+      "sourceName": "Ravaged Hamlet",
+      "stringId": "56065-Newwworld.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 8744.631,
+        "y": 498.7181,
+        "z": -95672.7
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56066-newwworld-mod-35_-874",
+      "name": "Guard Outpost",
+      "sourceName": "Guard Outpost",
+      "stringId": "56066-Newwworld.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 3482.597,
+        "y": 959.2062,
+        "z": -87448.52
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56066-newwworld-mod-36_-965",
+      "name": "Guard Outpost",
+      "sourceName": "Guard Outpost",
+      "stringId": "56066-Newwworld.mod",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 3647.14,
+        "y": 1085.791,
+        "z": -96471.51
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56152-rebirth-mod-249_105",
+      "name": "Waystation Ruins",
+      "sourceName": "Waystation Ruins",
+      "stringId": "56152-rebirth.mod",
+      "faction": {
+        "name": "Tech Hunters",
+        "stringId": "1233-gamedata.base"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 24883.72,
+        "y": 143.0431,
+        "z": 10498.45
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56152-rebirth-mod-919_248",
+      "name": "Waystation Ruins",
+      "sourceName": "Waystation Ruins",
+      "stringId": "56152-rebirth.mod",
+      "faction": {
+        "name": "Tech Hunters",
+        "stringId": "1233-gamedata.base"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 91878.3,
+        "y": 600.7822,
+        "z": 24764.04
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-56153-rebirth-mod-112_-139",
+      "name": "Scraphouse",
+      "sourceName": "Scraphouse",
+      "stringId": "56153-rebirth.mod",
+      "faction": {
+        "name": "Skeletons",
+        "stringId": "42088-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 11190.41,
+        "y": 460.3533,
+        "z": -13888.29
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-58703-rebirth-mod-591_484",
+      "name": "Crumbling Labs",
+      "sourceName": "Crumbling Labs",
+      "stringId": "58703-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": 59098.83,
+        "y": 27.67519,
+        "z": 48387.38
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62767-rebirth-mod-256_952",
+      "name": "Southern Hive Village",
+      "sourceName": "Southern Hive Village",
+      "stringId": "62767-rebirth.mod",
+      "faction": {
+        "name": "Southern Hive",
+        "stringId": "56777-Dialogue.mod"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": 25559.14,
+        "y": 2159.314,
+        "z": 95179.37
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62767-rebirth-mod-439_744",
+      "name": "Southern Hive Village",
+      "sourceName": "Southern Hive Village",
+      "stringId": "62767-rebirth.mod",
+      "faction": {
+        "name": "Southern Hive",
+        "stringId": "56777-Dialogue.mod"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": 43857.2,
+        "y": 1738.104,
+        "z": 74411.92
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62770-rebirth-mod-1252_547",
+      "name": "Old Empire Supply Outpost",
+      "sourceName": "Old Empire Supply Outpost",
+      "stringId": "62770-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 125155.5,
+        "y": 634.3813,
+        "z": 54748.09
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62770-rebirth-mod-702_576",
+      "name": "Old Empire Supply Outpost",
+      "sourceName": "Old Empire Supply Outpost",
+      "stringId": "62770-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 70230.4,
+        "y": 160.9687,
+        "z": 57566.69
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62770-rebirth-mod-722_816",
+      "name": "Old Empire Supply Outpost",
+      "sourceName": "Old Empire Supply Outpost",
+      "stringId": "62770-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 72171.14,
+        "y": 512.002,
+        "z": 81614.97
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62770-rebirth-mod-891_631",
+      "name": "Old Empire Supply Outpost",
+      "sourceName": "Old Empire Supply Outpost",
+      "stringId": "62770-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 89092.19,
+        "y": 207.3723,
+        "z": 63056.58
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62782-rebirth-mod-400_865",
+      "name": "Hiver-Claimed Armoury",
+      "sourceName": "Hiver-Claimed Armoury",
+      "stringId": "62782-rebirth.mod",
+      "faction": {
+        "name": "Southern Hive",
+        "stringId": "56777-Dialogue.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 40014.56,
+        "y": 1934.211,
+        "z": 86530.04
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62782-rebirth-mod-499_1085",
+      "name": "Hiver-Claimed Armoury",
+      "sourceName": "Hiver-Claimed Armoury",
+      "stringId": "62782-rebirth.mod",
+      "faction": {
+        "name": "Southern Hive",
+        "stringId": "56777-Dialogue.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 49944.12,
+        "y": 2183.297,
+        "z": 108475.9
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62782-rebirth-mod-560_951",
+      "name": "Hiver-Claimed Armoury",
+      "sourceName": "Hiver-Claimed Armoury",
+      "stringId": "62782-rebirth.mod",
+      "faction": {
+        "name": "Southern Hive",
+        "stringId": "56777-Dialogue.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 56031.32,
+        "y": 1037.313,
+        "z": 95077.88
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62789-rebirth-mod-1414_541",
+      "name": "Crab Town",
+      "sourceName": "Crab Town",
+      "stringId": "62789-rebirth.mod",
+      "faction": {
+        "name": "Crab Raiders",
+        "stringId": "62806-rebirth.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 141393.4,
+        "y": 537.5742,
+        "z": 54120.75
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62790-rebirth-mod-913_543",
+      "name": "Iron HQ",
+      "sourceName": "Iron HQ",
+      "stringId": "62790-rebirth.mod",
+      "faction": {
+        "name": "Skeleton Bandits",
+        "stringId": "62792-rebirth.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 91275.83,
+        "y": 1529.921,
+        "z": 54329.73
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62795-rebirth-mod-733_358",
+      "name": "Lost Armour Store",
+      "sourceName": "Lost Armour Store",
+      "stringId": "62795-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 73294.77,
+        "y": 1402.178,
+        "z": 35848.68
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62796-rebirth-mod-1237_683",
+      "name": "Dead Workshop",
+      "sourceName": "Dead Workshop",
+      "stringId": "62796-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": 123737.8,
+        "y": 192.7692,
+        "z": 68347.88
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-62846-rebirth-mod-1346_-181",
+      "name": "Spider Factory",
+      "sourceName": "Spider Factory",
+      "stringId": "62846-rebirth.mod",
+      "faction": {
+        "name": "Old Machines",
+        "stringId": "42085-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 134551.7,
+        "y": 552.188,
+        "z": -18086.13
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-63140-rebirth-mod-97_860",
+      "name": "The Old Prison",
+      "sourceName": "The Old Prison",
+      "stringId": "63140-rebirth.mod",
+      "faction": {
+        "name": "The Gorrillo Bandits",
+        "stringId": "96261-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 9689.362,
+        "y": 1126.521,
+        "z": 86014.55
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-64561-rebirth-mod-1061_1035",
+      "name": "Ashland Dome III",
+      "sourceName": "Ashland Dome III",
+      "stringId": "64561-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 106125.1,
+        "y": 3071.512,
+        "z": 103531.3
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-64903-rebirth-mod-167_-1358",
+      "name": "Tower Of Goats",
+      "sourceName": "Tower Of Goats",
+      "stringId": "64903-rebirth.mod",
+      "faction": {
+        "name": "Wildlife",
+        "stringId": "3943-gamedata.base"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 16720.54,
+        "y": 390.5466,
+        "z": -135768.3
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-64912-rebirth-mod--96_-1434",
+      "name": "First Village",
+      "sourceName": "First Village",
+      "stringId": "64912-rebirth.mod",
+      "faction": {
+        "name": "Cannibals",
+        "stringId": "518-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -9605.506,
+        "y": 202.8497,
+        "z": -143379.3
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-64915-rebirth-mod-273_1239",
+      "name": "Dead Fishing Village",
+      "sourceName": "Dead Fishing Village",
+      "stringId": "64915-rebirth.mod",
+      "faction": {
+        "name": "Fisher",
+        "stringId": "1209-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": 27281.05,
+        "y": 234.3306,
+        "z": 123867.9
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-64919-rebirth-mod-135_-206",
+      "name": "Reprogramming Workshop",
+      "sourceName": "Reprogramming Workshop",
+      "stringId": "64919-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": 13529.99,
+        "y": 138.4721,
+        "z": -20555.75
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-66515-dialogue-mod--443_626",
+      "name": "Stone Rat Village",
+      "sourceName": "Stone Rat Village",
+      "stringId": "66515-Dialogue.mod",
+      "faction": {
+        "name": "Stone Rats",
+        "stringId": "48753-Dialogue.mod"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -44313.89,
+        "y": 223.2123,
+        "z": 62571.03
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-66517-dialogue-mod--406_307",
+      "name": "Rot",
+      "sourceName": "Rot",
+      "stringId": "66517-Dialogue.mod",
+      "faction": {
+        "name": "Hounds",
+        "stringId": "48814-Dialogue.mod"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -40577.86,
+        "y": 103.422,
+        "z": 30658.7
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-66538-rebirth-mod-558_1154",
+      "name": "Horrible Ruin",
+      "sourceName": "Horrible Ruin",
+      "stringId": "66538-rebirth.mod",
+      "faction": {
+        "name": "Deadcat",
+        "stringId": "513-gamedata.base"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 55798.96,
+        "y": 234.9162,
+        "z": 115410.8
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-66543-rebirth-mod-735_948",
+      "name": "Skinhouse",
+      "sourceName": "Skinhouse",
+      "stringId": "66543-rebirth.mod",
+      "faction": {
+        "name": "Skin Bandits",
+        "stringId": "63028-Dialogue.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 73531.52,
+        "y": 710.1836,
+        "z": 94828.1
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-66543-rebirth-mod-789_1105",
+      "name": "Skinhouse",
+      "sourceName": "Skinhouse",
+      "stringId": "66543-rebirth.mod",
+      "faction": {
+        "name": "Skin Bandits",
+        "stringId": "63028-Dialogue.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 78853.73,
+        "y": 1353.041,
+        "z": 110491.4
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-95510-rebirth-mod-1013_640",
+      "name": "Police Barracks",
+      "sourceName": "Police Barracks",
+      "stringId": "95510-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 101292.2,
+        "y": 1455.811,
+        "z": 64034.32
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-95510-rebirth-mod-352_1362",
+      "name": "Police Barracks",
+      "sourceName": "Police Barracks",
+      "stringId": "95510-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 35242.4,
+        "y": 209.0677,
+        "z": 136196.8
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-95510-rebirth-mod-665_775",
+      "name": "Police Barracks",
+      "sourceName": "Police Barracks",
+      "stringId": "95510-rebirth.mod",
+      "faction": {
+        "name": "Second Empire",
+        "stringId": "49356-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 66511.91,
+        "y": 391.8813,
+        "z": 77450.26
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-95725-rebirth-mod-1102_483",
+      "name": "Tower of Spiders",
+      "sourceName": "Tower of Spiders",
+      "stringId": "95725-rebirth.mod",
+      "faction": {
+        "name": "Spiders",
+        "stringId": "51331-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 110223.5,
+        "y": 1019.629,
+        "z": 48324.91
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-95726-rebirth-mod-238_179",
+      "name": "Tower of Abuse",
+      "sourceName": "Tower of Abuse",
+      "stringId": "95726-rebirth.mod",
+      "faction": {
+        "name": "Thrall Masters",
+        "stringId": "97613-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 23826.1,
+        "y": 1147.215,
+        "z": 17893.42
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-95727-rebirth-mod-761_-858",
+      "name": "Old Village",
+      "sourceName": "Old Village",
+      "stringId": "95727-rebirth.mod",
+      "faction": {
+        "name": "Empire Peasants",
+        "stringId": "51646-Dialogue.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 76097.88,
+        "y": 1011.308,
+        "z": -85826.5
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-95755-december17-mod-1026_278",
+      "name": "Ark",
+      "sourceName": "Ark",
+      "stringId": "95755-__december17.mod",
+      "faction": {
+        "name": "Reavers",
+        "stringId": "62805-rebirth.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 102598,
+        "y": 929.7689,
+        "z": 27790.77
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-961-gamedata-base-777_-66",
+      "name": "Farming Village",
+      "sourceName": "Farming Village",
+      "stringId": "961-gamedata.base",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": 77732.25,
+        "y": 221.7952,
+        "z": -6569.212
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96148-dialogue-mod-1085_134",
+      "name": "Reaver Camp",
+      "sourceName": "Reaver Camp",
+      "stringId": "96148-Dialogue.mod",
+      "faction": {
+        "name": "Reavers",
+        "stringId": "62805-rebirth.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 108507.2,
+        "y": 873.0928,
+        "z": 13387.79
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96148-dialogue-mod-821_470",
+      "name": "Reaver Camp",
+      "sourceName": "Reaver Camp",
+      "stringId": "96148-Dialogue.mod",
+      "faction": {
+        "name": "Reavers",
+        "stringId": "62805-rebirth.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 82111.25,
+        "y": 999.6298,
+        "z": 46994.79
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96148-dialogue-mod-871_349",
+      "name": "Reaver Camp",
+      "sourceName": "Reaver Camp",
+      "stringId": "96148-Dialogue.mod",
+      "faction": {
+        "name": "Reavers",
+        "stringId": "62805-rebirth.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 87118.58,
+        "y": 1924.413,
+        "z": 34939.04
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96157-dialogue-mod-1181_462",
+      "name": "Crab Village",
+      "sourceName": "Crab Village",
+      "stringId": "96157-Dialogue.mod",
+      "faction": {
+        "name": "Crab Raiders",
+        "stringId": "62806-rebirth.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 118076.2,
+        "y": 837.6406,
+        "z": 46239.92
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96157-dialogue-mod-1283_195",
+      "name": "Crab Village",
+      "sourceName": "Crab Village",
+      "stringId": "96157-Dialogue.mod",
+      "faction": {
+        "name": "Crab Raiders",
+        "stringId": "62806-rebirth.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 128349,
+        "y": 141.2881,
+        "z": 19456.6
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96159-dialogue-mod-154_-585",
+      "name": "Cactus Den",
+      "sourceName": "Cactus Den",
+      "stringId": "96159-Dialogue.mod",
+      "faction": {
+        "name": "Sand ninjas",
+        "stringId": "1085-gamedata.base"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 15395.54,
+        "y": 1245.927,
+        "z": -58458.66
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-962-gamedata-base-618_55",
+      "name": "Brink",
+      "sourceName": "Brink",
+      "stringId": "962-gamedata.base",
+      "faction": {
+        "name": "United Cities",
+        "stringId": "defaultEmpireFactionSID"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 61813.32,
+        "y": 1143.542,
+        "z": 5530.787
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96219-rebirth-mod-445_145",
+      "name": "Old Control Tower",
+      "sourceName": "Old Control Tower",
+      "stringId": "96219-rebirth.mod",
+      "faction": {
+        "name": "Scavengers",
+        "stringId": "95512-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 44496.04,
+        "y": 894.9489,
+        "z": 14531.82
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96293-dialogue-mod--1320_-213",
+      "name": "Western Hive",
+      "sourceName": "Western Hive",
+      "stringId": "96293-Dialogue.mod",
+      "faction": {
+        "name": "Western Hive",
+        "stringId": "18000-gamedata.base"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": -132020,
+        "y": 246.9798,
+        "z": -21315.6
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-963-gamedata-base-125_653",
+      "name": "Mourn",
+      "sourceName": "Mourn",
+      "stringId": "963-gamedata.base",
+      "faction": {
+        "name": "Tech Hunters",
+        "stringId": "1233-gamedata.base"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": 12507.24,
+        "y": 956.0521,
+        "z": 65253.22
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "verified",
+        "method": "Wiki (champ Biome) ; carte annotée compatible, sans nom de zone peint proche",
+        "evidence": "Wiki https://kenshi.fandom.com/wiki/Mourn : champ Biome « Bonefields » ; « Mourn is a Major Town located in the Bonefields between Catun and Flats Lagoon. » (grande ville des Bonefields, entre Catun et Flats Lagoon). Sur la carte annotée, la croix est dans la zone entre la bordure peinte sous « Flat Lagoon » (environ 3 900 unités au nord), « High Bonefields » (zone voisine, à l'ouest) et « Greyshelf » (à l'est), zone que rien ne sépare du littoral où « Bonefields » est peint (vue d'ensemble : docs/data/verification/loc-963-gamedata-base-125_653-contexte.png). Le nom « Bonefields » est lu à environ 40 000 unités au sud et 26 000 à l'ouest : concordance au niveau de la région, pas du pixel.",
+        "checkedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "loc-96389-dialogue-mod--83_1211",
+      "name": "Fish Isle",
+      "sourceName": "Fish Isle",
+      "stringId": "96389-Dialogue.mod",
+      "faction": {
+        "name": "Fishmen",
+        "stringId": "96359-rebirth.mod"
+      },
+      "sourceType": "TOWN_TOWN",
+      "category": "town",
+      "world": {
+        "x": -8340.171,
+        "y": 812.0896,
+        "z": 121104.4
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "verified",
+        "method": "Nom d'île peint sur la carte annotée + trait de côte",
+        "evidence": "La carte annotée peint « Fishman Island » à côté d'une île séparée du continent par la mer (vue d'ensemble : docs/data/verification/loc-96389-dialogue-mod--83_1211-contexte.png ; le nom du lieu dans les données est « Fish Isle »). La croix tombe sur le massif rocheux au centre de cette île, à plus de 100 px (plus de 3 600 unités) de la côte la plus proche sur la vignette ; la carte d'origine montre la même île sans aucun nom.",
+        "checkedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "loc-96390-dialogue-mod--167_1308",
+      "name": "Island Lab",
+      "sourceName": "Island Lab",
+      "stringId": "96390-Dialogue.mod",
+      "faction": {
+        "name": "Fishmen",
+        "stringId": "96359-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": -16741.94,
+        "y": 124.5893,
+        "z": 130761.7
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-964-gamedata-base-515_-104",
+      "name": "Eyesocket",
+      "sourceName": "Eyesocket",
+      "stringId": "964-gamedata.base",
+      "faction": {
+        "name": "Slave Traders",
+        "stringId": "1084-gamedata.base"
+      },
+      "sourceType": "TOWN_SLAVE_CAMP",
+      "category": "camp",
+      "world": {
+        "x": 51537.95,
+        "y": 1150.73,
+        "z": -10402.47
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96402-rebirth-mod-717_-217",
+      "name": "Strange Camp",
+      "sourceName": "Strange Camp",
+      "stringId": "96402-rebirth.mod",
+      "faction": {
+        "name": "Gutters",
+        "stringId": "51812-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 71700.13,
+        "y": 25.10637,
+        "z": -21692.22
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96403-rebirth-mod-347_156",
+      "name": "Ruined Control Tower",
+      "sourceName": "Ruined Control Tower",
+      "stringId": "96403-rebirth.mod",
+      "faction": {
+        "name": "Ancient Ruins",
+        "stringId": "48671-rebirth.mod"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ancient",
+      "world": {
+        "x": 34733.46,
+        "y": 848.46,
+        "z": 15614.67
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96498-dialogue-mod--714_294",
+      "name": "Exile Camp",
+      "sourceName": "Exile Camp",
+      "stringId": "96498-Dialogue.mod",
+      "faction": {
+        "name": "Band of Bones",
+        "stringId": "56595-Dialogue.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": -71448.05,
+        "y": 618.225,
+        "z": 29419.61
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96499-dialogue-mod--960_285",
+      "name": "New Kralia",
+      "sourceName": "New Kralia",
+      "stringId": "96499-Dialogue.mod",
+      "faction": {
+        "name": "Kral's Chosen",
+        "stringId": "51357-rebirth.mod"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": -96012.73,
+        "y": 1141.455,
+        "z": 28453.45
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-96519-dialogue-mod-733_28",
+      "name": "Black Dog HQ",
+      "sourceName": "Black Dog HQ",
+      "stringId": "96519-Dialogue.mod",
+      "faction": {
+        "name": "Black Dog",
+        "stringId": "56644-Dialogue.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 73299.39,
+        "y": 533.5079,
+        "z": 2819.226
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-97071-dialogue-mod-930_-41",
+      "name": "Cult Village",
+      "sourceName": "Cult Village",
+      "stringId": "97071-Dialogue.mod",
+      "faction": {
+        "name": "Preacher Cult",
+        "stringId": "97072-Dialogue.mod"
+      },
+      "sourceType": "TOWN_VILLAGE",
+      "category": "village",
+      "world": {
+        "x": 93028.79,
+        "y": 874.7047,
+        "z": -4053.853
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-97848-march-18-mod-617_-1043",
+      "name": "Fort Mirage",
+      "sourceName": "Fort Mirage",
+      "stringId": "97848-__March 18.mod",
+      "faction": {
+        "name": "United Heroes League",
+        "stringId": "42264-gamedata.base"
+      },
+      "sourceType": "TOWN_OUTPOST",
+      "category": "outpost",
+      "world": {
+        "x": 61681.35,
+        "y": 1041.181,
+        "z": -104298.3
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-98551-rebirth-mod-1072_797",
+      "name": "Sniper Tower",
+      "sourceName": "Sniper Tower",
+      "stringId": "98551-rebirth.mod",
+      "faction": {
+        "name": "Skeleton Legion",
+        "stringId": "57737-rebirth.mod"
+      },
+      "sourceType": "TOWN_POI",
+      "category": "other",
+      "world": {
+        "x": 107179.6,
+        "y": 93.68231,
+        "z": 79665.84
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "loc-98552-rebirth-mod-761_623",
+      "name": "Expedition 5",
+      "sourceName": "Expedition 5",
+      "stringId": "98552-rebirth.mod",
+      "faction": {
+        "name": "Tech Hunters",
+        "stringId": "1233-gamedata.base"
+      },
+      "sourceType": "TOWN_RUINS",
+      "category": "ruins",
+      "world": {
+        "x": 76136.62,
+        "y": 466.6208,
+        "z": 62271.53
+      },
+      "source": "mapping-resources",
+      "verification": {
+        "status": "unverified"
+      }
+    }
+  ]
+}

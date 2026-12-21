@@ -1,0 +1,2046 @@
+{
+  "gameVersion": "1.0.65",
+  "officialLocales": [
+    "en-GB",
+    "fr-FR",
+    "es-ES",
+    "pt-BR",
+    "ru-RU"
+  ],
+  "locations": {
+    "1032-gamedata.base": {
+      "sourceName": "Southern Hive",
+      "official": {
+        "es-ES": "Enjambre del Sur",
+        "pt-BR": "Colônia do Sul",
+        "ru-RU": "Южный улей",
+        "fr-FR": "Ruche du Sud"
+      }
+    },
+    "1073-gamedata.base": {
+      "sourceName": "Slave Farm",
+      "official": {
+        "es-ES": "Granja de Esclavos",
+        "pt-BR": "Fazenda de Escravos",
+        "ru-RU": "Рабская ферма",
+        "fr-FR": "Ferme Esclaves"
+      }
+    },
+    "1074-gamedata.base": {
+      "sourceName": "Heng",
+      "official": {
+        "es-ES": "Heng",
+        "pt-BR": "Heng",
+        "ru-RU": "Хэн"
+      }
+    },
+    "1075-gamedata.base": {
+      "sourceName": "Ancient Tech Lab",
+      "official": {
+        "es-ES": "Laboratorio Tecnológico de los Antiguos",
+        "pt-BR": "Laboratório de Tecnologia Antiga",
+        "ru-RU": "Древняя техно лаба",
+        "fr-FR": "Labo de Tech Ancien"
+      }
+    },
+    "1076-gamedata.base": {
+      "sourceName": "Bark",
+      "official": {
+        "es-ES": "Bark",
+        "pt-BR": "Bark",
+        "ru-RU": "Барк"
+      }
+    },
+    "1078-gamedata.base": {
+      "sourceName": "Heft",
+      "official": {
+        "es-ES": "Sopeso",
+        "pt-BR": "Heft",
+        "ru-RU": "Груз",
+        "fr-FR": "Mastoc"
+      }
+    },
+    "1079-gamedata.base": {
+      "sourceName": "Squin",
+      "official": {
+        "es-ES": "Squin",
+        "pt-BR": "Squin",
+        "ru-RU": "Скуин",
+        "fr-FR": "Skinne"
+      }
+    },
+    "1080-gamedata.base": {
+      "sourceName": "Slave Markets",
+      "official": {
+        "es-ES": "Mercados de Esclavos",
+        "pt-BR": "Mercados de Escravos",
+        "ru-RU": "Рабские рынки",
+        "fr-FR": "Marchés d'Esclaves"
+      }
+    },
+    "1081-gamedata.base": {
+      "sourceName": "Manhunter Base",
+      "official": {
+        "es-ES": "Base Cazahombres",
+        "pt-BR": "Base dos Caça-homens",
+        "ru-RU": "База Охотников на людей",
+        "fr-FR": "Base Chasseur d'Hommes"
+      }
+    },
+    "1082-gamedata.base": {
+      "sourceName": "Flats Lagoon",
+      "official": {
+        "es-ES": "Laguna de Pisos",
+        "pt-BR": "Lagoa Plana",
+        "ru-RU": "Ровная лагуна",
+        "fr-FR": "Lagon des Plaines"
+      }
+    },
+    "1200-gamedata.base": {
+      "sourceName": "Tengu's Vault",
+      "official": {
+        "es-ES": "Bóveda de Tengu",
+        "pt-BR": "Cofre de Tengu",
+        "ru-RU": "Хранилище Теньгу",
+        "fr-FR": "Cachot de Tengu"
+      }
+    },
+    "1201-gamedata.base": {
+      "sourceName": "Mud Town",
+      "official": {
+        "es-ES": "Pueblo Lodo",
+        "pt-BR": "Cidade da Lama",
+        "ru-RU": "Город из грязи",
+        "fr-FR": "Boue-Ville"
+      }
+    },
+    "1220-gamedata.base": {
+      "sourceName": "Port North",
+      "official": {
+        "es-ES": "Puerto Norte",
+        "pt-BR": "Porto Norte",
+        "ru-RU": "Порт Север",
+        "fr-FR": "Port du Nord"
+      }
+    },
+    "1221-gamedata.base": {
+      "sourceName": "Abandoned Town",
+      "official": {
+        "es-ES": "Pueblo Abandonado",
+        "pt-BR": "Cidade Abandonada",
+        "ru-RU": "Брошенный посёлок",
+        "fr-FR": "Ville Abandonnée"
+      }
+    },
+    "1222-gamedata.base": {
+      "sourceName": "Fishing Village",
+      "official": {
+        "es-ES": "Aldea Pesquera",
+        "pt-BR": "Aldeia de Pesca",
+        "ru-RU": "Рыбацкая деревня",
+        "fr-FR": "Village Pêcheurs"
+      }
+    },
+    "1224-gamedata.base": {
+      "sourceName": "Cannibal Village",
+      "official": {
+        "es-ES": "Aldea Caníbal",
+        "pt-BR": "Aldeia Canibal",
+        "ru-RU": "Деревня людоедов",
+        "fr-FR": "Village Cannibale"
+      }
+    },
+    "12628-Newwworld.mod": {
+      "sourceName": "Blister Hill",
+      "official": {
+        "es-ES": "Colina Burbujo",
+        "pt-BR": "Colina Empolada",
+        "ru-RU": "Бугристый Холм",
+        "fr-FR": "Colline de la Cloque"
+      }
+    },
+    "1364-gamedata.base": {
+      "sourceName": "Clownsteady",
+      "official": {
+        "es-ES": "Payaserio",
+        "pt-BR": "Palhaceiro",
+        "ru-RU": "Клаунстэди",
+        "fr-FR": "Clownstable"
+      }
+    },
+    "1365-gamedata.base": {
+      "sourceName": "Empty Ruin",
+      "official": {
+        "es-ES": "Ruina Vacía",
+        "pt-BR": "Ruína Vazia",
+        "ru-RU": "Пустые развалины",
+        "fr-FR": "Ruine Vide"
+      }
+    },
+    "1366-gamedata.base": {
+      "sourceName": "Lab Ruin",
+      "official": {
+        "es-ES": "Laboratorio en Ruinas",
+        "pt-BR": "Ruína de Laboratório",
+        "ru-RU": "Руины лабы",
+        "fr-FR": "Ruine Labo"
+      }
+    },
+    "14539-gamedata.base": {
+      "sourceName": "Skinhouse HQ",
+      "official": {
+        "es-ES": "CG Casapelleja",
+        "pt-BR": "QG da Skinhouse",
+        "ru-RU": "Дом Кожи - Штаб",
+        "fr-FR": "QG Maison-Peau"
+      }
+    },
+    "1532814-rebirth.mod": {
+      "sourceName": "Expedition 4",
+      "official": {
+        "es-ES": "Expedición 4",
+        "pt-BR": "Expedição 4",
+        "ru-RU": "Экспедиция 4",
+        "fr-FR": "Expédition 4"
+      }
+    },
+    "1532820-rebirth.mod": {
+      "sourceName": "Settled Nomad Village",
+      "official": {
+        "es-ES": "Aldea Nómada Asentada",
+        "pt-BR": "Aldeia de Nômades Assentados",
+        "ru-RU": "Деревня Оседлых Кочевников",
+        "fr-FR": "Village Nomades Fixes"
+      }
+    },
+    "1532821-rebirth.mod": {
+      "sourceName": "Free Settlement",
+      "official": {
+        "es-ES": "Asentamiento Libre",
+        "pt-BR": "Povoado Livre",
+        "ru-RU": "Свободное селение",
+        "fr-FR": "Colonie Libre"
+      }
+    },
+    "1532822-rebirth.mod": {
+      "sourceName": "Barrier Tower",
+      "official": {
+        "es-ES": "Torre Barrera",
+        "pt-BR": "Torre da Barreira",
+        "ru-RU": "Барьерная башня",
+        "fr-FR": "Tour Barrière"
+      }
+    },
+    "1532823-rebirth.mod": {
+      "sourceName": "Secret Drug Farm",
+      "official": {
+        "es-ES": "Granja Droga Incógnita",
+        "pt-BR": "Fazenda de Drogas Secreta",
+        "ru-RU": "Тайная наркоферма",
+        "fr-FR": "Ferme Drogues Secrète"
+      }
+    },
+    "1532824-rebirth.mod": {
+      "sourceName": "Cat-Lon's Exile",
+      "official": {
+        "es-ES": "Exilio de Cat-Lon",
+        "pt-BR": "Exílio de Cat-Lon",
+        "ru-RU": "Ссылка Кат-Лона",
+        "fr-FR": "Exil de Cat-Lon"
+      }
+    },
+    "1532834-rebirth.mod": {
+      "sourceName": "Ashland Dome I",
+      "official": {
+        "es-ES": "Domo Tierraceniza I",
+        "pt-BR": "Domo da Cinerlanda I",
+        "ru-RU": "Пепельный купол I",
+        "fr-FR": "Dôme Terres des Cendres I"
+      }
+    },
+    "1532835-rebirth.mod": {
+      "sourceName": "Ashland Dome Ruin",
+      "official": {
+        "es-ES": "Ruinas de Domo Tierraceniza",
+        "pt-BR": "Ruína de Domo da Cinerlanda",
+        "ru-RU": "Руины пепельного купола",
+        "fr-FR": "Ruine Dôme Terres Cendres"
+      }
+    },
+    "1533492-__world reactions Slavers.mod": {
+      "sourceName": "South Stone Camp",
+      "official": {
+        "es-ES": "Campamento de Piedra del Sur",
+        "pt-BR": "Sul do Campo das Pedras",
+        "ru-RU": "Южный каменный лагерь",
+        "fr-FR": "Camp de Pierre Sud"
+      }
+    },
+    "1533495-__world reactions Slavers.mod": {
+      "sourceName": "Slave Farm South",
+      "official": {
+        "es-ES": "Granja de Esclavos Sur",
+        "pt-BR": "Fazenda de Escravos do Sul",
+        "ru-RU": "Южная рабская ферма",
+        "fr-FR": "Ferme Esclaves Sud"
+      }
+    },
+    "1533506-rebirth.mod": {
+      "sourceName": "Ashland Dome II",
+      "official": {
+        "es-ES": "Domo Tierraceniza II",
+        "pt-BR": "Domo da Cinerlanda II",
+        "ru-RU": "Пепельный купол II",
+        "fr-FR": "Dôme Terres des Cendres II"
+      }
+    },
+    "1533507-rebirth.mod": {
+      "sourceName": "Ashland Dome IV",
+      "official": {
+        "es-ES": "Domo Tierraceniza IV",
+        "pt-BR": "Domo da Cinerlanda IV",
+        "ru-RU": "Пепельный купол IV",
+        "fr-FR": "Dôme Terres des Cendres IV"
+      }
+    },
+    "1533962-__SE world states.mod": {
+      "sourceName": "Distant Hive Village",
+      "official": {
+        "es-ES": "Aldea Enjambre Remota",
+        "pt-BR": "Aldeia Remota da Colônia",
+        "ru-RU": "Отдалённый улей",
+        "fr-FR": "Village-Ruche Distant"
+      }
+    },
+    "1785-gamedata.base": {
+      "sourceName": "Stone Camp",
+      "official": {
+        "es-ES": "Campamento de Piedra",
+        "pt-BR": "Campo das Pedras",
+        "ru-RU": "Каменный лагерь",
+        "fr-FR": "Camp de Pierre"
+      }
+    },
+    "18021-Newwworld.mod": {
+      "sourceName": "Bad Teeth",
+      "official": {
+        "es-ES": "Malos Dientes",
+        "pt-BR": "Dentes Podres",
+        "ru-RU": "Плохие Зубы",
+        "fr-FR": "Mauvaises Dents"
+      }
+    },
+    "18022-Newwworld.mod": {
+      "sourceName": "Mongrel",
+      "official": {
+        "es-ES": "Chuchox",
+        "pt-BR": "Mongrel",
+        "ru-RU": "Безродный",
+        "fr-FR": "Hybride"
+      }
+    },
+    "18024-Newwworld.mod": {
+      "sourceName": "Holy Farm",
+      "official": {
+        "es-ES": "Granja Sagrada",
+        "pt-BR": "Fazenda Sagrada",
+        "ru-RU": "Святая ферма",
+        "fr-FR": "Ferme Sacrée"
+      }
+    },
+    "18919-Newwworld.mod": {
+      "sourceName": "The Hub",
+      "official": {
+        "es-ES": "El Meollob",
+        "pt-BR": "O Centro",
+        "ru-RU": "Хаб",
+        "fr-FR": "Le Hub"
+      }
+    },
+    "18921-Newwworld.mod": {
+      "sourceName": "Rebirth",
+      "official": {
+        "es-ES": "Renacimiento",
+        "pt-BR": "Renascer",
+        "ru-RU": "Возрождение",
+        "fr-FR": "Renaissance"
+      }
+    },
+    "18923-Newwworld.mod": {
+      "sourceName": "Holy Military Base",
+      "official": {
+        "es-ES": "Base Militar Sagrada",
+        "pt-BR": "Base Militar Sagrada",
+        "ru-RU": "Святая военная база",
+        "fr-FR": "Base Militaire Sacrée"
+      }
+    },
+    "18925-Newwworld.mod": {
+      "sourceName": "Stack",
+      "official": {
+        "es-ES": "Pila",
+        "pt-BR": "Stack",
+        "ru-RU": "Стопка"
+      }
+    },
+    "18948-Newwworld.mod": {
+      "sourceName": "Holy Mines",
+      "official": {
+        "es-ES": "Minas Sagradas",
+        "pt-BR": "Minas Sagradas",
+        "ru-RU": "Святые шахты",
+        "fr-FR": "Mines Sacrées"
+      }
+    },
+    "2601-gamedata.base": {
+      "sourceName": "Stoat",
+      "official": {
+        "es-ES": "Armiño",
+        "pt-BR": "Stoat",
+        "ru-RU": "Стоат",
+        "fr-FR": "Belette"
+      }
+    },
+    "2608-gamedata.base": {
+      "sourceName": "Admag",
+      "official": {
+        "es-ES": "Admag",
+        "pt-BR": "Admag",
+        "ru-RU": "Адмаг"
+      }
+    },
+    "33-gamedata.quack": {
+      "sourceName": "Catun",
+      "official": {
+        "es-ES": "Catún",
+        "pt-BR": "Catun",
+        "ru-RU": "Катун",
+        "fr-FR": "Catoun"
+      }
+    },
+    "40594-Newwworld.mod": {
+      "sourceName": "MARKER-Nest-Cower",
+      "readableEn": "Cower Nest",
+      "official": {
+        "es-ES": "MARCADOR-Nido-Accobarddi",
+        "pt-BR": "MARKER-Nest-Cower",
+        "ru-RU": "MARKER-Nest-Cower",
+        "fr-FR": "Fuite-Nid-MARQUEUR"
+      }
+    },
+    "40631-Newwworld.mod": {
+      "sourceName": "Hive Village",
+      "official": {
+        "es-ES": "Aldea Enjambre",
+        "pt-BR": "Aldeia da Colônia",
+        "ru-RU": "Улей",
+        "fr-FR": "Village-Ruche"
+      }
+    },
+    "42025-rebirth.mod": {
+      "sourceName": "spider camp marker",
+      "readableEn": "Spider Camp",
+      "official": {
+        "es-ES": "poste indicador del campamento araña",
+        "pt-BR": "Campo de Aranhas",
+        "ru-RU": "spider camp marker",
+        "fr-FR": "marqueur camp araignées"
+      }
+    },
+    "42271-Newwworld.mod": {
+      "sourceName": "Tiny Settlement",
+      "official": {
+        "es-ES": "Asentamiento Diminuto",
+        "pt-BR": "Povoado Minúsculo",
+        "ru-RU": "Маленькое селение",
+        "fr-FR": "Colonie Minuscule"
+      }
+    },
+    "42272-Newwworld.mod": {
+      "sourceName": "Swamp Village",
+      "official": {
+        "es-ES": "Aldea de la Ciénaga",
+        "pt-BR": "Aldeia do Pântano",
+        "ru-RU": "Деревня на болоте",
+        "fr-FR": "Village Marécages"
+      }
+    },
+    "42305-Newwworld.mod": {
+      "sourceName": "Settled Nomads",
+      "official": {
+        "es-ES": "Nómadas Asentados",
+        "pt-BR": "Nômades Assentados",
+        "ru-RU": "Оседлые кочевники",
+        "fr-FR": "Nomades Fixes"
+      }
+    },
+    "44424-rebirth.mod": {
+      "sourceName": "Rebel Base",
+      "official": {
+        "es-ES": "Base Rebelde",
+        "pt-BR": "Base Rebelde",
+        "ru-RU": "База Мятежников",
+        "fr-FR": "Base Rebelle"
+      }
+    },
+    "44852-rebirth.mod": {
+      "sourceName": "Ruined Holy Outpost",
+      "official": {
+        "es-ES": "Avanzada Sagrada Arruinada",
+        "pt-BR": "Posto Avançado Sagrado em Ruínas",
+        "ru-RU": "Руины святой заставы",
+        "fr-FR": "Avant-Poste Sacré Ruine"
+      }
+    },
+    "44853-rebirth.mod": {
+      "sourceName": "Dust King Tower",
+      "official": {
+        "es-ES": "Torre del Rey de la Polvareda",
+        "pt-BR": "Torre do Rei da Poeira",
+        "ru-RU": "Башня Пыльного Короля",
+        "fr-FR": "Tour Roi Poussières"
+      }
+    },
+    "44854-rebirth.mod": {
+      "sourceName": "Waystation",
+      "official": {
+        "es-ES": "Estación de Paso",
+        "pt-BR": "Posto Intermediário",
+        "ru-RU": "Путевая станция",
+        "fr-FR": "Étape Voyageurs"
+      }
+    },
+    "44883-rebirth.mod": {
+      "sourceName": "Deadhive Overrun",
+      "official": {
+        "es-ES": "Colmenaseca Tomada",
+        "pt-BR": "Ocupação da Colônia Morta",
+        "ru-RU": "Мёртвый улей",
+        "fr-FR": "Morte-Ruche Envahie"
+      }
+    },
+    "44884-rebirth.mod": {
+      "sourceName": "Tower Of Ninjas",
+      "official": {
+        "es-ES": "Torre De Ninjas",
+        "pt-BR": "Torre dos Ninjas",
+        "ru-RU": "Башня Ниндзя",
+        "fr-FR": "Tour des Ninjas"
+      }
+    },
+    "44885-rebirth.mod": {
+      "sourceName": "Holy Mine Ruin",
+      "official": {
+        "es-ES": "Ruina de Mina Sagrada",
+        "pt-BR": "Ruínas de Minas Sagradas",
+        "ru-RU": "Развалины святой шахты",
+        "fr-FR": "Ruine Mine Sacrée"
+      }
+    },
+    "46401-Newwworld.mod": {
+      "sourceName": "Gatherer Village",
+      "official": {
+        "es-ES": "Aldea Recolectora",
+        "pt-BR": "Aldeia dos Coletores",
+        "ru-RU": "Деревня собирателей",
+        "fr-FR": "Village Cueilleurs"
+      }
+    },
+    "47958-rebirth.mod": {
+      "sourceName": "Fallen Tower",
+      "official": {
+        "es-ES": "Torre Caída",
+        "pt-BR": "Torre Caída",
+        "ru-RU": "Упавшая башня",
+        "fr-FR": "Tour Effondrée"
+      }
+    },
+    "47959-rebirth.mod": {
+      "sourceName": "Leaning Tower",
+      "official": {
+        "es-ES": "Torre Inclinada",
+        "pt-BR": "Torre Inclinada",
+        "ru-RU": "Клонящаяся башня",
+        "fr-FR": "Tour Penchée"
+      }
+    },
+    "47960-rebirth.mod": {
+      "sourceName": "Old Empire Watchtower",
+      "official": {
+        "es-ES": "Atalaya del Viejo Imperio",
+        "pt-BR": "Atalaia do Velho Império",
+        "ru-RU": "Старая имперская башня",
+        "fr-FR": "Tour de Guet de l'Ancien Empire"
+      }
+    },
+    "48446-rebirth.mod": {
+      "sourceName": "Post-Ancient Workshop",
+      "official": {
+        "es-ES": "Taller Post-Antiguos",
+        "pt-BR": "Oficina Pós-Antiga",
+        "ru-RU": "Не-древняя мастерская",
+        "fr-FR": "Atelier Post-Ancien"
+      }
+    },
+    "48447-rebirth.mod": {
+      "sourceName": "Burn's Tower",
+      "official": {
+        "es-ES": "Torre de Burn",
+        "pt-BR": "Torre de Burn",
+        "ru-RU": "Башня Ожога",
+        "fr-FR": "Tour de Braise"
+      }
+    },
+    "48702-rebirth.mod": {
+      "sourceName": "Ruined Tower",
+      "official": {
+        "es-ES": "Torre Arruinada",
+        "pt-BR": "Torre em Ruínas",
+        "ru-RU": "Руины башни",
+        "fr-FR": "Tour en Ruine"
+      }
+    },
+    "48703-rebirth.mod": {
+      "sourceName": "Empty Ruins",
+      "official": {
+        "es-ES": "Ruinas Vacías",
+        "pt-BR": "Ruínas Vazias",
+        "ru-RU": "Пустые развалины",
+        "fr-FR": "Ruines Vides"
+      }
+    },
+    "48796-rebirth.mod": {
+      "sourceName": "Lost Library",
+      "official": {
+        "es-ES": "Biblioteca Perdida",
+        "pt-BR": "Biblioteca Perdida",
+        "ru-RU": "Затерянная библиотека",
+        "fr-FR": "Bibliothèque Perdue"
+      }
+    },
+    "49365-rebirth.mod": {
+      "sourceName": "Berserker Village",
+      "official": {
+        "es-ES": "Aldea de los Desquiciados",
+        "pt-BR": "Aldeia Berserker",
+        "ru-RU": "Деревня Берсерков",
+        "fr-FR": "Village Berserker"
+      }
+    },
+    "49366-rebirth.mod": {
+      "sourceName": "Flotsam Safehouse",
+      "official": {
+        "es-ES": "Refugio Flotsam",
+        "pt-BR": "Esconderijo de Despojo",
+        "ru-RU": "Убежище Отщепенцев",
+        "fr-FR": "Abri Flotsam"
+      }
+    },
+    "49367-rebirth.mod": {
+      "sourceName": "Drowned Ruins",
+      "official": {
+        "es-ES": "Ruinas del Ahogado",
+        "pt-BR": "Ruínas Afogadas",
+        "ru-RU": "Затопленные руины",
+        "fr-FR": "Ruines Englouties"
+      }
+    },
+    "49368-rebirth.mod": {
+      "sourceName": "Flotsam Village",
+      "official": {
+        "es-ES": "Aldea Flotsam",
+        "pt-BR": "Aldeia do Despojo",
+        "ru-RU": "Деревня Отщепенцев",
+        "fr-FR": "Village Flotsam"
+      }
+    },
+    "49369-rebirth.mod": {
+      "sourceName": "Suspicious Lab",
+      "official": {
+        "es-ES": "Laboratorio Sospechoso",
+        "pt-BR": "Laboratório Suspeito",
+        "ru-RU": "Подозрительная лаба",
+        "fr-FR": "Labo Suspect"
+      }
+    },
+    "49386-rebirth.mod": {
+      "sourceName": "World's End",
+      "official": {
+        "es-ES": "Fin del Mundo",
+        "pt-BR": "Fim do Mundo",
+        "ru-RU": "Край Мира",
+        "fr-FR": "Bout du Monde"
+      }
+    },
+    "49387-rebirth.mod": {
+      "sourceName": "Ghost Village",
+      "official": {
+        "es-ES": "Aldea Fantasma",
+        "pt-BR": "Aldeia Fantasma",
+        "ru-RU": "Деревня-призрак",
+        "fr-FR": "Village Fantôme"
+      }
+    },
+    "49765-rebirth.mod": {
+      "sourceName": "Armoury Ruin",
+      "official": {
+        "es-ES": "Arsenal en Ruinas",
+        "pt-BR": "Ruína do Arsenal",
+        "ru-RU": "Развалины арсенала",
+        "fr-FR": "Ruine Armurerie"
+      }
+    },
+    "49766-rebirth.mod": {
+      "sourceName": "Scout Post",
+      "official": {
+        "es-ES": "Puesto de Exploración",
+        "pt-BR": "Posto de Observação",
+        "ru-RU": "Разведпост",
+        "fr-FR": "Poste d'Éclaireur"
+      }
+    },
+    "49935-rebirth.mod": {
+      "sourceName": "Lost Armoury",
+      "official": {
+        "es-ES": "Arsenal Perdido",
+        "pt-BR": "Arsenal Perdido",
+        "ru-RU": "Затерянный арсенал",
+        "fr-FR": "Armurerie Perdue"
+      }
+    },
+    "49942-rebirth.mod": {
+      "sourceName": "Okran's Fist",
+      "official": {
+        "es-ES": "Puño de Okran",
+        "pt-BR": "Punho de Okran",
+        "ru-RU": "Кулак Окрана",
+        "fr-FR": "Poing d'Okran"
+      }
+    },
+    "49943-rebirth.mod": {
+      "sourceName": "Farm Ruin",
+      "official": {
+        "es-ES": "Ruina de Granja",
+        "pt-BR": "Ruína da Fazenda",
+        "ru-RU": "Развалины фермы",
+        "fr-FR": "Ruine Ferme"
+      }
+    },
+    "50243-rebirth.mod": {
+      "sourceName": "Old Village",
+      "official": {
+        "es-ES": "Aldea Vieja",
+        "pt-BR": "Aldeia Velha",
+        "ru-RU": "Старая деревня",
+        "fr-FR": "Vieux Village"
+      }
+    },
+    "50321-rebirth.mod": {
+      "sourceName": "Shark",
+      "official": {
+        "es-ES": "Tiburrón",
+        "pt-BR": "Tubarão",
+        "ru-RU": "Акула",
+        "fr-FR": "Requin"
+      }
+    },
+    "50326-rebirth.mod": {
+      "sourceName": "Raptor Island",
+      "official": {
+        "es-ES": "Isla Rapaz",
+        "pt-BR": "Ilha dos Raptores",
+        "ru-RU": "Остров Ящера",
+        "fr-FR": "Île des Raptors"
+      }
+    },
+    "50522-rebirth.mod": {
+      "sourceName": "Cannibal Capital",
+      "official": {
+        "es-ES": "Capital Caníbal",
+        "pt-BR": "Capital Canibal",
+        "ru-RU": "Столица людоедов",
+        "fr-FR": "Capitale Cannibale"
+      }
+    },
+    "50992-rebirth.mod": {
+      "sourceName": "Shek Ruins",
+      "official": {
+        "es-ES": "Ruinas de Shek",
+        "pt-BR": "Ruínas Shek",
+        "ru-RU": "Шекские руины",
+        "fr-FR": "Ruines Sheks"
+      }
+    },
+    "50993-rebirth.mod": {
+      "sourceName": "Empty Lab",
+      "official": {
+        "es-ES": "Laboratorio Vacío",
+        "pt-BR": "Laboratório Vazio",
+        "ru-RU": "Пустая лаба",
+        "fr-FR": "Labo Vide"
+      }
+    },
+    "50994-rebirth.mod": {
+      "sourceName": "Last Stand",
+      "official": {
+        "es-ES": "Último Cartucho",
+        "pt-BR": "Última Defesa",
+        "ru-RU": "Последний Бой",
+        "fr-FR": "Baroud"
+      }
+    },
+    "50995-rebirth.mod": {
+      "sourceName": "Throne of the Bugmaster",
+      "official": {
+        "es-ES": "Trono del Maestro Sabandija",
+        "pt-BR": "Trono do Mestre dos Insetos",
+        "ru-RU": "Трон Хозяина Жуков",
+        "fr-FR": "Trône du Maître des Insectes"
+      }
+    },
+    "51004-rebirth.mod": {
+      "sourceName": "Old Frontlines",
+      "official": {
+        "es-ES": "Viejas Vanguardias",
+        "pt-BR": "Velho Fronte",
+        "ru-RU": "Старая линия фронта",
+        "fr-FR": "Ancient Fronts"
+      }
+    },
+    "51005-rebirth.mod": {
+      "sourceName": "The Great Fortress",
+      "official": {
+        "es-ES": "La Gran Fortaleza",
+        "pt-BR": "A Grande Fortaleza",
+        "ru-RU": "Великая крепость",
+        "fr-FR": "La Grande Forteresse"
+      }
+    },
+    "51362-rebirth.mod": {
+      "sourceName": "Workshop Complex",
+      "official": {
+        "es-ES": "Taller Complejo",
+        "pt-BR": "Complexo de Oficinas",
+        "ru-RU": "Цеховый комплекс",
+        "fr-FR": "Complexe Ateliers"
+      }
+    },
+    "51381-rebirth.mod": {
+      "sourceName": "Grayflayer Village",
+      "official": {
+        "es-ES": "Aldea Desolladorcano",
+        "pt-BR": "Aldeia Esfolagris",
+        "ru-RU": "Деревня Серодёров",
+        "fr-FR": "Village Écorcheurs"
+      }
+    },
+    "51383-rebirth.mod": {
+      "sourceName": "Swamped Lab",
+      "official": {
+        "es-ES": "Laboratorio Anegado",
+        "pt-BR": "Laboratório Alagado",
+        "ru-RU": "Заболоченная лаба",
+        "fr-FR": "Labo Inondé"
+      }
+    },
+    "51396-rebirth.mod": {
+      "sourceName": "Narko's Trap",
+      "official": {
+        "es-ES": "Trampa de Narko",
+        "pt-BR": "Armadilha de Narko",
+        "ru-RU": "Ловушка Нарко",
+        "fr-FR": "Piège de Narko"
+      }
+    },
+    "51398-rebirth.mod": {
+      "sourceName": "Ancient Labs",
+      "official": {
+        "es-ES": "Laboratorios de los Antiguos",
+        "pt-BR": "Laboratórios Antigos",
+        "ru-RU": "Древние лабы",
+        "fr-FR": "Labos Anciens"
+      }
+    },
+    "51400-rebirth.mod": {
+      "sourceName": "Infested Lab",
+      "official": {
+        "es-ES": "Laboratorio Infestado",
+        "pt-BR": "Laboratório Infestado",
+        "ru-RU": "Заражённая лаба",
+        "fr-FR": "Labo Infesté"
+      }
+    },
+    "51402-rebirth.mod": {
+      "sourceName": "Drifter's Last",
+      "official": {
+        "es-ES": "Último Vagabundo",
+        "pt-BR": "Última Parada do Andarilho",
+        "ru-RU": "Выдержка Скитальца",
+        "fr-FR": "Terminus des Chemineaux"
+      }
+    },
+    "51423-rebirth.mod": {
+      "sourceName": "Library Ruins",
+      "official": {
+        "es-ES": "Ruinas de Biblioteca",
+        "pt-BR": "Ruínas de Biblioteca",
+        "ru-RU": "Руины библиотеки",
+        "fr-FR": "Ruines Bibliothèque"
+      }
+    },
+    "51482-rebirth.mod": {
+      "sourceName": "Red Sabre Hideout",
+      "official": {
+        "es-ES": "Escondrijo de los Sables Rojos",
+        "pt-BR": "Esconderijo dos Sabres Vermelhos",
+        "ru-RU": "Логово Красных сабель",
+        "fr-FR": "Sabre Rouge Cachette"
+      }
+    },
+    "51646-rebirth.mod": {
+      "sourceName": "Swamp Ninja Base",
+      "official": {
+        "es-ES": "Base Ninja de la Ciénaga",
+        "pt-BR": "Base de Ninjas do Pântano",
+        "ru-RU": "База Болотных Ниндзя",
+        "fr-FR": "Base Ninja Marécages"
+      }
+    },
+    "51817-rebirth.mod": {
+      "sourceName": "Tower of Fog",
+      "official": {
+        "es-ES": "Torre de la Niebla",
+        "pt-BR": "Torre da Névoa",
+        "ru-RU": "Башня Тумана",
+        "fr-FR": "Tour du Brouillard"
+      }
+    },
+    "52160-Newwworld.mod": {
+      "sourceName": "Spring",
+      "official": {
+        "es-ES": "Libertaka",
+        "pt-BR": "Contragolpe",
+        "ru-RU": "Скачок",
+        "fr-FR": "Envol"
+      }
+    },
+    "52210-Newwworld.mod": {
+      "sourceName": "Black Desert City",
+      "official": {
+        "es-ES": "Ciudad Desierto Negro",
+        "pt-BR": "Cidade do Deserto Negro",
+        "ru-RU": "Чёрная Пустыня",
+        "fr-FR": "Ville Désert Noir"
+      }
+    },
+    "53084-rebirth.mod": {
+      "sourceName": "Watchtower",
+      "official": {
+        "es-ES": "Atalaya",
+        "pt-BR": "Atalaia",
+        "ru-RU": "Дозорная башня",
+        "fr-FR": "Tour de Guet"
+      }
+    },
+    "55394-Newwworld.mod": {
+      "sourceName": "Lost Town",
+      "official": {
+        "es-ES": "Ciudad Perdida",
+        "pt-BR": "Cidade Perdida",
+        "ru-RU": "Затерянный город",
+        "fr-FR": "Ville perdue"
+      }
+    },
+    "55396-Newwworld.mod": {
+      "sourceName": "Archive Town",
+      "official": {
+        "es-ES": "Ciudad del Archivo",
+        "pt-BR": "Cidade do Arquivo",
+        "ru-RU": "Город-архив",
+        "fr-FR": "Ville Archives"
+      }
+    },
+    "55396-rebirth.mod": {
+      "sourceName": "Archive Town",
+      "official": {
+        "es-ES": "Puerto Sur",
+        "pt-BR": "Porto Sul",
+        "ru-RU": "Порт Юг",
+        "fr-FR": "Port du Nord"
+      }
+    },
+    "55397-Newwworld.mod": {
+      "sourceName": "Looted Ruins",
+      "official": {
+        "es-ES": "Ruinas Saqueadas",
+        "pt-BR": "Ruínas Saqueadas",
+        "ru-RU": "Разграбленные руины",
+        "fr-FR": "Ruines Pillées"
+      }
+    },
+    "55397-rebirth.mod": {
+      "sourceName": "Lost Library Outpost",
+      "official": {
+        "es-ES": "Avanzada de Biblioteca Perdida",
+        "pt-BR": "Posto Avançado de Biblioteca Perdida",
+        "ru-RU": "Форпост затерянной библиотеки",
+        "fr-FR": "Avant-Poste Librairie Perdu"
+      }
+    },
+    "55644-rebirth.mod": {
+      "sourceName": "Deadland Workshop",
+      "official": {
+        "es-ES": "Taller Mortalerra",
+        "pt-BR": "Oficina das Terras Mortas",
+        "ru-RU": "Мастерская в пустоши",
+        "fr-FR": "Atelier Terres-Mortes"
+      }
+    },
+    "55649-rebirth.mod": {
+      "sourceName": "Fort Simion",
+      "official": {
+        "es-ES": "Fuerte Simión",
+        "pt-BR": "Forte Simion",
+        "ru-RU": "Форт Симион"
+      }
+    },
+    "55651-rebirth.mod": {
+      "sourceName": "Sho-Battai",
+      "official": {
+        "es-ES": "Sho-Battai",
+        "pt-BR": "Sho-Battai",
+        "ru-RU": "Шо-Баттаи"
+      }
+    },
+    "55653-rebirth.mod": {
+      "sourceName": "Drin",
+      "official": {
+        "es-ES": "Drin",
+        "pt-BR": "Drin",
+        "ru-RU": "Дрин"
+      }
+    },
+    "55654-rebirth.mod": {
+      "sourceName": "Endin",
+      "official": {
+        "es-ES": "Finalix",
+        "pt-BR": "Endin",
+        "ru-RU": "Эндин"
+      }
+    },
+    "55655-rebirth.mod": {
+      "sourceName": "Bast",
+      "official": {
+        "es-ES": "Líber",
+        "pt-BR": "Bast",
+        "ru-RU": "Мочалка"
+      }
+    },
+    "55656-rebirth.mod": {
+      "sourceName": "Black Scratch",
+      "official": {
+        "es-ES": "Arañazo Negro",
+        "pt-BR": "Talho Negro",
+        "ru-RU": "Чёрная Ссадина",
+        "fr-FR": "Griffure Noire"
+      }
+    },
+    "55657-rebirth.mod": {
+      "sourceName": "Okran's Shield",
+      "official": {
+        "es-ES": "Escudo de Okran",
+        "pt-BR": "Escudo de Okran",
+        "ru-RU": "Щит Окрана",
+        "fr-FR": "Bouclier d'Okran"
+      }
+    },
+    "55660-rebirth.mod": {
+      "sourceName": "Smugglers Bar",
+      "official": {
+        "es-ES": "Bar de Contrabandistas",
+        "pt-BR": "Bar de Contrabandistas",
+        "ru-RU": "Бар контрабандистов",
+        "fr-FR": "Bar Contrebandiers"
+      }
+    },
+    "55661-rebirth.mod": {
+      "sourceName": "Trader's Edge",
+      "official": {
+        "es-ES": "Frontera Comercial",
+        "pt-BR": "Recanto do Comerciante",
+        "ru-RU": "Край Торговца",
+        "fr-FR": "Frontière Marchands"
+      }
+    },
+    "55662-rebirth.mod": {
+      "sourceName": "The Bastion",
+      "official": {
+        "es-ES": "El Bastión",
+        "pt-BR": "O Bastião",
+        "ru-RU": "Бастион",
+        "fr-FR": "Le Bastion"
+      }
+    },
+    "55663-rebirth.mod": {
+      "sourceName": "Farm Ruins",
+      "official": {
+        "es-ES": "Granja en Ruinas",
+        "pt-BR": "Ruínas da Fazenda",
+        "ru-RU": "Развалины фермы",
+        "fr-FR": "Ruines Ferme"
+      }
+    },
+    "56065-Newwworld.mod": {
+      "sourceName": "Ravaged Hamlet",
+      "official": {
+        "es-ES": "Caserío Devastado",
+        "pt-BR": "Lugarejo Devastado",
+        "ru-RU": "Разорённая деревня",
+        "fr-FR": "Hameau ravagé"
+      }
+    },
+    "56066-Newwworld.mod": {
+      "sourceName": "Guard Outpost",
+      "official": {
+        "es-ES": "Puesto Avanzado de Guardia",
+        "pt-BR": "Posto Avançado de Guarda",
+        "ru-RU": "Застава стражников",
+        "fr-FR": "Avant-Poste Garde"
+      }
+    },
+    "56152-rebirth.mod": {
+      "sourceName": "Waystation Ruins",
+      "official": {
+        "es-ES": "Ruinas de Estación de Paso",
+        "pt-BR": "Ruínas de Posto Intermediário",
+        "ru-RU": "Развалины путевой станции",
+        "fr-FR": "Étape Ruines"
+      }
+    },
+    "56153-rebirth.mod": {
+      "sourceName": "Scraphouse",
+      "official": {
+        "es-ES": "Viviertedero",
+        "pt-BR": "Ferro-velho",
+        "ru-RU": "Хламилище",
+        "fr-FR": "Magasin-Dépôt"
+      }
+    },
+    "58703-rebirth.mod": {
+      "sourceName": "Crumbling Labs",
+      "official": {
+        "es-ES": "Laboratorios Deteriorados",
+        "pt-BR": "Laboratórios em Ruínas",
+        "ru-RU": "Осыпающиеся лабы",
+        "fr-FR": "Labos Croulants"
+      }
+    },
+    "62767-rebirth.mod": {
+      "sourceName": "Southern Hive Village",
+      "official": {
+        "es-ES": "Aldea Enjambre del Sur",
+        "pt-BR": "Aldeia da Colônia do Sul",
+        "ru-RU": "Улей",
+        "fr-FR": "Village-Ruche Sud"
+      }
+    },
+    "62770-rebirth.mod": {
+      "sourceName": "Old Empire Supply Outpost",
+      "official": {
+        "es-ES": "Avanzada de Suministro del Viejo Imperio",
+        "pt-BR": "Posto Avançado de Suprimentos do Velho Império",
+        "ru-RU": "Форпост снабжения старой империи",
+        "fr-FR": "Avant-Poste Réserves Ancien Empire"
+      }
+    },
+    "62782-rebirth.mod": {
+      "sourceName": "Hiver-Claimed Armoury",
+      "official": {
+        "es-ES": "Arsenal Reclamado Por El Enjambre",
+        "pt-BR": "Arsenal Ocupado por Colonos",
+        "ru-RU": "Занятый роями арсенал",
+        "fr-FR": "Armurerie Contrôlée par Rucheurs"
+      }
+    },
+    "62789-rebirth.mod": {
+      "sourceName": "Crab Town",
+      "official": {
+        "es-ES": "Ciudad Cangrejo",
+        "pt-BR": "Cidade dos Caranguejos",
+        "ru-RU": "Город крабов",
+        "fr-FR": "Crabeville"
+      }
+    },
+    "62790-rebirth.mod": {
+      "sourceName": "Iron HQ",
+      "official": {
+        "es-ES": "CG Hierro",
+        "pt-BR": "QG de Ferro",
+        "ru-RU": "Железный штаб",
+        "fr-FR": "QG Fer"
+      }
+    },
+    "62795-rebirth.mod": {
+      "sourceName": "Lost Armour Store",
+      "official": {
+        "es-ES": "Tienda de Armadura Perdida",
+        "pt-BR": "Loja de Armadura Perdida",
+        "ru-RU": "Затерянный склад доспехов",
+        "fr-FR": "Magasin Armure Perdu"
+      }
+    },
+    "62796-rebirth.mod": {
+      "sourceName": "Dead Workshop",
+      "official": {
+        "es-ES": "Taller Muerto",
+        "pt-BR": "Oficina Deserta",
+        "ru-RU": "Старая мастерская",
+        "fr-FR": "Atelier Mort"
+      }
+    },
+    "62846-rebirth.mod": {
+      "sourceName": "Spider Factory",
+      "official": {
+        "es-ES": "Fábrica Araña",
+        "pt-BR": "Fábrica de Aranhas",
+        "ru-RU": "Завод пауков",
+        "fr-FR": "Usine Araignées"
+      }
+    },
+    "63140-rebirth.mod": {
+      "sourceName": "The Old Prison",
+      "official": {
+        "es-ES": "La Vieja Prisión",
+        "pt-BR": "A Prisão Antiga",
+        "ru-RU": "Старая тюрьма",
+        "fr-FR": "La Vieille Prison"
+      }
+    },
+    "64561-rebirth.mod": {
+      "sourceName": "Ashland Dome III",
+      "official": {
+        "es-ES": "Domo Tierraceniza III",
+        "pt-BR": "Domo da Cinerlanda III",
+        "ru-RU": "Пепельный купол III",
+        "fr-FR": "Dôme Terres des Cendres III"
+      }
+    },
+    "64903-rebirth.mod": {
+      "sourceName": "Tower Of Goats",
+      "official": {
+        "es-ES": "Torre De Cabras",
+        "pt-BR": "Torre dos Bodes",
+        "ru-RU": "Башня Козлов",
+        "fr-FR": "Tour des Chèvres"
+      }
+    },
+    "64912-rebirth.mod": {
+      "sourceName": "First Village",
+      "official": {
+        "es-ES": "Aldea Primera",
+        "pt-BR": "Primeira Aldeia",
+        "ru-RU": "Первая деревня",
+        "fr-FR": "Premier Village"
+      }
+    },
+    "64915-rebirth.mod": {
+      "sourceName": "Dead Fishing Village",
+      "official": {
+        "es-ES": "Aldea Pescadora Muerta",
+        "pt-BR": "Aldeia de Pesca Deserta",
+        "ru-RU": "Рыбацкая деревня-призрак",
+        "fr-FR": "Village de Pêcheurs Mort"
+      }
+    },
+    "64919-rebirth.mod": {
+      "sourceName": "Reprogramming Workshop",
+      "official": {
+        "es-ES": "Taller Reprogramación",
+        "pt-BR": "Oficina de Reprogramação",
+        "ru-RU": "Мастерская перепрошивки",
+        "fr-FR": "Atelier Reprogrammation"
+      }
+    },
+    "66515-Dialogue.mod": {
+      "sourceName": "Stone Rat Village",
+      "official": {
+        "es-ES": "Aldea Rata Pétrea",
+        "pt-BR": "Aldeia dos Ratos de Pedra",
+        "ru-RU": "Деревня Каменных Крыс",
+        "fr-FR": "Village Rats de Pierre"
+      }
+    },
+    "66517-Dialogue.mod": {
+      "sourceName": "Rot",
+      "official": {
+        "es-ES": "Putrefacto",
+        "pt-BR": "Podridão",
+        "ru-RU": "Гниль",
+        "fr-FR": "Déclin"
+      }
+    },
+    "66538-rebirth.mod": {
+      "sourceName": "Horrible Ruin",
+      "official": {
+        "es-ES": "Ruina Horrible",
+        "pt-BR": "Ruína Horrível",
+        "ru-RU": "Жуткие руины",
+        "fr-FR": "Ruine Horrible"
+      }
+    },
+    "66543-rebirth.mod": {
+      "sourceName": "Skinhouse",
+      "official": {
+        "es-ES": "Casa de pieles",
+        "pt-BR": "Skinhouse",
+        "ru-RU": "Дом кожи",
+        "fr-FR": "Maison-Peau"
+      }
+    },
+    "95510-rebirth.mod": {
+      "sourceName": "Police Barracks",
+      "official": {
+        "es-ES": "Barracacones de Policía",
+        "pt-BR": "Quartel Policial",
+        "ru-RU": "Полицейские бараки",
+        "fr-FR": "Caserne Police"
+      }
+    },
+    "95725-rebirth.mod": {
+      "sourceName": "Tower of Spiders",
+      "official": {
+        "es-ES": "Torre de Arañas",
+        "pt-BR": "Torre das Aranhas",
+        "ru-RU": "Башня пауков",
+        "fr-FR": "Tour des Araignées"
+      }
+    },
+    "95726-rebirth.mod": {
+      "sourceName": "Tower of Abuse",
+      "official": {
+        "es-ES": "Torre del Abuso",
+        "pt-BR": "Torre do Abuso",
+        "ru-RU": "Башня Жестокости",
+        "fr-FR": "Tour de la Maltraitance"
+      }
+    },
+    "95727-rebirth.mod": {
+      "sourceName": "Old Village",
+      "official": {
+        "es-ES": "Aldea Vieja",
+        "pt-BR": "Aldeia Velha",
+        "ru-RU": "Старая деревня",
+        "fr-FR": "Vieux Village"
+      }
+    },
+    "95755-__december17.mod": {
+      "sourceName": "Ark",
+      "official": {
+        "es-ES": "Arka",
+        "pt-BR": "Ark",
+        "ru-RU": "Ковчег",
+        "fr-FR": "Arc"
+      }
+    },
+    "961-gamedata.base": {
+      "sourceName": "Farming Village",
+      "official": {
+        "es-ES": "Aldea Agrícola",
+        "pt-BR": "Aldeia Rural",
+        "ru-RU": "Фермерская деревня",
+        "fr-FR": "Village Agricole"
+      }
+    },
+    "96148-Dialogue.mod": {
+      "sourceName": "Reaver Camp",
+      "official": {
+        "es-ES": "Campamento Bandolero",
+        "pt-BR": "Acampamento de Salteadores",
+        "ru-RU": "Лагерь Разбойников",
+        "fr-FR": "Camp Ravageurs"
+      }
+    },
+    "96157-Dialogue.mod": {
+      "sourceName": "Crab Village",
+      "official": {
+        "es-ES": "Aldea Cangreja",
+        "pt-BR": "Aldeia dos Caranguejos",
+        "ru-RU": "Деревня крабов",
+        "fr-FR": "Village des Crabes"
+      }
+    },
+    "96159-Dialogue.mod": {
+      "sourceName": "Cactus Den",
+      "official": {
+        "es-ES": "Guarida Cactus",
+        "pt-BR": "Covil do Cacto",
+        "ru-RU": "Логово Кактуса",
+        "fr-FR": "Tanière Cactus"
+      }
+    },
+    "962-gamedata.base": {
+      "sourceName": "Brink",
+      "official": {
+        "es-ES": "Brink",
+        "pt-BR": "Brink",
+        "ru-RU": "Грань",
+        "fr-FR": "Pointe"
+      }
+    },
+    "96219-rebirth.mod": {
+      "sourceName": "Old Control Tower",
+      "official": {
+        "es-ES": "Vieja Torre de Control",
+        "pt-BR": "Torre de Controle Antiga",
+        "ru-RU": "Старая диспетчерская",
+        "fr-FR": "Vieille Tour Contrôle"
+      }
+    },
+    "96293-Dialogue.mod": {
+      "sourceName": "Western Hive",
+      "official": {
+        "es-ES": "Enjambre Occidental",
+        "pt-BR": "Colônia do Oeste",
+        "ru-RU": "Западный Улей",
+        "fr-FR": "Ruche de L'Ouest"
+      }
+    },
+    "963-gamedata.base": {
+      "sourceName": "Mourn",
+      "official": {
+        "es-ES": "Luto",
+        "pt-BR": "Lamento",
+        "ru-RU": "Траур",
+        "fr-FR": "Deuil"
+      }
+    },
+    "96389-Dialogue.mod": {
+      "sourceName": "Fish Isle",
+      "official": {
+        "es-ES": "Isla del Pescado",
+        "pt-BR": "Ilha de Peixes",
+        "ru-RU": "Рыбный остров",
+        "fr-FR": "Île Poisson"
+      }
+    },
+    "96390-Dialogue.mod": {
+      "sourceName": "Island Lab",
+      "official": {
+        "es-ES": "Laboratorio Isla",
+        "pt-BR": "Laboratório da Ilha",
+        "ru-RU": "Островная лаба",
+        "fr-FR": "Labo Île"
+      }
+    },
+    "964-gamedata.base": {
+      "sourceName": "Eyesocket",
+      "official": {
+        "es-ES": "Cavidócular",
+        "pt-BR": "Globocular",
+        "ru-RU": "Глазница",
+        "fr-FR": "Orbite"
+      }
+    },
+    "96402-rebirth.mod": {
+      "sourceName": "Strange Camp",
+      "official": {
+        "es-ES": "Campamento Extraño",
+        "pt-BR": "Acampamento Estranho",
+        "ru-RU": "Странный лагерь",
+        "fr-FR": "Camp Bizarre"
+      }
+    },
+    "96403-rebirth.mod": {
+      "sourceName": "Ruined Control Tower",
+      "official": {
+        "es-ES": "Torre de Control Arruinada",
+        "pt-BR": "Torre de Controle Arruinada",
+        "ru-RU": "Разрушенная диспетчерская",
+        "fr-FR": "Tour Contrôle Ruine"
+      }
+    },
+    "96498-Dialogue.mod": {
+      "sourceName": "Exile Camp",
+      "official": {
+        "es-ES": "Campamento del Exilio",
+        "pt-BR": "Acampamento de Exilados",
+        "ru-RU": "Лагерь изгнанников",
+        "fr-FR": "Camp Exil"
+      }
+    },
+    "96499-Dialogue.mod": {
+      "sourceName": "New Kralia",
+      "official": {
+        "es-ES": "Nueva Kralia",
+        "pt-BR": "Nova Kralia",
+        "ru-RU": "Новая Кралия",
+        "fr-FR": "Nouvelle Kralia"
+      }
+    },
+    "96519-Dialogue.mod": {
+      "sourceName": "Black Dog HQ",
+      "official": {
+        "es-ES": "CG Perro Negro",
+        "pt-BR": "QG de Cachorro Negro",
+        "ru-RU": "Штаб Чёрных Псов",
+        "fr-FR": "QG du Chien Noir"
+      }
+    },
+    "97071-Dialogue.mod": {
+      "sourceName": "Cult Village",
+      "official": {
+        "es-ES": "Aldea Sectaria",
+        "pt-BR": "Aldeia do Culto",
+        "ru-RU": "Деревня культистов",
+        "fr-FR": "Village Culte"
+      }
+    },
+    "97848-__March 18.mod": {
+      "sourceName": "Fort Mirage",
+      "official": {
+        "es-ES": "Fuerte Espejismo",
+        "pt-BR": "Forte Miragem",
+        "ru-RU": "Форт Мираж"
+      }
+    },
+    "98551-rebirth.mod": {
+      "sourceName": "Sniper Tower",
+      "official": {
+        "es-ES": "Torre del Francotirador",
+        "pt-BR": "Torre dos Atiradores",
+        "ru-RU": "Башня снайперов",
+        "fr-FR": "Tour Tireur"
+      }
+    },
+    "98552-rebirth.mod": {
+      "sourceName": "Expedition 5",
+      "official": {
+        "es-ES": "Expedición 5",
+        "pt-BR": "Expedição 5",
+        "ru-RU": "Экспедиция 5",
+        "fr-FR": "Expédition 5"
+      }
+    }
+  },
+  "factions": {
+    "56777-Dialogue.mod": {
+      "sourceName": "Southern Hive",
+      "official": {
+        "es-ES": "Enjambre del Sur",
+        "pt-BR": "Colônia do Sul",
+        "ru-RU": "Южный улей",
+        "fr-FR": "Ruche du Sud"
+      }
+    },
+    "1084-gamedata.base": {
+      "sourceName": "Slave Traders",
+      "official": {
+        "es-ES": "Traficantes de Esclavos",
+        "pt-BR": "Comerciantes de Escravos",
+        "ru-RU": "Рабовладельцы",
+        "fr-FR": "Vendeurs d'Esclaves"
+      }
+    },
+    "defaultEmpireFactionSID": {
+      "sourceName": "United Cities",
+      "official": {
+        "es-ES": "Ciudades Unidas",
+        "pt-BR": "União das Cidades",
+        "ru-RU": "Союзные Города",
+        "fr-FR": "Cités Unies"
+      }
+    },
+    "48671-rebirth.mod": {
+      "sourceName": "Ancient Ruins",
+      "official": {
+        "es-ES": "Ruinas Antiguas",
+        "pt-BR": "Ruínas Antigas",
+        "ru-RU": "Древние руины",
+        "fr-FR": "Ruines Anciennes"
+      }
+    },
+    "11624-Dialogue (10).mod": {
+      "sourceName": "Shek Kingdom",
+      "official": {
+        "es-ES": "Reino Shek",
+        "pt-BR": "Reino Shek",
+        "ru-RU": "Королевство шеков",
+        "fr-FR": "Royaume Shek"
+      }
+    },
+    "54587-rebirth.mod": {
+      "sourceName": "Manhunters",
+      "official": {
+        "es-ES": "Cazadores de Hombres",
+        "pt-BR": "Caça-homens",
+        "ru-RU": "Охотники на людей",
+        "fr-FR": "Chasseurs d'Homme"
+      }
+    },
+    "1233-gamedata.base": {
+      "sourceName": "Tech Hunters",
+      "official": {
+        "es-ES": "Cazadores de Tecnología",
+        "pt-BR": "Caçadores de Tecnologias",
+        "ru-RU": "Техохотники",
+        "fr-FR": "Chasseurs de Tech"
+      }
+    },
+    "41162-Dialogue.mod": {
+      "sourceName": "Swampers",
+      "official": {
+        "es-ES": "Cineagueses",
+        "pt-BR": "Pantaneiros",
+        "ru-RU": "Болотники",
+        "fr-FR": "Marécageurs"
+      }
+    },
+    "513-gamedata.base": {
+      "sourceName": "Deadcat",
+      "official": {
+        "es-ES": "Gatomuerto",
+        "pt-BR": "Gatomorto",
+        "ru-RU": "Дохлокот",
+        "fr-FR": "Chamort"
+      }
+    },
+    "518-gamedata.base": {
+      "sourceName": "Cannibals",
+      "official": {
+        "es-ES": "Caníbales",
+        "pt-BR": "Canibais",
+        "ru-RU": "Людоеды",
+        "fr-FR": "Cannibales"
+      }
+    },
+    "1083-gamedata.base": {
+      "sourceName": "The Holy Nation",
+      "official": {
+        "es-ES": "La Nación Sagrada",
+        "pt-BR": "A Nação Sagrada",
+        "ru-RU": "Святая Нация",
+        "fr-FR": "La Nation Sacrée"
+      }
+    },
+    "49356-rebirth.mod": {
+      "sourceName": "Second Empire",
+      "official": {
+        "es-ES": "Imperio Segundo",
+        "pt-BR": "Segundo Império",
+        "ru-RU": "Вторая империя"
+      }
+    },
+    "63028-Dialogue.mod": {
+      "sourceName": "Skin Bandits",
+      "official": {
+        "es-ES": "Bandidos de la Piel",
+        "pt-BR": "Bandidos Esfoladores",
+        "ru-RU": "Кожаные бандиты",
+        "fr-FR": "Bandit écorcheur"
+      }
+    },
+    "42097-rebirth.mod": {
+      "sourceName": "Nomads",
+      "official": {
+        "es-ES": "Nómadas",
+        "pt-BR": "Nômades",
+        "ru-RU": "Кочевники",
+        "fr-FR": "Nomades"
+      }
+    },
+    "57737-rebirth.mod": {
+      "sourceName": "Skeleton Legion",
+      "official": {
+        "es-ES": "Legión de Esqueletos",
+        "pt-BR": "Legião de Esqueletos",
+        "ru-RU": "Легион скелетов",
+        "fr-FR": "Légion Squelette"
+      }
+    },
+    "48743-Dialogue.mod": {
+      "sourceName": "Blackshifters",
+      "official": {
+        "es-ES": "Ladronegros",
+        "pt-BR": "Umbrovagos",
+        "ru-RU": "Черновёртыши",
+        "fr-FR": "Panthériens"
+      }
+    },
+    "1533874-rebirth.mod": {
+      "sourceName": "Second Empire Exile",
+      "official": {
+        "es-ES": "Exiliados del Imperio Segundo",
+        "pt-BR": "Exilado do Segundo Império",
+        "ru-RU": "Изгнанники ВИ",
+        "fr-FR": "Exil Second Empire"
+      }
+    },
+    "18000-gamedata.base": {
+      "sourceName": "Western Hive",
+      "official": {
+        "es-ES": "Enjambre Occidental",
+        "pt-BR": "Colônia do Oeste",
+        "ru-RU": "Западный Улей",
+        "fr-FR": "Ruche de L'Ouest"
+      }
+    },
+    "18891-rebirth.mod": {
+      "sourceName": "Mongrel",
+      "official": {
+        "es-ES": "Chuchox",
+        "pt-BR": "Mongrel",
+        "ru-RU": "Безродный",
+        "fr-FR": "Hybride"
+      }
+    },
+    "42022-rebirth.mod": {
+      "sourceName": "Holy Nation Outlaws",
+      "official": {
+        "es-ES": "Forajidos de la Nación Sagrada",
+        "pt-BR": "Proscritos da Nação Sagrada",
+        "ru-RU": "Изгои Святой Нации",
+        "fr-FR": "Hors-la-Loi de la Nation Sacrée"
+      }
+    },
+    "200-gamedata.base": {
+      "sourceName": "Dust Bandits",
+      "official": {
+        "es-ES": "Bandidos de la Polvareda",
+        "pt-BR": "Bandidos da Poeira",
+        "ru-RU": "Пыльные бандиты",
+        "fr-FR": "Bandits des Poussières"
+      }
+    },
+    "18893-rebirth.mod": {
+      "sourceName": "Fogmen",
+      "official": {
+        "es-ES": "Neblinos",
+        "pt-BR": "Homens da Névoa",
+        "ru-RU": "Туманники",
+        "fr-FR": "Hommes du Brouillard"
+      }
+    },
+    "18007-rebirth.mod": {
+      "sourceName": "Black Dragon Ninjas",
+      "official": {
+        "es-ES": "Ninjas del Dragón Negro",
+        "pt-BR": "Ninjas do Dragão Negro",
+        "ru-RU": "Ниндзя Чёрного Дракона",
+        "fr-FR": "Ninjas du Dragon Noir"
+      }
+    },
+    "nofac": {
+      "sourceName": "No Faction",
+      "official": {
+        "es-ES": "Sin Facción",
+        "pt-BR": "Sem Facção",
+        "ru-RU": "Нет фракции",
+        "fr-FR": "Aucune Faction"
+      }
+    },
+    "48708-rebirth.mod": {
+      "sourceName": "Floodland Ruins",
+      "official": {
+        "es-ES": "Ruinas de Anegalandia",
+        "pt-BR": "Ruínas dos Alagadiços",
+        "ru-RU": "Руины поймы",
+        "fr-FR": "Ruines des Terres Inondées"
+      }
+    },
+    "42088-rebirth.mod": {
+      "sourceName": "Skeletons",
+      "official": {
+        "es-ES": "Esqueletos",
+        "pt-BR": "Esqueletos",
+        "ru-RU": "Скелеты",
+        "fr-FR": "Squelettes"
+      }
+    },
+    "42257-rebirth.mod": {
+      "sourceName": "Berserkers",
+      "official": {
+        "es-ES": "Desquiciados",
+        "pt-BR": "Berserkers",
+        "ru-RU": "Берсерки"
+      }
+    },
+    "49377-rebirth.mod": {
+      "sourceName": "Flotsam Ninjas",
+      "official": {
+        "es-ES": "Ninjas Flotsam",
+        "pt-BR": "Ninjas do Despojo",
+        "ru-RU": "Ниндзя отщепенцы",
+        "fr-FR": "Ninjas de Flotsam"
+      }
+    },
+    "58701-rebirth.mod": {
+      "sourceName": "Raptors",
+      "official": {
+        "es-ES": "Raptores",
+        "pt-BR": "Raptores",
+        "ru-RU": "Ящеры"
+      }
+    },
+    "51331-rebirth.mod": {
+      "sourceName": "Spiders",
+      "official": {
+        "es-ES": "Arañas",
+        "pt-BR": "Aranhas",
+        "ru-RU": "Пауки",
+        "fr-FR": "Araignées"
+      }
+    },
+    "51652-rebirth.mod": {
+      "sourceName": "Red Sabres",
+      "official": {
+        "es-ES": "Sables Rojos",
+        "pt-BR": "Sabres Vermelhos",
+        "ru-RU": "Красные сабли",
+        "fr-FR": "Sabres Rouges"
+      }
+    },
+    "51638-rebirth.mod": {
+      "sourceName": "Swamp Ninjas",
+      "official": {
+        "es-ES": "Ninjas de la Ciénaga",
+        "pt-BR": "Ninjas do Pântano",
+        "ru-RU": "Болотные ниндзя",
+        "fr-FR": "Ninjas des Marécages"
+      }
+    },
+    "58229-Dialogue.mod": {
+      "sourceName": "Anti-Slavers",
+      "official": {
+        "es-ES": "Anti-Esclavistas",
+        "pt-BR": "Abolicionistas",
+        "ru-RU": "Противники рабства",
+        "fr-FR": "Anti-Esclavagistes"
+      }
+    },
+    "56108-rebirth.mod": {
+      "sourceName": "Crabs",
+      "official": {
+        "es-ES": "Cangrejos",
+        "pt-BR": "Caranguejos",
+        "ru-RU": "Крабы",
+        "fr-FR": "Crabes"
+      }
+    },
+    "54297-rebirth.mod": {
+      "sourceName": "Rebel Farmers",
+      "official": {
+        "es-ES": "Granjeros Rebeldes",
+        "pt-BR": "Fazendeiros Rebeldes",
+        "ru-RU": "Мятежные фермеры",
+        "fr-FR": "Fermiers Rebelles"
+      }
+    },
+    "48791-Dialogue.mod": {
+      "sourceName": "Grayflayers",
+      "official": {
+        "es-ES": "Desolladorcanos",
+        "pt-BR": "Esfolagrises",
+        "ru-RU": "Серодёры",
+        "fr-FR": "Écorcheurs"
+      }
+    },
+    "1088-gamedata.base": {
+      "sourceName": "Traders Guild",
+      "official": {
+        "es-ES": "Gremio de Comerciantes",
+        "pt-BR": "Guilda dos Comerciantes",
+        "ru-RU": "Гильдия Торговцев",
+        "fr-FR": "Guilde des Marchands"
+      }
+    },
+    "16855-gamedata.base": {
+      "sourceName": "Cannibal Hunters",
+      "official": {
+        "es-ES": "Cazadores de Caníbales",
+        "pt-BR": "Caçadores de Canibais",
+        "ru-RU": "Охотники на людоедов",
+        "fr-FR": "Chasseurs de Cannibales"
+      }
+    },
+    "62806-rebirth.mod": {
+      "sourceName": "Crab Raiders",
+      "official": {
+        "es-ES": "Jinetes de Cangrejos",
+        "pt-BR": "Saqueadores Caranguejos",
+        "ru-RU": "Крабовые налётчики",
+        "fr-FR": "Crabeurs Voleurs"
+      }
+    },
+    "62792-rebirth.mod": {
+      "sourceName": "Skeleton Bandits",
+      "official": {
+        "es-ES": "Bandidos Esqueleto",
+        "pt-BR": "Bandidos Esqueletos",
+        "ru-RU": "Скелетные бандиты",
+        "fr-FR": "Bandits Squelettes"
+      }
+    },
+    "42085-rebirth.mod": {
+      "sourceName": "Old Machines",
+      "official": {
+        "es-ES": "Viejas Máquinas",
+        "pt-BR": "Velhas Máquinas",
+        "ru-RU": "Старые машины",
+        "fr-FR": "Vieilles Machines"
+      }
+    },
+    "96261-rebirth.mod": {
+      "sourceName": "The Gorrillo Bandits",
+      "official": {
+        "es-ES": "Los Bandidos Gorilo",
+        "pt-BR": "Os Bandidos de Gorrillo",
+        "ru-RU": "Бандиты Горрилло",
+        "fr-FR": "Bandits Saigneurs"
+      }
+    },
+    "3943-gamedata.base": {
+      "sourceName": "Wildlife",
+      "official": {
+        "es-ES": "VidaSalvaje",
+        "pt-BR": "Vida Silvestre",
+        "ru-RU": "Живность",
+        "fr-FR": "Faune"
+      }
+    },
+    "1209-gamedata.base": {
+      "sourceName": "Fisher",
+      "official": {
+        "es-ES": "Pescador",
+        "pt-BR": "Pescador",
+        "ru-RU": "Рыбак",
+        "fr-FR": "Pêcheur"
+      }
+    },
+    "48753-Dialogue.mod": {
+      "sourceName": "Stone Rats",
+      "official": {
+        "es-ES": "Ratas Pétreas",
+        "pt-BR": "Ratos de Pedra",
+        "ru-RU": "Каменные крысы",
+        "fr-FR": "Rats de Pierre"
+      }
+    },
+    "48814-Dialogue.mod": {
+      "sourceName": "Hounds",
+      "official": {
+        "es-ES": "Sabuesos",
+        "pt-BR": "Sabujos",
+        "ru-RU": "Гончие",
+        "fr-FR": "Molosses"
+      }
+    },
+    "97613-rebirth.mod": {
+      "sourceName": "Thrall Masters",
+      "official": {
+        "es-ES": "Amos de Esclavos",
+        "pt-BR": "Mestres dos Servos",
+        "ru-RU": "Хозяева невольников",
+        "fr-FR": "Maîtres des pantins"
+      }
+    },
+    "51646-Dialogue.mod": {
+      "sourceName": "Empire Peasants",
+      "official": {
+        "es-ES": "Campesinos Imperiales",
+        "pt-BR": "Plebeus do Império",
+        "ru-RU": "Имперские селяне",
+        "fr-FR": "Paysans de l'Empire"
+      }
+    },
+    "62805-rebirth.mod": {
+      "sourceName": "Reavers",
+      "official": {
+        "es-ES": "Bandoleros",
+        "pt-BR": "Salteadores",
+        "ru-RU": "Разбойники",
+        "fr-FR": "Ravageurs"
+      }
+    },
+    "1085-gamedata.base": {
+      "sourceName": "Sand ninjas",
+      "official": {
+        "es-ES": "Ninjas de la arena",
+        "pt-BR": "Ninjas da Areia",
+        "ru-RU": "Песчаные ниндзя",
+        "fr-FR": "Ninjas des Sables"
+      }
+    },
+    "95512-rebirth.mod": {
+      "sourceName": "Scavengers",
+      "official": {
+        "es-ES": "Basureros",
+        "pt-BR": "Catadores",
+        "ru-RU": "Мародёры",
+        "fr-FR": "Pilleurs"
+      }
+    },
+    "96359-rebirth.mod": {
+      "sourceName": "Fishmen",
+      "official": {
+        "es-ES": "Pezumanos",
+        "pt-BR": "Homens-peixe",
+        "ru-RU": "Рыболюды",
+        "fr-FR": "Hommes-Poissons"
+      }
+    },
+    "51812-rebirth.mod": {
+      "sourceName": "Gutters",
+      "official": {
+        "es-ES": "Destripadores",
+        "pt-BR": "Estripadores",
+        "ru-RU": "Живоглоты",
+        "fr-FR": "Étrippeurs"
+      }
+    },
+    "56595-Dialogue.mod": {
+      "sourceName": "Band of Bones",
+      "official": {
+        "es-ES": "Banda de los Huesos",
+        "pt-BR": "Bando dos Ossos",
+        "ru-RU": "Груда костей",
+        "fr-FR": "Gang des Crânes"
+      }
+    },
+    "51357-rebirth.mod": {
+      "sourceName": "Kral's Chosen",
+      "official": {
+        "es-ES": "El Elegido de Kral",
+        "pt-BR": "Escolhid/OA3/ de Kral",
+        "ru-RU": "Избранный Крала",
+        "fr-FR": "Élu de Kral"
+      }
+    },
+    "56644-Dialogue.mod": {
+      "sourceName": "Black Dog",
+      "official": {
+        "es-ES": "Perro Negro",
+        "pt-BR": "Cachorro Negro",
+        "ru-RU": "Чёрный пёс",
+        "fr-FR": "Chien Noir"
+      }
+    },
+    "97072-Dialogue.mod": {
+      "sourceName": "Preacher Cult",
+      "official": {
+        "es-ES": "Culto Predicador",
+        "pt-BR": "Culto do Pregador",
+        "ru-RU": "Культ проповедника",
+        "fr-FR": "Secte de Prêcheur"
+      }
+    },
+    "42264-gamedata.base": {
+      "sourceName": "United Heroes League",
+      "official": {
+        "es-ES": "Liga de los Héroes Unidos",
+        "pt-BR": "Liga dos Heróis Unidos",
+        "ru-RU": "Лига Союзных Героев",
+        "fr-FR": "Ligue des Héros Unis"
+      }
+    }
+  }
+}

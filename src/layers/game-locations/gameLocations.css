@@ -1,0 +1,118 @@
+[data-layer='game-locations'] [data-location-hit] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  user-select: none;
+}
+
+[data-layer='game-locations'] [data-pin-visual] {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ochre);
+  border-radius: 9999px;
+  background: var(--ink-raised);
+  color: var(--sand);
+  pointer-events: none;
+}
+
+[data-layer='game-locations'] [data-location-hit][aria-pressed='true'] > [data-pin-visual] {
+  border: 2px solid var(--rust);
+}
+
+/* Le lieu ouvert garde sa taille pleine aux faibles zooms (anneau rouille de 2 px lisible) : !important,
+   car pinScale.ts écrit son réglage en ligne sur toutes les pastilles réduites. */
+[data-layer='game-locations'] [data-location-hit][aria-pressed='true'] {
+  transform: translate(-50%, -50%) !important;
+}
+
+[data-layer='game-locations'] [data-location-hit][aria-pressed='true'] > [data-pin-visual] {
+  transform: none !important;
+}
+
+[data-layer='game-locations']
+  [data-location-id][data-multiplayer-highlight='true']
+  [data-location-hit] {
+  transform: translate(-50%, -50%) !important;
+}
+
+[data-layer='game-locations']
+  [data-location-id][data-multiplayer-highlight='true']
+  [data-location-hit]
+  > [data-pin-visual] {
+  transform: none !important;
+  border: 3px solid var(--highlight-color);
+  box-shadow:
+    0 0 0 3px var(--sand),
+    0 0 0 6px var(--highlight-color);
+  animation: multiplayer-highlight-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes multiplayer-highlight-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px var(--sand),
+      0 0 0 6px var(--highlight-color);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px var(--sand),
+      0 0 0 10px color-mix(in srgb, var(--highlight-color) 35%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-layer='game-locations']
+    [data-location-id][data-multiplayer-highlight='true']
+    [data-location-hit]
+    > [data-pin-visual] {
+    animation: none !important;
+  }
+}
+
+[data-layer='game-locations'] [data-location-hit]:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 2px;
+}
+
+[data-layer='game-locations'] [data-location-id][data-dimmed='true'] {
+  opacity: var(--dimmed-location-opacity, 0.28);
+}
+
+[data-layer='game-locations'] [data-location-id][data-tinted='true'] [data-pin-visual] {
+  border: 2px solid var(--pin-tint);
+  background: color-mix(in srgb, var(--pin-tint) 30%, var(--ink-raised));
+}
+
+[data-layer='game-locations'] [data-location-label] {
+  position: absolute;
+  left: 15px;
+  top: 0;
+  transform: translateY(-50%);
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 80%, transparent);
+  color: var(--sand);
+  font-family: var(--font-city-labels);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+[data-layer='game-locations'] [data-location-label][data-side='left'] {
+  right: 15px;
+  left: auto;
+}
+
+[data-map-mode='add'] [data-layer='game-locations'] [data-map-anchor],
+[data-map-mode='add'] [data-layer='game-locations'] [data-location-hit] {
+  pointer-events: none !important;
+}

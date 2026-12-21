@@ -1,0 +1,153 @@
+[
+  {
+    "id": "icons-s1-0",
+    "order": 0,
+    "name": "Kenshi (Défaut)",
+    "kind": "image",
+    "author": "Lo-Fi Games",
+    "workshopId": null,
+    "basePath": "assets/icons/pack-0",
+    "locations": {
+      "town": "loc-town.webp",
+      "village": "loc-village.webp",
+      "outpost": "loc-outpost.webp",
+      "ruins": "loc-ruins.webp",
+      "ancient": "loc-ancient.webp",
+      "camp": "loc-camp.webp",
+      "military": "loc-military.webp",
+      "trade": "loc-trade.webp",
+      "other": "loc-other.webp",
+      "nest": "loc-nest.webp"
+    },
+    "markers": {
+      "home": "marker-home.webp",
+      "shield": "marker-shield.webp",
+      "swords": "marker-swords.webp",
+      "pickaxe": "marker-pickaxe.webp",
+      "coins": "marker-coins.webp",
+      "skull": "marker-skull.webp",
+      "users": "marker-users.webp",
+      "package": "marker-package.webp",
+      "flag": "marker-flag.webp",
+      "tent": "marker-tent.webp",
+      "star": "marker-star.webp",
+      "compass": "marker-compass.webp"
+    }
+  },
+  {
+    "id": "icons-s1-1",
+    "order": 1,
+    "name": "Transparent Map Icons",
+    "kind": "image",
+    "author": "Steam Workshop",
+    "workshopId": "3433395382",
+    "basePath": "assets/icons/pack-1",
+    "locations": {
+      "town": "loc-town.webp",
+      "village": "loc-village.webp",
+      "outpost": "loc-outpost.webp",
+      "ruins": "loc-ruins.webp",
+      "ancient": "loc-ancient.webp",
+      "camp": "loc-camp.webp",
+      "military": "loc-military.webp",
+      "trade": "loc-trade.webp",
+      "other": "loc-other.webp",
+      "nest": "loc-nest.webp"
+    },
+    "markers": {
+      "home": "marker-home.webp",
+      "shield": "marker-shield.webp",
+      "swords": "marker-swords.webp",
+      "pickaxe": "marker-pickaxe.webp",
+      "coins": "marker-coins.webp",
+      "skull": "marker-skull.webp",
+      "users": "marker-users.webp",
+      "package": "marker-package.webp",
+      "flag": "marker-flag.webp",
+      "tent": "marker-tent.webp",
+      "star": "marker-star.webp",
+      "compass": "marker-compass.webp"
+    }
+  },
+  {
+    "id": "icons-s1-3",
+    "order": 3,
+    "name": "Simple Map Markers",
+    "kind": "image",
+    "author": "Steam Workshop",
+    "workshopId": "1640096531",
+    "basePath": "assets/icons/pack-3",
+    "locations": {
+      "town": "loc-town.webp",
+      "village": "loc-village.webp",
+      "outpost": "loc-outpost.webp",
+      "ruins": "loc-ruins.webp",
+      "ancient": "loc-ancient.webp",
+      "camp": "loc-camp.webp",
+      "military": "loc-military.webp",
+      "trade": "loc-trade.webp",
+      "other": "loc-other.webp",
+      "nest": "loc-nest.webp"
+    },
+    "markers": {
+      "home": "marker-home.webp",
+      "shield": "marker-shield.webp",
+      "swords": "marker-swords.webp",
+      "pickaxe": "marker-pickaxe.webp",
+      "coins": "marker-coins.webp",
+      "skull": "marker-skull.webp",
+      "users": "marker-users.webp",
+      "package": "marker-package.webp",
+      "flag": "marker-flag.webp",
+      "tent": "marker-tent.webp",
+      "star": "marker-star.webp",
+      "compass": "marker-compass.webp"
+    }
+  },
+  {
+    "id": "icons-s1-4",
+    "order": 4,
+    "name": "Pictographic Map Symbols",
+    "kind": "image",
+    "author": "Steam Workshop",
+    "workshopId": "3380758937",
+    "basePath": "assets/icons/pack-4",
+    "locations": {
+      "town": "loc-town.webp",
+      "village": "loc-village.webp",
+      "outpost": "loc-outpost.webp",
+      "ruins": "loc-ruins.webp",
+      "ancient": "loc-ancient.webp",
+      "camp": "loc-camp.webp",
+      "military": "loc-military.webp",
+      "trade": "loc-trade.webp",
+      "other": "loc-other.webp",
+      "nest": "loc-nest.webp"
+    },
+    "markers": {
+      "home": "marker-home.webp",
+      "shield": "marker-shield.webp",
+      "swords": "marker-swords.webp",
+      "pickaxe": "marker-pickaxe.webp",
+      "coins": "marker-coins.webp",
+      "skull": "marker-skull.webp",
+      "users": "marker-users.webp",
+      "package": "marker-package.webp",
+      "flag": "marker-flag.webp",
+      "tent": "marker-tent.webp",
+      "star": "marker-star.webp",
+      "compass": "marker-compass.webp"
+    }
+  },
+  {
+    "id": "icons-lucide",
+    "order": 10,
+    "name": "Lucide (SVG)",
+    "kind": "lucide",
+    "author": "Lucide Contributors",
+    "workshopId": null,
+    "basePath": null,
+    "locations": {},
+    "markers": {}
+  }
+]

@@ -1,0 +1,40 @@
+<!doctype html>
+<html class="dark" lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kenshi Map</title>
+    <meta
+      name="description"
+      content="Interactive local map for Kenshi: 304 official locations, custom markers, player & faction tracking, offline IndexedDB storage and JSON sharing."
+    />
+    <meta name="theme-color" content="#1b1814" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" as="image" href="/assets/maps/map-0/map.webp" fetchpriority="high" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kenshi Map" />
+    <meta
+      property="og:description"
+      content="Interactive local map for Kenshi: 304 official locations, custom markers, player & faction tracking, offline IndexedDB storage and JSON sharing."
+    />
+    <meta property="og:image" content="./assets/maps/map-0/preview.webp" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Kenshi Map" />
+  </head>
+  <body>
+    <noscript>
+      <p class="noscript-message">
+        Kenshi Map needs JavaScript to display the interactive map. Please enable JavaScript and
+        reload the page.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

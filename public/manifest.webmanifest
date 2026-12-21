@@ -1,0 +1,19 @@
+{
+  "name": "Kenshi Map",
+  "short_name": "Kenshi Map",
+  "description": "Interactive local map for Kenshi: 304 official locations, custom markers, player & faction tracking, offline IndexedDB storage and JSON sharing.",
+  "lang": "en-GB",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b1814",
+  "theme_color": "#1b1814",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
