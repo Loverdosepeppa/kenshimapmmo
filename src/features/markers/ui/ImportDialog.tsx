@@ -24,7 +24,7 @@ import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerSto
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
 import { cn } from '@/lib/utils';
-import { exportCurrentMarkers } from '../data/exportMarkers';
+import { exportCurrentMarkers, hasPersonalData } from '../data/exportMarkers';
 import {
   IMPORT_MAX_BYTES,
   IMPORT_TOO_LARGE,
@@ -101,6 +101,7 @@ function Preview({ analysis }: { analysis: ImportAnalysis }) {
           <li>{t('import.summary.nearDuplicates', { count: analysis.nearDuplicateCount })}</li>
         )}
         {invalidTotal > 0 && <li>{t('import.summary.invalid', { count: invalidTotal })}</li>}
+        {!hasPersonalData(analysis) && <li>{t('import.summary.empty')}</li>}
       </ul>
       {lines.length > 0 && (
         <ul
@@ -135,7 +136,7 @@ function ImportDialogBody({
   const request = useRef(0);
 
   const importable: ValidAnalysis | null =
-    analysis?.ok && analysis.markers.length > 0 ? analysis : null;
+    analysis?.ok && hasPersonalData(analysis) ? analysis : null;
 
   async function readFile(file: File) {
     const current = (request.current += 1);

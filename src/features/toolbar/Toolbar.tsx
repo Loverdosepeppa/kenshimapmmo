@@ -20,6 +20,7 @@ import { useMarkersStore } from '@/features/markers/state/markersStore';
 import { ImportDialog } from '@/features/markers/ui/ImportDialog';
 import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
+import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n } from '@/i18n';
 import { requestMarkersTab } from '@/lib/registryTab';
 import { useRouteSelectionStore } from '@/lib/routeSelectionStore';
@@ -110,7 +111,16 @@ export function Toolbar({
 }) {
   const mode = useMarkersStore((s) => s.mode);
   const setMode = useMarkersStore((s) => s.setMode);
-  const hasMarkers = useMarkersStore((s) => Object.keys(s.markers).length > 0);
+  const hasMarkerData = useMarkersStore(
+    (s) => s.customFilters.length > 0 || Object.keys(s.markers).length > 0,
+  );
+  const hasAnnotations = useAnnotationsStore(
+    (s) => s.customStatuses.length > 0 || Object.keys(s.annotations).length > 0,
+  );
+  const hasMultiplayer = useMultiplayerStore(
+    (s) => Object.keys(s.players).length > 0 || Object.keys(s.factions).length > 0,
+  );
+  const canExport = hasMarkerData || hasAnnotations || hasMultiplayer;
   const typing = useMarkersStore((s) => s.sheet.kind === 'create' || s.sheet.kind === 'edit');
   const setSettingsOpen = useSettingsStore((s) => s.setSettingsOpen);
   const setHelpOpen = useSettingsStore((s) => s.setHelpOpen);
@@ -202,12 +212,12 @@ export function Toolbar({
         <ActionButton
           label={t('toolbar.export')}
           hint={
-            hasMarkers
+            canExport
               ? hintWithShortcut(t('toolbar.exportHint'), shortcuts.bindings.exportMarkers)
               : t('toolbar.exportEmptyHint')
           }
           Icon={Download}
-          disabled={!hasMarkers}
+          disabled={!canExport}
           compactLabel
           onClick={() => void exportCurrentMarkers()}
         />

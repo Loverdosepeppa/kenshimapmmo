@@ -1,6 +1,15 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import { registerExportExtras } from '@/lib/exportExtras';
 import { createMarker, draftAt, type UserMarker } from '../model/marker';
-import { buildExport, EXPORT_FORMAT, EXPORT_SCHEMA_VERSION, exportFileName } from './exportMarkers';
+import { useMarkersStore } from '../state/markersStore';
+import {
+  buildExport,
+  EXPORT_FORMAT,
+  EXPORT_SCHEMA_VERSION,
+  exportFileName,
+  hasExportableData,
+  hasPersonalData,
+} from './exportMarkers';
 import {
   analyzeImport,
   describeInvalid,
@@ -195,6 +204,78 @@ describe('aller-retour export puis import', () => {
     const result = accepted(analyzeImport(JSON.stringify(buildExport([], new Date(T2))), {}));
     expect(result.markers).toEqual([]);
     expect(result.newCount).toBe(0);
+  });
+});
+
+describe('export et import sans marqueur', () => {
+  const EMPTY_LISTS = {
+    markers: [],
+    customFilters: [],
+    customStatuses: [],
+    locationAnnotations: [],
+    players: [],
+    factions: [],
+  };
+
+  afterEach(() => {
+    registerExportExtras(null);
+    useMarkersStore.setState({ markers: {}, customFilters: [] });
+  });
+
+  it('reconnaît chaque type de donnée personnelle, même sans marqueur', () => {
+    expect(hasPersonalData(EMPTY_LISTS)).toBe(false);
+    for (const key of Object.keys(EMPTY_LISTS) as (keyof typeof EMPTY_LISTS)[]) {
+      expect(hasPersonalData({ ...EMPTY_LISTS, [key]: ['x'] })).toBe(true);
+    }
+    expect(hasPersonalData(buildExport([], new Date(T2)))).toBe(false);
+  });
+
+  it('autorise l’export quand seuls le suivi des lieux, les joueurs ou les filtres existent', () => {
+    expect(hasExportableData()).toBe(false);
+    registerExportExtras(() => ({
+      customStatuses: [],
+      locationAnnotations: [ANNOTATION],
+      players: [],
+      factions: [],
+    }));
+    expect(hasExportableData()).toBe(true);
+    registerExportExtras(null);
+    useMarkersStore.setState({ customFilters: ['Fer'] });
+    expect(hasExportableData()).toBe(true);
+  });
+
+  it('importe un fichier sans marqueur contenant annotations, joueurs, factions et filtres', () => {
+    const file = buildExport([], new Date(T2), ['Fer'], {
+      customStatuses: ['Piégé'],
+      locationAnnotations: [ANNOTATION],
+      players: [{ ...PLAYER, locationRefs: [{ kind: 'location', id: 'loc-abc' }] }],
+      factions: [FACTION],
+    });
+    expect(hasPersonalData(file)).toBe(true);
+    const result = accepted(analyzeImport(JSON.stringify(file), {}));
+    expect(result.markers).toEqual([]);
+    expect(hasPersonalData(result)).toBe(true);
+    expect(result.customFilters).toEqual(['Fer']);
+    expect(result.customStatuses).toContain('Piégé');
+    expect(result.locationAnnotations).toEqual([ANNOTATION]);
+    expect(result.players.map((p) => p.id)).toEqual(['p1']);
+    expect(result.factions).toEqual([FACTION]);
+  });
+
+  it.each([
+    ['annotations', { locationAnnotations: [ANNOTATION] }],
+    ['joueurs', { players: [PLAYER] }],
+    ['factions', { factions: [FACTION] }],
+    ['filtres', { customFilters: ['Fer'] }],
+    ['statuts', { customStatuses: ['Piégé'] }],
+  ])('rend importable un fichier ne contenant que des %s', (_label, extra) => {
+    const result = accepted(analyzeImport(rawFile(5, [], extra), {}));
+    expect(hasPersonalData(result)).toBe(true);
+  });
+
+  it('ne rend pas importable un fichier valide mais vide', () => {
+    const result = accepted(analyzeImport(rawFile(5, []), {}));
+    expect(hasPersonalData(result)).toBe(false);
   });
 });
 

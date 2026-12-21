@@ -75,6 +75,35 @@ export function buildExport(
   };
 }
 
+export type PersonalDataLists = {
+  markers: readonly unknown[];
+  customFilters?: readonly unknown[];
+  customStatuses: readonly unknown[];
+  locationAnnotations: readonly unknown[];
+  players: readonly unknown[];
+  factions: readonly unknown[];
+};
+
+export function hasPersonalData(data: PersonalDataLists): boolean {
+  return (
+    data.markers.length > 0 ||
+    (data.customFilters?.length ?? 0) > 0 ||
+    data.customStatuses.length > 0 ||
+    data.locationAnnotations.length > 0 ||
+    data.players.length > 0 ||
+    data.factions.length > 0
+  );
+}
+
+export function hasExportableData(): boolean {
+  const { markers, customFilters } = useMarkersStore.getState();
+  return hasPersonalData({
+    markers: Object.keys(markers),
+    customFilters,
+    ...collectExportExtras(),
+  });
+}
+
 export function exportFileName(now: Date): string {
   const year = String(now.getFullYear()).padStart(4, '0');
   const month = String(now.getMonth() + 1).padStart(2, '0');

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useGameLocationsStore } from '@/features/game-locations/state/gameLocationsStore';
 import { closeLocationAndRestoreFocus } from '@/features/game-locations/ui/focusLocation';
-import { exportCurrentMarkers } from '@/features/markers/data/exportMarkers';
+import { exportCurrentMarkers, hasExportableData } from '@/features/markers/data/exportMarkers';
 import { useMarkersStore } from '@/features/markers/state/markersStore';
 import { cancelDraft } from '@/features/markers/ui/cancelDraft';
 import { closeFocusTarget, requestFocusReturn } from '@/features/markers/ui/focusReturn';
@@ -138,7 +138,7 @@ export function useGlobalShortcuts(onToggleRegistry: () => void) {
 
       if (bindings.exportMarkers && matchesShortcut(event, bindings.exportMarkers)) {
         if (event.repeat) return;
-        if (Object.keys(markersState.markers).length === 0) return;
+        if (!hasExportableData()) return;
         event.preventDefault();
         void exportCurrentMarkers();
       }
