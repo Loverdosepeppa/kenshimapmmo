@@ -220,6 +220,18 @@ export const esES: MessageCatalog = {
   'locations.statusFilter': 'Estado personal',
   'locations.customFilters': 'Filtros personalizados',
   'locations.resetPersonal': 'Borrar el seguimiento',
+  'locations.bulkResetBtn': 'Restablecer el seguimiento…',
+  'locations.bulkResetTitle': 'Restablecer el seguimiento de los lugares',
+  'locations.bulkResetDesc':
+    'Elige qué datos de seguimiento personal quieres borrar de los lugares oficiales del mapa.',
+  'locations.bulkResetByStatus': 'Por estado',
+  'locations.bulkResetByFilter': 'Por filtro personalizado',
+  'locations.bulkResetDimmed': 'Todos los lugares atenuados ({count})',
+  'locations.bulkResetAll': 'Todo el seguimiento personal ({count})',
+  'locations.bulkResetNone': 'Todavía no hay datos de seguimiento registrados.',
+  'locations.bulkResetConfirmTitle': '¿Confirmar el restablecimiento?',
+  'locations.bulkResetConfirmBody':
+    'Esta acción restablecerá «{target}» en {count} lugar(es).',
   'locations.ownerPlayer': 'Jugador propietario',
   'locations.ownerFaction': 'Facción (servidor)',
   'locations.playersHere': 'Jugadores presentes',

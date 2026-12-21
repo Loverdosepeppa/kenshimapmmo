@@ -33,6 +33,10 @@ type AnnotationsActions = {
   setLocationShowLabel(locationId: string, show: boolean | undefined, now?: Date): void;
   clearDeletedPlayerRefs(playerId: string, now?: Date): void;
   clearDeletedFactionRefs(factionId: string, now?: Date): void;
+  clearLocationsByStatus(status: string, now?: string): number;
+  clearAllDimmedLocations(now?: string): number;
+  clearLocationsByTag(tag: string, now?: string): number;
+  clearAllLocationAnnotations(): number;
   clearLocationAnnotation(locationId: string): void;
   hydrateFromDb(customStatuses: readonly unknown[], annotations: readonly unknown[]): void;
   mergeFromImport(customStatuses: readonly unknown[], annotations: readonly unknown[]): void;
@@ -102,6 +106,26 @@ function withoutRef(
     if (!isAnnotationEmpty(next)) result[annotation.locationId] = next;
   }
   return changed ? result : null;
+}
+
+function bulkUpdate(
+  annotations: AnnotationsRecord,
+  matches: (annotation: LocationAnnotation) => boolean,
+  change: (annotation: LocationAnnotation) => LocationAnnotation,
+  now: string,
+): { annotations: AnnotationsRecord; count: number } {
+  const result: AnnotationsRecord = {};
+  let count = 0;
+  for (const annotation of Object.values(annotations)) {
+    if (!matches(annotation)) {
+      result[annotation.locationId] = annotation;
+      continue;
+    }
+    count += 1;
+    const next = { ...change(annotation), updatedAt: now };
+    if (!isAnnotationEmpty(next)) result[annotation.locationId] = next;
+  }
+  return { annotations: result, count };
 }
 
 function sameList(a: readonly string[], b: readonly string[]): boolean {
@@ -241,6 +265,46 @@ export const useAnnotationsStore = create<AnnotationsStore>()((set, get) => ({
       const annotations = withoutRef(s.annotations, 'factionId', factionId, now);
       return annotations ? { annotations } : s;
     }),
+
+  clearLocationsByStatus: (status, now = new Date().toISOString()) => {
+    if (status === 'none') return 0;
+    const result = bulkUpdate(
+      get().annotations,
+      (a) => a.status === status,
+      (a) => ({ ...a, status: 'none' }),
+      now,
+    );
+    if (result.count > 0) set({ annotations: result.annotations });
+    return result.count;
+  },
+
+  clearAllDimmedLocations: (now = new Date().toISOString()) => {
+    const result = bulkUpdate(
+      get().annotations,
+      (a) => a.dimmed,
+      (a) => ({ ...a, dimmed: false }),
+      now,
+    );
+    if (result.count > 0) set({ annotations: result.annotations });
+    return result.count;
+  },
+
+  clearLocationsByTag: (tag, now = new Date().toISOString()) => {
+    const result = bulkUpdate(
+      get().annotations,
+      (a) => a.tags.includes(tag),
+      (a) => ({ ...a, tags: a.tags.filter((known) => known !== tag) }),
+      now,
+    );
+    if (result.count > 0) set({ annotations: result.annotations });
+    return result.count;
+  },
+
+  clearAllLocationAnnotations: () => {
+    const count = Object.keys(get().annotations).length;
+    if (count > 0) set({ annotations: Object.create(null) as AnnotationsRecord });
+    return count;
+  },
 
   clearLocationAnnotation: (locationId) =>
     set((s) => {

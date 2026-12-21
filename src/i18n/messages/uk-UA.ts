@@ -237,6 +237,18 @@ export const ukUA: MessageCatalog = {
   'locations.statusFilter': 'Особистий статус',
   'locations.customFilters': 'Власні фільтри',
   'locations.resetPersonal': 'Очистити особисті відмітки',
+  'locations.bulkResetBtn': 'Скинути особисті відмітки…',
+  'locations.bulkResetTitle': 'Скинути особисті відмітки про місця',
+  'locations.bulkResetDesc':
+    'Виберіть, які особисті відмітки видалити для офіційних місць на карті.',
+  'locations.bulkResetByStatus': 'За статусом',
+  'locations.bulkResetByFilter': 'За власним фільтром',
+  'locations.bulkResetDimmed': 'Усі приглушені місця ({count})',
+  'locations.bulkResetAll': 'Усі особисті відмітки ({count})',
+  'locations.bulkResetNone': 'Особистих відміток поки немає.',
+  'locations.bulkResetConfirmTitle': 'Підтвердити скидання?',
+  'locations.bulkResetConfirmBody':
+    'Буде скинуто дані «{target}». Кількість місць: {count}.',
   'locations.ownerPlayer': 'Гравець-власник',
   'locations.ownerFaction': 'Фракція на сервері',
   'locations.playersHere': 'Присутні гравці',

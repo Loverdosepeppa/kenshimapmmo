@@ -216,6 +216,18 @@ export const ptPT: MessageCatalog = {
   'locations.statusFilter': 'Estado pessoal',
   'locations.customFilters': 'Filtros personalizados',
   'locations.resetPersonal': 'Limpar o acompanhamento',
+  'locations.bulkResetBtn': 'Repor o acompanhamento…',
+  'locations.bulkResetTitle': 'Repor o acompanhamento dos locais',
+  'locations.bulkResetDesc':
+    'Escolha os dados de acompanhamento pessoal a apagar dos locais oficiais do mapa.',
+  'locations.bulkResetByStatus': 'Por estado',
+  'locations.bulkResetByFilter': 'Por filtro personalizado',
+  'locations.bulkResetDimmed': 'Todos os locais esbatidos ({count})',
+  'locations.bulkResetAll': 'Todo o acompanhamento pessoal ({count})',
+  'locations.bulkResetNone': 'Ainda não há dados de acompanhamento registados.',
+  'locations.bulkResetConfirmTitle': 'Confirmar a reposição?',
+  'locations.bulkResetConfirmBody':
+    'Esta ação irá repor «{target}» em {count} local/locais.',
   'locations.ownerPlayer': 'Jogador proprietário',
   'locations.ownerFaction': 'Fação (servidor)',
   'locations.playersHere': 'Jogadores presentes',

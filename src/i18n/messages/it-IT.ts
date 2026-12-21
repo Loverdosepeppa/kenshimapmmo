@@ -225,6 +225,18 @@ export const itIT: MessageCatalog = {
   'locations.statusFilter': 'Stato personale',
   'locations.customFilters': 'Filtri personalizzati',
   'locations.resetPersonal': 'Cancella i progressi',
+  'locations.bulkResetBtn': 'Reimposta i progressi…',
+  'locations.bulkResetTitle': 'Reimposta i progressi dei luoghi',
+  'locations.bulkResetDesc':
+    'Scegli quali dati sui progressi personali cancellare per i luoghi ufficiali della mappa.',
+  'locations.bulkResetByStatus': 'Per stato',
+  'locations.bulkResetByFilter': 'Per filtro personalizzato',
+  'locations.bulkResetDimmed': 'Tutti i luoghi attenuati ({count})',
+  'locations.bulkResetAll': 'Tutti i progressi personali ({count})',
+  'locations.bulkResetNone': 'Nessun progresso registrato al momento.',
+  'locations.bulkResetConfirmTitle': 'Confermare la reimpostazione?',
+  'locations.bulkResetConfirmBody':
+    'Questa azione reimposterà «{target}» per {count} luogo/luoghi.',
   'locations.ownerPlayer': 'Giocatore proprietario',
   'locations.ownerFaction': 'Fazione (server)',
   'locations.playersHere': 'Giocatori presenti',

@@ -237,6 +237,18 @@ export const ruRU: MessageCatalog = {
   'locations.statusFilter': 'Личный статус',
   'locations.customFilters': 'Пользовательские фильтры',
   'locations.resetPersonal': 'Очистить личные отметки',
+  'locations.bulkResetBtn': 'Сбросить личные отметки…',
+  'locations.bulkResetTitle': 'Сбросить личные отметки о местах',
+  'locations.bulkResetDesc':
+    'Выберите, какие личные отметки удалить для официальных мест на карте.',
+  'locations.bulkResetByStatus': 'По статусу',
+  'locations.bulkResetByFilter': 'По пользовательскому фильтру',
+  'locations.bulkResetDimmed': 'Все приглушённые места ({count})',
+  'locations.bulkResetAll': 'Все личные отметки ({count})',
+  'locations.bulkResetNone': 'Личных отметок пока нет.',
+  'locations.bulkResetConfirmTitle': 'Подтвердить сброс?',
+  'locations.bulkResetConfirmBody':
+    'Будут сброшены данные «{target}». Количество мест: {count}.',
   'locations.ownerPlayer': 'Игрок-владелец',
   'locations.ownerFaction': 'Фракция на сервере',
   'locations.playersHere': 'Игроки в этом месте',

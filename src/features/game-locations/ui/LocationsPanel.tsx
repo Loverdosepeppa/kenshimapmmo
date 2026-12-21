@@ -1,4 +1,4 @@
-import { ChevronDown, FilterX, X } from 'lucide-react';
+import { ChevronDown, FilterX, RotateCcw, X } from 'lucide-react';
 import {
   memo,
   useCallback,
@@ -36,6 +36,7 @@ import { personalTint } from '../model/personalTint';
 import { useGameLocationsStore } from '../state/gameLocationsStore';
 import { LocationIcon } from './LocationIcon';
 import { openAndCenterLocation } from './openAndCenterLocation';
+import { ResetLocationsTrackingDialog } from './ResetLocationsTrackingDialog';
 import { NAMED_BUILTIN_STATUSES, statusLabel } from './statusLabel';
 
 const TOTAL = GAME_LOCATIONS.length;
@@ -275,6 +276,8 @@ export function LocationsPanel({ active = true }: { active?: boolean }) {
   const { locale, t } = useI18n();
 
   const [open, setOpen] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
+  const trackedCount = Object.keys(annotations).length;
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -403,9 +406,23 @@ export function LocationsPanel({ active = true }: { active?: boolean }) {
         </div>
       </div>
 
-      <p role="status" className="shrink-0 text-[13px] text-ochre">
-        {t('locations.countOfTotal', { count: results.length, total: TOTAL })}
-      </p>
+      <div className="flex shrink-0 items-center justify-between gap-1">
+        <p role="status" className="min-w-0 text-[13px] text-ochre">
+          {t('locations.countOfTotal', { count: results.length, total: TOTAL })}
+        </p>
+        <Button
+          variant="ghost"
+          size="icon-xs"
+          aria-label={t('locations.bulkResetBtn')}
+          title={t('locations.bulkResetBtn')}
+          disabled={trackedCount === 0}
+          className="shrink-0"
+          onClick={() => setResetOpen(true)}
+        >
+          <RotateCcw />
+        </Button>
+      </div>
+      <ResetLocationsTrackingDialog open={resetOpen} onOpenChange={setResetOpen} />
       {results.length === 0 ? (
         <p>{t('locations.empty')}</p>
       ) : (

@@ -216,6 +216,18 @@ export const ptBR: MessageCatalog = {
   'locations.statusFilter': 'Status pessoal',
   'locations.customFilters': 'Filtros personalizados',
   'locations.resetPersonal': 'Limpar acompanhamento',
+  'locations.bulkResetBtn': 'Redefinir acompanhamento…',
+  'locations.bulkResetTitle': 'Redefinir o acompanhamento dos locais',
+  'locations.bulkResetDesc':
+    'Escolha quais dados de acompanhamento pessoal apagar dos locais oficiais do mapa.',
+  'locations.bulkResetByStatus': 'Por status',
+  'locations.bulkResetByFilter': 'Por filtro personalizado',
+  'locations.bulkResetDimmed': 'Todos os locais esmaecidos ({count})',
+  'locations.bulkResetAll': 'Todo o acompanhamento pessoal ({count})',
+  'locations.bulkResetNone': 'Ainda não há dados de acompanhamento registrados.',
+  'locations.bulkResetConfirmTitle': 'Confirmar a redefinição?',
+  'locations.bulkResetConfirmBody':
+    'Esta ação vai redefinir “{target}” em {count} local/locais.',
   'locations.ownerPlayer': 'Jogador proprietário',
   'locations.ownerFaction': 'Facção (servidor)',
   'locations.playersHere': 'Jogadores presentes',

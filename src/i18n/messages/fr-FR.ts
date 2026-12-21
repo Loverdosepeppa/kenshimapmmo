@@ -222,6 +222,18 @@ export const frFR = {
   'locations.statusFilter': 'Statut personnel',
   'locations.customFilters': 'Filtres personnalisés',
   'locations.resetPersonal': 'Effacer le suivi',
+  'locations.bulkResetBtn': 'Réinitialiser le suivi…',
+  'locations.bulkResetTitle': 'Réinitialiser le suivi des lieux',
+  'locations.bulkResetDesc':
+    'Choisissez les éléments de suivi personnel à effacer sur les lieux officiels de la carte.',
+  'locations.bulkResetByStatus': 'Par statut',
+  'locations.bulkResetByFilter': 'Par filtre personnalisé',
+  'locations.bulkResetDimmed': 'Tous les lieux atténués ({count})',
+  'locations.bulkResetAll': 'Tout le suivi personnel ({count})',
+  'locations.bulkResetNone': 'Aucun suivi enregistré pour le moment.',
+  'locations.bulkResetConfirmTitle': 'Confirmer la réinitialisation ?',
+  'locations.bulkResetConfirmBody':
+    'Cette action va réinitialiser « {target} » sur {count} lieu(x).',
   'locations.ownerPlayer': 'Joueur propriétaire',
   'locations.ownerFaction': 'Faction (serveur)',
   'locations.playersHere': 'Joueurs présents',

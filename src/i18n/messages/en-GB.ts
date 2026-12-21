@@ -225,6 +225,18 @@ export const enGB: MessageCatalog = {
   'locations.statusFilter': 'Personal status',
   'locations.customFilters': 'Custom filters',
   'locations.resetPersonal': 'Clear tracking',
+  'locations.bulkResetBtn': 'Reset tracking…',
+  'locations.bulkResetTitle': 'Reset location tracking',
+  'locations.bulkResetDesc':
+    'Choose which personal tracking data to clear for official locations on the map.',
+  'locations.bulkResetByStatus': 'By status',
+  'locations.bulkResetByFilter': 'By custom filter',
+  'locations.bulkResetDimmed': 'All dimmed locations ({count})',
+  'locations.bulkResetAll': 'All personal tracking ({count})',
+  'locations.bulkResetNone': 'No tracking data recorded yet.',
+  'locations.bulkResetConfirmTitle': 'Confirm reset?',
+  'locations.bulkResetConfirmBody':
+    'This will reset “{target}” for {count} location(s).',
   'locations.ownerPlayer': 'Player owner',
   'locations.ownerFaction': 'Faction (server)',
   'locations.playersHere': 'Players here',
