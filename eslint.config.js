@@ -6,21 +6,32 @@ import tseslint from 'typescript-eslint';
 
 const ZONE_MESSAGE = 'Personal markers and game data must remain independent.';
 
+const ENGINE_MESSAGE = 'react-zoom-pan-pinch may only be imported from src/map/viewport.';
+
+function dynamicImportSelectors(segments, message) {
+  const zone = `(^|\\W)${segments.join('\\W')}(\\W|$)`;
+  return [
+    { selector: `ImportExpression[source.value=/${zone}/]`, message },
+    { selector: `ImportExpression[source.quasis.0.value.raw=/${zone}/]`, message },
+  ];
+}
+
+const ENGINE_DYNAMIC_SELECTORS = dynamicImportSelectors(['react-zoom-pan-pinch'], ENGINE_MESSAGE);
+
+// no-restricted-syntax et no-restricted-imports ne se fusionnent pas entre blocs : chaque zone
+// réintègre donc l'interdiction du moteur de carte.
 function dynamicImportBan(...zones) {
   return [
     'error',
-    ...zones.flatMap((segments) => {
-      const zone = `(^|\\W)${segments.join('\\W')}(\\W|$)`;
-      return [
-        { selector: `ImportExpression[source.value=/${zone}/]`, message: ZONE_MESSAGE },
-        {
-          selector: `ImportExpression[source.quasis.0.value.raw=/${zone}/]`,
-          message: ZONE_MESSAGE,
-        },
-      ];
-    }),
+    ...zones.flatMap((segments) => dynamicImportSelectors(segments, ZONE_MESSAGE)),
+    ...ENGINE_DYNAMIC_SELECTORS,
   ];
 }
+
+const ENGINE_IMPORTS = {
+  group: ['react-zoom-pan-pinch', 'react-zoom-pan-pinch/*'],
+  message: ENGINE_MESSAGE,
+};
 
 const GAME_DATA_IMPORTS = {
   group: ['@/data/game', '@/data/game/*', '**/data/game', '**/data/game/**'],
@@ -66,16 +77,27 @@ export default tseslint.config(
     },
   },
   {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/map/viewport/**'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [ENGINE_IMPORTS] }],
+      'no-restricted-syntax': ['error', ...ENGINE_DYNAMIC_SELECTORS],
+    },
+  },
+  {
     files: ['src/features/markers/**'],
     rules: {
-      'no-restricted-imports': ['error', { patterns: [GAME_DATA_IMPORTS, GAME_LOCATIONS_IMPORTS] }],
+      'no-restricted-imports': [
+        'error',
+        { patterns: [GAME_DATA_IMPORTS, GAME_LOCATIONS_IMPORTS, ENGINE_IMPORTS] },
+      ],
       'no-restricted-syntax': dynamicImportBan(['data', 'game'], ['game-locations']),
     },
   },
   {
     files: ['src/data/game/**', 'src/features/game-locations/**'],
     rules: {
-      'no-restricted-imports': ['error', { patterns: [MARKERS_IMPORTS] }],
+      'no-restricted-imports': ['error', { patterns: [MARKERS_IMPORTS, ENGINE_IMPORTS] }],
       'no-restricted-syntax': dynamicImportBan(['markers']),
     },
   },
