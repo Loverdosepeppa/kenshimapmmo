@@ -25,8 +25,14 @@ import { startLocationFiltersPersistence } from '@/features/game-locations/state
 import { useMarkersStore } from '@/features/markers/state/markersStore';
 import { startDraftUnloadGuard } from '@/features/markers/ui/draftUnloadGuard';
 import { startMarkerFiltersPersistence } from '@/features/markers/state/sessionFilters';
+import { setPreferenceWriteFailureHandler } from '@/features/settings/model/settings';
+import { startPreferencesSync } from '@/features/settings/state/settingsStore';
+import { tCurrent } from '@/i18n';
 import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
+import { showNotice } from '@/lib/transientNotice';
 
+setPreferenceWriteFailureHandler(() => showNotice(tCurrent('settings.storageFailed')));
+startPreferencesSync();
 startMarkerFiltersPersistence();
 useSharedCustomFilters.getState().setFilters(useMarkersStore.getState().customFilters);
 useSharedCustomFilters

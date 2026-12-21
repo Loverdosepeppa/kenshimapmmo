@@ -449,6 +449,8 @@ export const ptPT: MessageCatalog = {
     'Limite de {max} elementos personalizados atingido: elimine um para criar outro.',
   'settings.creator.saveFailed':
     'Não foi possível guardar: verifique o nome e os valores introduzidos.',
+  'settings.storageFailed':
+    'Preferências não guardadas: o armazenamento do navegador está cheio ou indisponível (navegação privada?). Serão perdidas ao fechar.',
   'settings.theme.creatorNamePlaceholder': 'A minha interface',
   'settings.theme.colorBg': 'Fundo principal',
   'settings.theme.colorPanel': 'Painéis',

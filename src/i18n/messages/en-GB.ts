@@ -471,6 +471,8 @@ export const enGB: MessageCatalog = {
   'settings.creator.limitReached':
     'Limit of {max} custom items reached: delete one to create a new one.',
   'settings.creator.saveFailed': 'Could not save: check the name and the values entered.',
+  'settings.storageFailed':
+    'Preferences not saved: browser storage is full or unavailable (private browsing?). They will be lost when you close the page.',
   'settings.theme.creatorNamePlaceholder': 'My interface',
   'settings.theme.colorBg': 'Main background',
   'settings.theme.colorPanel': 'Panels',

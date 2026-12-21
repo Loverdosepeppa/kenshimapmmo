@@ -475,6 +475,8 @@ export const frFR = {
     'Limite de {max} éléments personnalisés atteinte : supprimez-en un pour en créer un nouveau.',
   'settings.creator.saveFailed':
     'Enregistrement impossible : vérifiez le nom et les valeurs saisies.',
+  'settings.storageFailed':
+    'Préférences non enregistrées : le stockage du navigateur est plein ou indisponible (navigation privée ?). Elles seront perdues à la fermeture.',
   'settings.theme.creatorNamePlaceholder': 'Mon interface',
   'settings.theme.colorBg': 'Fond principal',
   'settings.theme.colorPanel': 'Panneaux',

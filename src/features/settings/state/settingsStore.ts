@@ -30,6 +30,8 @@ import {
   DEFAULT_CITY_LABEL_COLOR,
   DEFAULT_MARKER_LABELS,
   DEFAULT_STATUS_COLORS,
+  isPreferenceKey,
+  isPreferenceStorage,
   loadStoredCategoryIconOverrides,
   loadStoredCityLabelColor,
   loadStoredCustomIconPacks,
@@ -70,6 +72,7 @@ import {
   saveStoredStatusColors,
   saveStoredTagColors,
   saveStoredThemeId,
+  SETTINGS_STORAGE_KEYS,
   type MarkerLabelDefaults,
   type NomenclatureMode,
 } from '../model/settings';
@@ -120,6 +123,7 @@ export interface SettingsState {
   setDimmedLocationOpacity(value: number): void;
   setSettingsOpen(open: boolean): void;
   setHelpOpen(open: boolean): void;
+  reloadFromStorage(key: string | null): void;
 }
 
 function applyLocaleToDocument(locale: LocaleId): void {
@@ -416,5 +420,55 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
     setHelpOpen(helpOpen) {
       set({ helpOpen });
     },
+
+    reloadFromStorage(key) {
+      const changed = (name: keyof typeof SETTINGS_STORAGE_KEYS) =>
+        key === null || key === SETTINGS_STORAGE_KEYS[name];
+      const patch: Partial<SettingsState> = {};
+      if (changed('locale')) {
+        patch.locale = loadStoredLocale();
+        applyLocaleToDocument(patch.locale);
+      }
+      if (changed('nomenclature')) patch.nomenclature = loadStoredNomenclature();
+      if (changed('map')) patch.mapId = loadStoredMapId();
+      if (changed('customIconPacks') || changed('icons')) {
+        patch.customIconPacks = loadStoredCustomIconPacks();
+        patch.iconPackId = loadStoredIconPackId(patch.customIconPacks);
+      }
+      if (changed('categoryIcons')) {
+        patch.categoryIconOverrides = loadStoredCategoryIconOverrides();
+      }
+      if (changed('cityLabelColor')) patch.cityLabelColor = loadStoredCityLabelColor();
+      if (changed('shortcuts')) patch.shortcuts = loadStoredShortcuts();
+      if (changed('markerLabels')) patch.markerLabelDefaults = loadStoredMarkerLabelDefaults();
+      if (changed('statusColors')) patch.statusColors = loadStoredStatusColors();
+      if (changed('tagColors')) patch.tagColors = loadStoredTagColors();
+      if (changed('dimmedOpacity')) {
+        patch.dimmedLocationOpacity = loadStoredDimmedOpacity();
+        applyDimmedOpacity(patch.dimmedLocationOpacity);
+      }
+      if (changed('theme') || changed('customThemes') || changed('fonts')) {
+        patch.customThemes = loadStoredCustomThemes();
+        patch.themeId = loadStoredThemeId(patch.customThemes);
+        patch.fontOverrides = loadStoredFontOverrides();
+        applyTheming(patch.themeId, patch.customThemes, patch.fontOverrides);
+      }
+      if (Object.keys(patch).length > 0) set(patch);
+    },
   };
 });
+
+type StorageEventTarget = {
+  addEventListener(type: 'storage', listener: (event: StorageEvent) => void): void;
+  removeEventListener(type: 'storage', listener: (event: StorageEvent) => void): void;
+};
+
+/** Reprend les préférences modifiées dans un autre onglet (événement `storage`). */
+export function startPreferencesSync(target: StorageEventTarget = window): () => void {
+  const onStorage = (event: StorageEvent) => {
+    if (!isPreferenceKey(event.key) || !isPreferenceStorage(event.storageArea)) return;
+    useSettingsStore.getState().reloadFromStorage(event.key);
+  };
+  target.addEventListener('storage', onStorage);
+  return () => target.removeEventListener('storage', onStorage);
+}

@@ -476,6 +476,8 @@ export const itIT: MessageCatalog = {
   'settings.creator.limitReached':
     'Limite di {max} elementi personalizzati raggiunto: eliminane uno per crearne uno nuovo.',
   'settings.creator.saveFailed': 'Impossibile salvare: controlla il nome e i valori inseriti.',
+  'settings.storageFailed':
+    'Preferenze non salvate: lo spazio del browser è pieno o non disponibile (navigazione privata?). Andranno perse alla chiusura.',
   'settings.theme.creatorNamePlaceholder': 'La mia interfaccia',
   'settings.theme.colorBg': 'Sfondo principale',
   'settings.theme.colorPanel': 'Pannelli',

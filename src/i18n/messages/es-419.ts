@@ -453,6 +453,8 @@ export const es419: MessageCatalog = {
   'settings.creator.limitReached':
     'Se alcanzó el límite de {max} elementos personalizados: elimina uno para crear otro.',
   'settings.creator.saveFailed': 'No se pudo guardar: revisa el nombre y los valores ingresados.',
+  'settings.storageFailed':
+    'Preferencias no guardadas: el almacenamiento del navegador está lleno o no disponible (¿navegación privada?). Se perderán al cerrar.',
   'settings.theme.creatorNamePlaceholder': 'Mi interfaz',
   'settings.theme.colorBg': 'Fondo principal',
   'settings.theme.colorPanel': 'Paneles',

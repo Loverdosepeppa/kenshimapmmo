@@ -503,6 +503,8 @@ export const ukUA: MessageCatalog = {
   'settings.creator.limitReached':
     'Досягнуто ліміту в {max} власних елементів: видаліть один, щоб створити новий.',
   'settings.creator.saveFailed': 'Не вдалося зберегти: перевірте назву та введені значення.',
+  'settings.storageFailed':
+    'Налаштування не збережено: сховище браузера заповнене або недоступне (приватний режим?). Їх буде втрачено після закриття.',
   'settings.theme.creatorNamePlaceholder': 'Мій інтерфейс',
   'settings.theme.colorBg': 'Основне тло',
   'settings.theme.colorPanel': 'Панелі',

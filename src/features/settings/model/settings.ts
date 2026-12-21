@@ -198,11 +198,48 @@ function readRaw(key: string): string | null {
   }
 }
 
+let writeFailureHandler: (() => void) | null = null;
+let writeFailureReported = false;
+
+/** Prévenu une seule fois au premier échec d'écriture (quota dépassé, navigation privée). */
+export function setPreferenceWriteFailureHandler(handler: (() => void) | null): void {
+  writeFailureHandler = handler;
+  writeFailureReported = false;
+}
+
 function writeRaw(key: string, value: string): void {
   try {
     preferenceStorage()?.setItem(key, value);
   } catch {
-    // Quota dépassé ou navigation privée.
+    if (writeFailureReported) return;
+    writeFailureReported = true;
+    writeFailureHandler?.();
+  }
+}
+
+export const PREFERENCE_KEY_PREFIX = 'kenshi-map.pref.';
+
+export function isPreferenceKey(key: string | null): boolean {
+  return key === null || key.startsWith(PREFERENCE_KEY_PREFIX);
+}
+
+export function isPreferenceStorage(area: Storage | null): boolean {
+  return area === null || area === preferenceStorage();
+}
+
+/** N'efface que les préférences d'affichage : les données personnelles sont dans IndexedDB. */
+export function clearStoredPreferences(): void {
+  try {
+    const storage = preferenceStorage();
+    if (!storage) return;
+    const keys: string[] = [];
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index);
+      if (key?.startsWith(PREFERENCE_KEY_PREFIX)) keys.push(key);
+    }
+    for (const key of keys) storage.removeItem(key);
+  } catch {
+    // Stockage inaccessible : rien à effacer.
   }
 }
 
