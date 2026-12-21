@@ -10,11 +10,8 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
 } from 'react';
-import {
-  TransformComponent,
-  TransformWrapper,
-  type ReactZoomPanPinchRef,
-} from 'react-zoom-pan-pinch';
+import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
+
 import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 import { layerVisibilityFromSearch, visibleLayers } from '@/layers/registry';
@@ -100,14 +97,8 @@ function runPending(pending: PendingRun) {
   run?.();
 }
 
-function writeScaleDependents(
-  ref: ReactZoomPanPinchRef,
-  view: ViewTransform,
-  minScale: number | null,
-) {
-  const inverse = 1 / view.scale;
-  ref.instance.contentComponent?.style.setProperty('--inv-scale', String(inverse));
-  setInverseScale(inverse);
+function writeScaleDependents(view: ViewTransform, minScale: number | null) {
+  setInverseScale(1 / view.scale);
   if (minScale !== null) setPinFactor(pinFactor(view.scale, minScale));
   setLabelView(view);
 }
@@ -503,22 +494,19 @@ export function MapViewport({
           wheel={wheelOptions}
           panning={panningOptions}
           pinch={pinchOptions}
-          onInit={(ref) => writeScaleDependents(ref, ref.state, minScaleRef.current)}
-          onTransform={(ref, state) => {
-            writeScaleDependents(ref, state, minScaleRef.current);
+          onInit={(ref) => writeScaleDependents(ref.state, minScaleRef.current)}
+          onTransform={(_ref, state) => {
+            writeScaleDependents(state, minScaleRef.current);
             viewportBridge.publish(state);
           }}
         >
           <TransformComponent
             wrapperStyle={wrapperStyle}
-            contentStyle={
-              {
-                width: image.size.width,
-                height: image.size.height,
-                position: 'relative',
-                '--inv-scale': initialInverseScale ?? 1,
-              } as CSSProperties
-            }
+            contentStyle={{
+              width: image.size.width,
+              height: image.size.height,
+              position: 'relative',
+            }}
             contentProps={contentProps}
           >
             {layers.map(({ id, zIndex, Renderer }) => (

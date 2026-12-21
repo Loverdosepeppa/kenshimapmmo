@@ -6,6 +6,7 @@ import {
 } from '@/features/markers/data/secondaryPersistence';
 import type { TabChannel } from '@/features/markers/data/tabSync';
 import { tCurrent } from '@/i18n';
+import { logDevError } from '@/lib/devLog';
 import { mergeMaps } from '@/lib/threeWayMerge';
 import {
   MAX_BACKUP_NAME_LENGTH,
@@ -92,7 +93,8 @@ export async function restoreLocalBackup(backupId: string): Promise<boolean> {
   const { players, factions, ...snapshot } = payload.data;
   try {
     await adapter.restore(snapshot);
-  } catch {
+  } catch (error) {
+    logDevError('restauration de la sauvegarde locale', error);
     return false;
   }
   useMultiplayerStore.getState().replaceFromImport(players, factions);

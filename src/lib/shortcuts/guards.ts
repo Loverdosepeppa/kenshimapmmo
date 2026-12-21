@@ -79,7 +79,7 @@ export function isInsideSheetOrControl(target: EventTarget | null): boolean {
 }
 
 /**
- * Raccourcis globaux (M, /, B, Début, Maj+P.) : actifs aussi depuis un bouton de la barre d'outils,
+ * Raccourcis globaux (M, /, B, Début, Maj+P, etc.) : actifs aussi depuis un bouton de la barre d'outils,
  * du zoom ou une pastille ; jamais Entrée/Espace sur un élément activable ni Suppr dans un formulaire.
  */
 export function blocksGlobalShortcut(target: EventTarget | null, key: string): boolean {

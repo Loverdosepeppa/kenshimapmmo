@@ -9,12 +9,6 @@ import { describeIssue } from './describeIssue';
 export const MARKER_SHAPES = ['circle', 'square', 'triangle'] as const;
 export type MarkerShape = (typeof MARKER_SHAPES)[number];
 
-export const MARKER_SHAPE_LABELS: Record<MarkerShape, string> = {
-  circle: 'Cercle',
-  square: 'Carré',
-  triangle: 'Triangle',
-};
-
 const CATEGORY_IDS = [
   'base',
   'allied_base',
@@ -97,16 +91,6 @@ const EARTH_COLORS = [
   '#c9a03a',
   '#2b2620',
 ] as const;
-
-export const MARKER_COLOR_LABELS: Readonly<Record<string, string>> = {
-  '#d94b3d': 'Rouge',
-  '#4f9d57': 'Vert',
-  '#3b82c4': 'Bleu',
-  '#d4a738': 'Jaune',
-  '#141414': 'Noir',
-  '#f5f5f5': 'Blanc',
-  [TRANSPARENT]: 'Transparent',
-};
 
 export const MARKER_PALETTE: readonly string[] = [...BASIC_COLORS, ...EARTH_COLORS];
 export const MARKER_ICON_PALETTE: readonly string[] = [...BASIC_COLORS, ...EARTH_COLORS];

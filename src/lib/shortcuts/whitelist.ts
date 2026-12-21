@@ -5,7 +5,8 @@ import type {
   WhitelistedShortcut,
 } from './types';
 
-// Browser-safe whitelist avoiding Ctrl/Cmd/Alt+letter OS & browser commands (Ctrl+W/T/N/R/L/F/S/P, F5, F11, etc.).
+// Liste blanche sans conflit avec les commandes du système et du navigateur (Ctrl/Cmd/Alt + lettre,
+// Ctrl+W/T/N/R/L/F/S/P, F5, F11, etc.).
 export const SHORTCUT_WHITELIST: readonly WhitelistedShortcut[] = [
   { id: 'm', key: 'm', label: 'M', noteKey: 'settings.shortcuts.noteAzerty' },
   { id: '/', key: '/', label: '/', noteKey: 'settings.shortcuts.noteFirefox' },
@@ -110,7 +111,7 @@ export function matchesShortcut(event: KeyboardEvent, shortcutId: string): boole
 
   if (eventKey !== specKey) return false;
   if (spec.shift) return event.shiftKey;
-  // On AZERTY, characters like '/' or '0' require Shift; only reject Shift for plain letters/named keys.
+  // En AZERTY, '/' ou '0' demandent Maj : Maj n'est refusé que pour les lettres et touches nommées.
   const isLetter = /^[a-z]$/.test(specKey);
   if (isLetter && event.shiftKey) return false;
   return true;

@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parseCustomTheme } from '@/features/settings/model/settings';
+import { contrastRatio } from '@/lib/color';
 import { FONT_CATALOG, FONT_ZONE_CSS_VAR, FONT_ZONES, isKnownFontId } from './fontCatalog';
 import {
   allThemes,
   applyThemeToDocument,
   buildCustomThemeEntry,
-  contrastRatio,
   DEFAULT_THEME_ID,
   getThemeById,
   isKnownThemeId,

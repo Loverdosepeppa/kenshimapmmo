@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { clampNormalized, type NormalizedPoint } from '@/map/coords';
 import { viewportBridge } from '@/map/viewport/viewportBridge';
+import { markerById } from '../model/marker';
 import { useMarkersStore, type SheetState } from '../state/markersStore';
 
 export const DRAG_THRESHOLD_PX = 3;
@@ -41,7 +42,7 @@ export function canDragMarker(sheet: SheetState, id: string): boolean {
 function currentPosition(id: string): NormalizedPoint | null {
   const { markers, sheet } = useMarkersStore.getState();
   if (sheet.kind === 'edit' && sheet.id === id) return sheet.draft.position;
-  return markers[id]?.position ?? null;
+  return markerById(markers, id)?.position ?? null;
 }
 
 function pointAt(gesture: Gesture, clientX: number, clientY: number): NormalizedPoint | null {

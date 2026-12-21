@@ -30,6 +30,7 @@ import { setPreferenceWriteFailureHandler } from '@/features/settings/model/sett
 import { startPreferencesSync } from '@/features/settings/state/settingsStore';
 import { tCurrent } from '@/i18n';
 import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
+import { logDevError } from '@/lib/devLog';
 import { showNotice } from '@/lib/transientNotice';
 
 setPreferenceWriteFailureHandler(() => showNotice(tCurrent('settings.storageFailed')));
@@ -77,6 +78,7 @@ try {
     channel: openTabChannel(`${USER_DB_NAME}:sync`),
     customFilters: createCustomFiltersRepository(db),
   });
-} catch {
+} catch (error) {
+  logDevError('ouverture de la base locale', error);
   reportPersistenceUnavailable();
 }

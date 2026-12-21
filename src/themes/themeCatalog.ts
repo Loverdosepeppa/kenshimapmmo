@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { relativeLuminance } from '@/lib/color';
 import rawCatalog from './catalog.json';
 import {
   DEFAULT_FONT_ID,
@@ -67,23 +68,6 @@ export const DEFAULT_THEME_ID = THEME_CATALOG[0]?.id ?? 'theme-0';
 
 const BUILTIN_MAP = new Map<string, ThemeEntry>(THEME_CATALOG.map((t) => [t.id, t]));
 
-function luminance(hex: string): number {
-  const clean = hex.replace('#', '');
-  if (clean.length !== 6) return 0;
-  const rgb = [0, 2, 4].map((i) => {
-    const v = parseInt(clean.slice(i, i + 2), 16) / 255;
-    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * rgb[0]! + 0.7152 * rgb[1]! + 0.0722 * rgb[2]!;
-}
-
-export function contrastRatio(hexA: string, hexB: string): number {
-  const la = luminance(hexA);
-  const lb = luminance(hexB);
-  const [hi, lo] = la >= lb ? [la, lb] : [lb, la];
-  return (hi + 0.05) / (lo + 0.05);
-}
-
 const DEFAULT_CUSTOM_RADIUS_PX = 4;
 
 function clampFinite(value: number, min: number, max: number, fallback: number): number {
@@ -91,7 +75,7 @@ function clampFinite(value: number, min: number, max: number, fallback: number):
 }
 
 export function buildCustomThemeEntry(input: CustomThemeInput): ThemeEntry {
-  const rustContrast = luminance(input.rust) > 0.35 ? '#111111' : '#f8f5ea';
+  const rustContrast = relativeLuminance(input.rust) > 0.35 ? '#111111' : '#f8f5ea';
   const radius = clampFinite(Math.round(input.radiusPx), 0, 12, DEFAULT_CUSTOM_RADIUS_PX);
   const opacity = clampFinite(Number(input.panelOpacity.toFixed(2)), 0.65, 1, 1);
   const blur = opacity < 0.96 ? 'blur(4px)' : 'none';

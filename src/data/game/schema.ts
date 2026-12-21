@@ -45,5 +45,3 @@ export const gameLocationsFileSchema = z.object({
   ),
   locations: z.array(z.unknown()),
 });
-
-export type GameLocationsFile = z.infer<typeof gameLocationsFileSchema>;

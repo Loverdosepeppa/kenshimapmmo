@@ -6,7 +6,7 @@ import { multiplayerById } from '@/features/multiplayer/model/multiplayer';
 import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useI18n } from '@/i18n';
-import type { UserMarker } from '../model/marker';
+import { markerById, type UserMarker } from '../model/marker';
 import { useMarkersStore } from '../state/markersStore';
 import { DeleteMarkerDialog } from './DeleteMarkerDialog';
 import { HiddenByFiltersNote } from './HiddenByFiltersNote';
@@ -206,7 +206,7 @@ export function MarkerSheet() {
   const kind = useMarkersStore((s) => s.sheet.kind);
   const viewed = useMarkersStore((s) => {
     const { sheet, markers } = s;
-    return sheet.kind === 'view' ? markers[sheet.id] : undefined;
+    return sheet.kind === 'view' ? markerById(markers, sheet.id) : undefined;
   });
   const confirmDelete = useMarkersStore((s) => s.sheet.kind === 'view' && !!s.sheet.confirmDelete);
   const target = useMarkersStore((s) =>

@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/dialog';
 import { evictionNotice } from '@/features/multiplayer/data/multiplayerPersistence';
 import { useI18n, type MessageKey } from '@/i18n';
+import { logDevError } from '@/lib/devLog';
 import { showNotice } from '@/lib/transientNotice';
 import { cn } from '@/lib/utils';
 import { applyImportMerge, applyImportReplace, type ValidImport } from '../data/applyImport';
@@ -148,7 +149,8 @@ function ImportDialogBody({
     } else {
       try {
         result = analyzeImport(await file.text(), useMarkersStore.getState().markers);
-      } catch {
+      } catch (error) {
+        logDevError('lecture du fichier importé', error);
         result = { ok: false, code: 'invalidJson', error: IMPORT_UNREADABLE };
       }
     }

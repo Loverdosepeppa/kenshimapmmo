@@ -1,4 +1,4 @@
 import { z } from 'zod';
 
-// Disable Zod v4 JIT Function('') probe so strict CSP script-src 'self' reports zero violations.
+// Désactive la sonde JIT Function('') de Zod 4 : aucune violation de la CSP stricte script-src 'self'.
 z.config({ jitless: true });

@@ -5,6 +5,13 @@ export const FORBIDDEN_KEYS: ReadonlySet<string> = new Set([
   'toString',
   'valueOf',
   'hasOwnProperty',
+  'toLocaleString',
+  'isPrototypeOf',
+  'propertyIsEnumerable',
+  '__defineGetter__',
+  '__defineSetter__',
+  '__lookupGetter__',
+  '__lookupSetter__',
 ]);
 
 export function isForbiddenKey(key: string): boolean {

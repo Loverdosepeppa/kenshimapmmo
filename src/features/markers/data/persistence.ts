@@ -1,3 +1,4 @@
+import { logDevError } from '@/lib/devLog';
 import { markerById, type UserMarker } from '../model/marker';
 import { useMarkersStore } from '../state/markersStore';
 import { useConflictStore } from './conflictStore';
@@ -82,6 +83,7 @@ export function createIdbSyncWriter(db: UserMarkersDb): SyncWriter {
       }
       tx.commit();
     } catch {
+      // La transaction n'a pas démarré : l'appelant se replie sur l'écriture asynchrone.
       return null;
     }
     return new Promise<void>((resolve, reject) => {
@@ -354,7 +356,9 @@ export async function startPersistence(
     let result: LoadResult;
     try {
       result = await repo.loadAll();
-    } catch {
+    } catch (error) {
+      // Base momentanément illisible : le prochain message d'un autre onglet relancera la relecture.
+      logDevError('relecture après modification dans un autre onglet', error);
       return;
     }
     if (stopped || resetGeneration !== resetAtStart) return;
@@ -449,6 +453,7 @@ export async function startPersistence(
     try {
       done = writer({ replace, all: Object.values(snapshot), puts, deletes });
     } catch {
+      // Écriture synchrone impossible : repli sur l'écriture asynchrone ci-dessous.
       done = null;
     }
     if (!done) {

@@ -446,6 +446,13 @@ describe('refus des fichiers invalides', () => {
     expect(rejected(analyzeImport(text, {})).code).toBe('invalidFormat');
   });
 
+  it.each(['2026-12-21T10:00:00.000Z', '2026-12-21T10:00:00+02:00', '2026-12-21T10:00:00-05:30'])(
+    'accepte une date d’export avec ou sans décalage horaire : %s',
+    (exportedAt) => {
+      expect(accepted(analyzeImport(rawFile(5, [], { exportedAt }), {})).ok).toBe(true);
+    },
+  );
+
   it('refuse une version plus récente que la 5', () => {
     const result = rejected(analyzeImport(rawFile(6, []), {}));
     expect(result).toMatchObject({ code: 'unsupportedVersion', version: 6 });

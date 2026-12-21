@@ -12,7 +12,8 @@ import {
 import { Slider } from '@/components/ui/slider';
 import { useI18n, type MessageKey } from '@/i18n';
 import { FONT_CATALOG, isKnownFontId, type FontId } from '@/themes/fontCatalog';
-import { contrastRatio, type CustomThemeInput } from '@/themes/themeCatalog';
+import { contrastRatio } from '@/lib/color';
+import type { CustomThemeInput } from '@/themes/themeCatalog';
 import { createCustomId } from '@/lib/customId';
 import { MAX_CUSTOM_THEMES } from '../model/settings';
 import { useSettingsStore } from '../state/settingsStore';

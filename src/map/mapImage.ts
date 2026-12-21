@@ -1,8 +1,6 @@
 import type { Size } from '@/map/coords';
 import { DEFAULT_MAP_ID, getMapById, resolvePublicAssetUrl } from '@/map/mapCatalog';
 
-export const PLACEHOLDER_IMAGE_URL = resolvePublicAssetUrl('map/placeholder.svg');
-
 export type LoadedMapImage = {
   mapId: string;
   mapName: string;

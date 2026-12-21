@@ -107,7 +107,7 @@ const MIGRATION_STEPS: MigrationSteps = {
   }),
 };
 
-const exportedAtSchema = z.iso.datetime().optional();
+const exportedAtSchema = z.iso.datetime({ offset: true }).optional();
 
 const invalidFormat = (): ImportFailure => ({
   ok: false,
@@ -278,6 +278,7 @@ export function analyzeImport(
   try {
     parsed = JSON.parse(text);
   } catch {
+    // JSON invalide : erreur du fichier, signalée à l'utilisateur, pas une anomalie à tracer.
     return { ok: false, error: IMPORT_UNREADABLE, code: 'invalidJson' };
   }
   const migrated = migrateExport(parsed);

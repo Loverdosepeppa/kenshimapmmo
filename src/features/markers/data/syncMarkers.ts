@@ -1,4 +1,4 @@
-import { sameMarker, type UserMarker } from '../model/marker';
+import { markerById, sameMarker, type UserMarker } from '../model/marker';
 
 export type MarkerRecord = Readonly<Record<string, UserMarker>>;
 
@@ -6,7 +6,6 @@ export type SyncConflict = { id: string; local: UserMarker | null; remote: UserM
 
 export type ConflictKind = 'modified' | 'deleted-elsewhere' | 'deleted-here';
 export type ConflictChoice = 'keep-mine' | 'take-theirs';
-export type DraftConflictKind = 'modified' | 'deleted';
 
 export function toRecord(list: readonly UserMarker[]): Record<string, UserMarker> {
   const record: Record<string, UserMarker> = {};
@@ -42,9 +41,9 @@ export function rebaseOnRemote(input: {
 
   const ids = new Set([...Object.keys(local), ...Object.keys(base), ...Object.keys(remote)]);
   for (const id of ids) {
-    const l = local[id];
-    const b = base[id];
-    const r = remote[id];
+    const l = markerById(local, id);
+    const b = markerById(base, id);
+    const r = markerById(remote, id);
     if (sameMarker(b, r)) continue;
     if (sameMarker(l, b)) {
       markers ??= { ...local };

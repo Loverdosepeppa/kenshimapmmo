@@ -1,12 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  contrastRatio,
-  INK_HEX,
-  markerOutline,
-  MIN_OUTLINE_CONTRAST,
-  relativeLuminance,
-  SAND_HEX,
-} from './outline';
+import { contrastRatio, relativeLuminance } from '@/lib/color';
+import { INK_HEX, markerOutline, MIN_OUTLINE_CONTRAST, SAND_HEX } from './outline';
 import { MARKER_ICON_PALETTE, MARKER_PALETTE } from './marker';
 
 describe('relativeLuminance', () => {

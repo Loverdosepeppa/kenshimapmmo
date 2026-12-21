@@ -43,18 +43,24 @@ const definitions: LayerDefinition[] = [
     zIndex: 20,
     Renderer: UserMarkersLayer,
   },
-  {
-    id: 'anchors-debug',
-    label: 'Repères de contrôle',
-    kind: 'points',
-    origin: 'user',
-    defaultVisible: false,
-    zIndex: 90,
-    Renderer: AnchorsDebugLayer,
-  },
 ];
 
-export const layers: readonly LayerDefinition[] = [...definitions].sort(
+// Repères de contrôle : outil de développement, absent du build de production.
+const debugDefinitions: LayerDefinition[] = import.meta.env.DEV
+  ? [
+      {
+        id: 'anchors-debug',
+        label: 'Repères de contrôle',
+        kind: 'points',
+        origin: 'user',
+        defaultVisible: false,
+        zIndex: 90,
+        Renderer: AnchorsDebugLayer,
+      },
+    ]
+  : [];
+
+export const layers: readonly LayerDefinition[] = [...definitions, ...debugDefinitions].sort(
   (a, b) => a.zIndex - b.zIndex,
 );
 
@@ -78,5 +84,6 @@ export function visibleLayers(visibility?: Partial<Record<string, boolean>>): La
 }
 
 export function layerVisibilityFromSearch(search: string): Partial<Record<string, boolean>> {
+  if (!import.meta.env.DEV) return {};
   return new URLSearchParams(search).get('debug') === 'anchors' ? { 'anchors-debug': true } : {};
 }

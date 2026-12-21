@@ -134,17 +134,6 @@ export function resolveLocationIcon(
   return color === undefined ? resolved : { ...resolved, color };
 }
 
-export function resolveLocationIconUrl(
-  packId: string,
-  category: string,
-  sourceType?: string,
-  overrides?: CategoryIconOverrides,
-  customPacks?: readonly CustomIconPack[],
-): string | null {
-  const icon = resolveLocationIcon(packId, category, sourceType, overrides, customPacks);
-  return icon.kind === 'image' ? icon.url : null;
-}
-
 export function resolveMarkerIconUrl(packId: string, iconId: string): string | null {
   const pack = getIconPackById(packId);
   if (pack.kind !== 'image' || !pack.basePath) return null;

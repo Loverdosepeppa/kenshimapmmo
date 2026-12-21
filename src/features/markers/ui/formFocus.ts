@@ -10,10 +10,6 @@ export function rememberFormField(element: EventTarget | null): void {
   lastField = element;
 }
 
-export function formIsOpen(): boolean {
-  return document.querySelector(FORM) !== null;
-}
-
 export function focusForm(): boolean {
   const form = document.querySelector(FORM);
   if (!form) return false;

@@ -5,20 +5,18 @@ import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerSto
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import type { LayerRenderProps } from '@/layers/types';
 import { useRouteSelectionStore, type MapTargetRef } from '@/lib/routeSelectionStore';
-import type { NormalizedPoint } from '@/map/coords';
+import { contrastRatio } from '@/lib/color';
+import { normalizedToContent, type NormalizedPoint } from '@/map/coords';
 import { MapAnchor } from '@/map/viewport/MapAnchor';
 import { viewportBridge } from '@/map/viewport/viewportBridge';
 
 const DEFAULT_DASH = [10, 6];
 
+const DARK_TEXT = '#111111';
+const LIGHT_TEXT = '#ffffff';
+
 function hexContrastText(hex: string): string {
-  const clean = hex.replace('#', '');
-  if (clean.length !== 6) return '#ffffff';
-  const r = parseInt(clean.slice(0, 2), 16) / 255;
-  const g = parseInt(clean.slice(2, 4), 16) / 255;
-  const b = parseInt(clean.slice(4, 6), 16) / 255;
-  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return lum > 0.55 ? '#111111' : '#ffffff';
+  return contrastRatio(hex, DARK_TEXT) > contrastRatio(hex, LIGHT_TEXT) ? DARK_TEXT : LIGHT_TEXT;
 }
 
 function readDashNumbers(): number[] {
@@ -70,7 +68,7 @@ export const ConnectionLinesLayer: ComponentType<LayerRenderProps> = ({ imageSiz
     return { points: resolved, color, badgeText };
   }, [routePoints, mapHighlight, markers]);
 
-  // Scale stroke width & dash pattern by 1/scale directly on DOM so dashed lines stay crisp at all zooms.
+  // Épaisseur et pointillés divisés par l'échelle dans le DOM : traits nets à tout zoom, sans rendu.
   useEffect(() => {
     if (!active) return;
     const dashBase = readDashNumbers();
@@ -96,10 +94,10 @@ export const ConnectionLinesLayer: ComponentType<LayerRenderProps> = ({ imageSiz
   if (!active) return null;
 
   const polylinePoints = active.points
-    .map(
-      ({ pos }) =>
-        `${(pos.u * imageSize.width).toFixed(1)},${(pos.v * imageSize.height).toFixed(1)}`,
-    )
+    .map(({ pos }) => {
+      const { x, y } = normalizedToContent(pos, imageSize);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
     .join(' ');
 
   return (

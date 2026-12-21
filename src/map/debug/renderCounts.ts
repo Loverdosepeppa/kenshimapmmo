@@ -6,10 +6,14 @@ declare global {
   }
 }
 
-export function useRenderCount(name: string): void {
+function useDevRenderCount(name: string): void {
   useEffect(() => {
-    if (!import.meta.env.DEV) return;
     const counts = (window.__kenshiRenderCounts ??= {});
     counts[name] = (counts[name] ?? 0) + 1;
   });
 }
+
+// En production, aucun effet n'est planifié sur les centaines d'ancres de la carte.
+export const useRenderCount: (name: string) => void = import.meta.env.DEV
+  ? useDevRenderCount
+  : () => {};
