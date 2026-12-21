@@ -1,4 +1,7 @@
 import * as React from 'react';
+import { X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useI18n } from '@/i18n';
 import { useRestoreFocus } from '@/lib/restoreFocus';
 import { cn } from '@/lib/utils';
 import { Dialog as DialogPrimitive } from 'radix-ui';
@@ -34,11 +37,14 @@ function DialogOverlay({
 
 function DialogContent({
   className,
+  children,
+  showCloseButton = true,
   onOpenAutoFocus,
   onCloseAutoFocus,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content>) {
+}: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) {
   const restoreFocus = useRestoreFocus({ onOpenAutoFocus, onCloseAutoFocus });
+  const { t } = useI18n();
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -46,11 +52,28 @@ function DialogContent({
         data-slot="dialog-content"
         className={cn(
           'fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100%-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-lg border border-rule bg-ink-raised p-4 text-sand outline-none sm:max-w-lg',
+          showCloseButton && '[&_[data-slot=dialog-header]]:pr-12',
           className,
         )}
         {...props}
         {...restoreFocus}
-      />
+      >
+        {children}
+        {showCloseButton && (
+          <DialogPrimitive.Close asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              data-slot="dialog-close-button"
+              aria-label={t('app.close')}
+              className="absolute top-3 right-3 text-ochre hover:text-sand"
+            >
+              <X aria-hidden="true" />
+            </Button>
+          </DialogPrimitive.Close>
+        )}
+      </DialogPrimitive.Content>
     </DialogPortal>
   );
 }

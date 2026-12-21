@@ -7,6 +7,7 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react';
+import { useId } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -40,15 +41,22 @@ export function HelpDialog() {
   const open = useSettingsStore((s) => s.helpOpen);
   const setOpen = useSettingsStore((s) => s.setHelpOpen);
   const { t } = useI18n();
+  const titleId = useId();
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="flex max-h-[85vh] w-[min(94vw,44rem)] max-w-none flex-col gap-0 overflow-hidden p-0">
         <DialogHeader className="shrink-0 border-b border-rule px-5 py-4">
-          <DialogTitle>{t('help.title')}</DialogTitle>
+          <DialogTitle id={titleId}>{t('help.title')}</DialogTitle>
           <DialogDescription>{t('help.intro')}</DialogDescription>
         </DialogHeader>
-        <div className="scrollbar-themed min-h-0 flex-1 overflow-y-auto px-5 py-4">
+        <div
+          role="region"
+          aria-labelledby={titleId}
+          tabIndex={0}
+          data-slot="help-body"
+          className="scrollbar-themed min-h-0 flex-1 overflow-y-auto px-5 py-4 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        >
           <div className="grid gap-5">
             {SECTIONS.map(({ id, Icon, title, body }) => (
               <section key={id} className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3">

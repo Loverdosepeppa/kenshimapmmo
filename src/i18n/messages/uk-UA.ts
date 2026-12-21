@@ -6,6 +6,7 @@ export const ukUA: MessageCatalog = {
   'app.registry.sections': 'Розділи реєстру',
   'app.registry.toggleOpen': 'Показати реєстр',
   'app.registry.toggleClose': 'Приховати реєстр',
+  'app.skipToMap': 'Перейти до карти',
   'app.tabs.locations': 'Місця у грі',
   'app.tabs.markers': 'Мої позначки',
   'app.tabs.players': 'Гравці',
@@ -466,6 +467,7 @@ export const ukUA: MessageCatalog = {
 
   'settings.title': 'Налаштування',
   'settings.aria': 'Загальні налаштування',
+  'settings.tabsAria': 'Розділи налаштувань',
   'settings.tab.language': 'Мова',
   'settings.tab.nomenclature': 'Назви Kenshi',
   'settings.tab.theme': 'Тема',

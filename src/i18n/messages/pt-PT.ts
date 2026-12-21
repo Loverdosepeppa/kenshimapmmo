@@ -6,6 +6,7 @@ export const ptPT: MessageCatalog = {
   'app.registry.sections': 'Secções do registo',
   'app.registry.toggleOpen': 'Mostrar o registo',
   'app.registry.toggleClose': 'Ocultar o registo',
+  'app.skipToMap': 'Ir para o mapa',
   'app.tabs.locations': 'Locais do jogo',
   'app.tabs.markers': 'Os meus marcadores',
   'app.tabs.players': 'Jogadores',
@@ -416,6 +417,7 @@ export const ptPT: MessageCatalog = {
 
   'settings.title': 'Definições',
   'settings.aria': 'Definições gerais',
+  'settings.tabsAria': 'Secções das definições',
   'settings.tab.language': 'Idioma',
   'settings.tab.nomenclature': 'Nomes de Kenshi',
   'settings.tab.theme': 'Tema',

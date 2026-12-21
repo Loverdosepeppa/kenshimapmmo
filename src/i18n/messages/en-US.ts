@@ -6,6 +6,7 @@ export const enUS: MessageCatalog = {
   'app.registry.sections': 'Register sections',
   'app.registry.toggleOpen': 'Show register',
   'app.registry.toggleClose': 'Hide register',
+  'app.skipToMap': 'Skip to map',
   'app.tabs.locations': 'Game locations',
   'app.tabs.markers': 'My markers',
   'app.tabs.players': 'Players',
@@ -433,6 +434,7 @@ export const enUS: MessageCatalog = {
 
   'settings.title': 'Settings',
   'settings.aria': 'General settings',
+  'settings.tabsAria': 'Settings sections',
   'settings.tab.language': 'Language',
   'settings.tab.nomenclature': 'Kenshi names',
   'settings.tab.theme': 'Theme',

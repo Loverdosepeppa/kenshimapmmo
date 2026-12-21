@@ -215,7 +215,6 @@ const LocationRow = memo(function LocationRow({
   onFocusRow(id: string): void;
 }) {
   useRenderCount('LocationRow');
-  const metaId = useId();
   const { t } = useI18n();
   const annotation = useAnnotationsStore((s) =>
     Object.hasOwn(s.annotations, location.id) ? s.annotations[location.id] : undefined,
@@ -232,10 +231,7 @@ const LocationRow = memo(function LocationRow({
       <button
         type="button"
         data-location-row={location.id}
-        aria-label={name}
-        aria-describedby={metaId}
         aria-current={selected ? 'true' : undefined}
-        title={name}
         tabIndex={tabbable ? 0 : -1}
         onFocus={() => onFocusRow(location.id)}
         onClick={(event) => {
@@ -257,7 +253,7 @@ const LocationRow = memo(function LocationRow({
         />
         <span className="grid min-w-0 flex-1">
           <span className="truncate text-sm leading-tight text-sand">{name}</span>
-          <span id={metaId} className="text-[13px] leading-tight break-words text-ochre">
+          <span className="text-[13px] leading-tight break-words text-ochre">
             {categoryLabel} · {faction ?? t('locations.noFaction')}
           </span>
         </span>

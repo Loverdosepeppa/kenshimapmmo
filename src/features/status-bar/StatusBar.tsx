@@ -149,7 +149,12 @@ export function StatusBar() {
       <SaveStatusIndicator />
       <span className="flex shrink-0 items-center gap-1.5">
         {t('map.zoomLabel')}
-        <output ref={zoomRef} aria-label={t('map.zoomLevelAria')} className="text-sand" />
+        <output
+          ref={zoomRef}
+          aria-label={t('map.zoomLevelAria')}
+          aria-live="off"
+          className="text-sand"
+        />
       </span>
     </footer>
   );

@@ -6,6 +6,7 @@ export const frFR = {
   'app.registry.sections': 'Sections du registre',
   'app.registry.toggleOpen': 'Afficher le registre',
   'app.registry.toggleClose': 'Masquer le registre',
+  'app.skipToMap': 'Aller à la carte',
   'app.tabs.locations': 'Lieux du jeu',
   'app.tabs.markers': 'Mes marqueurs',
   'app.tabs.players': 'Joueurs',
@@ -436,6 +437,7 @@ export const frFR = {
 
   'settings.title': 'Paramètres',
   'settings.aria': 'Paramètres généraux',
+  'settings.tabsAria': 'Rubriques des paramètres',
   'settings.tab.language': 'Langue',
   'settings.tab.nomenclature': 'Noms Kenshi',
   'settings.tab.theme': 'Thème',

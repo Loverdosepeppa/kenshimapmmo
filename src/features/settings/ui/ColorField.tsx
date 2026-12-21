@@ -24,7 +24,10 @@ export function ColorField({
 }) {
   return (
     <div className="bg-ink-surface flex items-center gap-2 rounded-md border border-rule px-3 py-1.5">
-      <Label htmlFor={id} className="min-w-0 flex-1 truncate text-sm font-normal text-sand">
+      <Label
+        htmlFor={id}
+        className="min-w-0 flex-1 text-sm leading-snug font-normal break-words text-sand"
+      >
         {label}
       </Label>
       <input

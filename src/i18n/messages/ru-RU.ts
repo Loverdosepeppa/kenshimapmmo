@@ -6,6 +6,7 @@ export const ruRU: MessageCatalog = {
   'app.registry.sections': 'Разделы реестра',
   'app.registry.toggleOpen': 'Показать реестр',
   'app.registry.toggleClose': 'Скрыть реестр',
+  'app.skipToMap': 'Перейти к карте',
   'app.tabs.locations': 'Места в игре',
   'app.tabs.markers': 'Мои метки',
   'app.tabs.players': 'Игроки',
@@ -468,6 +469,7 @@ export const ruRU: MessageCatalog = {
 
   'settings.title': 'Настройки',
   'settings.aria': 'Общие настройки',
+  'settings.tabsAria': 'Разделы настроек',
   'settings.tab.language': 'Язык',
   'settings.tab.nomenclature': 'Названия Kenshi',
   'settings.tab.theme': 'Тема',

@@ -97,6 +97,18 @@
   }
 }
 
+.noscript-message {
+  max-width: 32rem;
+  margin: 3rem auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--ink-raised);
+  color: var(--sand);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 [data-marker-label] {
   font-family: var(--font-marker-labels);
 }
@@ -144,6 +156,14 @@
 @media (prefers-reduced-motion: reduce) {
   [data-slot='tooltip-content'] {
     animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
 

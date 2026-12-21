@@ -319,7 +319,6 @@ const ResultRow = memo(function ResultRow({
   onFocusRow(id: string): void;
 }) {
   useRenderCount('MarkerRow');
-  const metaId = useId();
   const { t } = useI18n();
   const routeIndex = useRouteSelectionStore((s) =>
     indexOfTarget(s.points, { kind: 'marker', id: marker.id }),
@@ -334,10 +333,7 @@ const ResultRow = memo(function ResultRow({
       <button
         type="button"
         data-marker-row={marker.id}
-        aria-label={marker.name}
-        aria-describedby={metaId}
         aria-current={selected ? 'true' : undefined}
-        title={marker.name}
         tabIndex={tabbable ? 0 : -1}
         onFocus={() => onFocusRow(marker.id)}
         onClick={(event) => {
@@ -359,10 +355,7 @@ const ResultRow = memo(function ResultRow({
         />
         <span className="grid min-w-0 flex-1">
           <span className="truncate text-sm leading-tight text-sand">{marker.name}</span>
-          <span
-            id={metaId}
-            className="flex flex-wrap items-center gap-x-1 text-[13px] leading-tight break-words text-ochre"
-          >
+          <span className="flex flex-wrap items-center gap-x-1 text-[13px] leading-tight break-words text-ochre">
             <span>{t(categoryKey(marker.category))} ·</span>
             {statusColor !== undefined && marker.status !== 'none' && (
               <ColorDot color={statusColor} />

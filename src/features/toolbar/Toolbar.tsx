@@ -11,7 +11,7 @@ import {
   Upload,
   Waypoints,
 } from 'lucide-react';
-import { useEffect, useRef, useState, type Ref } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type Ref } from 'react';
 import { Button } from '@/components/ui/button';
 import { Toggle } from '@/components/ui/toggle';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -24,7 +24,12 @@ import { useAnnotationsStore } from '@/features/user-annotations/state/annotatio
 import { useI18n } from '@/i18n';
 import { requestMarkersTab } from '@/lib/registryTab';
 import { useRouteSelectionStore } from '@/lib/routeSelectionStore';
+import { focusNeighbour, indexInGroup, syncTabStops } from '@/lib/keyboardGroup';
 import { formatShortcutLabel } from '@/lib/shortcuts/whitelist';
+
+// Barre d'outils WAI-ARIA : un seul arrêt de tabulation, les flèches gauche et droite parcourent
+// les boutons. Début/Fin restent au raccourci global « Recentrer la carte ».
+const TOOLBAR_ITEMS = 'button';
 
 function ActionButton({
   label,
@@ -46,22 +51,23 @@ function ActionButton({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <span
-          tabIndex={disabled ? 0 : undefined}
-          className="inline-flex shrink-0 rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        <Button
+          ref={buttonRef}
+          variant="ghost"
+          aria-disabled={disabled || undefined}
+          aria-label={label}
+          className="shrink-0 aria-disabled:opacity-50 aria-disabled:hover:bg-transparent"
+          onClick={(event) => {
+            if (disabled) {
+              event.preventDefault();
+              return;
+            }
+            onClick();
+          }}
         >
-          <Button
-            ref={buttonRef}
-            variant="ghost"
-            disabled={disabled}
-            aria-label={label}
-            className="shrink-0"
-            onClick={onClick}
-          >
-            <Icon />
-            <span className={compactLabel ? 'hidden xl:inline' : 'hidden lg:inline'}>{label}</span>
-          </Button>
-        </span>
+          <Icon />
+          <span className={compactLabel ? 'hidden xl:inline' : 'hidden lg:inline'}>{label}</span>
+        </Button>
       </TooltipTrigger>
       <TooltipContent>{hint}</TooltipContent>
     </Tooltip>
@@ -138,16 +144,32 @@ export function Toolbar({
   const [importOpen, setImportOpen] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const importRef = useRef<HTMLButtonElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  const activeItem = useRef(0);
 
   const hintWithShortcut = (base: string, binding: string | null) => {
     if (!shortcuts.enabled || !binding) return base;
     return `${base} (${formatShortcutLabel(binding)})`;
   };
 
+  useLayoutEffect(() => {
+    syncTabStops(toolbarRef.current, TOOLBAR_ITEMS, activeItem.current);
+  });
+
   return (
     <div
+      ref={toolbarRef}
       role="toolbar"
       aria-label={t('toolbar.aria')}
+      onFocus={(event) => {
+        const index = indexInGroup(event.currentTarget, TOOLBAR_ITEMS, event.target);
+        if (index === -1 || index === activeItem.current) return;
+        activeItem.current = index;
+        syncTabStops(event.currentTarget, TOOLBAR_ITEMS, index);
+      }}
+      onKeyDown={(event) => {
+        focusNeighbour(event, TOOLBAR_ITEMS, 'horizontal');
+      }}
       className="flex h-11 [scrollbar-width:none] items-center gap-1 overflow-x-auto border-b border-rule bg-ink-raised px-2"
     >
       <Tooltip>

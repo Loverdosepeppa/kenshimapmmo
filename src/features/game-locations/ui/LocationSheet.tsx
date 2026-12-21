@@ -440,7 +440,7 @@ function LocationView({ location }: { location: LoadedGameLocation }) {
         <h2
           tabIndex={-1}
           data-location-sheet-title
-          className="min-w-0 text-base font-semibold break-words text-sand focus:outline-2 focus:outline-offset-2 focus:outline-sand"
+          className="min-w-0 text-base font-semibold break-words text-sand outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand"
         >
           {name}
         </h2>

@@ -53,6 +53,7 @@ import {
   SHORTCUT_ACTIONS,
   SHORTCUT_WHITELIST,
 } from '@/lib/shortcuts/whitelist';
+import { onRadioGroupKeyDown, radioTabIndex } from '@/lib/keyboardGroup';
 import { cn } from '@/lib/utils';
 import { MAP_CATALOG, resolvePublicAssetUrl } from '@/map/mapCatalog';
 import { allThemes } from '@/themes/themeCatalog';
@@ -172,6 +173,15 @@ export function SettingsDialog() {
   const themes = useMemo(() => allThemes(customThemes), [customThemes]);
   const detectedLocale = useMemo(() => detectBrowserLocale(), []);
   const nomStatus = useMemo(() => getNomenclatureStatus(locale), [locale]);
+  const headingId = useId();
+  const languageHeadingId = `${headingId}-language`;
+  const nomenclatureHeadingId = `${headingId}-nomenclature`;
+  const themeHeadingId = `${headingId}-theme`;
+  const mapHeadingId = `${headingId}-map`;
+  const iconsHeadingId = `${headingId}-icons`;
+  const themeChecked = themes.some((theme) => theme.id === themeId);
+  const mapChecked = MAP_CATALOG.some((entry) => entry.id === mapId);
+  const packChecked = iconPacks.some((pack) => pack.id === iconPackId);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -189,7 +199,10 @@ export function SettingsDialog() {
           onValueChange={(v) => setTab(v as SettingsTab)}
           className="flex min-h-0 flex-1 flex-col md:flex-row"
         >
-          <TabsList className="grid shrink-0 grid-cols-2 gap-1 bg-ink p-2 sm:grid-cols-4 md:flex md:w-48 md:flex-col md:justify-start md:gap-0 md:overflow-y-auto md:border-r md:border-b-0 md:p-0">
+          <TabsList
+            aria-label={t('settings.tabsAria')}
+            className="grid shrink-0 grid-cols-2 gap-1 bg-ink p-2 sm:grid-cols-4 md:flex md:w-48 md:flex-col md:justify-start md:gap-0 md:overflow-y-auto md:border-r md:border-b-0 md:p-0"
+          >
             <TabsTrigger value="language" className={TRIGGER_CLASS}>
               <Languages className="size-3.5" aria-hidden="true" />
               {t('settings.tab.language')}
@@ -227,7 +240,7 @@ export function SettingsDialog() {
           <div className="scrollbar-themed min-h-0 min-w-0 flex-1 overflow-y-auto px-5 py-4">
             <TabsContent value="language" className="m-0 grid gap-4">
               <div>
-                <h3 className="text-sm font-semibold text-sand">
+                <h3 id={languageHeadingId} className="text-sm font-semibold text-sand">
                   {t('settings.language.heading')}
                 </h3>
                 <p className="mt-1 text-xs text-ochre">{t('settings.language.desc')}</p>
@@ -235,7 +248,12 @@ export function SettingsDialog() {
                   {t('settings.language.autoDetected', { locale: detectedLocale })}
                 </p>
               </div>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup">
+              <div
+                className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+                role="radiogroup"
+                aria-labelledby={languageHeadingId}
+                onKeyDown={onRadioGroupKeyDown}
+              >
                 {SUPPORTED_LOCALES.map((entry) => {
                   const active = locale === entry.id;
                   return (
@@ -244,6 +262,7 @@ export function SettingsDialog() {
                       type="button"
                       role="radio"
                       aria-checked={active}
+                      tabIndex={active ? 0 : -1}
                       onClick={() => setLocale(entry.id as LocaleId)}
                       className={cn(
                         'flex items-center justify-between rounded-md border px-3 py-2 text-left text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -252,7 +271,9 @@ export function SettingsDialog() {
                           : 'border-rule-strong bg-ink-surface text-sand hover:bg-ink',
                       )}
                     >
-                      <span className="truncate">{entry.nativeName}</span>
+                      <span className="truncate" lang={entry.language}>
+                        {entry.nativeName}
+                      </span>
                       <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs text-ochre">
                         <span>{entry.id}</span>
                         {active && <Check className="size-3.5 text-rust" aria-hidden="true" />}
@@ -265,12 +286,17 @@ export function SettingsDialog() {
 
             <TabsContent value="nomenclature" className="m-0 grid gap-4">
               <div>
-                <h3 className="text-sm font-semibold text-sand">
+                <h3 id={nomenclatureHeadingId} className="text-sm font-semibold text-sand">
                   {t('settings.nomenclature.heading')}
                 </h3>
                 <p className="mt-1 text-xs text-ochre">{t('settings.nomenclature.desc')}</p>
               </div>
-              <div className="grid gap-2" role="radiogroup">
+              <div
+                className="grid gap-2"
+                role="radiogroup"
+                aria-labelledby={nomenclatureHeadingId}
+                onKeyDown={onRadioGroupKeyDown}
+              >
                 {(
                   [
                     {
@@ -292,6 +318,7 @@ export function SettingsDialog() {
                       type="button"
                       role="radio"
                       aria-checked={active}
+                      tabIndex={active ? 0 : -1}
                       onClick={() => setNomenclature(option.id)}
                       className={cn(
                         'flex items-start justify-between gap-3 rounded-md border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -325,15 +352,22 @@ export function SettingsDialog() {
             <TabsContent value="theme" className="m-0 grid gap-4">
               <div className="flex items-baseline justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-sand">{t('settings.theme.heading')}</h3>
+                  <h3 id={themeHeadingId} className="text-sm font-semibold text-sand">
+                    {t('settings.theme.heading')}
+                  </h3>
                   <p className="mt-1 text-xs text-ochre">{t('settings.theme.desc')}</p>
                 </div>
                 <span className="shrink-0 text-xs text-ochre">
                   {t('settings.theme.count', { count: themes.length })}
                 </span>
               </div>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup">
-                {themes.map((theme) => {
+              <div
+                className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+                role="radiogroup"
+                aria-labelledby={themeHeadingId}
+                onKeyDown={onRadioGroupKeyDown}
+              >
+                {themes.map((theme, index) => {
                   const active = themeId === theme.id;
                   return (
                     <div key={theme.id} className="relative flex">
@@ -341,6 +375,7 @@ export function SettingsDialog() {
                         type="button"
                         role="radio"
                         aria-checked={active}
+                        tabIndex={radioTabIndex(active, index, themeChecked)}
                         onClick={() => setThemeId(theme.id)}
                         className={cn(
                           'flex w-full flex-col gap-2 rounded-md border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -411,15 +446,22 @@ export function SettingsDialog() {
             <TabsContent value="map" className="m-0 grid gap-4">
               <div className="flex items-baseline justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-sand">{t('settings.map.heading')}</h3>
+                  <h3 id={mapHeadingId} className="text-sm font-semibold text-sand">
+                    {t('settings.map.heading')}
+                  </h3>
                   <p className="mt-1 text-xs text-ochre">{t('settings.map.desc')}</p>
                 </div>
                 <span className="shrink-0 text-xs text-ochre">
                   {t('settings.map.count', { count: MAP_CATALOG.length })}
                 </span>
               </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup">
-                {MAP_CATALOG.map((entry) => {
+              <div
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+                role="radiogroup"
+                aria-labelledby={mapHeadingId}
+                onKeyDown={onRadioGroupKeyDown}
+              >
+                {MAP_CATALOG.map((entry, index) => {
                   const active = mapId === entry.id;
                   return (
                     <button
@@ -427,6 +469,7 @@ export function SettingsDialog() {
                       type="button"
                       role="radio"
                       aria-checked={active}
+                      tabIndex={radioTabIndex(active, index, mapChecked)}
                       onClick={() => setMapId(entry.id)}
                       className={cn(
                         'flex items-center gap-3 rounded-md border p-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -461,7 +504,9 @@ export function SettingsDialog() {
             <TabsContent value="icons" className="m-0 grid gap-4">
               <div className="flex items-baseline justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-semibold text-sand">{t('settings.icons.heading')}</h3>
+                  <h3 id={iconsHeadingId} className="text-sm font-semibold text-sand">
+                    {t('settings.icons.heading')}
+                  </h3>
                   <p className="mt-1 text-xs text-ochre">{t('settings.icons.desc')}</p>
                 </div>
                 <span className="shrink-0 text-xs text-ochre">
@@ -478,8 +523,13 @@ export function SettingsDialog() {
                   </Button>
                 </div>
               )}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup">
-                {iconPacks.map((pack) => {
+              <div
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+                role="radiogroup"
+                aria-labelledby={iconsHeadingId}
+                onKeyDown={onRadioGroupKeyDown}
+              >
+                {iconPacks.map((pack, index) => {
                   const active = iconPackId === pack.id;
                   return (
                     <div key={pack.id} className="relative flex">
@@ -487,6 +537,7 @@ export function SettingsDialog() {
                         type="button"
                         role="radio"
                         aria-checked={active}
+                        tabIndex={radioTabIndex(active, index, packChecked)}
                         onClick={() => setIconPackId(pack.id)}
                         className={cn(
                           'flex w-full flex-col gap-2.5 rounded-md border p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',

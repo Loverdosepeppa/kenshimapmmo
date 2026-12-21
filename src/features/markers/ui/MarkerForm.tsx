@@ -436,9 +436,9 @@ export function MarkerForm() {
         onFocus={(event) => rememberFormField(event.target)}
         className={SHEET_FRAME_CLASS}
       >
-        <header className="border-b border-rule px-4 py-3">
+        <div className="border-b border-rule px-4 py-3">
           <h2 className="text-base font-semibold text-sand">{title}</h2>
-        </header>
+        </div>
         {markerId !== null && <HiddenByFiltersNote id={markerId} />}
 
         <div className="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto px-4 py-4">
@@ -910,12 +910,12 @@ export function MarkerForm() {
           )}
         </div>
 
-        <footer data-form-footer className="flex justify-end gap-2 border-t border-rule px-4 py-3">
+        <div data-form-footer className="flex justify-end gap-2 border-t border-rule px-4 py-3">
           <Button type="button" variant="outline" onClick={cancelDraft}>
             {t('app.cancel')}
           </Button>
           <Button type="submit">{t('app.save')}</Button>
-        </footer>
+        </div>
       </form>
       <DraftConflictDialog name={sheet.kind === 'edit' ? sheet.original.name : ''} />
       <DiscardDraftDialog />

@@ -6,6 +6,7 @@ export const esES: MessageCatalog = {
   'app.registry.sections': 'Secciones del registro',
   'app.registry.toggleOpen': 'Mostrar el registro',
   'app.registry.toggleClose': 'Ocultar el registro',
+  'app.skipToMap': 'Ir al mapa',
   'app.tabs.locations': 'Lugares del juego',
   'app.tabs.markers': 'Mis marcadores',
   'app.tabs.players': 'Jugadores',
@@ -422,6 +423,7 @@ export const esES: MessageCatalog = {
 
   'settings.title': 'Ajustes',
   'settings.aria': 'Ajustes generales',
+  'settings.tabsAria': 'Secciones de los ajustes',
   'settings.tab.language': 'Idioma',
   'settings.tab.nomenclature': 'Nombres de Kenshi',
   'settings.tab.theme': 'Tema',
