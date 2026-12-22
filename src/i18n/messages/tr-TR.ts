@@ -118,6 +118,17 @@ export const trTR: MessageCatalog = {
   'help.diplomacy.body':
     'Her fraksiyonun diğerleri hakkında kendi tutumu vardır: Müttefik, Barış, Tarafsız veya Savaşta. Oyun fraksiyonları resmî Kenshi ilişkileriyle başlar; bunları istediğiniz zaman değiştirebilir ve yeniden sıfırlayabilirsiniz. Bir fraksiyonu vurguladığınızda müttefiklerinin, barışta olduğu fraksiyonların ve düşmanlarının konumları haritada renkli halkayla gösterilir. Bu görünümü Ayarlar’daki “Irklar ve diplomasi” bölümünden kapatabilir veya renklerini değiştirebilirsiniz.',
 
+  'ownerPicker.addPlayer': 'Oyuncu ekle…',
+  'ownerPicker.addFaction': 'Fraksiyon ekle…',
+  'ownerPicker.noPlayerMatch': 'Oyuncu bulunamadı',
+  'ownerPicker.noFactionMatch': 'Fraksiyon bulunamadı',
+  'ownerPicker.allPlayersSelected': 'Tüm oyuncular zaten eklendi',
+  'ownerPicker.allFactionsSelected': 'Tüm fraksiyonlar zaten eklendi',
+  'ownerPicker.remove': '{name} seçimini kaldır',
+  'ownerPicker.clearSearch': 'Aramayı temizle',
+  'ownerPicker.playersListAria': 'Seçilebilir oyuncular',
+  'ownerPicker.factionsListAria': 'Seçilebilir fraksiyonlar',
+
   'app.title': 'Kenshi Map',
   'app.registry.aria': 'Kayıt defteri',
   'app.registry.sections': 'Kayıt defteri bölümleri',

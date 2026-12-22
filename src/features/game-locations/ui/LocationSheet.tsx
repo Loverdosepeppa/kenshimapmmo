@@ -1,8 +1,9 @@
 import { EyeOff, Plus, RotateCcw, X } from 'lucide-react';
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { SHEET_FRAME_CLASS } from '@/components/sheetFrame';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import { EntityPicker } from '@/components/ui/EntityPicker';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -27,6 +28,8 @@ import {
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
 import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
+import type { EntityOption } from '@/lib/entityFilter';
+import { MAX_REF_IDS } from '@/lib/legacyRefs';
 import { normalizeText } from '@/lib/normalizeText';
 import { isImeComposing } from '@/lib/shortcuts/guards';
 import { cn } from '@/lib/utils';
@@ -35,6 +38,8 @@ import { hiddenSelectionId, useGameLocationsStore } from '../state/gameLocations
 import { closeLocationAndRestoreFocus, focusLocationSheetTitle } from './focusLocation';
 import { LocationIcon } from './LocationIcon';
 import { NAMED_BUILTIN_STATUSES, statusLabel } from './statusLabel';
+
+const NO_IDS: readonly string[] = [];
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -71,8 +76,10 @@ function Verification({ location }: { location: LoadedGameLocation }) {
   );
 }
 
+const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+
 function ColorDot({ color }: { color: string | undefined }) {
-  if (!color) return null;
+  if (color === undefined || !HEX_COLOR.test(color)) return null;
   return (
     <span
       aria-hidden="true"
@@ -149,10 +156,21 @@ function PersonalTracking({ locationId }: { locationId: string }) {
   const factions = useMultiplayerStore((s) => s.factions);
   const { locale, t } = useI18n();
   const uid = useId();
-  const sortedPlayers = Object.values(players).sort((a, b) => a.name.localeCompare(b.name, locale));
-  const sortedFactions = Object.values(factions).sort((a, b) =>
-    a.name.localeCompare(b.name, locale),
+  const playerOptions = useMemo<EntityOption[]>(
+    () => Object.values(players).map((player) => ({ id: player.id, label: player.name })),
+    [players],
   );
+  const factionOptions = useMemo<EntityOption[]>(
+    () =>
+      Object.values(factions).map((faction) => ({
+        id: faction.id,
+        label: faction.name,
+        color: faction.color,
+      })),
+    [factions],
+  );
+  const ownerPlayerIds = annotation?.ownerPlayerIds ?? NO_IDS;
+  const factionIds = annotation?.factionIds ?? NO_IDS;
   const [newStatus, setNewStatus] = useState('');
   const [newFilter, setNewFilter] = useState('');
 
@@ -219,62 +237,65 @@ function PersonalTracking({ locationId }: { locationId: string }) {
       </div>
 
       <div className="mt-3 grid gap-1.5">
-        <span className="text-[13px] text-ochre">{t('locations.ownerPlayer')}</span>
-        {sortedPlayers.length === 0 ? (
-          <p className="m-0 text-[13px] text-ochre">{t('locations.ownerNone')}</p>
-        ) : (
-          <div className="flex flex-wrap gap-1.5">
-            {sortedPlayers.map((player) => {
-              const pressed = annotation?.ownerPlayerIds?.includes(player.id) ?? false;
-              return (
-                <button
-                  key={player.id}
-                  type="button"
-                  aria-pressed={pressed}
-                  onClick={() => toggleLocationOwner(locationId, player.id)}
-                  className={cn(
-                    'inline-flex min-h-6 items-center gap-1.5 rounded-[2px] border px-2 text-[13px] text-sand outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    pressed
-                      ? 'border-rust bg-ink'
-                      : 'border-rule-strong bg-ink-surface hover:bg-ink',
-                  )}
-                >
-                  {player.name}
-                </button>
-              );
-            })}
-          </div>
-        )}
+        <Label
+          id={`${uid}-owner-player`}
+          htmlFor={`${uid}-owner-player-input`}
+          className="text-[13px] font-normal text-ochre"
+        >
+          {t('locations.ownerPlayer')}
+        </Label>
+        <EntityPicker
+          id={`${uid}-owner-player-input`}
+          ariaLabelledBy={`${uid}-owner-player`}
+          maxSelected={MAX_REF_IDS}
+          options={playerOptions}
+          selectedIds={ownerPlayerIds}
+          locale={locale}
+          placeholder={t('ownerPicker.addPlayer')}
+          emptyRegistryText={t('locations.ownerNone')}
+          noResultsText={t('ownerPicker.noPlayerMatch')}
+          allSelectedText={t('ownerPicker.allPlayersSelected')}
+          clearLabel={t('ownerPicker.clearSearch')}
+          removeAriaLabel={(name) => t('ownerPicker.remove', { name })}
+          listboxLabel={t('ownerPicker.playersListAria')}
+          onAdd={(id) => {
+            if (!ownerPlayerIds.includes(id)) toggleLocationOwner(locationId, id);
+          }}
+          onRemove={(id) => {
+            if (ownerPlayerIds.includes(id)) toggleLocationOwner(locationId, id);
+          }}
+        />
       </div>
 
       <div className="mt-3 grid gap-1.5">
-        <span className="text-[13px] text-ochre">{t('locations.ownerFaction')}</span>
-        {sortedFactions.length === 0 ? (
-          <p className="m-0 text-[13px] text-ochre">{t('locations.ownerNone')}</p>
-        ) : (
-          <div className="flex flex-wrap gap-1.5">
-            {sortedFactions.map((faction) => {
-              const pressed = annotation?.factionIds?.includes(faction.id) ?? false;
-              return (
-                <button
-                  key={faction.id}
-                  type="button"
-                  aria-pressed={pressed}
-                  onClick={() => toggleLocationFaction(locationId, faction.id)}
-                  className={cn(
-                    'inline-flex min-h-6 items-center gap-1.5 rounded-[2px] border px-2 text-[13px] text-sand outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    pressed
-                      ? 'border-rust bg-ink'
-                      : 'border-rule-strong bg-ink-surface hover:bg-ink',
-                  )}
-                >
-                  <ColorDot color={faction.color} />
-                  {faction.name}
-                </button>
-              );
-            })}
-          </div>
-        )}
+        <Label
+          id={`${uid}-owner-faction`}
+          htmlFor={`${uid}-owner-faction-input`}
+          className="text-[13px] font-normal text-ochre"
+        >
+          {t('locations.ownerFaction')}
+        </Label>
+        <EntityPicker
+          id={`${uid}-owner-faction-input`}
+          ariaLabelledBy={`${uid}-owner-faction`}
+          maxSelected={MAX_REF_IDS}
+          options={factionOptions}
+          selectedIds={factionIds}
+          locale={locale}
+          placeholder={t('ownerPicker.addFaction')}
+          emptyRegistryText={t('locations.ownerNone')}
+          noResultsText={t('ownerPicker.noFactionMatch')}
+          allSelectedText={t('ownerPicker.allFactionsSelected')}
+          clearLabel={t('ownerPicker.clearSearch')}
+          removeAriaLabel={(name) => t('ownerPicker.remove', { name })}
+          listboxLabel={t('ownerPicker.factionsListAria')}
+          onAdd={(id) => {
+            if (!factionIds.includes(id)) toggleLocationFaction(locationId, id);
+          }}
+          onRemove={(id) => {
+            if (factionIds.includes(id)) toggleLocationFaction(locationId, id);
+          }}
+        />
       </div>
       <div className="mt-3 grid gap-1.5">
         <span className="text-[13px] text-ochre">{t('locations.personalTags')}</span>
@@ -451,6 +472,22 @@ function LocationView({ location }: { location: LoadedGameLocation }) {
       data-slot="location-sheet"
       aria-label={t('locations.sheetAria')}
       className={SHEET_FRAME_CLASS}
+      onKeyDown={(event) => {
+        if (
+          isImeComposing(event) ||
+          event.key !== 'Escape' ||
+          event.defaultPrevented ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.altKey ||
+          event.shiftKey ||
+          !event.currentTarget.contains(event.target as Node)
+        ) {
+          return;
+        }
+        event.preventDefault();
+        closeLocationAndRestoreFocus(location.id);
+      }}
     >
       <div className="themed-panel-band shrink-0" aria-hidden="true" />
       <header className="flex items-start justify-between gap-2 border-b border-rule px-4 py-3">

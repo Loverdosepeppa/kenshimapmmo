@@ -121,8 +121,23 @@ const frFRRacesDiplomacy = {
     'Chaque faction a son propre avis sur les autres : Allié, Paix, Neutre ou En guerre. Les factions du jeu partent de leurs relations officielles, que vous pouvez modifier puis rétablir à tout moment. Quand vous surlignez une faction, les lieux de ses alliés, des factions en paix avec elle et de ses ennemis sont entourés de couleur sur la carte. Vous pouvez désactiver cet affichage ou changer ses couleurs dans les Paramètres, rubrique « Races et diplomatie ».',
 } as const satisfies Record<string, MessageValue>;
 
+/** Sélecteur de joueurs et factions propriétaires (clés en attente de traduction). */
+const frFROwnerPicker = {
+  'ownerPicker.addPlayer': 'Ajouter un joueur…',
+  'ownerPicker.addFaction': 'Ajouter une faction…',
+  'ownerPicker.noPlayerMatch': 'Aucun joueur trouvé',
+  'ownerPicker.noFactionMatch': 'Aucune faction trouvée',
+  'ownerPicker.allPlayersSelected': 'Tous les joueurs sont déjà ajoutés',
+  'ownerPicker.allFactionsSelected': 'Toutes les factions sont déjà ajoutées',
+  'ownerPicker.remove': 'Retirer {name}',
+  'ownerPicker.clearSearch': 'Effacer la recherche',
+  'ownerPicker.playersListAria': 'Joueurs disponibles',
+  'ownerPicker.factionsListAria': 'Factions disponibles',
+} as const satisfies Record<string, MessageValue>;
+
 export const frFR = {
   ...frFRRacesDiplomacy,
+  ...frFROwnerPicker,
   'app.title': 'Kenshi Map',
   'app.registry.aria': 'Registre',
   'app.registry.sections': 'Sections du registre',

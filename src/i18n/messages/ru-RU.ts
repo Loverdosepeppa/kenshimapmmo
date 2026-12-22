@@ -123,6 +123,17 @@ export const ruRU: MessageCatalog = {
   'help.diplomacy.body':
     'У каждой фракции своё отношение к остальным: «Союзник», «Мир», «Нейтралитет» или «Война». Игровые фракции изначально используют официальные отношения из Kenshi — вы можете изменить их и в любой момент вернуть исходные. Когда вы выделяете фракцию, места её союзников, фракций в мире с ней и её врагов обводятся цветом на карте. Отключить эту подсветку или настроить цвета можно в «Настройках», раздел «Расы и дипломатия».',
 
+  'ownerPicker.addPlayer': 'Добавить игрока…',
+  'ownerPicker.addFaction': 'Добавить фракцию…',
+  'ownerPicker.noPlayerMatch': 'Игроки не найдены',
+  'ownerPicker.noFactionMatch': 'Фракции не найдены',
+  'ownerPicker.allPlayersSelected': 'Все игроки уже добавлены',
+  'ownerPicker.allFactionsSelected': 'Все фракции уже добавлены',
+  'ownerPicker.remove': 'Убрать {name}',
+  'ownerPicker.clearSearch': 'Очистить поиск',
+  'ownerPicker.playersListAria': 'Доступные игроки',
+  'ownerPicker.factionsListAria': 'Доступные фракции',
+
   'app.title': 'Kenshi Map',
   'app.registry.aria': 'Реестр',
   'app.registry.sections': 'Разделы реестра',

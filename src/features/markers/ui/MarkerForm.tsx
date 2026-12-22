@@ -1,9 +1,18 @@
 import { ChevronDown, CircleAlert, Plus, RotateCcw } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from 'react';
 import { RadioGroup } from 'radix-ui';
 import { SHEET_FRAME_CLASS } from '@/components/sheetFrame';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import { EntityPicker } from '@/components/ui/EntityPicker';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -24,6 +33,8 @@ import {
 } from '@/features/user-annotations/model/annotations';
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n, type MessageKey } from '@/i18n';
+import type { EntityOption } from '@/lib/entityFilter';
+import { MAX_REF_IDS } from '@/lib/legacyRefs';
 import { normalizeText } from '@/lib/normalizeText';
 import { focusProgrammatically } from '@/lib/programmaticFocus';
 import { isImeComposing } from '@/lib/shortcuts/guards';
@@ -72,7 +83,6 @@ import {
   shapeKey,
   statusLabel,
 } from './markerLabels';
-import { ColorDot } from './ColorSwatch';
 import { ShapeGlyph } from './ShapeGlyph';
 import { swatchStyle } from './swatchStyle';
 
@@ -90,6 +100,7 @@ const COLOR_INPUT_CLASS =
 
 const NAME_ERRORS: readonly DraftErrorCode[] = ['nameRequired', 'nameTooLong'];
 
+const NO_IDS: readonly string[] = [];
 const GLOBAL_VALUE = '__global__';
 const LABEL_POSITIONS = ['top', 'bottom', 'hidden'] as const;
 const LABEL_SIZES = Array.from(
@@ -169,6 +180,19 @@ export function MarkerForm() {
   const [labelColorText, setLabelColorText] = useState<string | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const uid = useId();
+  const playerOptions = useMemo<EntityOption[]>(
+    () => Object.values(players).map((player) => ({ id: player.id, label: player.name })),
+    [players],
+  );
+  const factionOptions = useMemo<EntityOption[]>(
+    () =>
+      Object.values(factions).map((faction) => ({
+        id: faction.id,
+        label: faction.name,
+        color: faction.color,
+      })),
+    [factions],
+  );
 
   useEffect(() => {
     if (nameRef.current) focusProgrammatically(nameRef.current);
@@ -201,12 +225,10 @@ export function MarkerForm() {
     labelColor: `${uid}-label-color`,
     labelFont: `${uid}-label-font`,
     ownerPlayer: `${uid}-owner-player`,
+    ownerPlayerInput: `${uid}-owner-player-input`,
     ownerFaction: `${uid}-owner-faction`,
+    ownerFactionInput: `${uid}-owner-faction-input`,
   };
-  const sortedPlayers = Object.values(players).sort((a, b) => a.name.localeCompare(b.name, locale));
-  const sortedFactions = Object.values(factions).sort((a, b) =>
-    a.name.localeCompare(b.name, locale),
-  );
   const fieldIds: Record<ColorField, string> = { color: ids.hex, iconColor: ids.iconHex };
 
   const nameError =
@@ -558,59 +580,54 @@ export function MarkerForm() {
           </div>
 
           <Field>
-            <span id={ids.ownerPlayer} className="text-[13px] leading-none font-medium text-ochre">
+            <Label id={ids.ownerPlayer} htmlFor={ids.ownerPlayerInput}>
               {t('markers.field.ownerPlayer')}
-            </span>
-            {sortedPlayers.length === 0 ? (
-              <p className="m-0 text-[13px] text-ochre">{t('markers.field.ownerNone')}</p>
-            ) : (
-              <ToggleGroup
-                type="multiple"
-                variant="outline"
-                size="sm"
-                spacing={1}
-                aria-labelledby={ids.ownerPlayer}
-                className="w-full flex-wrap justify-start"
-                value={draft.ownerPlayerIds ?? []}
-                onValueChange={(next) =>
-                  updateDraft({ ownerPlayerIds: next.length > 0 ? next : undefined })
-                }
-              >
-                {sortedPlayers.map((player) => (
-                  <ToggleGroupItem key={player.id} value={player.id}>
-                    {player.name}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            )}
+            </Label>
+            <EntityPicker
+              id={ids.ownerPlayerInput}
+              ariaLabelledBy={ids.ownerPlayer}
+              maxSelected={MAX_REF_IDS}
+              options={playerOptions}
+              selectedIds={draft.ownerPlayerIds ?? NO_IDS}
+              locale={locale}
+              placeholder={t('ownerPicker.addPlayer')}
+              emptyRegistryText={t('markers.field.ownerNone')}
+              noResultsText={t('ownerPicker.noPlayerMatch')}
+              allSelectedText={t('ownerPicker.allPlayersSelected')}
+              clearLabel={t('ownerPicker.clearSearch')}
+              removeAriaLabel={(name) => t('ownerPicker.remove', { name })}
+              listboxLabel={t('ownerPicker.playersListAria')}
+              onAdd={(id) => updateDraft({ ownerPlayerIds: [...(draft.ownerPlayerIds ?? []), id] })}
+              onRemove={(id) => {
+                const next = (draft.ownerPlayerIds ?? []).filter((x) => x !== id);
+                updateDraft({ ownerPlayerIds: next.length > 0 ? next : undefined });
+              }}
+            />
           </Field>
           <Field>
-            <span id={ids.ownerFaction} className="text-[13px] leading-none font-medium text-ochre">
+            <Label id={ids.ownerFaction} htmlFor={ids.ownerFactionInput}>
               {t('markers.field.ownerFaction')}
-            </span>
-            {sortedFactions.length === 0 ? (
-              <p className="m-0 text-[13px] text-ochre">{t('markers.field.ownerNone')}</p>
-            ) : (
-              <ToggleGroup
-                type="multiple"
-                variant="outline"
-                size="sm"
-                spacing={1}
-                aria-labelledby={ids.ownerFaction}
-                className="w-full flex-wrap justify-start"
-                value={draft.factionIds ?? []}
-                onValueChange={(next) =>
-                  updateDraft({ factionIds: next.length > 0 ? next : undefined })
-                }
-              >
-                {sortedFactions.map((faction) => (
-                  <ToggleGroupItem key={faction.id} value={faction.id}>
-                    <ColorDot color={faction.color} />
-                    {faction.name}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            )}
+            </Label>
+            <EntityPicker
+              id={ids.ownerFactionInput}
+              ariaLabelledBy={ids.ownerFaction}
+              maxSelected={MAX_REF_IDS}
+              options={factionOptions}
+              selectedIds={draft.factionIds ?? NO_IDS}
+              locale={locale}
+              placeholder={t('ownerPicker.addFaction')}
+              emptyRegistryText={t('markers.field.ownerNone')}
+              noResultsText={t('ownerPicker.noFactionMatch')}
+              allSelectedText={t('ownerPicker.allFactionsSelected')}
+              clearLabel={t('ownerPicker.clearSearch')}
+              removeAriaLabel={(name) => t('ownerPicker.remove', { name })}
+              listboxLabel={t('ownerPicker.factionsListAria')}
+              onAdd={(id) => updateDraft({ factionIds: [...(draft.factionIds ?? []), id] })}
+              onRemove={(id) => {
+                const next = (draft.factionIds ?? []).filter((x) => x !== id);
+                updateDraft({ factionIds: next.length > 0 ? next : undefined });
+              }}
+            />
           </Field>
           <Field>
             <span id={ids.shape} className="text-[13px] leading-none font-medium text-ochre">
