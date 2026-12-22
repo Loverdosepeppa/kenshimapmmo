@@ -159,7 +159,7 @@ npm run dev
 
 Depo iki GitHub Actions iş akışı içerir:
 
-- `.github/workflows/ci.yml` — her push ve pull request işleminde tür denetimi, lint, birim testleri ve derlemeyi doğrular;
+- `.github/workflows/ci.yml` — her pull request işleminde biçimlendirme, tür denetimi, lint, birim testleri ve derlemeyi doğrular;
 - `.github/workflows/deploy-pages.yml` — `main` dalına yapılan her push işleminde `dist/` klasörünü doğrular ve otomatik olarak GitHub Pages üzerinde yayınlar (_Settings → Pages → Source: GitHub Actions_ seçeneğini etkinleştirin).
 
 Uygulama `base: './'` ve tamamen göreli yollarla derlenir: hem bir alan adının kök dizininde hem de `https://<kullanıcı>.github.io/<depo>/` gibi bir alt yolda sorunsuz çalışır.

@@ -159,7 +159,7 @@ npm run dev
 
 Le dépôt inclut deux workflows GitHub Actions :
 
-- `.github/workflows/ci.yml` — vérifie typage, lint, tests unitaires et build sur chaque push et pull request ;
+- `.github/workflows/ci.yml` — vérifie formatage, typage, lint, tests unitaires et build sur chaque pull request ;
 - `.github/workflows/deploy-pages.yml` — vérifie et publie automatiquement `dist/` sur GitHub Pages à chaque push sur `main` (activer _Settings → Pages → Source: GitHub Actions_).
 
 L’application est compilée avec `base: './'` et des chemins strictement relatifs : elle fonctionne aussi bien à la racine d’un domaine que sous un sous-chemin `https://<utilisateur>.github.io/<depot>/`.

@@ -159,7 +159,7 @@ npm run dev
 
 O repositório inclui dois fluxos de trabalho do GitHub Actions:
 
-- `.github/workflows/ci.yml` — executa a verificação de tipos, o lint, os testes unitários e o build a cada push e pull request;
+- `.github/workflows/ci.yml` — executa a verificação de formatação, de tipos, o lint, os testes unitários e o build a cada pull request;
 - `.github/workflows/deploy-pages.yml` — verifica e publica automaticamente `dist/` no GitHub Pages a cada push em `main` (ative _Settings → Pages → Source: GitHub Actions_).
 
 O aplicativo é compilado com `base: './'` e caminhos estritamente relativos, por isso funciona tanto na raiz de um domínio quanto em um subcaminho como `https://<utilisateur>.github.io/<depot>/`.
