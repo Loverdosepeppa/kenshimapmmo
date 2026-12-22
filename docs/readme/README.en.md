@@ -26,4 +26,4 @@ Export a backup every now and then so you don’t lose your work.
 
 ---
 
-Are you a developer? See the [technical documentation](../TECHNICAL.md).
+Are you a developer? See the [technical documentation](../technical/TECHNICAL.en.md).

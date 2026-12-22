@@ -26,4 +26,4 @@ Emeklerinizin kaybolmaması için ara sıra bir yedek dosyası dışa aktarmayı
 
 ---
 
-Geliştirici misiniz? [Teknik dokümantasyona](../TECHNICAL.md) göz atın.
+Geliştirici misiniz? [Teknik dokümantasyona](../technical/TECHNICAL.tr.md) göz atın.

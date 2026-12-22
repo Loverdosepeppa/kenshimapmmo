@@ -26,4 +26,4 @@ Ogni tanto esporta una copia di sicurezza per non perdere nulla.
 
 ---
 
-Ti occupi di sviluppo? Consulta la [documentazione tecnica](../TECHNICAL.md).
+Ti occupi di sviluppo? Consulta la [documentazione tecnica](../technical/TECHNICAL.it.md).

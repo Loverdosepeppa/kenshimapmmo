@@ -26,4 +26,4 @@ Exporte uma cópia de segurança de vez em quando para não perder nada.
 
 ---
 
-Trabalha com desenvolvimento? Consulte a [documentação técnica](../TECHNICAL.md).
+Trabalha com desenvolvimento? Consulte a [documentação técnica](../technical/TECHNICAL.pt.md).

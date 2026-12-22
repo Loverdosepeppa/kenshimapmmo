@@ -26,4 +26,4 @@ Exporta una copia de seguridad de vez en cuando para no perder nada.
 
 ---
 
-¿Te dedicas al desarrollo? Consulta la [documentación técnica](../TECHNICAL.md).
+¿Te dedicas al desarrollo? Consulta la [documentación técnica](../technical/TECHNICAL.es.md).

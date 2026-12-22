@@ -1,3 +1,5 @@
+**Français** | [English](technical/TECHNICAL.en.md) | [Español](technical/TECHNICAL.es.md) | [Italiano](technical/TECHNICAL.it.md) | [Português](technical/TECHNICAL.pt.md) | [Türkçe](technical/TECHNICAL.tr.md) | [Українська](technical/TECHNICAL.uk.md) | [Русский](technical/TECHNICAL.ru.md)
+
 [← Retour à la présentation](../README.md)
 
 # Kenshi Map MMO — Documentation technique
