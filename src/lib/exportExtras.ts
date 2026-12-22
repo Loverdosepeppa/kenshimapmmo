@@ -3,6 +3,8 @@ export type ExportExtras = {
   locationAnnotations: unknown[];
   players: unknown[];
   factions: unknown[];
+  customRaces?: unknown[];
+  diplomacyRelations?: unknown[];
 };
 
 export type ExportExtrasProvider = () => ExportExtras;

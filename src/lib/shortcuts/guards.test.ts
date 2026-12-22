@@ -107,6 +107,9 @@ describe('blocksGlobalShortcut', () => {
     const containers = [
       el('aside', { 'data-slot': 'marker-sheet' }),
       el('aside', { 'data-slot': 'location-sheet' }),
+      el('aside', { 'data-slot': 'player-sheet' }),
+      el('aside', { 'data-slot': 'faction-sheet' }),
+      el('aside', { 'data-slot': 'game-faction-sheet' }),
       el('div', { role: 'dialog' }),
       el('div', { role: 'alertdialog' }),
       el('div', { role: 'listbox' }),

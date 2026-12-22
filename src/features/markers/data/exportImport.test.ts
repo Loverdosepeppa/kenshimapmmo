@@ -1,4 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import {
+  MAX_CUSTOM_RACES,
+  MAX_DIPLOMACY_RELATIONS,
+} from '@/features/multiplayer/model/multiplayer';
 import { translate, translateText } from '@/i18n';
 import { text } from '@/i18n/text';
 import { registerExportExtras } from '@/lib/exportExtras';
@@ -86,6 +90,7 @@ const PLAYER = {
   id: 'p1',
   name: 'Alice',
   factionId: 'f1',
+  raceId: null,
   locationRefs: [{ kind: 'marker', id: 'm1' }],
   notes: 'Notes',
   createdAt: T0,
@@ -96,6 +101,7 @@ const FACTION = {
   name: 'Hive',
   color: '#3b82c4',
   description: 'Faction',
+  hostileRaceIds: [],
   createdAt: T0,
   updatedAt: T1,
 };
@@ -106,11 +112,19 @@ const ANNOTATION = {
   dimmed: false,
   updatedAt: T1,
 };
+const RACE = { id: 'cyborg', name: 'Cyborg', color: '#abcdef', createdAt: T0, updatedAt: T1 };
+const RELATION = {
+  id: 'f1->f2',
+  fromFactionId: 'f1',
+  toFactionId: 'f2',
+  stance: 'peace',
+  updatedAt: T1,
+} as const;
 
 describe("format d'export", () => {
-  it('est la version 6 de kenshi-map-markers', () => {
+  it('est la version 7 de kenshi-map-markers', () => {
     expect(EXPORT_FORMAT).toBe('kenshi-map-markers');
-    expect(EXPORT_SCHEMA_VERSION).toBe(6);
+    expect(EXPORT_SCHEMA_VERSION).toBe(7);
   });
 
   it('nomme le fichier avec la date locale sur deux chiffres', () => {
@@ -125,7 +139,7 @@ describe("format d'export", () => {
     const empty = buildExport([], now);
     expect(empty).toMatchObject({
       format: 'kenshi-map-markers',
-      schemaVersion: 6,
+      schemaVersion: 7,
       exportedAt: T2,
       customStatuses: [],
       locationAnnotations: [],
@@ -287,12 +301,12 @@ describe('export et import sans marqueur', () => {
   });
 });
 
-describe('migrations vers la version 6', () => {
-  it('v1 → v6 : ajoute icône, couleur d’icône et filtres par défaut', () => {
+describe('migrations vers la version 7', () => {
+  it('v1 → v7 : ajoute icône, couleur d’icône et filtres par défaut', () => {
     const migrated = migrateExport(JSON.parse(rawFile(1, [legacyMarker()])));
     expect(migrated.ok).toBe(true);
     if (!migrated.ok) return;
-    expect(migrated.data.schemaVersion).toBe(6);
+    expect(migrated.data.schemaVersion).toBe(7);
     expect(migrated.data.customCategories).toEqual([]);
     expect(migrated.data.markers[0]).toMatchObject({
       icon: 'none',
@@ -302,9 +316,11 @@ describe('migrations vers la version 6', () => {
     expect(migrated.data.customStatuses).toEqual([]);
     expect(migrated.data.players).toEqual([]);
     expect(migrated.data.factions).toEqual([]);
+    expect(migrated.data.customRaces).toEqual([]);
+    expect(migrated.data.diplomacyRelations).toEqual([]);
   });
 
-  it('v1 → v6 : conserve les valeurs déjà présentes', () => {
+  it('v1 → v7 : conserve les valeurs déjà présentes', () => {
     const result = accepted(
       analyzeImport(
         rawFile(1, [rawMarker({ icon: 'flag', iconColor: '#d94b3d', tags: ['A'] })]),
@@ -314,13 +330,13 @@ describe('migrations vers la version 6', () => {
     expect(result.markers[0]).toMatchObject({ icon: 'flag', iconColor: '#d94b3d', tags: ['A'] });
   });
 
-  it('v1 → v6 : produit un marqueur valide', () => {
+  it('v1 → v7 : produit un marqueur valide', () => {
     const result = accepted(analyzeImport(rawFile(1, [legacyMarker()]), {}));
     expect(result.markers).toHaveLength(1);
     expect(result.markers[0]).toMatchObject({ id: 'm1', icon: 'none', iconColor: '#f5f5f5' });
   });
 
-  it('v2 → v6 : ajoute statuts, annotations, joueurs et factions vides', () => {
+  it('v2 → v7 : ajoute statuts, annotations, joueurs et factions vides', () => {
     const migrated = migrateExport(JSON.parse(rawFile(2, [rawMarker()])));
     expect(migrated.ok).toBe(true);
     if (!migrated.ok) return;
@@ -328,10 +344,10 @@ describe('migrations vers la version 6', () => {
     expect(migrated.data.locationAnnotations).toEqual([]);
     expect(migrated.data.players).toEqual([]);
     expect(migrated.data.factions).toEqual([]);
-    expect(migrated.data.schemaVersion).toBe(6);
+    expect(migrated.data.schemaVersion).toBe(7);
   });
 
-  it('v3 → v6 : ajoute joueurs et factions vides, garde les statuts', () => {
+  it('v3 → v7 : ajoute joueurs et factions vides, garde les statuts', () => {
     const result = accepted(
       analyzeImport(
         rawFile(3, [rawMarker({ status: 'Piégé' })], {
@@ -347,7 +363,7 @@ describe('migrations vers la version 6', () => {
     expect(result.locationAnnotations).toHaveLength(1);
   });
 
-  it('v4 → v6 : convertit les références uniques en listes', () => {
+  it('v4 → v7 : convertit les références uniques en listes', () => {
     const file = rawFile(4, [rawMarker({ ownerPlayerId: 'p1', factionId: 'f1' })], {
       customStatuses: [],
       locationAnnotations: [{ ...ANNOTATION, ownerPlayerId: 'p1', factionId: 'f1' }],
@@ -366,18 +382,43 @@ describe('migrations vers la version 6', () => {
     expect(result.players[0]?.locationRefs).toEqual([{ kind: 'location', id: 'loc-x' }]);
   });
 
-  it('v5 → v6 : ajoute une liste de catégories personnalisées vide', () => {
+  it('v5 → v7 : ajoute une liste de catégories personnalisées vide', () => {
     const migrated = migrateExport(JSON.parse(rawFile(5, [rawMarker()])));
-    expect(migrated).toMatchObject({ ok: true, data: { schemaVersion: 6, customCategories: [] } });
+    expect(migrated).toMatchObject({ ok: true, data: { schemaVersion: 7, customCategories: [] } });
   });
 
-  it('v5 → v6 : garde une liste de catégories déjà présente', () => {
+  it('v5 → v7 : garde une liste de catégories déjà présente', () => {
     const migrated = migrateExport(JSON.parse(rawFile(5, [], { customCategories: ['Mine'] })));
     expect(migrated).toMatchObject({ ok: true, data: { customCategories: ['Mine'] } });
   });
 
-  it('v6 → v6 : ne transforme rien', () => {
-    const raw = JSON.parse(rawFile(6, [rawMarker()], { customCategories: ['Mine'] }));
+  it('v5 → v7 : conserve les données existantes et initialise les nouveaux champs', () => {
+    const source = rawFile(5, [rawMarker()], {
+      customFilters: ['Fer'],
+      customStatuses: ['Piégé'],
+      locationAnnotations: [ANNOTATION],
+      players: [{ ...PLAYER, raceId: undefined }],
+      factions: [{ ...FACTION, hostileRaceIds: undefined }],
+    });
+    expect(migrateExport(JSON.parse(source))).toMatchObject({
+      ok: true,
+      data: { schemaVersion: 7 },
+    });
+    expect(accepted(analyzeImport(source, {}))).toMatchObject({
+      markers: [rawMarker()],
+      customFilters: ['Fer'],
+      customStatuses: ['Piégé'],
+      locationAnnotations: [ANNOTATION],
+      players: [PLAYER],
+      factions: [FACTION],
+      customCategories: [],
+      customRaces: [],
+      diplomacyRelations: [],
+    });
+  });
+
+  it('v7 → v7 : ne transforme rien', () => {
+    const raw = JSON.parse(rawFile(7, [rawMarker()], { customCategories: ['Mine'] }));
     const migrated = migrateExport(raw);
     expect(migrated).toEqual({ ok: true, data: raw });
   });
@@ -504,9 +545,114 @@ describe('refus des fichiers invalides', () => {
     },
   );
 
-  it('refuse une version plus récente que la 6', () => {
-    const result = rejected(analyzeImport(rawFile(7, []), {}));
-    expect(result).toMatchObject({ code: 'unsupportedVersion', version: 7 });
+  it('refuse une version plus récente que la 7', () => {
+    const result = rejected(analyzeImport(rawFile(8, []), {}));
+    expect(result).toMatchObject({ code: 'unsupportedVersion', version: 8 });
+  });
+
+  it('migre la v6 et applique les valeurs par défaut des joueurs et factions', () => {
+    const source = rawFile(6, [], {
+      players: [{ ...PLAYER, raceId: undefined }],
+      factions: [{ ...FACTION, hostileRaceIds: undefined }],
+      customRaces: null,
+    });
+    expect(migrateExport(JSON.parse(source))).toMatchObject({
+      ok: true,
+      data: { schemaVersion: 7, customRaces: [], diplomacyRelations: [] },
+    });
+    expect(accepted(analyzeImport(source, {}))).toMatchObject({
+      players: [PLAYER],
+      factions: [FACTION],
+      customRaces: [],
+      diplomacyRelations: [],
+    });
+  });
+
+  it('exporte et valide strictement les données de diplomatie et de races', () => {
+    const player = { ...PLAYER, raceId: RACE.id };
+    const faction = { ...FACTION, hostileRaceIds: [RACE.id] };
+    const file = buildExport([], new Date(T2), [], {
+      customStatuses: [],
+      locationAnnotations: [],
+      players: [player],
+      factions: [faction],
+      customRaces: [RACE],
+      diplomacyRelations: [RELATION],
+    });
+    expect(file).toMatchObject({
+      schemaVersion: 7,
+      customRaces: [RACE],
+      diplomacyRelations: [RELATION],
+    });
+    expect(hasPersonalData(file)).toBe(true);
+    expect(accepted(analyzeImport(JSON.stringify(file), {}))).toMatchObject({
+      customRaces: [RACE],
+      diplomacyRelations: [RELATION],
+      players: [player],
+      factions: [faction],
+    });
+    expect(
+      accepted(
+        analyzeImport(
+          JSON.stringify({
+            ...file,
+            customRaces: [
+              { ...RACE, id: '__proto__' },
+              { ...RACE, extra: true },
+            ],
+            diplomacyRelations: [{ ...RELATION, id: 'f2->f1' }],
+          }),
+          {},
+        ),
+      ),
+    ).toMatchObject({
+      customRaces: [],
+      diplomacyRelations: [],
+      invalidCustomRaceCount: 2,
+      invalidDiplomacyRelationCount: 1,
+    });
+  });
+
+  it('ignore les races et relations au-delà des limites sans bloquer le reste de l’import', () => {
+    const customRaces = Array.from({ length: MAX_CUSTOM_RACES + 1 }, (_, i) => ({
+      ...RACE,
+      id: `race-${i}`,
+      name: `Race ${i}`,
+    }));
+    const diplomacyRelations = Array.from({ length: MAX_DIPLOMACY_RELATIONS + 1 }, (_, i) => ({
+      ...RELATION,
+      id: `f1->f-${i}`,
+      toFactionId: `f-${i}`,
+    }));
+    const result = accepted(
+      analyzeImport(
+        rawFile(7, [rawMarker()], {
+          customRaces,
+          diplomacyRelations,
+        }),
+        {},
+      ),
+    );
+    expect(result.customRaces).toEqual(customRaces.slice(0, MAX_CUSTOM_RACES));
+    expect(result.diplomacyRelations).toEqual(diplomacyRelations.slice(0, MAX_DIPLOMACY_RELATIONS));
+    expect(result).toMatchObject({ invalidCustomRaceCount: 1, invalidDiplomacyRelationCount: 1 });
+    expect(result.markers).toEqual([rawMarker()]);
+  });
+
+  it('dédoublonne races et relations par identifiant en gardant la version la plus récente', () => {
+    const newerRace = { ...RACE, name: 'Androïde', updatedAt: T2 };
+    const newerRelation = { ...RELATION, stance: 'war', updatedAt: T2 };
+    const result = accepted(
+      analyzeImport(
+        rawFile(7, [], {
+          customRaces: [RACE, newerRace],
+          diplomacyRelations: [newerRelation, RELATION],
+        }),
+        {},
+      ),
+    );
+    expect(result.customRaces).toEqual([newerRace]);
+    expect(result.diplomacyRelations).toEqual([newerRelation]);
   });
 
   it('refuse les identifiants réservés aux lieux du jeu (loc-)', () => {
@@ -553,6 +699,34 @@ describe('refus des fichiers invalides', () => {
 });
 
 describe('clés interdites et pollution de prototype', () => {
+  it('écarte les clés interdites, les couleurs non hexadécimales et les relations réflexives en v7', () => {
+    const result = accepted(
+      analyzeImport(
+        rawFile(7, [], {
+          customRaces: [
+            RACE,
+            { ...RACE, id: '__proto__' },
+            { ...RACE, id: 'constructor' },
+            { ...RACE, id: 'prototype' },
+            { ...RACE, id: 'bad-color', color: 'red; background:url(x)' },
+            { ...RACE, id: 'bad-key', ['__proto__']: { polluted: true } },
+          ],
+          diplomacyRelations: [
+            RELATION,
+            { ...RELATION, id: 'f1->f1', toFactionId: 'f1' },
+            { ...RELATION, id: 'f1->__proto__', toFactionId: '__proto__' },
+            { ...RELATION, id: 'constructor->f2', fromFactionId: 'constructor' },
+          ],
+        }),
+        {},
+      ),
+    );
+    expect(result.customRaces).toEqual([RACE]);
+    expect(result.diplomacyRelations).toEqual([RELATION]);
+    expect(result).toMatchObject({ invalidCustomRaceCount: 5, invalidDiplomacyRelationCount: 3 });
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  });
+
   it.each(['__proto__', 'constructor', 'prototype', 'toString', 'valueOf', 'hasOwnProperty'])(
     'refuse un marqueur dont l’identifiant est %s',
     (id) => {

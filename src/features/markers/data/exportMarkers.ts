@@ -5,7 +5,7 @@ import { useMarkersStore } from '../state/markersStore';
 import { flushPending } from './persistence';
 
 export const EXPORT_FORMAT = 'kenshi-map-markers';
-export const EXPORT_SCHEMA_VERSION = 6;
+export const EXPORT_SCHEMA_VERSION = 7;
 
 export type MarkersExport = {
   format: typeof EXPORT_FORMAT;
@@ -17,6 +17,8 @@ export type MarkersExport = {
   locationAnnotations: unknown[];
   players: unknown[];
   factions: unknown[];
+  customRaces?: unknown[];
+  diplomacyRelations?: unknown[];
   markers: UserMarker[];
 };
 
@@ -75,6 +77,10 @@ export function buildExport(
     locationAnnotations: [...extras.locationAnnotations],
     players: [...extras.players],
     factions: [...extras.factions],
+    ...(extras.customRaces?.length ? { customRaces: [...extras.customRaces] } : {}),
+    ...(extras.diplomacyRelations?.length
+      ? { diplomacyRelations: [...extras.diplomacyRelations] }
+      : {}),
     markers: [...ms].sort(byCreation).map(exportedMarker),
   };
 }
@@ -87,6 +93,8 @@ export type PersonalDataLists = {
   locationAnnotations: readonly unknown[];
   players: readonly unknown[];
   factions: readonly unknown[];
+  customRaces?: readonly unknown[];
+  diplomacyRelations?: readonly unknown[];
 };
 
 export function hasPersonalData(data: PersonalDataLists): boolean {
@@ -97,7 +105,9 @@ export function hasPersonalData(data: PersonalDataLists): boolean {
     data.customStatuses.length > 0 ||
     data.locationAnnotations.length > 0 ||
     data.players.length > 0 ||
-    data.factions.length > 0
+    data.factions.length > 0 ||
+    (data.customRaces?.length ?? 0) > 0 ||
+    (data.diplomacyRelations?.length ?? 0) > 0
   );
 }
 

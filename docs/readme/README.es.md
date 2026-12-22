@@ -12,9 +12,10 @@ No necesitas crear una cuenta ni instalar nada: ábrelo directamente en tu naveg
 
 ## ¿Qué puedes hacer?
 
-- 🔎 **Explora los 304 lugares oficiales del juego** y usa el buscador y los filtros para encontrar enseguida lo que buscas.
+- 🔎 **Explora los 304 lugares oficiales del juego** y usa el buscador y los filtros (también por facción del juego) para encontrar enseguida lo que buscas.
 - 📍 **Coloca tus propios marcadores** para señalar bases, recursos, peligros o puntos de interés.
 - 🔗 **Une lugares en el mapa** para dibujar tus rutas y marcar tus alianzas.
+- ⚔️ **Gestiona razas, alianzas y guerras** y mira de un vistazo en el mapa cómo se llevan las facciones.
 - 🤝 **Comparte tu mapa con tus amigos**: exporta un archivo para que puedan abrirlo en su propio mapa.
 - 🎨 **Pon el mapa a tu gusto** con distintos fondos, temas e iconos, y elige entre **11 idiomas**.
 - ❓ **Sigue la ayuda paso a paso** que encontrarás en el propio mapa si estás empezando.

@@ -12,7 +12,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { getGameFaction } from '@/data/game/gameFactions';
 import { getGameLocation, type LoadedGameLocation } from '@/data/game/loadLocations';
+import { getBuiltinRace, resolveBuiltinRaceName } from '@/data/game/races';
 import { gameSourceLabel } from '@/data/game/sources';
 import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
@@ -422,6 +424,21 @@ function LocationView({ location }: { location: LoadedGameLocation }) {
   const naming = { mode: nomenclature, locale };
   const name = displayLocationName(location, naming);
   const faction = displayFactionName(location, naming);
+  const gameFaction = location.faction?.stringId
+    ? getGameFaction(location.faction.stringId)
+    : undefined;
+  const hostileRaces = (gameFaction?.hostileRaceIds ?? []).flatMap((raceId) => {
+    const race = getBuiltinRace(raceId);
+    return race
+      ? [
+          {
+            id: race.id,
+            color: race.color,
+            name: resolveBuiltinRaceName(race.id, nomenclature, locale),
+          },
+        ]
+      : [];
+  });
   const categoryLabel = t(`locations.category.${location.category}` as MessageKey);
   const typeLabel = t(`locations.type.${location.sourceType}` as MessageKey);
 
@@ -468,7 +485,38 @@ function LocationView({ location }: { location: LoadedGameLocation }) {
               {categoryLabel}
             </span>
           </Row>
-          <Row label={t('locations.faction')}>{faction ?? t('locations.noFaction')}</Row>
+          <Row label={t('locations.faction')}>
+            {gameFaction && faction ? (
+              <button
+                type="button"
+                title={t('locations.openGameFaction', { name: faction })}
+                onClick={() =>
+                  useMultiplayerStore.getState().selectGameFaction(gameFaction.stringId)
+                }
+                className="inline-flex max-w-full items-center gap-1.5 rounded-[2px] text-left text-sm text-sand underline decoration-rule-strong underline-offset-2 outline-none hover:decoration-rust focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <ColorDot color={gameFaction.color} />
+                <span className="min-w-0 break-words">{faction}</span>
+              </button>
+            ) : (
+              (faction ?? t('locations.noFaction'))
+            )}
+          </Row>
+          {hostileRaces.length > 0 && (
+            <Row label={t('races.hostileTo')}>
+              <ul className="m-0 flex list-none flex-wrap gap-1 p-0">
+                {hostileRaces.map((race) => (
+                  <li
+                    key={race.id}
+                    className="inline-flex min-h-6 items-center gap-1.5 rounded-[2px] border border-rule-strong bg-ink-surface px-1.5 text-[13px] text-sand"
+                  >
+                    <ColorDot color={race.color} />
+                    {race.name}
+                  </li>
+                ))}
+              </ul>
+            </Row>
+          )}
           {playersHere.length > 0 && (
             <Row label={t('locations.playersHere')}>
               <ul className="m-0 grid list-none gap-1 p-0">

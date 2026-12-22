@@ -12,18 +12,29 @@ export function startLocationFiltersPersistence(): () => void {
       useGameLocationsStore.subscribe((state, previous) => {
         if (
           state.query === previous.query &&
-          state.hiddenCategories === previous.hiddenCategories
+          state.hiddenCategories === previous.hiddenCategories &&
+          state.factionIds === previous.factionIds
         ) {
           return;
         }
         listener(
-          { query: state.query, hiddenCategories: state.hiddenCategories },
-          { query: previous.query, hiddenCategories: previous.hiddenCategories },
+          {
+            query: state.query,
+            hiddenCategories: state.hiddenCategories,
+            factionIds: state.factionIds,
+          },
+          {
+            query: previous.query,
+            hiddenCategories: previous.hiddenCategories,
+            factionIds: previous.factionIds,
+          },
         );
       }),
     serialize: serializeLocationFilters,
     immediate: (filters, previous) =>
-      filters.query === previous.query || filters.hiddenCategories !== previous.hiddenCategories,
+      filters.query === previous.query ||
+      filters.hiddenCategories !== previous.hiddenCategories ||
+      filters.factionIds !== previous.factionIds,
     delay: QUERY_DELAY_MS,
   });
 }

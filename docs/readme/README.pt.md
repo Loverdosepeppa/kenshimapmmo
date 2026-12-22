@@ -12,9 +12,10 @@ Use o mapa para planejar suas expedições solo ou combine a próxima partida co
 
 ## O que você pode fazer
 
-- 🔎 **Explore os 304 locais oficiais do jogo** e use a busca e os filtros para achar rapidinho o que procura.
+- 🔎 **Explore os 304 locais oficiais do jogo** e use a busca e os filtros (inclusive por facção do jogo) para achar rapidinho o que procura.
 - 📍 **Coloque seus próprios marcadores** para indicar bases, recursos, perigos ou pontos de interesse.
 - 🔗 **Ligue locais no mapa** para traçar suas rotas e marcar suas alianças.
+- ⚔️ **Gerencie raças, alianças e guerras** e veja de relance no mapa como as facções se relacionam.
 - 🤝 **Compartilhe seu mapa com os amigos**: exporte um arquivo que eles podem abrir no próprio mapa.
 - 🎨 **Deixe o mapa do seu jeito** com fundos, temas e ícones diferentes e escolha entre **11 idiomas**.
 - ❓ **Conte com a ajuda passo a passo no próprio mapa** se estiver começando.

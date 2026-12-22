@@ -76,7 +76,7 @@ beforeEach(() => {
   name = `test-secondary-${crypto.randomUUID()}`;
   db = openUserMarkersDb(name);
   useAnnotationsStore.setState({ customStatuses: [], annotations: {} });
-  useMultiplayerStore.setState({ players: {}, factions: {}, backups: [] });
+  useMultiplayerStore.setState(useMultiplayerStore.getInitialState());
   useMarkersStore.setState({ customFilters: [], customCategories: [] });
   useSaveStatusStore.setState({ status: { state: 'idle', rejectedCount: 0 } });
 });
@@ -191,6 +191,82 @@ describe('persistance du suivi des lieux', () => {
 });
 
 describe('persistance des joueurs et des filtres personnalisés', () => {
+  it('ouvre une base v5 en v6 sans perdre joueurs et factions puis relit les nouvelles tables', async () => {
+    const legacy = new Dexie(name);
+    legacy.version(5).stores({
+      markers: 'id, updatedAt',
+      customFilters: 'id, name',
+      customStatuses: 'id, name',
+      locationAnnotations: 'locationId, updatedAt',
+      players: 'id, updatedAt',
+      factions: 'id, updatedAt',
+      backups: 'id, createdAt',
+      customCategories: 'id, name',
+    });
+    await legacy.open();
+    try {
+      await legacy
+        .table('players')
+        .put({ id: 'p1', name: 'Alice', factionId: 'f1', createdAt: T0, updatedAt: T0 });
+      await legacy.table('factions').put({ id: 'f1', name: 'Garde', createdAt: T0, updatedAt: T0 });
+    } finally {
+      legacy.close();
+    }
+
+    await db.open();
+    expect(db.verno).toBe(6);
+    expect(await db.customRaces.count()).toBe(0);
+    expect(await db.diplomacyRelations.count()).toBe(0);
+    const handle = track(startMultiplayerPersistence(db));
+    await flushAll();
+    expect(useMultiplayerStore.getState()).toMatchObject({
+      players: { p1: { name: 'Alice', factionId: 'f1', raceId: null } },
+      factions: { f1: { name: 'Garde', hostileRaceIds: [] } },
+    });
+
+    const store = useMultiplayerStore.getState();
+    const race = store.upsertCustomRace({ id: 'cyborg', name: 'Cyborg' });
+    const relation = store.setDiplomacyRelation('f1', 'f2', 'peace');
+    await flushAll();
+    handles.splice(handles.indexOf(handle), 1);
+    handle.stop();
+    db.close();
+
+    useMultiplayerStore.setState(useMultiplayerStore.getInitialState());
+    db = openUserMarkersDb(name);
+    track(startMultiplayerPersistence(db));
+    await flushAll();
+    expect(useMultiplayerStore.getState()).toMatchObject({
+      players: { p1: { name: 'Alice' } },
+      factions: { f1: { name: 'Garde' } },
+      customRaces: { cyborg: race },
+      diplomacyRelations: { 'f1->f2': relation },
+    });
+  });
+
+  it('persiste les races et la diplomatie puis répercute une suppression distante', async () => {
+    const { channel, emit, notified } = fakeChannel();
+    track(startMultiplayerPersistence(db, { channel }));
+    await flushAll();
+
+    const store = useMultiplayerStore.getState();
+    store.upsertCustomRace({ id: 'cyborg', name: 'Cyborg' });
+    store.setDiplomacyRelation('f1', 'f2', 'war');
+    await flushAll();
+    expect(await db.customRaces.get('cyborg')).toMatchObject({ name: 'Cyborg' });
+    expect(await db.diplomacyRelations.get('f1->f2')).toMatchObject({ stance: 'war' });
+    expect(notified).toContain('multiplayer');
+
+    await db.customRaces.delete('cyborg');
+    await db.diplomacyRelations.delete('f1->f2');
+    emit('multiplayer');
+    await flushAll();
+    expect(useMultiplayerStore.getState()).toMatchObject({
+      customRaces: {},
+      diplomacyRelations: {},
+    });
+  });
+
   it('enregistre joueurs et filtres, puis fusionne les filtres ajoutés par un autre onglet', async () => {
     const { channel, emit, notified } = fakeChannel();
     track(startMultiplayerPersistence(db, { channel }));

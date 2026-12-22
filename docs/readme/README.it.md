@@ -12,9 +12,10 @@ Usala in solitaria per preparare le tue spedizioni oppure in compagnia per organ
 
 ## Cosa puoi fare
 
-- 🔎 **Esplora tutti i 304 luoghi ufficiali del gioco** e usa la ricerca e i filtri per trovare subito quello che cerchi.
+- 🔎 **Esplora tutti i 304 luoghi ufficiali del gioco** e usa la ricerca e i filtri (anche per fazione del gioco) per trovare subito quello che cerchi.
 - 📍 **Metti i tuoi segnaposti** dove vuoi segnalare basi, risorse, pericoli o punti d’interesse.
 - 🔗 **Collega i luoghi sulla mappa** per tracciare i tuoi percorsi e segnare le tue alleanze.
+- ⚔️ **Gestisci razze, alleanze e guerre** e vedi a colpo d’occhio sulla mappa come si rapportano le fazioni.
 - 🤝 **Condividi la tua mappa con gli amici**: esporta un file che potranno aprire nella loro mappa.
 - 🎨 **Personalizza la mappa** con sfondi, temi e icone diversi e scegli tra **11 lingue**.
 - ❓ **Lasciati guidare passo dopo passo** dalla guida che trovi nella mappa, se sei alle prime armi.

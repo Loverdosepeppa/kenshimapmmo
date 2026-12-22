@@ -10,11 +10,17 @@ import {
   type LocationAnnotation,
 } from '@/features/user-annotations/model/annotations';
 import {
+  MAX_CUSTOM_RACES,
+  MAX_DIPLOMACY_RELATIONS,
   MAX_FACTIONS,
   MAX_PLAYERS,
+  customRaceSchema,
+  diplomacyRelationSchema,
   foldLegacyLocationRef,
   serverFactionSchema,
   serverPlayerSchema,
+  type CustomRace,
+  type DiplomacyRelation,
   type ServerFaction,
   type ServerPlayer,
 } from '@/features/multiplayer/model/multiplayer';
@@ -50,6 +56,8 @@ export type RawMarkersExport = {
   locationAnnotations?: unknown;
   players?: unknown;
   factions?: unknown;
+  customRaces?: unknown;
+  diplomacyRelations?: unknown;
   markers: unknown[];
 };
 
@@ -106,6 +114,11 @@ const MIGRATION_STEPS: MigrationSteps = {
     ...data,
     customCategories: Array.isArray(data.customCategories) ? data.customCategories : [],
   }),
+  6: (data) => ({
+    ...data,
+    customRaces: Array.isArray(data.customRaces) ? data.customRaces : [],
+    diplomacyRelations: Array.isArray(data.diplomacyRelations) ? data.diplomacyRelations : [],
+  }),
 };
 
 const exportedAtSchema = z.iso.datetime({ offset: true }).optional();
@@ -155,8 +168,12 @@ export type ImportAnalysis =
       invalidAnnotationCount: number;
       players: ServerPlayer[];
       factions: ServerFaction[];
+      customRaces: CustomRace[];
+      diplomacyRelations: DiplomacyRelation[];
       invalidPlayerCount: number;
       invalidFactionCount: number;
+      invalidCustomRaceCount: number;
+      invalidDiplomacyRelationCount: number;
       newCount: number;
       conflictCount: number;
       newerCount: number;
@@ -264,6 +281,16 @@ function parseServerFaction(entry: unknown): ServerFaction | null {
   return result.success ? result.data : null;
 }
 
+function parseCustomRace(entry: unknown): CustomRace | null {
+  const result = customRaceSchema.safeParse(entry);
+  return result.success ? result.data : null;
+}
+
+function parseDiplomacyRelation(entry: unknown): DiplomacyRelation | null {
+  const result = diplomacyRelationSchema.safeParse(entry);
+  return result.success ? result.data : null;
+}
+
 export function analyzeImport(
   source: string,
   existing: Readonly<Record<string, UserMarker>>,
@@ -280,6 +307,12 @@ export function analyzeImport(
   }
   const migrated = migrateExport(parsed);
   if (!migrated.ok) return migrated;
+  const { customRaces: rawRaces, diplomacyRelations: rawRelations } = migrated.data;
+  if (
+    (rawRaces !== undefined && !Array.isArray(rawRaces)) ||
+    (rawRelations !== undefined && !Array.isArray(rawRelations))
+  )
+    return invalidFormat();
   if (migrated.data.markers.length > MAX_IMPORT_MARKERS) {
     return { ok: false, code: 'tooManyMarkers' };
   }
@@ -349,6 +382,16 @@ export function analyzeImport(
     parseServerFaction,
     MAX_FACTIONS,
   );
+  const { kept: customRaces, invalidCount: invalidCustomRaceCount } = parseEntities(
+    rawRaces,
+    parseCustomRace,
+    MAX_CUSTOM_RACES,
+  );
+  const { kept: diplomacyRelations, invalidCount: invalidDiplomacyRelationCount } = parseEntities(
+    rawRelations,
+    parseDiplomacyRelation,
+    MAX_DIPLOMACY_RELATIONS,
+  );
   return {
     ok: true,
     markers,
@@ -359,8 +402,12 @@ export function analyzeImport(
     invalidAnnotationCount,
     players,
     factions,
+    customRaces,
+    diplomacyRelations,
     invalidPlayerCount,
     invalidFactionCount,
+    invalidCustomRaceCount,
+    invalidDiplomacyRelationCount,
     newCount,
     conflictCount,
     newerCount,

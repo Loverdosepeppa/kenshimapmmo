@@ -1,5 +1,5 @@
-import { Eye, Landmark, MapPin, Trash2, X } from 'lucide-react';
-import { useId, useMemo, useState, type FormEvent } from 'react';
+import { Eye, Landmark, MapPin, Plus, Trash2, X } from 'lucide-react';
+import { useId, useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { SHEET_FRAME_CLASS } from '@/components/sheetFrame';
 import {
   AlertDialog,
@@ -17,22 +17,31 @@ import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { GAME_LOCATIONS, getGameLocation } from '@/data/game/loadLocations';
+import { BUILTIN_RACES, resolveBuiltinRaceName } from '@/data/game/races';
 import { displayLocationName } from '@/features/game-locations/model/filterLocations';
 import { openAndCenterLocation } from '@/features/game-locations/ui/openAndCenterLocation';
 import { useMarkersStore } from '@/features/markers/state/markersStore';
+import { focusIfPresent, focusMap } from '@/features/markers/ui/focusReturn';
 import { openAndCenterMarker } from '@/features/markers/ui/openAndCenterMarker';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n } from '@/i18n';
+import { normalizeText } from '@/lib/normalizeText';
+import { isImeComposing } from '@/lib/shortcuts/guards';
 import { showNotice } from '@/lib/transientNotice';
 import {
+  DEFAULT_RACE_COLOR,
   locationRefKey,
+  MAX_CUSTOM_RACES,
+  MAX_RACE_NAME_LENGTH,
   MAX_NOTES_LENGTH,
   MAX_PLAYER_LOCATION_REFS,
   MAX_PLAYER_NAME_LENGTH,
@@ -51,8 +60,41 @@ import {
   refLabel,
   refPosition,
 } from './locateHelper';
+import { builtinRaceOptions, customRaceOptions, findRace } from './raceLabels';
 
 const NONE_VALUE = '__none__';
+const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+
+function RaceLabel({ name, color }: { name: string; color: string }) {
+  return (
+    <span className="inline-flex items-center gap-2">
+      <span
+        aria-hidden="true"
+        className="size-2.5 shrink-0 rounded-full border border-rule-strong"
+        style={{ backgroundColor: color }}
+      />
+      {name}
+    </span>
+  );
+}
+
+function restoreFocusAfterClose(id: string | null): void {
+  const row =
+    id === null
+      ? undefined
+      : [...document.querySelectorAll('[data-player-row]')].find(
+          (element) => element.getAttribute('data-player-row') === id,
+        );
+  if (focusIfPresent(row)) return;
+  const search = [...document.querySelectorAll('[data-registry-search]')].find(
+    (element) => element.getClientRects().length > 0,
+  );
+  if (focusIfPresent(search)) return;
+  focusMap();
+  if (document.activeElement === document.body) {
+    focusIfPresent(document.getElementById('map-main'));
+  }
+}
 
 function valueToRef(value: string): PlayerLocationRef | null {
   const separator = value.indexOf(':');
@@ -64,6 +106,7 @@ function valueToRef(value: string): PlayerLocationRef | null {
 
 function PlayerForm({ player }: { player: ServerPlayer | null }) {
   const factions = useMultiplayerStore((s) => s.factions);
+  const customRaces = useMultiplayerStore((s) => s.customRaces);
   const markers = useMarkersStore((s) => s.markers);
   const annotations = useAnnotationsStore((s) => s.annotations);
   const nomenclature = useSettingsStore((s) => s.nomenclature);
@@ -74,10 +117,56 @@ function PlayerForm({ player }: { player: ServerPlayer | null }) {
   const [factionId, setFactionId] = useState(player?.factionId ?? NONE_VALUE);
   const [locationRefs, setLocationRefs] = useState<PlayerLocationRef[]>(player?.locationRefs ?? []);
   const [notes, setNotes] = useState(player?.notes ?? '');
+  const [raceId, setRaceId] = useState(player?.raceId ?? NONE_VALUE);
+  const [newRaceName, setNewRaceName] = useState('');
+  const [newRaceColor, setNewRaceColor] = useState(DEFAULT_RACE_COLOR);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   const naming = useMemo(() => ({ mode: nomenclature, locale }), [nomenclature, locale]);
   const collator = useMemo(() => new Intl.Collator(locale, { numeric: true }), [locale]);
+  const builtinRaces = useMemo(() => builtinRaceOptions(naming), [naming]);
+  const customRaceList = useMemo(
+    () => customRaceOptions(customRaces, collator),
+    [customRaces, collator],
+  );
+  const raceValue =
+    raceId === NONE_VALUE || findRace(raceId, customRaces, naming) !== null ? raceId : NONE_VALUE;
+  const nextRaceId = raceValue === NONE_VALUE ? null : raceValue;
+
+  const addRace = () => {
+    const clean = newRaceName.trim();
+    if (clean === '' || clean.length > MAX_RACE_NAME_LENGTH) return;
+    const wanted = normalizeText(clean);
+    const builtin = BUILTIN_RACES.find(
+      (race) =>
+        normalizeText(race.originalName) === wanted ||
+        normalizeText(resolveBuiltinRaceName(race.id, 'official', locale)) === wanted,
+    );
+    if (builtin) {
+      setRaceId(builtin.id);
+      setNewRaceName('');
+      return;
+    }
+    const existing = customRaceList.find((race) => normalizeText(race.name) === wanted);
+    if (existing) {
+      setRaceId(existing.id);
+      setNewRaceName('');
+      return;
+    }
+    const saved = useMultiplayerStore
+      .getState()
+      .upsertCustomRace({ name: clean, color: newRaceColor.toLowerCase() });
+    if (!saved) {
+      showNotice(
+        Object.keys(customRaces).length >= MAX_CUSTOM_RACES
+          ? t('races.limitReached', { max: MAX_CUSTOM_RACES })
+          : t('status.saveError'),
+      );
+      return;
+    }
+    setRaceId(saved.id);
+    setNewRaceName('');
+  };
   const sortedFactions = useMemo(
     () => Object.values(factions).sort((a, b) => collator.compare(a.name, b.name)),
     [factions, collator],
@@ -146,12 +235,26 @@ function PlayerForm({ player }: { player: ServerPlayer | null }) {
     player === null ||
     trimmed !== player.name ||
     nextFactionId !== player.factionId ||
+    nextRaceId !== player.raceId ||
     !sameLocationRefs(knownRefs, player.locationRefs) ||
     notes !== player.notes;
 
   const title = player?.name ?? t('players.newTitle');
 
-  const close = () => useMultiplayerStore.getState().selectPlayer(null);
+  const close = () => {
+    useMultiplayerStore.getState().selectPlayer(null);
+    restoreFocusAfterClose(player?.id ?? null);
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (isImeComposing(event)) return;
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (confirmDelete || !(event.target instanceof Node)) return;
+    if (!event.currentTarget.contains(event.target)) return;
+    event.preventDefault();
+    close();
+  };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -160,6 +263,7 @@ function PlayerForm({ player }: { player: ServerPlayer | null }) {
       id: player?.id,
       name: trimmed,
       factionId: nextFactionId,
+      raceId: nextRaceId,
       locationRefs: knownRefs,
       notes,
     });
@@ -187,6 +291,7 @@ function PlayerForm({ player }: { player: ServerPlayer | null }) {
       data-slot="player-sheet"
       aria-label={player ? t('players.editTitle') : t('players.newTitle')}
       className={SHEET_FRAME_CLASS}
+      onKeyDown={onKeyDown}
     >
       <header className="flex items-start justify-between gap-2 border-b border-rule px-4 py-3">
         <h2 className="min-w-0 text-base font-semibold break-words text-sand">{title}</h2>
@@ -224,6 +329,72 @@ function PlayerForm({ player }: { player: ServerPlayer | null }) {
                 ))}
               </SelectContent>
             </Select>
+          </div>
+
+          <div className="grid gap-1.5">
+            <Label htmlFor={`${uid}-race`}>{t('races.field.race')}</Label>
+            <Select value={raceValue} onValueChange={setRaceId}>
+              <SelectTrigger id={`${uid}-race`}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={NONE_VALUE}>{t('races.none')}</SelectItem>
+                <SelectGroup>
+                  <SelectLabel>{t('races.groupBuiltin')}</SelectLabel>
+                  {builtinRaces.map((race) => (
+                    <SelectItem key={race.id} value={race.id}>
+                      <RaceLabel name={race.name} color={race.color} />
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+                {customRaceList.length > 0 && (
+                  <SelectGroup>
+                    <SelectLabel>{t('races.groupCustom')}</SelectLabel>
+                    {customRaceList.map((race) => (
+                      <SelectItem key={race.id} value={race.id}>
+                        <RaceLabel name={race.name} color={race.color} />
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                )}
+              </SelectContent>
+            </Select>
+            <div className="flex items-center gap-1.5">
+              <Input
+                value={newRaceName}
+                placeholder={t('races.quickAddName')}
+                aria-label={t('races.quickAddName')}
+                autoComplete="off"
+                maxLength={MAX_RACE_NAME_LENGTH}
+                className="h-8 min-w-0 flex-1 text-sm"
+                onChange={(event) => setNewRaceName(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key !== 'Enter' || isImeComposing(event)) return;
+                  event.preventDefault();
+                  addRace();
+                }}
+              />
+              <input
+                type="color"
+                aria-label={t('races.quickAddColor')}
+                value={newRaceColor}
+                onChange={(event) => {
+                  if (HEX_COLOR.test(event.target.value)) setNewRaceColor(event.target.value);
+                }}
+                className="h-8 w-10 shrink-0 cursor-pointer rounded-lg border border-input bg-transparent p-0.5"
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="icon-sm"
+                aria-label={t('races.quickAddBtn')}
+                title={t('races.quickAddBtn')}
+                disabled={newRaceName.trim() === ''}
+                onClick={addRace}
+              >
+                <Plus />
+              </Button>
+            </div>
           </div>
 
           <div className="grid gap-1.5">

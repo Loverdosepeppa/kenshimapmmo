@@ -87,11 +87,39 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
   const inRoute = useRouteSelectionStore(
     (s) => indexOfTarget(s.points, { kind: 'location', id }) >= 0,
   );
-  const highlightColor = useMultiplayerStore((s): string | undefined => {
+  const showDiplomacyOnMap = useSettingsStore((s) => s.showDiplomacyOnMap);
+  const diplomacyColors = useSettingsStore((s) => s.diplomacyColors);
+  const highlightKind = useMultiplayerStore((s): 'own' | 'war' | 'ally' | 'peace' | null => {
     const highlight = s.mapHighlight;
-    return highlight.kind !== 'none' && highlight.locationIds.has(id) ? highlight.color : undefined;
+    if (highlight.kind === 'none') return null;
+    if (highlight.locationIds.has(id)) return 'own';
+    if (showDiplomacyOnMap && (highlight.kind === 'faction' || highlight.kind === 'gameFaction')) {
+      if (highlight.warLocationIds?.has(id)) return 'war';
+      if (highlight.allyLocationIds?.has(id)) return 'ally';
+      if (highlight.peaceLocationIds?.has(id)) return 'peace';
+    }
+    return null;
   });
-  const pinColor = inRoute ? 'var(--rust)' : highlightColor;
+  const ownHighlightColor = useMultiplayerStore((s): string | undefined =>
+    s.mapHighlight.kind !== 'none' && s.mapHighlight.locationIds.has(id)
+      ? s.mapHighlight.color
+      : undefined,
+  );
+  const resolvedHighlightColor =
+    highlightKind === 'own'
+      ? ownHighlightColor
+      : highlightKind === 'war'
+        ? diplomacyColors.war
+        : highlightKind === 'ally'
+          ? diplomacyColors.ally
+          : highlightKind === 'peace'
+            ? diplomacyColors.peace
+            : undefined;
+  const pinColor = inRoute ? 'var(--rust)' : resolvedHighlightColor;
+  const diplomacyKind =
+    !inRoute && (highlightKind === 'war' || highlightKind === 'ally' || highlightKind === 'peace')
+      ? highlightKind
+      : undefined;
   const nomenclature = useSettingsStore((s) => s.nomenclature);
   const cityLabelColor = useSettingsStore((s) => s.cityLabelColor);
   const annotation = useAnnotationsStore((s) =>
@@ -155,6 +183,7 @@ const LocationItem = memo(function LocationItem({ id }: { id: string }) {
       data-dimmed={dimmed ? 'true' : undefined}
       data-tinted={tintColor ? 'true' : undefined}
       data-multiplayer-highlight={pinColor ? 'true' : undefined}
+      data-diplomacy-highlight={diplomacyKind}
       className={pinColor ? 'z-20' : selected ? 'z-10' : undefined}
     >
       <span
@@ -205,6 +234,7 @@ export const GameLocationsLayer: ComponentType<LayerRenderProps> = () => {
   useRenderCount('GameLocationsLayer');
   const query = useGameLocationsStore((s) => s.query);
   const hiddenCategories = useGameLocationsStore((s) => s.hiddenCategories);
+  const factionIds = useGameLocationsStore((s) => s.factionIds);
   const statuses = useGameLocationsStore((s) => s.statuses);
   const tags = useGameLocationsStore((s) => s.tags);
   const dimmedMode = useGameLocationsStore((s) => s.dimmedMode);
@@ -218,7 +248,7 @@ export const GameLocationsLayer: ComponentType<LayerRenderProps> = () => {
   }, [nomenclature, locale]);
 
   const { ids, order } = useMemo(() => {
-    const filters = { query, hiddenCategories, statuses, tags, dimmedMode };
+    const filters = { query, hiddenCategories, factionIds, statuses, tags, dimmedMode };
     if (!hasActiveLocationFilters(filters)) {
       return { ids: DRAWN_LOCATION_IDS, order: READING_LOCATION_IDS };
     }
@@ -248,6 +278,7 @@ export const GameLocationsLayer: ComponentType<LayerRenderProps> = () => {
   }, [
     query,
     hiddenCategories,
+    factionIds,
     statuses,
     tags,
     dimmedMode,

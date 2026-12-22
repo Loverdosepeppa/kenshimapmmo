@@ -1,5 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type {
+  CustomRace,
+  DiplomacyRelation,
   LocalBackup,
   ServerFaction,
   ServerPlayer,
@@ -32,6 +34,8 @@ export class UserMarkersDb extends Dexie {
   factions!: Table<ServerFaction, string>;
   backups!: Table<LocalBackup, string>;
   customCategories!: Table<CustomCategoryRow, string>;
+  customRaces!: Table<CustomRace, string>;
+  diplomacyRelations!: Table<DiplomacyRelation, string>;
 
   constructor(name: string) {
     super(name);
@@ -72,6 +76,18 @@ export class UserMarkersDb extends Dexie {
       factions: 'id, updatedAt',
       backups: 'id, createdAt',
       customCategories: 'id, name',
+    });
+    this.version(6).stores({
+      markers: 'id, updatedAt',
+      customFilters: 'id, name',
+      customStatuses: 'id, name',
+      locationAnnotations: 'locationId, updatedAt',
+      players: 'id, updatedAt',
+      factions: 'id, updatedAt',
+      backups: 'id, createdAt',
+      customCategories: 'id, name',
+      customRaces: 'id, updatedAt',
+      diplomacyRelations: 'id, updatedAt',
     });
   }
 }

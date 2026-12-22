@@ -101,6 +101,17 @@ describe('synchronisation des préférences entre onglets', () => {
     expect(useSettingsStore.getState().nomenclature).toBe('original');
   });
 
+  it('synchronise la visibilité et les couleurs de diplomatie en validant chaque couleur', () => {
+    storage.setItem('kenshi-map.pref.show-diplomacy-on-map', 'true');
+    storage.setItem('kenshi-map.pref.diplomacy-colors', '{"war":"#AABBCC","ally":"red"}');
+    target.dispatchEvent(storageEvent('kenshi-map.pref.show-diplomacy-on-map', storage));
+    target.dispatchEvent(storageEvent('kenshi-map.pref.diplomacy-colors', storage));
+    expect(useSettingsStore.getState()).toMatchObject({
+      showDiplomacyOnMap: true,
+      diplomacyColors: { war: '#aabbcc', ally: '#4f9d57', peace: '#3b82c4' },
+    });
+  });
+
   it('charge la langue choisie dans un autre onglet avant de l’appliquer', async () => {
     useSettingsStore.setState({ locale: 'fr-FR' });
     storage.setItem(SETTINGS_STORAGE_KEYS.locale, 'uk-UA');

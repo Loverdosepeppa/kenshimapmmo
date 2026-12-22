@@ -20,7 +20,14 @@ export function applyImportMerge(analysis: ValidImport): number {
   useAnnotationsStore
     .getState()
     .mergeFromImport(analysis.customStatuses, analysis.locationAnnotations);
-  useMultiplayerStore.getState().mergeFromImport(analysis.players, analysis.factions);
+  useMultiplayerStore
+    .getState()
+    .mergeFromImport(
+      analysis.players,
+      analysis.factions,
+      analysis.customRaces,
+      analysis.diplomacyRelations,
+    );
   return winners.length;
 }
 
@@ -44,6 +51,13 @@ export async function applyImportReplace(
   useAnnotationsStore
     .getState()
     .replaceFromImport(analysis.customStatuses, analysis.locationAnnotations);
-  useMultiplayerStore.getState().replaceFromImport(analysis.players, analysis.factions);
+  useMultiplayerStore
+    .getState()
+    .replaceFromImport(
+      analysis.players,
+      analysis.factions,
+      analysis.customRaces,
+      analysis.diplomacyRelations,
+    );
   return { ok: true, evicted };
 }

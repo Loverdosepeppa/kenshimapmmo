@@ -28,6 +28,7 @@ type GameLocationsState = {
   selectedId: string | null;
   query: string;
   hiddenCategories: ReadonlySet<GameCategoryId>;
+  factionIds: ReadonlySet<string>;
   statuses: ReadonlySet<string>;
   tags: ReadonlySet<string>;
   dimmedMode: DimmedMode;
@@ -37,6 +38,9 @@ type GameLocationsActions = {
   select(id: string | null): boolean;
   setQuery(query: string): void;
   toggleCategory(category: GameCategoryId): void;
+  toggleFactionFilter(stringId: string): void;
+  setFactionFilter(stringIds: Iterable<string>): void;
+  clearFactionFilters(): void;
   toggleStatusFilter(status: string): void;
   toggleTagFilter(tag: string): void;
   setDimmedMode(mode: DimmedMode): void;
@@ -65,6 +69,7 @@ export const useGameLocationsStore = create<GameLocationsStore>()((set, get) => 
   selectedId: null,
   query: storedFilters.query,
   hiddenCategories: storedFilters.hiddenCategories,
+  factionIds: storedFilters.factionIds ?? new Set(),
   statuses: new Set(),
   tags: new Set(),
   dimmedMode: 'all',
@@ -84,6 +89,17 @@ export const useGameLocationsStore = create<GameLocationsStore>()((set, get) => 
       if (!next.delete(category)) next.add(category);
       return { hiddenCategories: next };
     }),
+
+  toggleFactionFilter: (stringId) =>
+    set((s) => {
+      const next = new Set(s.factionIds);
+      if (!next.delete(stringId)) next.add(stringId);
+      return { factionIds: next };
+    }),
+
+  setFactionFilter: (stringIds) => set({ factionIds: new Set(stringIds) }),
+
+  clearFactionFilters: () => set((s) => (s.factionIds.size === 0 ? s : { factionIds: new Set() })),
 
   toggleStatusFilter: (status) =>
     set((s) => {
@@ -105,19 +121,20 @@ export const useGameLocationsStore = create<GameLocationsStore>()((set, get) => 
     set({
       query: '',
       hiddenCategories: new Set(),
+      factionIds: new Set(),
       statuses: new Set(),
       tags: new Set(),
       dimmedMode: 'all',
     }),
 
   showSelection: () => {
-    const { selectedId, query, hiddenCategories, statuses, tags, dimmedMode } = get();
+    const { selectedId, query, hiddenCategories, factionIds, statuses, tags, dimmedMode } = get();
     const location = selectedId === null ? undefined : getGameLocation(selectedId);
     if (!location) return;
     set(
       clearFiltersHiding(
         location,
-        { query, hiddenCategories, statuses, tags, dimmedMode },
+        { query, hiddenCategories, factionIds, statuses, tags, dimmedMode },
         currentNaming(),
         annotationOf(location.id),
       ),

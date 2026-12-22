@@ -27,7 +27,8 @@ export function resolveMessage(
   key: MessageKey,
   params?: MessageParams,
 ): string {
-  const raw: MessageValue = catalog[key] ?? fallback[key];
+  const raw: MessageValue | undefined = catalog[key] ?? fallback[key];
+  if (raw === undefined) return key;
   if (typeof raw === 'string') return interpolate(raw, params);
 
   const selector = params?.total ?? params?.count;

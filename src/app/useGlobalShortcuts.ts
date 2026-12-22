@@ -60,6 +60,10 @@ export function useGlobalShortcuts(onToggleRegistry: () => void) {
           multiplayerState.selectFaction(null);
           return;
         }
+        if (multiplayerState.selectedGameFactionId !== null) {
+          multiplayerState.selectGameFaction(null);
+          return;
+        }
         const routeState = useRouteSelectionStore.getState();
         if (routeState.points.length > 0 || routeState.modeActive) {
           routeState.resetSelection();

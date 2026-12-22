@@ -45,6 +45,14 @@ export type MarkerLabelDefaults = {
   font: FontId | null;
 };
 
+export type DiplomacyColors = { war: string; ally: string; peace: string };
+
+export const DEFAULT_DIPLOMACY_COLORS: Readonly<DiplomacyColors> = {
+  war: '#d94b3d',
+  ally: '#4f9d57',
+  peace: '#3b82c4',
+};
+
 export const MAX_CUSTOM_THEMES = 20;
 export const MAX_CUSTOM_ICON_PACKS = 20;
 export const MAX_COLOR_ENTRIES = 200;
@@ -85,6 +93,8 @@ export const SETTINGS_STORAGE_KEYS = {
   categoryIcons: 'kenshi-map.pref.category-icons',
   customIconPacks: 'kenshi-map.pref.custom-icon-packs',
   cityLabelColor: 'kenshi-map.pref.city-label-color',
+  showDiplomacyOnMap: 'kenshi-map.pref.show-diplomacy-on-map',
+  diplomacyColors: 'kenshi-map.pref.diplomacy-colors',
 } as const;
 
 export const DEFAULT_CITY_LABEL_COLOR = '#d9c9a8';
@@ -100,6 +110,12 @@ const hexColorSchema = z
   .string()
   .regex(/^#[0-9a-f]{6}$/i)
   .transform((c) => c.toLowerCase());
+
+const diplomacyColorsSchema = z.object({
+  war: hexColorSchema.catch(DEFAULT_DIPLOMACY_COLORS.war),
+  ally: hexColorSchema.catch(DEFAULT_DIPLOMACY_COLORS.ally),
+  peace: hexColorSchema.catch(DEFAULT_DIPLOMACY_COLORS.peace),
+});
 
 const fontOverridesSchema = z.object({
   headings: fontIdSchema.nullable().catch(null),
@@ -451,6 +467,24 @@ export function loadStoredCityLabelColor(): string {
 
 export function saveStoredCityLabelColor(color: string): void {
   writeRaw(SETTINGS_STORAGE_KEYS.cityLabelColor, JSON.stringify(color));
+}
+
+export function loadStoredShowDiplomacyOnMap(): boolean {
+  const raw = readJson(SETTINGS_STORAGE_KEYS.showDiplomacyOnMap);
+  return typeof raw === 'boolean' ? raw : true;
+}
+
+export function saveStoredShowDiplomacyOnMap(show: boolean): void {
+  writeRaw(SETTINGS_STORAGE_KEYS.showDiplomacyOnMap, JSON.stringify(show));
+}
+
+export function loadStoredDiplomacyColors(): DiplomacyColors {
+  const parsed = diplomacyColorsSchema.safeParse(readJson(SETTINGS_STORAGE_KEYS.diplomacyColors));
+  return parsed.success ? parsed.data : { ...DEFAULT_DIPLOMACY_COLORS };
+}
+
+export function saveStoredDiplomacyColors(colors: DiplomacyColors): void {
+  writeRaw(SETTINGS_STORAGE_KEYS.diplomacyColors, JSON.stringify(colors));
 }
 
 export function saveStoredIconPackId(iconPackId: string): void {

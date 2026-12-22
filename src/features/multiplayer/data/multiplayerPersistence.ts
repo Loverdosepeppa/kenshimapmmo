@@ -13,6 +13,8 @@ import {
   MAX_BACKUPS,
   localBackupSchema,
   summarizeBackup,
+  type CustomRace,
+  type DiplomacyRelation,
   type LocalBackup,
   type ServerFaction,
   type ServerPlayer,
@@ -40,6 +42,8 @@ const backupPayloadSchema = z.object({
   locationAnnotations: z.array(z.unknown()).default([]),
   players: z.array(z.unknown()).default([]),
   factions: z.array(z.unknown()).default([]),
+  customRaces: z.array(z.unknown()).default([]),
+  diplomacyRelations: z.array(z.unknown()).default([]),
 });
 
 export type CreatedBackup = { backup: LocalBackup; evicted: LocalBackup[] };
@@ -57,7 +61,7 @@ export async function createLocalBackup(
 ): Promise<CreatedBackup | null> {
   if (!adapter) return null;
   const snapshot = await adapter.capture();
-  const { players, factions } = useMultiplayerStore.getState();
+  const { players, factions, customRaces, diplomacyRelations } = useMultiplayerStore.getState();
   const payload = {
     markers: snapshot.markers,
     customFilters: snapshot.customFilters,
@@ -66,6 +70,8 @@ export async function createLocalBackup(
     locationAnnotations: snapshot.locationAnnotations,
     players: Object.values(players),
     factions: Object.values(factions),
+    customRaces: Object.values(customRaces),
+    diplomacyRelations: Object.values(diplomacyRelations),
   };
   const parsed = localBackupSchema.safeParse({
     id: crypto.randomUUID(),
@@ -93,14 +99,16 @@ export async function restoreLocalBackup(backupId: string): Promise<boolean> {
   if (!backup || !adapter) return false;
   const payload = backupPayloadSchema.safeParse(backup.payload);
   if (!payload.success) return false;
-  const { players, factions, ...snapshot } = payload.data;
+  const { players, factions, customRaces, diplomacyRelations, ...snapshot } = payload.data;
   try {
     await adapter.restore(snapshot);
   } catch (error) {
     logDevError('restauration de la sauvegarde locale', error);
     return false;
   }
-  useMultiplayerStore.getState().replaceFromImport(players, factions);
+  useMultiplayerStore
+    .getState()
+    .replaceFromImport(players, factions, customRaces, diplomacyRelations);
   return true;
 }
 
@@ -118,21 +126,45 @@ type Snapshot = {
   players: Map<string, ServerPlayer>;
   factions: Map<string, ServerFaction>;
   backups: Map<string, LocalBackup>;
+  customRaces: Map<string, CustomRace>;
+  diplomacyRelations: Map<string, DiplomacyRelation>;
 };
 
 const emptySnapshot = (): Snapshot => ({
   players: new Map(),
   factions: new Map(),
   backups: new Map(),
+  customRaces: new Map(),
+  diplomacyRelations: new Map(),
 });
 
-function currentSnapshot(): Snapshot {
-  const { players, factions, backups } = useMultiplayerStore.getState();
+function toSnapshot({
+  players,
+  factions,
+  backups,
+  customRaces,
+  diplomacyRelations,
+}: ReturnType<typeof parseMultiplayerRows>): Snapshot {
   return {
     players: byId(Object.values(players)),
     factions: byId(Object.values(factions)),
     backups: byId(backups),
+    customRaces: byId(Object.values(customRaces)),
+    diplomacyRelations: byId(Object.values(diplomacyRelations)),
   };
+}
+
+function currentSnapshot(): Snapshot {
+  return toSnapshot(useMultiplayerStore.getState());
+}
+
+function loadedRows<T>(
+  loaded: Map<string, T>,
+  before: Map<string, T>,
+  rows: readonly Identified[],
+): Map<string, T> {
+  const ids = new Set(rows.map((row) => row.id));
+  return new Map([...loaded].filter(([id]) => ids.has(id) && !before.has(id)));
 }
 
 function diff<T>(persisted: ReadonlyMap<string, T>, current: ReadonlyMap<string, T>) {
@@ -143,8 +175,27 @@ function diff<T>(persisted: ReadonlyMap<string, T>, current: ReadonlyMap<string,
 
 const sameRef = <T>(a: T | undefined, b: T | undefined) => a === b;
 
+const MULTIPLAYER_TABLES = [
+  'players',
+  'factions',
+  'backups',
+  'customRaces',
+  'diplomacyRelations',
+] as const;
+
 async function readRows(db: UserMarkersDb) {
-  return Promise.all([db.players.toArray(), db.factions.toArray(), db.backups.toArray()]);
+  return db.transaction(
+    'r',
+    MULTIPLAYER_TABLES.map((table) => db[table]),
+    () =>
+      Promise.all([
+        db.players.toArray(),
+        db.factions.toArray(),
+        db.backups.toArray(),
+        db.customRaces.toArray(),
+        db.diplomacyRelations.toArray(),
+      ]),
+  );
 }
 
 export function startMultiplayerPersistence(
@@ -157,68 +208,73 @@ export function startMultiplayerPersistence(
     db,
     {
       store: 'multiplayer',
-      tables: ['players', 'factions', 'backups'],
+      tables: MULTIPLAYER_TABLES,
 
       async load() {
-        const [players, factions, backups] = await readRows(db);
+        const rows = await readRows(db);
         const before = currentSnapshot();
-        useMultiplayerStore.getState().hydrateMultiplayer(players, factions, backups);
-        const rows = {
-          players: new Set(players.map((row) => row.id)),
-          factions: new Set(factions.map((row) => row.id)),
-          backups: new Set(backups.map((row) => row.id)),
-        };
+        useMultiplayerStore.getState().hydrateMultiplayer(...rows);
         const loaded = currentSnapshot();
         persisted = {
-          players: new Map(
-            [...loaded.players].filter(([id]) => rows.players.has(id) && !before.players.has(id)),
-          ),
-          factions: new Map(
-            [...loaded.factions].filter(
-              ([id]) => rows.factions.has(id) && !before.factions.has(id),
-            ),
-          ),
-          backups: new Map(
-            [...loaded.backups].filter(([id]) => rows.backups.has(id) && !before.backups.has(id)),
+          players: loadedRows(loaded.players, before.players, rows[0]),
+          factions: loadedRows(loaded.factions, before.factions, rows[1]),
+          backups: loadedRows(loaded.backups, before.backups, rows[2]),
+          customRaces: loadedRows(loaded.customRaces, before.customRaces, rows[3]),
+          diplomacyRelations: loadedRows(
+            loaded.diplomacyRelations,
+            before.diplomacyRelations,
+            rows[4],
           ),
         };
       },
 
       async reload() {
         const rows = await readRows(db);
-        const parsed = parseMultiplayerRows(...rows);
-        const remote: Snapshot = {
-          players: new Map(Object.entries(parsed.players)),
-          factions: new Map(Object.entries(parsed.factions)),
-          backups: byId(parsed.backups),
-        };
+        const remote = toSnapshot(parseMultiplayerRows(...rows));
         const local = currentSnapshot();
         const players = mergeMaps(persisted.players, local.players, remote.players, sameRef);
         const factions = mergeMaps(persisted.factions, local.factions, remote.factions, sameRef);
         const backups = mergeMaps(persisted.backups, local.backups, remote.backups, sameRef);
+        const customRaces = mergeMaps(
+          persisted.customRaces,
+          local.customRaces,
+          remote.customRaces,
+          sameRef,
+        );
+        const diplomacyRelations = mergeMaps(
+          persisted.diplomacyRelations,
+          local.diplomacyRelations,
+          remote.diplomacyRelations,
+          sameRef,
+        );
         persisted = remote;
         useMultiplayerStore
           .getState()
-          .applyRemote(Object.fromEntries(players), Object.fromEntries(factions), [
-            ...backups.values(),
-          ]);
+          .applyRemote(
+            Object.fromEntries(players),
+            Object.fromEntries(factions),
+            [...backups.values()],
+            Object.fromEntries(customRaces),
+            Object.fromEntries(diplomacyRelations),
+          );
       },
 
       plan() {
         const current = currentSnapshot();
-        const players = diff(persisted.players, current.players);
-        const factions = diff(persisted.factions, current.factions);
-        const backups = diff(persisted.backups, current.backups);
-        const changed = [players, factions, backups].some(
-          (d) => d.puts.length > 0 || d.deletes.length > 0,
-        );
+        const writes = [
+          { table: 'players', ...diff(persisted.players, current.players) },
+          { table: 'factions', ...diff(persisted.factions, current.factions) },
+          { table: 'backups', ...diff(persisted.backups, current.backups) },
+          { table: 'customRaces', ...diff(persisted.customRaces, current.customRaces) },
+          {
+            table: 'diplomacyRelations',
+            ...diff(persisted.diplomacyRelations, current.diplomacyRelations),
+          },
+        ] as const;
+        const changed = writes.some((d) => d.puts.length > 0 || d.deletes.length > 0);
         if (!changed) return null;
         return {
-          writes: [
-            { table: 'players', ...players },
-            { table: 'factions', ...factions },
-            { table: 'backups', ...backups },
-          ],
+          writes,
           commit() {
             persisted = current;
           },
@@ -234,7 +290,9 @@ export function startMultiplayerPersistence(
           if (
             state.players !== previous.players ||
             state.factions !== previous.factions ||
-            state.backups !== previous.backups
+            state.backups !== previous.backups ||
+            state.customRaces !== previous.customRaces ||
+            state.diplomacyRelations !== previous.diplomacyRelations
           ) {
             onChange();
           }

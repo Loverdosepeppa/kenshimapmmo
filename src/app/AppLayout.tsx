@@ -18,6 +18,7 @@ import { useMapClickActions } from '@/features/markers/ui/useMapClickActions';
 import { useRevealOnOpen } from '@/features/markers/ui/useRevealOnOpen';
 import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { FactionSheet } from '@/features/multiplayer/ui/FactionSheet';
+import { GameFactionSheet } from '@/features/multiplayer/ui/GameFactionSheet';
 import { PlayerSheet } from '@/features/multiplayer/ui/PlayerSheet';
 import { RegistryPanel } from '@/features/registry-panel/RegistryPanel';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
@@ -116,11 +117,17 @@ export function AppLayout() {
   const locationSheetOpen = useGameLocationsStore((s) => s.selectedId !== null);
   const playerSheetOpen = useMultiplayerStore((s) => s.selectedPlayerId !== null);
   const factionSheetOpen = useMultiplayerStore((s) => s.selectedFactionId !== null);
+  const gameFactionSheetOpen = useMultiplayerStore((s) => s.selectedGameFactionId !== null);
   const routeModeActive = useRouteSelectionStore((s) => s.modeActive);
   const routeCount = useRouteSelectionStore((s) => s.points.length);
   const resetSelection = useRouteSelectionStore((s) => s.resetSelection);
   const { t } = useI18n();
-  const sheetOpen = markerSheetOpen || locationSheetOpen || playerSheetOpen || factionSheetOpen;
+  const sheetOpen =
+    markerSheetOpen ||
+    locationSheetOpen ||
+    playerSheetOpen ||
+    factionSheetOpen ||
+    gameFactionSheetOpen;
 
   // Sur petit écran, une fiche qui s'ouvre referme le tiroir du registre qui la masquerait.
   const [previousSheetOpen, setPreviousSheetOpen] = useState(sheetOpen);
@@ -218,6 +225,7 @@ export function AppLayout() {
           <LocationSheet />
           <PlayerSheet />
           <FactionSheet />
+          <GameFactionSheet />
         </main>
       </div>
       <StatusBar />

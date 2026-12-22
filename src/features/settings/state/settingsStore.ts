@@ -34,6 +34,7 @@ import {
 import {
   clampDimmedOpacity,
   DEFAULT_CITY_LABEL_COLOR,
+  DEFAULT_DIPLOMACY_COLORS,
   DEFAULT_MARKER_LABELS,
   DEFAULT_STATUS_COLORS,
   isPreferenceKey,
@@ -43,6 +44,7 @@ import {
   loadStoredCustomIconPacks,
   loadStoredCustomThemes,
   loadStoredDimmedOpacity,
+  loadStoredDiplomacyColors,
   loadStoredFontOverrides,
   loadStoredIconPackId,
   loadStoredLocale,
@@ -50,6 +52,7 @@ import {
   loadStoredMarkerLabelDefaults,
   loadStoredNomenclature,
   loadStoredShortcuts,
+  loadStoredShowDiplomacyOnMap,
   loadStoredStatusColors,
   loadStoredTagColors,
   loadStoredThemeId,
@@ -68,6 +71,7 @@ import {
   saveStoredCustomIconPacks,
   saveStoredCustomThemes,
   saveStoredDimmedOpacity,
+  saveStoredDiplomacyColors,
   saveStoredFontOverrides,
   saveStoredIconPackId,
   saveStoredLocale,
@@ -75,10 +79,12 @@ import {
   saveStoredMarkerLabelDefaults,
   saveStoredNomenclature,
   saveStoredShortcuts,
+  saveStoredShowDiplomacyOnMap,
   saveStoredStatusColors,
   saveStoredTagColors,
   saveStoredThemeId,
   SETTINGS_STORAGE_KEYS,
+  type DiplomacyColors,
   type MarkerLabelDefaults,
   type NomenclatureMode,
 } from '../model/settings';
@@ -92,6 +98,8 @@ export interface SettingsState {
   categoryIconOverrides: CategoryIconOverrides;
   customIconPacks: CustomIconPack[];
   cityLabelColor: string;
+  showDiplomacyOnMap: boolean;
+  diplomacyColors: DiplomacyColors;
   shortcuts: ShortcutsConfig;
   fontOverrides: FontZoneOverrides;
   customThemes: CustomThemeInput[];
@@ -114,6 +122,9 @@ export interface SettingsState {
   deleteCustomIconPack(id: string): void;
   setCityLabelColor(color: string): void;
   resetCityLabelColor(): void;
+  setShowDiplomacyOnMap(show: boolean): void;
+  setDiplomacyColor(stance: keyof DiplomacyColors, color: string): boolean;
+  resetDiplomacyColors(): void;
   setShortcutsEnabled(enabled: boolean): void;
   setShortcutBinding(actionId: ShortcutActionId, shortcutId: string | null): boolean;
   resetShortcutBinding(actionId: ShortcutActionId): void;
@@ -219,6 +230,8 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
     categoryIconOverrides: loadStoredCategoryIconOverrides(),
     customIconPacks: initialIconPacks,
     cityLabelColor: loadStoredCityLabelColor(),
+    showDiplomacyOnMap: loadStoredShowDiplomacyOnMap(),
+    diplomacyColors: loadStoredDiplomacyColors(),
     shortcuts: loadStoredShortcuts(),
     fontOverrides: initialFonts,
     customThemes: initialCustomThemes,
@@ -325,6 +338,26 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
     resetCityLabelColor() {
       saveStoredCityLabelColor(DEFAULT_CITY_LABEL_COLOR);
       set({ cityLabelColor: DEFAULT_CITY_LABEL_COLOR });
+    },
+
+    setShowDiplomacyOnMap(showDiplomacyOnMap) {
+      saveStoredShowDiplomacyOnMap(showDiplomacyOnMap);
+      set({ showDiplomacyOnMap });
+    },
+
+    setDiplomacyColor(stance, color) {
+      const normalized = normalizeHexColor(color);
+      if (normalized === null || !Object.hasOwn(DEFAULT_DIPLOMACY_COLORS, stance)) return false;
+      const diplomacyColors = { ...get().diplomacyColors, [stance]: normalized };
+      saveStoredDiplomacyColors(diplomacyColors);
+      set({ diplomacyColors });
+      return true;
+    },
+
+    resetDiplomacyColors() {
+      const diplomacyColors = { ...DEFAULT_DIPLOMACY_COLORS };
+      saveStoredDiplomacyColors(diplomacyColors);
+      set({ diplomacyColors });
     },
 
     setShortcutsEnabled(enabled) {
@@ -510,6 +543,8 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
         patch.categoryIconOverrides = loadStoredCategoryIconOverrides();
       }
       if (changed('cityLabelColor')) patch.cityLabelColor = loadStoredCityLabelColor();
+      if (changed('showDiplomacyOnMap')) patch.showDiplomacyOnMap = loadStoredShowDiplomacyOnMap();
+      if (changed('diplomacyColors')) patch.diplomacyColors = loadStoredDiplomacyColors();
       if (changed('shortcuts')) patch.shortcuts = loadStoredShortcuts();
       if (changed('markerLabels')) patch.markerLabelDefaults = loadStoredMarkerLabelDefaults();
       if (changed('statusColors')) patch.statusColors = loadStoredStatusColors();

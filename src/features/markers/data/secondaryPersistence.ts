@@ -17,6 +17,8 @@ export type SecondaryTable =
   | 'players'
   | 'factions'
   | 'backups'
+  | 'customRaces'
+  | 'diplomacyRelations'
   | 'customCategories';
 
 export type TableWrite = {

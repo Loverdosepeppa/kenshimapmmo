@@ -40,3 +40,17 @@ export function onMarkersTabRequested(listener: () => void): () => void {
     markersTabListeners.delete(listener);
   };
 }
+
+const locationsTabListeners = new Set<() => void>();
+
+export function requestLocationsTab(): void {
+  writeRegistryTab('locations');
+  locationsTabListeners.forEach((listener) => listener());
+}
+
+export function onLocationsTabRequested(listener: () => void): () => void {
+  locationsTabListeners.add(listener);
+  return () => {
+    locationsTabListeners.delete(listener);
+  };
+}

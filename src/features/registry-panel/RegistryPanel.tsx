@@ -8,6 +8,7 @@ import { FactionsPanel } from '@/features/multiplayer/ui/FactionsPanel';
 import { PlayersPanel } from '@/features/multiplayer/ui/PlayersPanel';
 import { useI18n } from '@/i18n';
 import {
+  onLocationsTabRequested,
   onMarkersTabRequested,
   readRegistryTab,
   requestMarkersTab,
@@ -59,6 +60,7 @@ export function RegistryPanel({ className }: { className?: string }) {
   const { t } = useI18n();
 
   useEffect(() => onMarkersTabRequested(() => setTab('markers')), []);
+  useEffect(() => onLocationsTabRequested(() => setTab('locations')), []);
 
   useEffect(
     () =>

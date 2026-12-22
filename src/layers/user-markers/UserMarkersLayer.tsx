@@ -116,9 +116,18 @@ const MarkerItem = memo(function MarkerItem({ id }: { id: string }) {
     (s) => indexOfTarget(s.points, { kind: 'marker', id }) >= 0,
   );
   const routeMode = useRouteSelectionStore((s) => s.modeActive);
+  const showDiplomacyOnMap = useSettingsStore((s) => s.showDiplomacyOnMap);
+  const diplomacyColors = useSettingsStore((s) => s.diplomacyColors);
   const playerColor = useMultiplayerStore((s): string | undefined => {
     const highlight = s.mapHighlight;
-    return highlight.kind !== 'none' && highlight.markerIds.has(id) ? highlight.color : undefined;
+    if (highlight.kind === 'none') return undefined;
+    if (highlight.markerIds.has(id)) return highlight.color;
+    if (showDiplomacyOnMap && (highlight.kind === 'faction' || highlight.kind === 'gameFaction')) {
+      if (highlight.warMarkerIds?.has(id)) return diplomacyColors.war;
+      if (highlight.allyMarkerIds?.has(id)) return diplomacyColors.ally;
+      if (highlight.peaceMarkerIds?.has(id)) return diplomacyColors.peace;
+    }
+    return undefined;
   });
   const highlightColor = inRoute ? 'var(--rust)' : playerColor;
   const openStore = useMarkersStore((s) => s.openMarker);

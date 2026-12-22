@@ -12,9 +12,10 @@ Keşiflerinizi planlamak için tek başınıza veya ortak oyununuzu organize etm
 
 ## Neler yapabilirsiniz?
 
-- 🔎 **Oyundaki 304 resmi konumu keşfedin**; arama ve filtrelerle aradığınızı anında bulun.
+- 🔎 **Oyundaki 304 resmi konumu keşfedin**; arama ve filtrelerle (oyun fraksiyonlarına göre filtreleme dahil) aradığınızı anında bulun.
 - 📍 **Kendi işaretlerinizi koyun**: üsleriniz, kaynaklar, tehlikeli bölgeler veya önemli noktalar.
 - 🔗 **Konumları birbirine bağlayarak** rotalarınızı ve ittifaklarınızı çizin.
+- ⚔️ **Irkları, ittifakları ve savaşları yönetin**; fraksiyonlar arasındaki ilişkileri haritada tek bakışta görün.
 - 🤝 **Haritanızı arkadaşlarınızla paylaşın**: tek bir dosyayı dışa aktarıp içe aktarmanız yeterli.
 - 🎨 **Görünümü özelleştirin** (harita katmanları, temalar, simgeler) ve **11 dil** arasından seçim yapın.
 - ❓ **Yerleşik rehber**, yeni başlıyorsanız size adım adım yol gösterir.

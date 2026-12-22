@@ -17,10 +17,13 @@ Mapa interactivo autónomo del universo de **Kenshi**, para jugar en solitario y
   - colocación con un clic en el mapa, con una vista previa que se puede arrastrar o recolocar con otro clic; resaltado desde la lista o el mapa;
   - **categorías personalizadas**, **estados personalizados**, **filtros personalizados**, colores a elegir (paleta, selector nativo o código hexadecimal), asignación a **jugadores** y **facciones** y ordenación por varios criterios.
 - **Modo «Conectar»:** permite trazar segmentos punteados entre ubicaciones y marcadores (clic o Ctrl+clic) para visualizar rutas o alianzas.
+- **Facciones oficiales del juego:** filtro de ubicaciones por cualquiera de las **58 facciones de Kenshi** (principales, menores y ambientales, con claves `game:<stringId>`), cada una con su **composición racial en porcentajes** (según la wiki o estimada) y sus **hostilidades hacia determinadas razas**.
+- **Razas:** 7 subrazas de base (`greenlander`, `scorchlander`, `shek`, `skeleton`, `hive_prince`, `hive_worker`, `hive_soldier`, con nombres localizados según la nomenclatura seleccionada) y **razas personalizables** (nombre y color). Se puede asignar una raza a cada jugador (`raceId`) y razas hostiles a cada facción (`hostileRaceIds`).
+- **Diplomacia unilateral:** postura de una facción hacia otra (`ally`, `peace`, `neutral`, `war`), con **cambios locales** que sustituyen las relaciones canónicas del juego. Al resaltar una facción, aparecen **halos de guerra, alianza o paz** alrededor de las ubicaciones de las facciones relacionadas. Su visibilidad y sus colores se configuran en **Ajustes → «Razas y diplomacia»**.
 - **Jugadores, facciones y copias de seguridad locales:** gestión específica en el registro y puntos de restauración locales en IndexedDB (con confirmación antes de eliminar y copia automática antes de reemplazar datos mediante una importación).
 - **Guardado local y uso compartido en multijugador:**
-  - persistencia automática en IndexedDB (`kenshi-map-user`) con sincronización entre pestañas (`BroadcastChannel`), resolución de conflictos y reescritura completa si se elimina la base de datos durante el uso;
-  - **exportación e importación en JSON con control de versiones (`schemaVersion: 6`, compatible con v1 a v5)**, disponibles desde que existe algún dato personal (marcadores, seguimiento de ubicaciones, categorías, estados o filtros personalizados, jugadores o facciones).
+  - persistencia automática en IndexedDB (`kenshi-map-user`, esquema Dexie **v6** con las tablas `customRaces` y `diplomacyRelations`), con sincronización entre pestañas (`BroadcastChannel`), resolución de conflictos y reescritura completa si se elimina la base de datos durante el uso;
+  - **exportación e importación en JSON con control de versiones (`schemaVersion: 7`, compatible con las versiones 1 a 6)**, disponibles desde que existe algún dato personal (marcadores, seguimiento de ubicaciones, categorías, estados o filtros personalizados, jugadores, facciones, razas personalizadas o relaciones diplomáticas).
 - **Personalización completa e independiente** (se guarda localmente sin afectar a tus datos):
   1. **Idioma de la interfaz** (11 variantes de idioma que se cargan bajo demanda, con detección en el navegador y `en-GB` como alternativa): `fr-FR`, `en-GB`, `en-US`, `es-ES`, `es-419`, `ru-RU`, `uk-UA`, `it-IT`, `pt-PT`, `pt-BR`, `tr-TR`, con una **guía de uso («Ayuda»)** integrada.
   2. **Nomenclatura de Kenshi:** nombres originales en inglés o traducciones oficiales del juego (cargadas bajo demanda).
@@ -42,12 +45,12 @@ Mapa interactivo autónomo del universo de **Kenshi**, para jugar en solitario y
   - `src/features/` — módulos funcionales (`markers`, `game-locations`, `user-annotations`, `multiplayer`, `settings`, `toolbar`, `registry-panel`, `status-bar`, `help`);
   - `src/i18n/`, `src/themes/`, `src/icons/`, `src/components/`, `src/lib/`, `src/styles/`.
 
-## Formato de exportación JSON (`schemaVersion: 6`)
+## Formato de exportación JSON (`schemaVersion: 7`)
 
 ```json
 {
   "format": "kenshi-map-markers",
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "exportedAt": "2026-12-21T12:00:00.000Z",
   "customFilters": ["Escouade Nord"],
   "customCategories": ["Mine de fer"],
@@ -67,8 +70,10 @@ Mapa interactivo autónomo del universo de **Kenshi**, para jugar en solitario y
     {
       "id": "player-1",
       "name": "Bip",
+      "factionId": "faction-1",
+      "raceId": "shek",
+      "locationRefs": [],
       "notes": "",
-      "factionIds": ["faction-1"],
       "createdAt": "2026-12-21T12:00:00.000Z",
       "updatedAt": "2026-12-21T12:00:00.000Z"
     }
@@ -78,8 +83,27 @@ Mapa interactivo autónomo del universo de **Kenshi**, para jugar en solitario y
       "id": "faction-1",
       "name": "Guilde libre",
       "color": "#b4532a",
-      "notes": "",
+      "description": "",
+      "hostileRaceIds": ["skeleton", "race-1"],
       "createdAt": "2026-12-21T12:00:00.000Z",
+      "updatedAt": "2026-12-21T12:00:00.000Z"
+    }
+  ],
+  "customRaces": [
+    {
+      "id": "race-1",
+      "name": "Nomade des dunes",
+      "color": "#6a9e5f",
+      "createdAt": "2026-12-21T12:00:00.000Z",
+      "updatedAt": "2026-12-21T12:00:00.000Z"
+    }
+  ],
+  "diplomacyRelations": [
+    {
+      "id": "faction-1->game:defaultEmpireFactionSID",
+      "fromFactionId": "faction-1",
+      "toFactionId": "game:defaultEmpireFactionSID",
+      "stance": "war",
       "updatedAt": "2026-12-21T12:00:00.000Z"
     }
   ],
@@ -106,7 +130,7 @@ Mapa interactivo autónomo del universo de **Kenshi**, para jugar en solitario y
 }
 ```
 
-Las posiciones `u` y `v` son coordenadas normalizadas en `[0, 1]`, independientes del fondo del mapa. Los archivos con `schemaVersion` de 1 a 5 migran automáticamente a la versión 6 al importarse. `customFilters` y `customCategories` se omiten si están vacíos. `category` contiene un identificador integrado (`base`, `allied_base`, `resource`, `trade`, `danger`, `recruit`, `loot`, `poi`, `other`) o el nombre de una categoría personalizada, que se añade automáticamente a `customCategories` al importar.
+Las posiciones `u` y `v` son coordenadas normalizadas en `[0, 1]`, independientes del fondo del mapa. Los archivos con `schemaVersion` de 1 a 6 migran automáticamente a la versión 7 al importarse. `customRaces` y `diplomacyRelations` se omiten si están vacíos. `raceId` y `hostileRaceIds` admiten identificadores de razas de base o personalizadas. Una relación diplomática es **direccional** (`fromFactionId` → `toFactionId`, identificador `from->to`) y puede tener como destino una facción personal u oficial (`game:<stringId>`). `customFilters` y `customCategories` se omiten si están vacíos. `category` contiene un identificador integrado (`base`, `allied_base`, `resource`, `trade`, `danger`, `recruit`, `loot`, `poi`, `other`) o el nombre de una categoría personalizada, que se añade automáticamente a `customCategories` al importar.
 
 ## Requisitos e instalación
 

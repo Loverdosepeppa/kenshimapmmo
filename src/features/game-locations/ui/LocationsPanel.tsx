@@ -17,6 +17,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { GAME_CATEGORIES } from '@/data/game/categories';
+import {
+  displayGameFactionName,
+  GAME_FACTIONS,
+  getGameFactionLocationCount,
+  type GameFactionTier,
+} from '@/data/game/gameFactions';
 import { GAME_LOCATIONS, type LoadedGameLocation } from '@/data/game/loadLocations';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
@@ -24,6 +30,7 @@ import { useI18n, type MessageKey } from '@/i18n';
 import { useSharedCustomFilters } from '@/lib/customFiltersBridge';
 import { focusProgrammatically } from '@/lib/programmaticFocus';
 import { indexOfTarget, useRouteSelectionStore } from '@/lib/routeSelectionStore';
+import { normalizeText } from '@/lib/normalizeText';
 import { isImeComposing } from '@/lib/shortcuts/guards';
 import { useOpenedOnce } from '@/lib/useOpenedOnce';
 import { cn } from '@/lib/utils';
@@ -34,6 +41,7 @@ import {
   displayLocationName,
   filterLocations,
   hasActiveLocationFilters,
+  NO_FACTION_FILTER_ID,
   sortLocations,
 } from '../model/filterLocations';
 import { personalTint } from '../model/personalTint';
@@ -114,6 +122,7 @@ function FilterCheck({
   checked,
   color,
   disabled,
+  count,
   onChange,
 }: {
   id: string;
@@ -121,6 +130,7 @@ function FilterCheck({
   checked: boolean;
   color?: string;
   disabled?: boolean;
+  count?: { value: number; label: string };
   onChange(): void;
 }) {
   return (
@@ -133,10 +143,133 @@ function FilterCheck({
           style={{ backgroundColor: color }}
         />
       )}
-      <Label htmlFor={id} className="min-h-6 py-0 text-sm font-normal text-sand cursor-pointer">
+      <Label
+        htmlFor={id}
+        className="min-h-6 min-w-0 py-0 text-sm font-normal break-words text-sand cursor-pointer"
+      >
         {label}
+        {count && <span className="sr-only"> ({count.label})</span>}
       </Label>
+      {count && (
+        <span aria-hidden="true" className="ml-auto shrink-0 text-[13px] text-ochre tabular-nums">
+          {count.value}
+        </span>
+      )}
     </div>
+  );
+}
+
+const TIER_ORDER: Record<GameFactionTier, number> = { major: 0, minor: 1, environment: 2 };
+const NO_FACTION_COUNT = GAME_LOCATIONS.filter((location) => !location.faction?.stringId).length;
+const FILTERABLE_FACTIONS = GAME_FACTIONS.filter(
+  (faction) => getGameFactionLocationCount(faction.stringId) > 0,
+).sort(
+  (a, b) =>
+    TIER_ORDER[a.tier] - TIER_ORDER[b.tier] ||
+    getGameFactionLocationCount(b.stringId) - getGameFactionLocationCount(a.stringId),
+);
+
+function GameFactionFilters() {
+  const factionIds = useGameLocationsStore((s) => s.factionIds);
+  const toggleFactionFilter = useGameLocationsStore((s) => s.toggleFactionFilter);
+  const clearFactionFilters = useGameLocationsStore((s) => s.clearFactionFilters);
+  const nomenclature = useSettingsStore((s) => s.nomenclature);
+  const { locale, t } = useI18n();
+  const uid = useId();
+  const [search, setSearch] = useState('');
+  const [showEnvironment, setShowEnvironment] = useState(false);
+  const normalizedSearch = normalizeText(search);
+
+  const rows = FILTERABLE_FACTIONS.flatMap((faction) => {
+    const name = displayGameFactionName(faction, nomenclature, locale);
+    const selected = factionIds.has(faction.stringId);
+    if (faction.tier === 'environment' && !showEnvironment && !selected) return [];
+    if (
+      normalizedSearch !== '' &&
+      !normalizeText(name).includes(normalizedSearch) &&
+      !normalizeText(faction.name).includes(normalizedSearch)
+    ) {
+      return [];
+    }
+    return [{ faction, name, selected }];
+  });
+  const noFactionLabel = t('locations.noFaction');
+  const showNoFaction =
+    NO_FACTION_COUNT > 0 &&
+    (showEnvironment || factionIds.has(NO_FACTION_FILTER_ID)) &&
+    (normalizedSearch === '' || normalizeText(noFactionLabel).includes(normalizedSearch));
+
+  return (
+    <fieldset className="m-0 mt-2 grid min-w-0 gap-1 border-0 p-0">
+      <legend className="mb-0.5 p-0 text-[13px] font-medium text-ochre">
+        {t('locations.gameFactions')}
+      </legend>
+      <div className="flex items-center gap-1">
+        <Input
+          type="search"
+          value={search}
+          placeholder={t('locations.gameFactionsSearch')}
+          aria-label={t('locations.gameFactionsSearch')}
+          autoComplete="off"
+          className="h-7 min-w-0 flex-1 text-sm [&::-webkit-search-cancel-button]:appearance-none"
+          onChange={(event) => setSearch(event.target.value)}
+          onKeyDown={(event) => {
+            if (isImeComposing(event) || event.key !== 'Escape' || search === '') return;
+            event.preventDefault();
+            setSearch('');
+          }}
+        />
+        {factionIds.size > 0 && (
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            aria-label={t('locations.gameFactionsClear')}
+            title={t('locations.gameFactionsClear')}
+            onClick={clearFactionFilters}
+          >
+            <FilterX />
+          </Button>
+        )}
+      </div>
+      <FilterCheck
+        id={`${uid}-environment`}
+        label={t('locations.gameFactionsShowEnvironment')}
+        checked={showEnvironment}
+        onChange={() => setShowEnvironment((value) => !value)}
+      />
+      {rows.length === 0 && !showNoFaction ? (
+        <p className="m-0 text-[13px] text-ochre">{t('locations.gameFactionsNoMatch')}</p>
+      ) : (
+        <div className="grid">
+          {rows.map(({ faction, name, selected }, index) => {
+            const count = getGameFactionLocationCount(faction.stringId);
+            return (
+              <FilterCheck
+                key={faction.stringId}
+                id={`${uid}-faction-${index}`}
+                label={name}
+                checked={selected}
+                color={faction.color}
+                count={{ value: count, label: t('locations.countUnit', { count }) }}
+                onChange={() => toggleFactionFilter(faction.stringId)}
+              />
+            );
+          })}
+          {showNoFaction && (
+            <FilterCheck
+              id={`${uid}-faction-none`}
+              label={noFactionLabel}
+              checked={factionIds.has(NO_FACTION_FILTER_ID)}
+              count={{
+                value: NO_FACTION_COUNT,
+                label: t('locations.countUnit', { count: NO_FACTION_COUNT }),
+              }}
+              onChange={() => toggleFactionFilter(NO_FACTION_FILTER_ID)}
+            />
+          )}
+        </div>
+      )}
+    </fieldset>
   );
 }
 
@@ -288,6 +421,7 @@ const LocationRow = memo(function LocationRow({
 export function LocationsPanel({ active = true }: { active?: boolean }) {
   const query = useGameLocationsStore((s) => s.query);
   const hiddenCategories = useGameLocationsStore((s) => s.hiddenCategories);
+  const factionIds = useGameLocationsStore((s) => s.factionIds);
   const statuses = useGameLocationsStore((s) => s.statuses);
   const tags = useGameLocationsStore((s) => s.tags);
   const dimmedMode = useGameLocationsStore((s) => s.dimmedMode);
@@ -310,8 +444,8 @@ export function LocationsPanel({ active = true }: { active?: boolean }) {
   const naming = useMemo(() => ({ mode: nomenclature, locale }), [nomenclature, locale]);
   const sortedLocations = useMemo(() => sortLocations(GAME_LOCATIONS, naming), [naming]);
   const filters = useMemo(
-    () => ({ query, hiddenCategories, statuses, tags, dimmedMode }),
-    [query, hiddenCategories, statuses, tags, dimmedMode],
+    () => ({ query, hiddenCategories, factionIds, statuses, tags, dimmedMode }),
+    [query, hiddenCategories, factionIds, statuses, tags, dimmedMode],
   );
   const results = useMemo(
     () =>
@@ -321,7 +455,7 @@ export function LocationsPanel({ active = true }: { active?: boolean }) {
     [sortedLocations, filters, naming, annotations],
   );
 
-  const hiddenCount = hiddenCategories.size;
+  const activeFilterCount = hiddenCategories.size + factionIds.size + statuses.size + tags.size;
   const tabbableId = [focusedId, selectedId].find((id) => results.some((l) => l.id === id));
   const onFocusRow = useCallback((id: string) => setFocusedId(id), []);
 
@@ -398,9 +532,9 @@ export function LocationsPanel({ active = true }: { active?: boolean }) {
           className="min-w-0 flex-1 justify-between px-2"
           onClick={() => setOpen((value) => !value)}
         >
-          {hiddenCount > 0
-            ? t('locations.categoriesHidden', { count: hiddenCount })
-            : t('locations.categories')}
+          {activeFilterCount > 0
+            ? t('locations.filtersActive', { count: activeFilterCount })
+            : t('locations.filtersBtn')}
           <ChevronDown aria-hidden="true" className={cn(!open && '-rotate-90')} />
         </Button>
         <Button
@@ -424,6 +558,7 @@ export function LocationsPanel({ active = true }: { active?: boolean }) {
           {open && (
             <>
               <CategoryFilters />
+              <GameFactionFilters />
               <PersonalFilters />
             </>
           )}

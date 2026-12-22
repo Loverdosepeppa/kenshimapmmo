@@ -21,6 +21,7 @@ export function useSheetCoordination(): void {
       const multiplayer = useMultiplayerStore.getState();
       multiplayer.selectPlayer(null);
       multiplayer.selectFaction(null);
+      multiplayer.selectGameFaction(null);
     };
 
     const unsubscribeLocations = useGameLocationsStore.subscribe((state, previous) => {
@@ -52,7 +53,9 @@ export function useSheetCoordination(): void {
       const opened =
         (state.selectedPlayerId !== null && state.selectedPlayerId !== previous.selectedPlayerId) ||
         (state.selectedFactionId !== null &&
-          state.selectedFactionId !== previous.selectedFactionId);
+          state.selectedFactionId !== previous.selectedFactionId) ||
+        (state.selectedGameFactionId !== null &&
+          state.selectedGameFactionId !== previous.selectedGameFactionId);
       if (!opened || applying) return;
       applying = true;
       try {

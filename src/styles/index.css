@@ -92,6 +92,11 @@
   select {
     font-family: var(--font-controls);
   }
+  select option,
+  select optgroup {
+    background-color: var(--ink-raised);
+    color: var(--sand);
+  }
   footer[data-slot='status-bar'] {
     font-family: var(--font-status);
   }

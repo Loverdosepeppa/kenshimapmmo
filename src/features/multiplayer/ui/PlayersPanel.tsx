@@ -19,12 +19,14 @@ import { isImeComposing } from '@/lib/shortcuts/guards';
 import { MAX_PLAYERS, multiplayerById } from '../model/multiplayer';
 import { DEFAULT_HIGHLIGHT_COLOR, useMultiplayerStore } from '../state/multiplayerStore';
 import { locatePlayer, NEW_ENTITY_ID, openPlayer, refLabel } from './locateHelper';
+import { findRace } from './raceLabels';
 
 const ALL_VALUE = '__all__';
 
 export function PlayersPanel() {
   const players = useMultiplayerStore((s) => s.players);
   const factions = useMultiplayerStore((s) => s.factions);
+  const customRaces = useMultiplayerStore((s) => s.customRaces);
   const selectedId = useMultiplayerStore((s) => s.selectedPlayerId);
   const highlighted = useMultiplayerStore((s) => s.mapHighlight.kind !== 'none');
   const clearHighlight = useMultiplayerStore((s) => s.clearHighlight);
@@ -53,22 +55,24 @@ export function PlayersPanel() {
         const faction =
           player.factionId === null ? undefined : multiplayerById(factions, player.factionId);
         const labels = player.locationRefs.flatMap((ref) => refLabel(ref, naming, markers) ?? []);
+        const race = player.raceId === null ? null : findRace(player.raceId, customRaces, naming);
         return {
           player,
           faction,
+          race: race?.name ?? null,
           labels,
           location: labels.length === 1 ? (labels[0] ?? null) : null,
         };
       })
-      .filter(({ player, faction, labels }) => {
+      .filter(({ player, faction, race, labels }) => {
         if (activeFilter !== ALL_VALUE && player.factionId !== activeFilter) return false;
         if (normalizedQuery === '') return true;
-        return normalizeText(`${player.name} ${faction?.name ?? ''} ${labels.join(' ')}`).includes(
-          normalizedQuery,
-        );
+        return normalizeText(
+          `${player.name} ${faction?.name ?? ''} ${race ?? ''} ${labels.join(' ')}`,
+        ).includes(normalizedQuery);
       })
       .sort((a, b) => collator.compare(a.player.name, b.player.name));
-  }, [players, factions, markers, naming, collator, query, activeFilter]);
+  }, [players, factions, customRaces, markers, naming, collator, query, activeFilter]);
 
   const total = Object.keys(players).length;
 
@@ -148,7 +152,7 @@ export function PlayersPanel() {
       ) : (
         <ScrollArea className="min-h-0 flex-1">
           <ul className="m-0 grid list-none gap-px p-0.5 pr-1">
-            {rows.map(({ player, faction, labels, location }) => (
+            {rows.map(({ player, faction, race, labels, location }) => (
               <li key={player.id}>
                 <button
                   type="button"
@@ -170,7 +174,8 @@ export function PlayersPanel() {
                   <span className="grid min-w-0 flex-1">
                     <span className="truncate text-sm leading-tight text-sand">{player.name}</span>
                     <span className="text-[13px] leading-tight break-words text-ochre">
-                      {faction?.name ?? t('players.field.noFaction')} ·{' '}
+                      {faction?.name ?? t('players.field.noFaction')}
+                      {race !== null && ` (${race})`} ·{' '}
                       {labels.length >= 2
                         ? t('players.locationsCount', { count: labels.length })
                         : (location ?? t('players.field.noLocation'))}

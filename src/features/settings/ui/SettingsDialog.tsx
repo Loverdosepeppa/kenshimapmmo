@@ -1,6 +1,7 @@
 import {
   Check,
   Globe,
+  Handshake,
   Keyboard,
   Languages,
   Map as MapIcon,
@@ -63,6 +64,7 @@ import { FontsPanel } from './FontsPanel';
 import { IconColorInput } from './IconColorInput';
 import { IconPackCreator } from './IconPackCreator';
 import { LabelsPanel } from './LabelsPanel';
+import { RacesDiplomacyPanel } from './RacesDiplomacyPanel';
 import { ThemeCreator } from './ThemeCreator';
 
 const NONE_VALUE = '__none__';
@@ -80,7 +82,15 @@ const TRIGGER_CLASS =
   'min-w-0 flex-none justify-center gap-1.5 px-2 py-1.5 text-center text-xs leading-tight whitespace-normal md:mb-0 md:w-full md:justify-start md:border-b-0 md:border-l-2 md:px-3 md:py-2 md:text-left md:text-[13px]';
 
 type SettingsTab =
-  'language' | 'nomenclature' | 'theme' | 'fonts' | 'labels' | 'map' | 'icons' | 'shortcuts';
+  | 'language'
+  | 'nomenclature'
+  | 'theme'
+  | 'fonts'
+  | 'labels'
+  | 'map'
+  | 'icons'
+  | 'diplomacy'
+  | 'shortcuts';
 
 function CategoryIconRow({
   slot,
@@ -202,7 +212,7 @@ export function SettingsDialog() {
         >
           <TabsList
             aria-label={t('settings.tabsAria')}
-            className="grid shrink-0 grid-cols-2 gap-1 bg-ink p-2 sm:grid-cols-4 md:flex md:w-48 md:flex-col md:justify-start md:gap-0 md:overflow-y-auto md:border-r md:border-b-0 md:p-0"
+            className="scrollbar-themed grid max-h-36 shrink-0 grid-cols-2 gap-1 overflow-y-auto bg-ink p-2 sm:grid-cols-4 md:flex md:max-h-none md:w-48 md:flex-col md:justify-start md:gap-0 md:overflow-y-auto md:border-r md:border-b-0 md:p-0"
           >
             <TabsTrigger value="language" className={TRIGGER_CLASS}>
               <Languages className="size-3.5" aria-hidden="true" />
@@ -231,6 +241,10 @@ export function SettingsDialog() {
             <TabsTrigger value="icons" className={TRIGGER_CLASS}>
               <Shapes className="size-3.5" aria-hidden="true" />
               {t('settings.tab.icons')}
+            </TabsTrigger>
+            <TabsTrigger value="diplomacy" className={TRIGGER_CLASS}>
+              <Handshake className="size-3.5" aria-hidden="true" />
+              {t('settings.tab.diplomacy')}
             </TabsTrigger>
             <TabsTrigger value="shortcuts" className={TRIGGER_CLASS}>
               <Keyboard className="size-3.5" aria-hidden="true" />
@@ -649,6 +663,10 @@ export function SettingsDialog() {
                   ))}
                 </ul>
               </div>
+            </TabsContent>
+
+            <TabsContent value="diplomacy" className="m-0">
+              <RacesDiplomacyPanel />
             </TabsContent>
 
             <TabsContent value="shortcuts" className="m-0 grid gap-4">

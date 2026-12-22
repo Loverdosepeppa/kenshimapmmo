@@ -82,7 +82,12 @@ function Preview({ analysis }: { analysis: ImportAnalysis }) {
   }
   const { lines, more } = describeInvalid(analysis.invalid);
   const invalidTotal =
-    analysis.invalid.length + analysis.invalidPlayerCount + analysis.invalidFactionCount;
+    analysis.invalid.length +
+    analysis.invalidPlayerCount +
+    analysis.invalidFactionCount +
+    analysis.invalidCustomRaceCount +
+    analysis.invalidDiplomacyRelationCount +
+    analysis.invalidAnnotationCount;
   return (
     <div className="grid gap-2">
       <ul className="m-0 grid list-none gap-0.5 p-0 text-sm text-sand tabular-nums">

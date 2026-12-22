@@ -1,6 +1,128 @@
 import type { MessageValue } from '../types';
 
+/** Races, composition, factions du jeu et diplomatie (clés en attente de traduction). */
+const frFRRacesDiplomacy = {
+  'composition.title': 'Composition raciale',
+  'composition.aria': 'Répartition des races : {list}',
+  'composition.ariaItem': '{name} {percent} %',
+  'composition.percent': '{percent} %',
+  'composition.noMembers': 'Aucun membre dans cette faction pour l’instant.',
+  'composition.noRaces': 'Aucun membre n’a encore de race choisie.',
+  'composition.noData': 'Pas de population connue pour ce groupe.',
+  'composition.unknown': {
+    one: '{count} membre sans race choisie',
+    other: '{count} membres sans race choisie',
+  },
+  'composition.source.wiki': 'Source : wiki',
+  'composition.source.estimated': 'Estimation',
+  'composition.source.wikiHint': 'Chiffres tirés du wiki de Kenshi.',
+  'composition.source.estimatedHint':
+    'Répartition approximative : le jeu ne donne pas de chiffres précis pour ce groupe.',
+
+  'races.field.race': 'Race',
+  'races.none': 'Aucune race',
+  'races.groupBuiltin': 'Races de Kenshi',
+  'races.groupCustom': 'Races personnalisées',
+  'races.quickAddName': 'Nouvelle race…',
+  'races.quickAddColor': 'Couleur de la nouvelle race',
+  'races.quickAddBtn': 'Créer cette race et la choisir',
+  'races.limitReached': 'Limite de {max} races personnalisées atteinte.',
+  'races.hostileTitle': 'Hostilité envers les races',
+  'races.hostileHint': 'Sélectionnez les races que cette faction attaque ou rejette.',
+  'races.hostileNone': 'Aucune hostilité raciale connue.',
+  'races.hostileTo': 'Hostile aux races',
+
+  'diplomacy.title': 'Diplomatie',
+  'diplomacy.outgoing': 'Cette faction envers…',
+  'diplomacy.incoming': 'Envers cette faction',
+  'diplomacy.outgoingEmpty': 'Aucune relation particulière : neutre envers tout le monde.',
+  'diplomacy.incomingEmpty': 'Aucune autre faction n’a d’avis particulier sur celle-ci.',
+  'diplomacy.stance.ally': 'Allié',
+  'diplomacy.stance.peace': 'Paix',
+  'diplomacy.stance.neutral': 'Neutre',
+  'diplomacy.stance.war': 'En guerre',
+  'diplomacy.source.canonical': 'D’après le jeu',
+  'diplomacy.source.override': 'Modifiée par vous (dans le jeu : {stance})',
+  'diplomacy.source.custom': 'Ajoutée par vous',
+  'diplomacy.reset': 'Revenir à la relation du jeu',
+  'diplomacy.resetAria': 'Revenir à la relation du jeu avec {name}',
+  'diplomacy.remove': 'Rendre neutre',
+  'diplomacy.removeAria': 'Rendre neutre la relation avec {name}',
+  'diplomacy.target': 'Faction concernée',
+  'diplomacy.targetPlaceholder': 'Choisir une faction…',
+  'diplomacy.groupServer': 'Factions du serveur',
+  'diplomacy.groupGame': 'Factions du jeu',
+  'diplomacy.stanceLabel': 'Relation',
+  'diplomacy.apply': 'Appliquer',
+  'diplomacy.editHint':
+    'Ajouter ou changer une relation. Chaque faction a son propre avis : l’autre faction peut penser autrement.',
+
+  'gameFactions.sheetAria': 'Fiche de la faction du jeu',
+  'gameFactions.tier.major': 'Faction majeure',
+  'gameFactions.tier.minor': 'Faction mineure',
+  'gameFactions.tier.environment': 'Ruines & faune',
+  'gameFactions.groupMajor': 'Factions majeures',
+  'gameFactions.groupMinor': 'Factions mineures',
+  'gameFactions.filterInLocations': 'Filtrer dans Lieux',
+  'gameFactions.territories': 'Territoires ({count})',
+  'gameFactions.noTerritories': 'Aucun lieu connu sur la carte.',
+
+  'factions.view.aria': 'Factions à afficher',
+  'factions.view.server': 'Serveur',
+  'factions.view.game': 'Jeu',
+  'factions.view.all': 'Toutes',
+  'factions.groupServer': 'Factions du serveur',
+  'factions.doubleClickHintGame':
+    'Double-cliquez sur une faction du jeu pour surligner tous ses lieux sur la carte.',
+  'factions.environmentToggle': 'Ruines & faune ({count})',
+
+  'locations.filtersBtn': 'Filtres',
+  'locations.filtersActive': {
+    one: 'Filtres ({count} actif)',
+    other: 'Filtres ({count} actifs)',
+  },
+  'locations.gameFactions': 'Factions du jeu',
+  'locations.gameFactionsSearch': 'Rechercher une faction du jeu',
+  'locations.gameFactionsShowEnvironment': 'Afficher ruines et faune',
+  'locations.gameFactionsClear': 'Désélectionner toutes les factions',
+  'locations.gameFactionsNoMatch': 'Aucune faction ne correspond.',
+  'locations.openGameFaction': 'Ouvrir la fiche de la faction {name}',
+
+  'settings.tab.diplomacy': 'Races et diplomatie',
+  'settings.races.heading': 'Races personnalisées',
+  'settings.races.desc':
+    'Ajoutez des races propres à votre serveur, en plus des 7 races de Kenshi. Vous pourrez les choisir dans la fiche des joueurs et des factions.',
+  'settings.races.nameLabel': 'Nom',
+  'settings.races.namePlaceholder': 'Ex. Homme-poisson',
+  'settings.races.colorLabel': 'Couleur',
+  'settings.races.addBtn': 'Ajouter la race',
+  'settings.races.empty': 'Aucune race personnalisée pour l’instant.',
+  'settings.races.nameAria': 'Nom de la race {name}',
+  'settings.races.colorAria': 'Couleur de la race {name}',
+  'settings.races.deleteAria': 'Supprimer la race {name}',
+  'settings.races.deleteTitle': 'Supprimer cette race ?',
+  'settings.races.deleteBody':
+    'La race « {name} » sera supprimée. Elle sera aussi retirée des joueurs ({players}) et des factions ({factions}) qui l’utilisent.',
+  'settings.races.duplicate': 'Une race porte déjà ce nom.',
+  'settings.diplomacyMap.heading': 'Diplomatie sur la carte',
+  'settings.diplomacyMap.desc':
+    'Quand vous surlignez une faction, les lieux de ses alliés, des factions en paix avec elle et de ses ennemis sont entourés de la couleur choisie.',
+  'settings.diplomacyMap.show': 'Montrer les relations sur la carte',
+  'settings.diplomacyMap.war': 'Couleur « En guerre »',
+  'settings.diplomacyMap.ally': 'Couleur « Allié »',
+  'settings.diplomacyMap.peace': 'Couleur « Paix »',
+  'settings.diplomacyMap.reset': 'Rétablir les couleurs',
+
+  'help.gameFactions.title': 'Factions du jeu et races',
+  'help.gameFactions.body':
+    'Dans l’onglet « Factions », choisissez « Jeu » pour voir les factions officielles de Kenshi, rangées en factions majeures, mineures et ruines & faune. Leur fiche montre les races qui les composent (en pourcentage, d’après le wiki ou une estimation), les races qu’elles détestent et leurs lieux. Le bouton « Filtrer dans Lieux », ou la rubrique « Factions du jeu » des filtres de l’onglet Lieux, n’affiche que les lieux de la faction choisie. Donnez une race à chaque joueur (une des 7 races de Kenshi ou une race créée dans les Paramètres) : la fiche de sa faction calcule alors sa composition en direct.',
+  'help.diplomacy.title': 'Diplomatie',
+  'help.diplomacy.body':
+    'Chaque faction a son propre avis sur les autres : Allié, Paix, Neutre ou En guerre. Les factions du jeu partent de leurs relations officielles, que vous pouvez modifier puis rétablir à tout moment. Quand vous surlignez une faction, les lieux de ses alliés, des factions en paix avec elle et de ses ennemis sont entourés de couleur sur la carte. Vous pouvez désactiver cet affichage ou changer ses couleurs dans les Paramètres, rubrique « Races et diplomatie ».',
+} as const satisfies Record<string, MessageValue>;
+
 export const frFR = {
+  ...frFRRacesDiplomacy,
   'app.title': 'Kenshi Map',
   'app.registry.aria': 'Registre',
   'app.registry.sections': 'Sections du registre',
@@ -670,4 +792,5 @@ export const frFR = {
 } as const satisfies Record<string, MessageValue>;
 
 export type MessageKey = keyof typeof frFR;
+
 export type MessageCatalog = Record<MessageKey, MessageValue>;

@@ -6,7 +6,11 @@ import {
   registerLocalBackupAdapter,
   restoreLocalBackup,
 } from '@/features/multiplayer/data/multiplayerPersistence';
-import { MAX_BACKUPS } from '@/features/multiplayer/model/multiplayer';
+import {
+  createCustomRace,
+  createDiplomacyRelation,
+  MAX_BACKUPS,
+} from '@/features/multiplayer/model/multiplayer';
 import { useMultiplayerStore } from '@/features/multiplayer/state/multiplayerStore';
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { createMarker, draftAt } from '../model/marker';
@@ -16,13 +20,39 @@ import { buildExport } from './exportMarkers';
 import { analyzeImport } from './importMarkers';
 
 const NOW = new Date('2026-06-01T00:00:00.000Z');
+const RACE = createCustomRace({ name: 'Cyborg', color: '#abcdef' }, NOW, 'cyborg');
+const RELATION = createDiplomacyRelation('f1', 'f2', 'war', NOW);
 
-function analysis(customFilters: string[], customCategories: string[] = []): ValidImport {
+function analysis(
+  customFilters: string[],
+  customCategories: string[] = [],
+  extras?: Parameters<typeof buildExport>[3],
+): ValidImport {
   const marker = createMarker({ ...draftAt({ u: 0.3, v: 0.3 }), name: 'Importé' }, NOW, 'm-new');
-  const file = buildExport([marker], NOW, customFilters, undefined, customCategories);
+  const file = buildExport([marker], NOW, customFilters, extras, customCategories);
   const result = analyzeImport(JSON.stringify(file), {});
   if (!result.ok) throw new Error('analyse refusée');
   return result;
+}
+
+const diplomacyImport = () =>
+  analysis([], [], {
+    customStatuses: [],
+    locationAnnotations: [],
+    players: [],
+    factions: [],
+    customRaces: [RACE],
+    diplomacyRelations: [RELATION],
+  });
+
+function seedExistingDiplomacy() {
+  const store = useMultiplayerStore.getState();
+  const older = new Date('2026-05-01T00:00:00.000Z');
+  const localRace = store.upsertCustomRace({ id: 'local', name: 'Race locale' }, NOW);
+  const localRelation = store.setDiplomacyRelation('f2', 'f1', 'ally', NOW);
+  store.upsertCustomRace({ id: RACE.id, name: 'Ancien nom' }, older);
+  store.setDiplomacyRelation(RELATION.fromFactionId, RELATION.toFactionId, 'peace', older);
+  return { localRace, localRelation };
 }
 
 beforeEach(() => {
@@ -33,7 +63,7 @@ beforeEach(() => {
     customCategories: ['Repaire'],
   });
   useAnnotationsStore.setState({ customStatuses: [], annotations: {} });
-  useMultiplayerStore.setState({ players: {}, factions: {}, backups: [] });
+  useMultiplayerStore.setState(useMultiplayerStore.getInitialState());
   registerLocalBackupAdapter(createLocalBackupAdapter());
 });
 
@@ -42,6 +72,18 @@ afterEach(() => {
 });
 
 describe('import « Remplacer »', () => {
+  it('remplace les races et les relations locales par les données du fichier v7', async () => {
+    seedExistingDiplomacy();
+    const outcome = await applyImportReplace(diplomacyImport(), { backupName: 'Auto', now: NOW });
+    expect(outcome.ok).toBe(true);
+    expect(useMultiplayerStore.getState()).toMatchObject({
+      customRaces: { [RACE.id]: RACE },
+      diplomacyRelations: { [RELATION.id]: RELATION },
+    });
+    expect(Object.keys(useMultiplayerStore.getState().customRaces)).toEqual([RACE.id]);
+    expect(Object.keys(useMultiplayerStore.getState().diplomacyRelations)).toEqual([RELATION.id]);
+  });
+
   it('remplace les filtres personnalisés au lieu de les fusionner', async () => {
     const outcome = await applyImportReplace(analysis(['Fer']), { backupName: 'Auto', now: NOW });
     expect(outcome.ok).toBe(true);
@@ -98,6 +140,14 @@ describe('import « Remplacer »', () => {
 });
 
 describe('import « Fusionner »', () => {
+  it('conserve les entrées locales distinctes et remplace les versions plus anciennes', () => {
+    const { localRace, localRelation } = seedExistingDiplomacy();
+    applyImportMerge(diplomacyImport());
+    const { customRaces, diplomacyRelations } = useMultiplayerStore.getState();
+    expect(customRaces).toEqual({ local: localRace, [RACE.id]: RACE });
+    expect(diplomacyRelations).toEqual({ 'f2->f1': localRelation, [RELATION.id]: RELATION });
+  });
+
   it('fusionne marqueurs et filtres', () => {
     expect(applyImportMerge(analysis(['Fer']))).toBe(1);
     expect(useMarkersStore.getState().customFilters).toEqual(['Ancien', 'Fer']);
@@ -111,6 +161,52 @@ describe('import « Fusionner »', () => {
 });
 
 describe('sauvegarde locale', () => {
+  it('capture et restaure explicitement les races, leurs références et la diplomatie', async () => {
+    applyImportMerge(diplomacyImport());
+    const store = useMultiplayerStore.getState();
+    const faction = store.upsertFaction(
+      { id: 'f1', name: 'Garde', hostileRaceIds: [RACE.id] },
+      NOW,
+    );
+    const player = store.upsertPlayer(
+      { id: 'p1', name: 'Alice', factionId: 'f1', raceId: RACE.id },
+      NOW,
+    );
+    const created = await createLocalBackup('Manuelle', NOW);
+    if (!created) throw new Error('sauvegarde refusée');
+    expect(created.backup.summary).toMatchObject({ customRaces: 1, diplomacyRelations: 1 });
+    store.deleteCustomRace(RACE.id, NOW);
+    store.deleteFaction('f1', NOW);
+
+    expect(await restoreLocalBackup(created.backup.id)).toBe(true);
+    expect(useMultiplayerStore.getState()).toMatchObject({
+      customRaces: { [RACE.id]: RACE },
+      diplomacyRelations: { [RELATION.id]: RELATION },
+      players: { p1: player },
+      factions: { f1: faction },
+    });
+  });
+
+  it('restaure les races et les relations sauvegardées avant un remplacement', async () => {
+    const store = useMultiplayerStore.getState();
+    store.upsertCustomRace({ id: 'cyborg', name: 'Cyborg' }, NOW);
+    store.setDiplomacyRelation('f1', 'f2', 'war', NOW);
+
+    await applyImportReplace(analysis([]), { backupName: 'Auto', now: NOW });
+    const [backup] = useMultiplayerStore.getState().backups;
+    expect(backup?.summary).toMatchObject({ customRaces: 1, diplomacyRelations: 1 });
+    expect(useMultiplayerStore.getState()).toMatchObject({
+      customRaces: {},
+      diplomacyRelations: {},
+    });
+
+    expect(await restoreLocalBackup(backup!.id)).toBe(true);
+    expect(useMultiplayerStore.getState()).toMatchObject({
+      customRaces: { cyborg: { name: 'Cyborg' } },
+      diplomacyRelations: { 'f1->f2': { stance: 'war' } },
+    });
+  });
+
   it('capture puis restaure les catégories personnalisées, y compris celles des marqueurs', async () => {
     const created = await createLocalBackup('Manuelle', NOW);
     if (!created) throw new Error('sauvegarde refusée');

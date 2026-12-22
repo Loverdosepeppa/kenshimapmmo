@@ -12,9 +12,10 @@ Utilisez-la seul pour préparer vos expéditions, ou entre amis pour organiser v
 
 ## Ce que vous pouvez faire
 
-- 🔎 **Explorer les 304 lieux officiels du jeu**, avec une recherche et des filtres pour trouver vite ce que vous cherchez.
+- 🔎 **Explorer les 304 lieux officiels du jeu**, avec une recherche et des filtres (y compris par faction du jeu) pour trouver vite ce que vous cherchez.
 - 📍 **Placer vos propres repères** : vos bases, ressources, dangers ou points d'intérêt.
 - 🔗 **Relier des lieux entre eux** pour tracer vos trajets et vos alliances.
+- ⚔️ **Gérer races, alliances et guerres** entre factions, et les voir d'un coup d'œil sur la carte.
 - 🤝 **Partager votre carte avec vos amis** grâce à un simple fichier à exporter puis importer.
 - 🎨 **Personnaliser l'apparence** (fonds de carte, thèmes, icônes) et choisir parmi **11 langues**.
 - ❓ **Une aide intégrée** vous guide pas à pas si vous débutez.

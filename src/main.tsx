@@ -54,12 +54,14 @@ useMarkersStore.subscribe((state, prev) => {
 });
 registerExportExtras(() => {
   const { customStatuses, annotations } = useAnnotationsStore.getState();
-  const { players, factions } = useMultiplayerStore.getState();
+  const { players, factions, customRaces, diplomacyRelations } = useMultiplayerStore.getState();
   return {
     customStatuses: [...customStatuses],
     locationAnnotations: Object.values(annotations),
     players: Object.values(players),
     factions: Object.values(factions),
+    customRaces: Object.values(customRaces),
+    diplomacyRelations: Object.values(diplomacyRelations),
   };
 });
 registerLocalBackupAdapter(createLocalBackupAdapter());

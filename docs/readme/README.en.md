@@ -12,9 +12,10 @@ Use it solo to plan your expeditions, or get together with friends to plan your 
 
 ## What you can do
 
-- 🔎 **Explore all 304 official in-game locations**, with search and filters to find what you’re looking for fast.
+- 🔎 **Explore all 304 official in-game locations**, with search and filters (including by in-game faction) to find what you’re looking for fast.
 - 📍 **Drop your own markers** for bases, resources, dangers, or points of interest.
 - 🔗 **Connect locations** to map out your routes and alliances.
+- ⚔️ **Manage races, alliances and wars** and see how factions get along at a glance on the map.
 - 🤝 **Share your map with friends**: export a file they can open in their own map.
 - 🎨 **Make the map your own** with different backgrounds, themes, and icons, and choose from **11 languages**.
 - ❓ **Get step-by-step help right on the map** if you’re just getting started.

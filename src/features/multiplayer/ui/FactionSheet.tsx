@@ -1,5 +1,5 @@
 import { Highlighter, Landmark, MapPin, Trash2, X } from 'lucide-react';
-import { useId, useMemo, useState, type FormEvent } from 'react';
+import { useId, useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { SHEET_FRAME_CLASS } from '@/components/sheetFrame';
 import {
   AlertDialog,
@@ -19,11 +19,15 @@ import { getGameLocation } from '@/data/game/loadLocations';
 import { displayLocationName } from '@/features/game-locations/model/filterLocations';
 import { openAndCenterLocation } from '@/features/game-locations/ui/openAndCenterLocation';
 import { useMarkersStore } from '@/features/markers/state/markersStore';
+import { focusIfPresent, focusMap } from '@/features/markers/ui/focusReturn';
 import { openAndCenterMarker } from '@/features/markers/ui/openAndCenterMarker';
 import { useSettingsStore } from '@/features/settings/state/settingsStore';
 import { useAnnotationsStore } from '@/features/user-annotations/state/annotationsStore';
 import { useI18n } from '@/i18n';
+import { isImeComposing } from '@/lib/shortcuts/guards';
 import { showNotice } from '@/lib/transientNotice';
+import { cn } from '@/lib/utils';
+import { computeFactionRaceComposition } from '../model/raceComposition';
 import {
   DEFAULT_FACTION_COLOR,
   MAX_FACTION_NAME_LENGTH,
@@ -40,11 +44,67 @@ import {
   openFaction,
   openPlayer,
 } from './locateHelper';
+import { DiplomacyEditor } from './DiplomacyEditor';
+import { RaceCompositionBar } from './RaceCompositionBar';
+import { builtinRaceOptions, customRaceOptions, type RaceOption } from './raceLabels';
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
+function restoreFocusAfterClose(id: string | null): void {
+  const row =
+    id === null
+      ? undefined
+      : [...document.querySelectorAll('[data-faction-row]')].find(
+          (element) => element.getAttribute('data-faction-row') === id,
+        );
+  if (focusIfPresent(row)) return;
+  const search = [...document.querySelectorAll('[data-registry-search]')].find(
+    (element) => element.getClientRects().length > 0,
+  );
+  if (focusIfPresent(search)) return;
+  focusMap();
+  if (document.activeElement === document.body) {
+    focusIfPresent(document.getElementById('map-main'));
+  }
+}
+
+function sameIdSet(a: readonly string[], b: readonly string[]): boolean {
+  const set = new Set(a);
+  return set.size === new Set(b).size && b.every((id) => set.has(id));
+}
+
+function RaceChip({
+  race,
+  pressed,
+  onToggle,
+}: {
+  race: RaceOption;
+  pressed: boolean;
+  onToggle(): void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      onClick={onToggle}
+      className={cn(
+        'inline-flex min-h-6 items-center gap-1.5 rounded-[2px] border px-2 text-[13px] text-sand outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        pressed ? 'border-rust bg-ink' : 'border-rule-strong bg-ink-surface hover:bg-ink',
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="size-2.5 shrink-0 rounded-full border border-rule-strong"
+        style={{ backgroundColor: race.color }}
+      />
+      {race.name}
+    </button>
+  );
+}
+
 function FactionForm({ faction }: { faction: ServerFaction | null }) {
   const players = useMultiplayerStore((s) => s.players);
+  const customRaces = useMultiplayerStore((s) => s.customRaces);
   const highlightedHere = useMultiplayerStore(
     (s) =>
       faction !== null &&
@@ -60,10 +120,34 @@ function FactionForm({ faction }: { faction: ServerFaction | null }) {
   const [name, setName] = useState(faction?.name ?? '');
   const [color, setColor] = useState(faction?.color ?? DEFAULT_FACTION_COLOR);
   const [description, setDescription] = useState(faction?.description ?? '');
+  const [hostileRaceIds, setHostileRaceIds] = useState<string[]>(faction?.hostileRaceIds ?? []);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   const naming = useMemo(() => ({ mode: nomenclature, locale }), [nomenclature, locale]);
   const collator = useMemo(() => new Intl.Collator(locale, { numeric: true }), [locale]);
+  const builtinRaces = useMemo(() => builtinRaceOptions(naming), [naming]);
+  const customRaceList = useMemo(
+    () => customRaceOptions(customRaces, collator),
+    [customRaces, collator],
+  );
+  const composition = useMemo(
+    () =>
+      faction === null
+        ? null
+        : computeFactionRaceComposition(faction.id, players, customRaces, naming),
+    [faction, players, customRaces, naming],
+  );
+
+  const knownRaceIds = useMemo(
+    () => new Set([...builtinRaces, ...customRaceList].map((race) => race.id)),
+    [builtinRaces, customRaceList],
+  );
+  const nextHostileRaceIds = hostileRaceIds.filter((id) => knownRaceIds.has(id));
+
+  const toggleHostile = (raceId: string) =>
+    setHostileRaceIds((ids) =>
+      ids.includes(raceId) ? ids.filter((id) => id !== raceId) : [...ids, raceId],
+    );
 
   const targets = useMemo(
     () =>
@@ -108,16 +192,37 @@ function FactionForm({ faction }: { faction: ServerFaction | null }) {
     faction === null ||
     trimmed !== faction.name ||
     color.toLowerCase() !== faction.color ||
-    description !== faction.description;
+    description !== faction.description ||
+    !sameIdSet(
+      nextHostileRaceIds,
+      faction.hostileRaceIds.filter((id) => knownRaceIds.has(id)),
+    );
 
-  const close = () => useMultiplayerStore.getState().selectFaction(null);
+  const close = () => {
+    useMultiplayerStore.getState().selectFaction(null);
+    restoreFocusAfterClose(faction?.id ?? null);
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (isImeComposing(event)) return;
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (confirmDelete || !(event.target instanceof Node)) return;
+    if (!event.currentTarget.contains(event.target)) return;
+    event.preventDefault();
+    close();
+  };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (trimmed === '' || !validColor || !dirty) return;
-    const saved = useMultiplayerStore
-      .getState()
-      .upsertFaction({ id: faction?.id, name: trimmed, color: color.toLowerCase(), description });
+    const saved = useMultiplayerStore.getState().upsertFaction({
+      id: faction?.id,
+      name: trimmed,
+      color: color.toLowerCase(),
+      description,
+      hostileRaceIds: nextHostileRaceIds,
+    });
     if (!saved) {
       showNotice(t('status.saveError'));
       return;
@@ -138,11 +243,20 @@ function FactionForm({ faction }: { faction: ServerFaction | null }) {
     else locateAndHighlightFaction(faction.id);
   };
 
+  const refreshHighlight = () => {
+    if (!faction) return;
+    const { mapHighlight } = useMultiplayerStore.getState();
+    if (mapHighlight.kind === 'faction' && mapHighlight.factionId === faction.id) {
+      locateAndHighlightFaction(faction.id, { center: false });
+    }
+  };
+
   return (
     <aside
       data-slot="faction-sheet"
       aria-label={faction ? t('factions.editTitle') : t('factions.newTitle')}
       className={SHEET_FRAME_CLASS}
+      onKeyDown={onKeyDown}
     >
       <header className="flex items-start justify-between gap-2 border-b border-rule px-4 py-3">
         <h2 className="min-w-0 text-base font-semibold break-words text-sand">
@@ -200,6 +314,38 @@ function FactionForm({ faction }: { faction: ServerFaction | null }) {
             />
           </div>
 
+          <fieldset className="m-0 grid min-w-0 gap-1.5 border-0 p-0">
+            <legend className="mb-1.5 p-0 text-sm font-medium text-sand">
+              {t('races.hostileTitle')}
+            </legend>
+            <p className="m-0 text-[13px] text-ochre">{t('races.hostileHint')}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {builtinRaces.map((race) => (
+                <RaceChip
+                  key={race.id}
+                  race={race}
+                  pressed={hostileRaceIds.includes(race.id)}
+                  onToggle={() => toggleHostile(race.id)}
+                />
+              ))}
+            </div>
+            {customRaceList.length > 0 && (
+              <>
+                <span className="text-[13px] text-ochre">{t('races.groupCustom')}</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {customRaceList.map((race) => (
+                    <RaceChip
+                      key={race.id}
+                      race={race}
+                      pressed={hostileRaceIds.includes(race.id)}
+                      onToggle={() => toggleHostile(race.id)}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </fieldset>
+
           {faction && (
             <>
               <Button
@@ -237,6 +383,28 @@ function FactionForm({ faction }: { faction: ServerFaction | null }) {
                     ))}
                   </ul>
                 )}
+              </section>
+
+              {composition && (
+                <section className="border-t border-rule pt-3">
+                  <h3 className="mb-2 text-[13px] font-medium text-ochre">
+                    {t('composition.title')}
+                  </h3>
+                  <RaceCompositionBar
+                    slices={composition.slices}
+                    unknownRaceCount={composition.unknownRaceCount}
+                    emptyMessage={
+                      composition.totalMembers === 0
+                        ? t('composition.noMembers')
+                        : t('composition.noRaces')
+                    }
+                  />
+                </section>
+              )}
+
+              <section className="border-t border-rule pt-3">
+                <h3 className="mb-2 text-[13px] font-medium text-ochre">{t('diplomacy.title')}</h3>
+                <DiplomacyEditor fromFactionId={faction.id} onChanged={refreshHighlight} />
               </section>
 
               <section className="border-t border-rule pt-3">

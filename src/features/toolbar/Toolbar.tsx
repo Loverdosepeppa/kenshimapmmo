@@ -131,7 +131,11 @@ export function Toolbar({
     (s) => s.customStatuses.length > 0 || Object.keys(s.annotations).length > 0,
   );
   const hasMultiplayer = useMultiplayerStore(
-    (s) => Object.keys(s.players).length > 0 || Object.keys(s.factions).length > 0,
+    (s) =>
+      Object.keys(s.players).length > 0 ||
+      Object.keys(s.factions).length > 0 ||
+      Object.keys(s.customRaces).length > 0 ||
+      Object.keys(s.diplomacyRelations).length > 0,
   );
   const canExport = hasMarkerData || hasAnnotations || hasMultiplayer;
   const typing = useMarkersStore((s) => s.sheet.kind === 'create' || s.sheet.kind === 'edit');

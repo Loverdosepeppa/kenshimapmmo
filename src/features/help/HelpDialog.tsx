@@ -1,5 +1,7 @@
 import {
   Compass,
+  Flag,
+  Handshake,
   Landmark,
   MapPinPlus,
   Palette,
@@ -38,6 +40,13 @@ const SECTIONS: readonly {
     title: 'help.multiplayer.title',
     body: 'help.multiplayer.body',
   },
+  {
+    id: 'gameFactions',
+    Icon: Flag,
+    title: 'help.gameFactions.title',
+    body: 'help.gameFactions.body',
+  },
+  { id: 'diplomacy', Icon: Handshake, title: 'help.diplomacy.title', body: 'help.diplomacy.body' },
   { id: 'share', Icon: Share2, title: 'help.share.title', body: 'help.share.body' },
   { id: 'customize', Icon: Palette, title: 'help.customize.title', body: 'help.customize.body' },
 ];

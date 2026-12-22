@@ -1,3 +1,9 @@
+import {
+  fromGameFactionKey,
+  getGameFaction,
+  getGameLocationsByFaction,
+  toGameFactionKey,
+} from '@/data/game/gameFactions';
 import { getGameLocation, hasGameLocation } from '@/data/game/loadLocations';
 import {
   displayLocationName,
@@ -12,12 +18,17 @@ import { useAnnotationsStore } from '@/features/user-annotations/state/annotatio
 import { SHEET_WIDTH_PX } from '@/lib/sheetLayout';
 import type { NormalizedPoint } from '@/map/coords';
 import { viewportBridge } from '@/map/viewport/viewportBridge';
+import { resolveOutgoingRelations } from '../model/diplomacy';
 import {
   dedupeLocationRefs,
   type PlayerLocationRef,
   type ServerPlayer,
 } from '../model/multiplayer';
-import { useMultiplayerStore, type PlayerRecord } from '../state/multiplayerStore';
+import {
+  useMultiplayerStore,
+  type DiplomaticHighlightTargets,
+  type PlayerRecord,
+} from '../state/multiplayerStore';
 
 export const NEW_ENTITY_ID = '__new__';
 
@@ -213,15 +224,110 @@ export function locatePlayer(player: ServerPlayer): boolean {
   );
 }
 
-export function locateAndHighlightFaction(factionId: string): boolean {
-  const { markerIds, locationIds, chain } = collectFactionTargets(factionId);
-  useMultiplayerStore.getState().highlightFaction(factionId, markerIds, locationIds, chain);
-  return centerOnPoints(positionsOf(markerIds, locationIds));
+export function collectDiplomaticHighlightTargets(
+  fromFactionId: string,
+  ownMarkerIds: ReadonlySet<string>,
+  ownLocationIds: ReadonlySet<string>,
+  source: TargetSource = currentSource(),
+): DiplomaticHighlightTargets {
+  const { diplomacyRelations, factions } = useMultiplayerStore.getState();
+  const relations = resolveOutgoingRelations(fromFactionId, diplomacyRelations);
+  const warMarkerIds = new Set<string>();
+  const warLocationIds = new Set<string>();
+  const allyMarkerIds = new Set<string>();
+  const allyLocationIds = new Set<string>();
+  const peaceMarkerIds = new Set<string>();
+  const peaceLocationIds = new Set<string>();
+
+  const buckets = {
+    war: { markers: warMarkerIds, locations: warLocationIds },
+    ally: { markers: allyMarkerIds, locations: allyLocationIds },
+    peace: { markers: peaceMarkerIds, locations: peaceLocationIds },
+  } as const;
+
+  for (const relation of relations) {
+    if (relation.stance === 'neutral') continue;
+    const bucket = buckets[relation.stance];
+    const gameStringId = fromGameFactionKey(relation.toFactionId);
+    if (gameStringId !== null) {
+      for (const locId of getGameLocationsByFaction(gameStringId)) {
+        if (!ownLocationIds.has(locId)) bucket.locations.add(locId);
+      }
+    } else if (Object.hasOwn(factions, relation.toFactionId)) {
+      const target = collectFactionTargets(relation.toFactionId, source);
+      for (const markerId of target.markerIds) {
+        if (!ownMarkerIds.has(markerId)) bucket.markers.add(markerId);
+      }
+      for (const locId of target.locationIds) {
+        if (!ownLocationIds.has(locId)) bucket.locations.add(locId);
+      }
+    }
+  }
+
+  for (const id of warMarkerIds) {
+    allyMarkerIds.delete(id);
+    peaceMarkerIds.delete(id);
+  }
+  for (const id of warLocationIds) {
+    allyLocationIds.delete(id);
+    peaceLocationIds.delete(id);
+  }
+  for (const id of allyMarkerIds) peaceMarkerIds.delete(id);
+  for (const id of allyLocationIds) peaceLocationIds.delete(id);
+
+  return {
+    warMarkerIds,
+    warLocationIds,
+    allyMarkerIds,
+    allyLocationIds,
+    peaceMarkerIds,
+    peaceLocationIds,
+  };
 }
+
+type LocateOptions = { center?: boolean };
+
+export function locateAndHighlightFaction(
+  factionId: string,
+  { center = true }: LocateOptions = {},
+): boolean {
+  const source = currentSource();
+  const { markerIds, locationIds, chain } = collectFactionTargets(factionId, source);
+  const diplomacy = collectDiplomaticHighlightTargets(
+    factionId,
+    new Set(markerIds),
+    new Set(locationIds),
+    source,
+  );
+  useMultiplayerStore
+    .getState()
+    .highlightFaction(factionId, markerIds, locationIds, chain, diplomacy);
+  return center ? centerOnPoints(positionsOf(markerIds, locationIds)) : true;
+}
+
+export function locateAndHighlightGameFaction(
+  stringId: string,
+  { center = true }: LocateOptions = {},
+): boolean {
+  const faction = getGameFaction(stringId);
+  if (!faction) return false;
+  const locationIds = [...getGameLocationsByFaction(stringId)];
+  const diplomacy = collectDiplomaticHighlightTargets(
+    toGameFactionKey(stringId),
+    new Set(),
+    new Set(locationIds),
+  );
+  useMultiplayerStore
+    .getState()
+    .highlightGameFaction(stringId, faction.color, locationIds, [], diplomacy);
+  return center ? centerOnPoints(positionsOf([], locationIds)) : true;
+}
+
 export function openPlayer(id: string): boolean {
   if (refuseWhileDrafting()) return false;
   const store = useMultiplayerStore.getState();
   store.selectFaction(null);
+  store.selectGameFaction(null);
   if (id === NEW_ENTITY_ID) useMultiplayerStore.setState({ selectedPlayerId: NEW_ENTITY_ID });
   else store.selectPlayer(id);
   if (id !== NEW_ENTITY_ID) store.highlightPlayer(id);
@@ -232,7 +338,17 @@ export function openFaction(id: string): boolean {
   if (refuseWhileDrafting()) return false;
   const store = useMultiplayerStore.getState();
   store.selectPlayer(null);
+  store.selectGameFaction(null);
   if (id === NEW_ENTITY_ID) useMultiplayerStore.setState({ selectedFactionId: NEW_ENTITY_ID });
   else store.selectFaction(id);
+  return true;
+}
+
+export function openGameFaction(stringId: string): boolean {
+  if (refuseWhileDrafting()) return false;
+  const store = useMultiplayerStore.getState();
+  store.selectPlayer(null);
+  store.selectFaction(null);
+  store.selectGameFaction(stringId);
   return true;
 }

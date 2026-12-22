@@ -17,10 +17,13 @@ Standalone client-side interactive map of the **Kenshi** world, for solo play an
   - click the map to place a marker, then drag its preview or click again to reposition it; highlight markers from the list or the map;
   - **custom categories**, **custom statuses**, **custom filters**, selectable colours (palette, native picker or hex code), assignment to **players** and **factions**, and multi-criteria sorting.
 - **Connect mode:** draw dotted line segments between locations and markers (click or Ctrl+click) to visualise routes or alliances.
+- **Official in-game factions:** filter locations by any of **Kenshi’s 58 factions** (major, minor and environmental, keyed as `game:<stringId>`), each with a **racial breakdown in percentages** (sourced from the wiki or estimated) and **hostilities towards races**.
+- **Races:** 7 built-in subraces (`greenlander`, `scorchlander`, `shek`, `skeleton`, `hive_prince`, `hive_worker`, `hive_soldier`, with names localised according to the selected Kenshi terminology) plus **custom races** (name and colour); assign a race to each player (`raceId`) and hostile races to each faction (`hostileRaceIds`).
+- **One-way diplomacy:** set one faction’s stance towards another (`ally`, `peace`, `neutral`, `war`), with **local overrides** for canonical in-game relations. Highlighting a faction shows **war, ally or peace halos** around the associated factions’ locations on the map. Configure visibility and colours in **Settings → “Races and diplomacy”**.
 - **Players, factions and local backups:** dedicated management in the registry and local restore points in IndexedDB, with confirmation before deletion and automatic backup before an import replaces existing data.
 - **Local saving and multiplayer sharing:**
-  - automatic persistence in IndexedDB (`kenshi-map-user`) with cross-tab synchronisation (`BroadcastChannel`), conflict resolution and a full rewrite if the database is deleted while the app is in use;
-  - **versioned JSON export and import (`schemaVersion: 6`, backwards-compatible with v1 to v5)**, available as soon as any personal data exists (markers, location tracking, custom categories, statuses or filters, players or factions).
+  - automatic persistence in IndexedDB (`kenshi-map-user`, Dexie schema **v6** with the `customRaces` and `diplomacyRelations` tables), with cross-tab synchronisation (`BroadcastChannel`), conflict resolution and a full rewrite if the database is deleted while the app is in use;
+  - **versioned JSON export and import (`schemaVersion: 7`, backwards-compatible with v1 to v6)**, available as soon as any personal data exists (markers, location tracking, custom categories, statuses or filters, players, factions, custom races or diplomatic relations).
 - **Full, independent customisation** (saved locally without affecting your data):
   1. **Interface language** (11 locales loaded on demand, with browser detection and an `en-GB` fallback): `fr-FR`, `en-GB`, `en-US`, `es-ES`, `es-419`, `ru-RU`, `uk-UA`, `it-IT`, `pt-PT`, `pt-BR`, `tr-TR`, with a built-in **user guide (Help)**.
   2. **Kenshi terminology:** original English names or the game's official translations (loaded on demand).
@@ -42,12 +45,12 @@ Standalone client-side interactive map of the **Kenshi** world, for solo play an
   - `src/features/` — feature modules (`markers`, `game-locations`, `user-annotations`, `multiplayer`, `settings`, `toolbar`, `registry-panel`, `status-bar`, `help`);
   - `src/i18n/`, `src/themes/`, `src/icons/`, `src/components/`, `src/lib/`, `src/styles/`.
 
-## JSON export format (`schemaVersion: 6`)
+## JSON export format (`schemaVersion: 7`)
 
 ```json
 {
   "format": "kenshi-map-markers",
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "exportedAt": "2026-12-21T12:00:00.000Z",
   "customFilters": ["Escouade Nord"],
   "customCategories": ["Mine de fer"],
@@ -67,8 +70,10 @@ Standalone client-side interactive map of the **Kenshi** world, for solo play an
     {
       "id": "player-1",
       "name": "Bip",
+      "factionId": "faction-1",
+      "raceId": "shek",
+      "locationRefs": [],
       "notes": "",
-      "factionIds": ["faction-1"],
       "createdAt": "2026-12-21T12:00:00.000Z",
       "updatedAt": "2026-12-21T12:00:00.000Z"
     }
@@ -78,8 +83,27 @@ Standalone client-side interactive map of the **Kenshi** world, for solo play an
       "id": "faction-1",
       "name": "Guilde libre",
       "color": "#b4532a",
-      "notes": "",
+      "description": "",
+      "hostileRaceIds": ["skeleton", "race-1"],
       "createdAt": "2026-12-21T12:00:00.000Z",
+      "updatedAt": "2026-12-21T12:00:00.000Z"
+    }
+  ],
+  "customRaces": [
+    {
+      "id": "race-1",
+      "name": "Nomade des dunes",
+      "color": "#6a9e5f",
+      "createdAt": "2026-12-21T12:00:00.000Z",
+      "updatedAt": "2026-12-21T12:00:00.000Z"
+    }
+  ],
+  "diplomacyRelations": [
+    {
+      "id": "faction-1->game:defaultEmpireFactionSID",
+      "fromFactionId": "faction-1",
+      "toFactionId": "game:defaultEmpireFactionSID",
+      "stance": "war",
       "updatedAt": "2026-12-21T12:00:00.000Z"
     }
   ],
@@ -106,7 +130,7 @@ Standalone client-side interactive map of the **Kenshi** world, for solo play an
 }
 ```
 
-The `u` and `v` positions are normalised coordinates in `[0, 1]`, independent of the map background. Files with `schemaVersion` 1 to 5 are automatically migrated to version 6 on import. `customFilters` and `customCategories` are omitted when empty. `category` is either a built-in ID (`base`, `allied_base`, `resource`, `trade`, `danger`, `recruit`, `loot`, `poi`, `other`) or a custom category name, which is automatically added to `customCategories` on import.
+The `u` and `v` positions are normalised coordinates in `[0, 1]`, independent of the map background. Files with `schemaVersion` 1 to 6 are automatically migrated to version 7 on import. `customRaces` and `diplomacyRelations` are omitted when empty. `raceId` and `hostileRaceIds` accept built-in or custom race IDs. A diplomatic relation is **directional** (`fromFactionId` → `toFactionId`, ID `from->to`) and can target a personal or official faction (`game:<stringId>`). `customFilters` and `customCategories` are omitted when empty. `category` is either a built-in ID (`base`, `allied_base`, `resource`, `trade`, `danger`, `recruit`, `loot`, `poi`, `other`) or a custom category name, which is automatically added to `customCategories` on import.
 
 ## Prerequisites and installation
 

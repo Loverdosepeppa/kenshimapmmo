@@ -69,6 +69,17 @@
   }
 }
 
+[data-layer='game-locations']
+  [data-location-id][data-diplomacy-highlight]
+  [data-location-hit]
+  > [data-pin-visual] {
+  border: 2px solid var(--highlight-color);
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 0 0 5px var(--highlight-color);
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-layer='game-locations']
     [data-location-id][data-multiplayer-highlight='true']
